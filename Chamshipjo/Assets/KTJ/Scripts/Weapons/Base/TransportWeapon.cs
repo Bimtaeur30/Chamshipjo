@@ -10,6 +10,7 @@ namespace KTJ
         [SerializeField, Min(.1f)] float maxDistance = 5;
         protected PencilTip Target { get; private set; }
         protected virtual bool Pull => false;
+        protected override Vector2 ImpactDirection => Pull ? -Forward : Forward;
         public bool Connected => Target && Target.Movable;
         public float MaxDistance => maxDistance;
         float remaining;
@@ -50,9 +51,12 @@ namespace KTJ
             }
 
             Vector2 direction = Pull ? toOwner.normalized : Forward;
-            float distance = Mathf.Min(remaining, transportSpeed * dt);
+            // Integrate a front-loaded speed curve without changing the total travel budget.
+            float u = Mathf.Clamp01(AttachedTime * transportSpeed / maxDistance);
+            float budget = maxDistance * (u + .48f * u * (1 - u));
+            float distance = Mathf.Clamp(budget - (maxDistance - remaining), 0, remaining);
             if (Pull) distance = Mathf.Min(distance, toOwner.magnitude - .5f);
-            remaining -= distance;
+            remaining = u >= 1 ? 0 : remaining - distance;
             OnDrive(position, direction);
             if (hasEffects) effects.Drive(direction * distance);
             else Target.Push(direction * (distance * 5f));

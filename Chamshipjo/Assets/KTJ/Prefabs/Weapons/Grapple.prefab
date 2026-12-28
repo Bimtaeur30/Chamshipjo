@@ -54,6 +54,7 @@ MonoBehaviour:
   shaft: {fileID: 1394718226204987210}
   transportSpeed: 7
   maxDistance: 11
+  gear: 1
 --- !u!1 &4851206217368435907
 GameObject:
   m_ObjectHideFlags: 0

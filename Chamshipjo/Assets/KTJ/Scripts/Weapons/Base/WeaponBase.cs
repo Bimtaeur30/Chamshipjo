@@ -14,12 +14,19 @@ namespace KTJ
         readonly HashSet<(Component, int)> struck = new();
         readonly List<Collider2D> contacts = new();
         float readyAt;
+        float pauseLeft;
+        public bool InHitStop => pauseLeft > 0;
         protected float Elapsed { get; private set; }
         protected WeaponDataSO Data => data;
         protected Transform Owner { get; private set; }
+        protected PlayerVisual Visual { get; private set; }
         PlayerWeaponController controller;
         protected WeaponFeedback Fx => controller.Feedback;
+        protected ArcadeWeaponFx Arcade => controller.Arcade;
+        protected virtual bool PlayImpact(Vector2 point) => false;
         protected virtual float Impact => .75f;
+        protected virtual float HitStop => Impact >= 1 ? .065f : .03f;
+        protected virtual Vector2 ImpactDirection => Forward;
         protected virtual Color Accent => new Color(.98f, .38f, .11f);
         protected Vector2 Origin { get; private set; }
         protected Vector2 Forward { get; private set; }
@@ -36,6 +43,7 @@ namespace KTJ
         {
             controller = GetComponentInParent<PlayerWeaponController>();
             Owner = controller.transform;
+            Visual = Owner.GetComponent<PlayerVisual>();
         }
 
         public bool TryAttack()
@@ -54,6 +62,7 @@ namespace KTJ
         public void Cancel()
         {
             Busy = false;
+            pauseLeft = 0;
             Rest();
         }
 
@@ -67,6 +76,13 @@ namespace KTJ
         {
             for (int i = 0; i < SpeedMultiplier && Busy; i++)
             {
+                // Elapsed runs at weapon speed, but the impact hold is in real gameplay seconds.
+                if (InHitStop)
+                {
+                    pauseLeft = Mathf.Max(0, pauseLeft - dt / SpeedMultiplier);
+                    if (pauseLeft < .00001f) pauseLeft = 0;
+                    continue;
+                }
                 Elapsed += dt;
                 Advance(dt);
             }
@@ -114,8 +130,9 @@ namespace KTJ
                 if (tip && tip.Movable)
                 {
                     OnPencil(tip);
-                    Fx.Burst(tip.TipPosition, Forward, Accent, Impact);
-                    Fx.Kick(-Forward, .10f * Impact);
+                    pauseLeft = HitStop;
+                    bool custom = Arcade && PlayImpact(tip.TipPosition);
+                    Fx.Hit(tip, ImpactDirection, Accent, Impact, custom);
                 }
                 Contact?.Invoke(hit);
                 if (tip && tip.Movable) break;

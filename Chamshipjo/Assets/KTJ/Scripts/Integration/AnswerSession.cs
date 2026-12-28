@@ -17,6 +17,7 @@ namespace KTJ
         [SerializeField, Min(.1f)] float confirmTime = 3;
         readonly List<int> history = new();
         PencilTip tip;
+        PlayerWeaponController weapons;
         Vector2 spawn;
         bool retry;
         public PencilEffects Effects { get; private set; }
@@ -33,6 +34,7 @@ namespace KTJ
         void Start()
         {
             spawn = player.transform.position;
+            weapons = player.GetComponent<PlayerWeaponController>();
             boss.Player = player.transform;
             player.GetComponent<PlayerMovement>().SetBounds(boss.Arena);
             tip = boss.RightHand.GetComponent<PencilTip>();
@@ -117,11 +119,12 @@ namespace KTJ
             {
                 float dt = Time.deltaTime;
                 var from = tip.TipPosition;
-                var student = Vector2.MoveTowards(from, wrong.Position, studentSpeed * dt) - from;
+                float motionDt = weapons.Current.InHitStop ? 0 : dt;
+                var student = Vector2.MoveTowards(from, wrong.Position, studentSpeed * motionDt) - from;
                 // Advance both impulse and drag faster without speeding up the student or the timer.
                 Vector2 impact = Vector2.zero;
                 for (int i = 0; i < WeaponBase.SpeedMultiplier; i++)
-                    impact += tip.Step(dt);
+                    impact += tip.Step(motionDt);
                 var next = Effects.Resolve(from, student, impact);
                 // Keep draining residual motion while pinned. The answer timer still runs.
                 if (player.Grip.Holding) next = from;
