@@ -1,11 +1,10 @@
-using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace KIJ.Wish
 {
-    // Galmuri11 v2.40.3 (Lee Minseo). Original BDF and OFL are in Resources/KIJWish.
-    // Use the same pixel grid as the scene, without OS font substitution or smoothing.
+    // Read the prefab's TMP bitmap atlas on the same pixel grid as the characters.
     internal sealed class WishFont
     {
         internal sealed class Glyph
@@ -14,37 +13,21 @@ namespace KIJ.Wish
             internal Vector2Int[] dots;
         }
 
-        private readonly string bdf;
-        private readonly int[] offsets = new int[65536];
-        private readonly Dictionary<char, Glyph> cache = new Dictionary<char, Glyph>();
-        private static WishFont cached;
-        internal static WishFont Instance
-        {
-            get
-            {
-                if (cached == null)
-                {
-                    var asset = Resources.Load<TextAsset>("KIJWish/Galmuri11");
-                    if (asset) cached = new WishFont(asset);
-                }
-                return cached;
-            }
-        }
+        internal readonly TMP_FontAsset asset;
+        readonly Dictionary<char, Glyph> cache = new Dictionary<char, Glyph>();
+        internal int CapHeight => Mathf.RoundToInt(asset.faceInfo.capLine);
 
-        private WishFont(TextAsset source)
-        {
+        internal WishFont(TMP_FontAsset font) => asset = font;
 
-            bdf = source.text.Replace("\r", "");
-            // Index once, then decode only glyphs used by the active dialogue.
-            const string marker = "\nENCODING ";
-            int pos = 0;
-            while ((pos = bdf.IndexOf(marker, pos, StringComparison.Ordinal)) >= 0)
+        // Dynamic atlases can start empty in a build. Add new dialogue in a single batch.
+        internal void Prepare(string line)
+        {
+            if (asset.atlasPopulationMode != AtlasPopulationMode.Dynamic) return;
+            foreach (char c in line)
             {
-                pos += marker.Length;
-                int code = 0;
-                while (bdf[pos] >= '0' && bdf[pos] <= '9')
-                    code = 10 * code + (bdf[pos++] - '0');
-                if (code < offsets.Length) offsets[code] = pos;
+                if (c == '\r' || c == '\n' || asset.characterLookupTable.ContainsKey(c)) continue;
+                asset.TryAddCharacters(line.Replace("\r", "").Replace("\n", "") + " ?");
+                break;
             }
         }
 
@@ -52,26 +35,30 @@ namespace KIJ.Wish
         {
             get
             {
-                if (cache.TryGetValue(c, out Glyph found)) return found;
-                int pos = offsets[c] != 0 ? offsets[c] : offsets['\uFFFD'];
-                int start = bdf.IndexOf("\nDWIDTH ", pos, StringComparison.Ordinal) + 1;
-                int end = bdf.IndexOf("ENDCHAR", start, StringComparison.Ordinal);
-                string[] rows = bdf.Substring(start, end - start).Split('\n');
-                int advance = int.Parse(rows[0].Split(' ')[1]);
-                string[] box = rows[1].Split(' ');
-                int w = int.Parse(box[1]), h = int.Parse(box[2]);
-                int left = int.Parse(box[3]), top = 11 - h - int.Parse(box[4]);
+                if (cache.TryGetValue(c, out var found)) return found;
+                var table = asset.characterLookupTable;
+                if (!table.TryGetValue(c, out var character) && !table.TryGetValue('?', out character))
+                    return new Glyph { advance = CapHeight, dots = System.Array.Empty<Vector2Int>() };
+
+                var glyph = character.glyph;
+                var rect = glyph.glyphRect;
+                var metrics = glyph.metrics;
+                var atlas = asset.atlasTextures[glyph.atlasIndex];
+                int x0 = Mathf.RoundToInt(metrics.horizontalBearingX);
+                int y0 = CapHeight - Mathf.RoundToInt(metrics.horizontalBearingY);
                 var dots = new List<Vector2Int>();
-                for (int y = 0; y < h; ++y)
+                // Unity atlas UVs start at the bottom, while the bubble is drawn top-down.
+                for (int y = 0; y < rect.height; y++)
+                    for (int x = 0; x < rect.width; x++)
+                        if (atlas.GetPixel(rect.x + x, rect.y + rect.height - 1 - y).a >= .5f)
+                            dots.Add(new Vector2Int(x0 + x, y0 + y));
+
+                return cache[c] = new Glyph
                 {
-                    int bits = Convert.ToInt32(rows[3 + y], 16);
-                    int mask = 1 << (4 * rows[3 + y].Length - 1);
-                    for (int x = 0; x < w; ++x)
-                        if ((bits & (mask >> x)) != 0) dots.Add(new Vector2Int(left + x, top + y));
-                }
-                return cache[c] = new Glyph { advance = advance, dots = dots.ToArray() };
+                    advance = Mathf.RoundToInt(metrics.horizontalAdvance),
+                    dots = dots.ToArray()
+                };
             }
         }
     }
 }
-

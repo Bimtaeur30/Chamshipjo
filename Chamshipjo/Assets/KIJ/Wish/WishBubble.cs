@@ -1,35 +1,62 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using static UnityEngine.Mathf;
 
 namespace KIJ.Wish
 {
-    public partial class WishStage
+    [ExecuteAlways, DisallowMultipleComponent]
+    public sealed class WishBubble : WishPixelLayer
     {
-        const int Paper = 0xfff5db, Border = 0x422f34, Letter = 0x302630;
+        [Tooltip("프로젝트 갈무리11 기본체를 12px로 만든 TMP 비트맵 폰트입니다.")]
+        public TMP_FontAsset font;
+        [System.NonSerialized] WishFont glyphs;
+        [Tooltip("프리팹 단독 미리보기용 문구입니다. 씬 대사는 Wish 타임라인의 각 클립에서 수정하세요.")]
+        [TextArea] public string previewText = "이 시험지, 왜 가방 맨 밑에 숨겨 놨어?";
+        public Color32 paper = new Color32(255, 245, 219, 255);
+        public Color32 border = new Color32(66, 47, 52, 255);
+        public Color32 letter = new Color32(48, 38, 48, 255);
+        public Color32 emphasis = new Color32(183, 53, 42, 255);
+        [Range(8, 48)] public int headGap = 17;
+        [Range(1, 60)] public int lettersPerSecond = 19;
+        [Range(72, 172)] public int maxTextWidth = 172;
+        const int SurfaceWidth = 196, SurfaceHeight = 96;
         const int PaddingX = 12, PaddingY = 9, Leading = 17;
-        const int MaxTextWidth = 172;
+        int previousWidth;
         [System.NonSerialized] string currentLine;
         readonly List<string> lines = new List<string>();
         int textWidth;
+        [System.NonSerialized] float[] cues;
 
         int Measure(string text)
         {
             int width = 0;
-            foreach (char c in text) width += WishFont.Instance[c].advance;
+            foreach (char c in text) width += glyphs[c].advance;
             return width;
         }
 
         void Layout(string line)
         {
-            if (line == currentLine && lines.Count > 0) return;
+            if (glyphs == null || glyphs.asset != font) glyphs = new WishFont(font);
+            else if (line == currentLine && previousWidth == maxTextWidth && lines.Count > 0) return;
+            glyphs.Prepare(line);
+            // Leave space for the intake of breath in "그게…" and before "제발요!".
+            cues = new float[line.Length];
+            float ticks = 0;
+            for (int i = 0; i < line.Length; i++)
+            {
+                char c = line[i];
+                cues[i] = ticks;
+                ticks += c == '…' ? 7 : c == '.' || c == '?' ? 4.8f : c == ',' ? 3 : c == ' ' ? .55f : 1;
+            }
+            previousWidth = maxTextWidth;
             currentLine = line;
             lines.Clear();
             textWidth = 0;
             foreach (string paragraph in line.Replace("\r", "").Split('\n'))
             {
                 string rest = paragraph.Trim();
-                while (Measure(rest) > MaxTextWidth)
+                while (Measure(rest) > maxTextWidth)
                 {
                     // Balance the final pair of lines on a word boundary.
                     int total = Measure(rest), limit = 0, split = 0, width = 0, best = int.MaxValue;
@@ -37,11 +64,11 @@ namespace KIJ.Wish
                     {
                         if (rest[i] == ' ' && i > 0)
                         {
-                            int score = Abs(total - 2 * width - WishFont.Instance[' '].advance);
+                            int score = Abs(total - 2 * width - glyphs[' '].advance);
                             if (score < best) { split = i; best = score; }
                         }
-                        width += WishFont.Instance[rest[i]].advance;
-                        if (width > MaxTextWidth) break;
+                        width += glyphs[rest[i]].advance;
+                        if (width > maxTextWidth) break;
                         limit = i + 1;
                     }
                     if (split == 0) split = Max(1, limit);
@@ -53,7 +80,7 @@ namespace KIJ.Wish
             foreach (string part in lines) textWidth = Max(textWidth, Measure(part));
         }
 
-        void Panel(int x, int y, int width, int height, int color)
+        void Panel(int x, int y, int width, int height, Color32 color)
         {
             // Hand-stepped corners at the native resolution of the scene.
             Fill(x + 4, y, width - 8, height, color);
@@ -62,54 +89,80 @@ namespace KIJ.Wish
             Fill(x, y + 4, width, height - 8, color);
         }
 
-        void Bubble(string text, int headX, int headY, int direction, float time, float duration, bool last, bool bedroom)
+        protected override void Preview() => SetText(previewText);
+
+        // A standalone prefab can also show a complete line without a director.
+        public void SetText(string text)
         {
+            if (string.IsNullOrWhiteSpace(text) || !font) { Hide(); return; }
             Layout(text);
             int width = Max(52, textWidth + 2 * PaddingX);
-            int height = 11 + (lines.Count - 1) * Leading + 2 * PaddingY;
-            int left = Clamp(headX - width / 2 + direction * width / 6, 6, W - 6 - width);
-            // Leave the moon visible during the wish. Keep the tail anchored to the actor.
-            if (bedroom && direction > 0) left = Min(left, 241 - width);
-            int bottom = headY - 17 + RoundToInt(3 * Pow(1 - Clamp01(time / .12f), 2));
-            int top = Max(4, bottom - height);
-            bottom = top + height;
-            int tip = Clamp(headX, left + 16, left + width - 16);
+            Begin(SurfaceWidth, RasterHeight);
+            Paint(text, width, Max(16, width / 3), 1, 1, 1, true);
+            Present(0, Vector2.zero, (float)RasterHeight / SurfaceHeight);
+        }
 
-            Panel(left, top + 2, width, height, Border);
-            Panel(left, top, width, height, Border);
-            Panel(left + 1, top + 1, width - 2, height - 3, Paper);
-            Fill(left + 4, bottom - 2, width - 8, 1, 0xe6caa5);
+        int PanelHeight => glyphs.CapHeight + (lines.Count - 1) * Leading + 2 * PaddingY;
+        // Preserve the native pixel size when a translated line wraps past four rows.
+        int RasterHeight => Max(SurfaceHeight, Min(WishStage.H, PanelHeight + 10));
+
+        internal void Say(string text, Vector2 head, int direction, float time, float duration,
+                          bool last, bool bedroom, float fade, RectTransform screen)
+        {
+            if (string.IsNullOrWhiteSpace(text) || !font) { Hide(); return; }
+            Layout(text);
+            int width = Max(52, textWidth + 2 * PaddingX);
+            float left = Clamp(head.x - width / 2 + direction * width / 6, 6, WishStage.W - 6 - width);
+            // Leave the moon visible during the wish.
+            if (bedroom && direction > 0) left = Min(left, 241 - width);
+            float bottom = head.y - headGap + 3 * Pow(1 - Clamp01(time / .12f), 2);
+            float top = Max(4, bottom - PanelHeight);
+            // Only the small tail is rasterized in local texels. Keep the box on the subpixel path.
+            int tip = Clamp(RoundToInt(head.x - left), 16, width - 16);
+
+            Begin(SurfaceWidth, RasterHeight);
+            Paint(text, width, tip, direction, time, duration, last);
+            // Keep the instance's anchored position available as an artist's offset.
+            Vector2 anchor = rectTransform.anchorMin;
+            Vector2 delta = new Vector2(left / WishStage.W - anchor.x, 1f - top / WishStage.H - anchor.y);
+            Present(fade, Vector2.Scale(delta, screen.rect.size), (float)RasterHeight / SurfaceHeight);
+        }
+
+        void Paint(string text, int width, int tip, int direction, float time, float duration, bool last)
+        {
+            int height = PanelHeight;
+            Panel(0, 2, width, height, border);
+            Panel(0, 0, width, height, border);
+            Panel(1, 1, width - 2, height - 3, paper);
+            Fill(4, height - 2, width - 8, 1, 0xe6caa5);
             // The short, slanted tail points toward the speaker even while the sprite bobs.
             for (int i = 0; i < 12; i++)
             {
                 int span = 12 - i;
                 int x = direction > 0 ? tip - 2 : tip + 2 - span;
-                Fill(x, bottom - 2 + i, span, 1, Border);
-                if (span > 2) Fill(x + 1, bottom - 2 + i, span - 2, 1, Paper);
+                Fill(x, height - 2 + i, span, 1, border);
+                if (span > 2) Fill(x + 1, height - 2 + i, span - 2, 1, paper);
             }
 
-            int visible = Min(text.Length, 1 + FloorToInt(time * Max(19f, text.Length / (duration * .72f))));
-            int cursorY = top + PaddingY;
+            float ticks = time * Max(lettersPerSecond, cues[cues.Length - 1] / Max(.1f, duration * .67f));
+            int visible = 0;
+            while (visible < cues.Length && cues[visible] <= ticks) visible++;
+            int cursorY = PaddingY;
             foreach (string part in lines)
             {
-                int cursorX = left + PaddingX;
-                foreach (char c in part)
+                int cursorX = PaddingX;
+                int accent = last ? part.IndexOf("100점", System.StringComparison.Ordinal) : -1;
+                for (int n = 0; n < part.Length; n++)
                 {
                     if (visible-- <= 0) return;
-                    var glyph = WishFont.Instance[c];
-                    foreach (var dot in glyph.dots) Fill(cursorX + dot.x, cursorY + dot.y, 1, 1, Letter);
+                    var glyph = glyphs[part[n]];
+                    var ink = accent >= 0 && n >= accent && n < accent + 4 ? emphasis : letter;
+                    foreach (var dot in glyph.dots) Fill(cursorX + dot.x, cursorY + dot.y, 1, 1, ink);
                     cursorX += glyph.advance;
                 }
                 visible--;
                 cursorY += Leading;
             }
-            if (!last && time > duration * .72f)
-            {
-                int cy = bottom - 8 + (int)(time * 4) % 2;
-                for (int i = 0; i < 3; i++) Fill(left + width - 12 + i, cy + i, 5 - 2 * i, 1, 0x875644);
-            }
         }
     }
 }
-
-
