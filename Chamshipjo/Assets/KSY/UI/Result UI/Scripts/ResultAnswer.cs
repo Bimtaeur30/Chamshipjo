@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// <summary>
 /// 성적표 답안지의 한 칸. 마우스를 올리고 있는 동안에만 칸이 칠해지고, 고르면 번호 자리에 체크가 슥삭 그어진다.
 /// </summary>
-public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler
 {
     [SerializeField] Button button;
     [Tooltip("마우스를 올리고 있는 동안 칸에 깔리는 색.")]
@@ -29,11 +29,17 @@ public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     // 획 전체에서 꼭짓점이 있는 곳.
     const float Corner = 10f / 24f;
 
-    public const float CheckTime = DownTime + HoldTime + UpTime;
+    /// <summary>긋기 시작해서 위로 꺾어 올라가는 때.</summary>
+    public const float UpStart = DownTime + HoldTime;
+    public const float CheckTime = UpStart + UpTime;
 
+    ResultSound sound;
     bool pointerInside;
 
     public Button Button => button;
+
+    /// <summary>ResultReport가 시작할 때 효과음을 넘겨준다.</summary>
+    public void Setup(ResultSound resultSound) => sound = resultSound;
 
     public void SetInteractable(bool interactable)
     {
@@ -84,12 +90,20 @@ public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         pointerInside = true;
         UpdateHover();
+        if (button.interactable) sound.Hover();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         pointerInside = false;
         UpdateHover();
+    }
+
+    // 아직 고를 수 없을 때 누르면 맨 땅을 누른 소리가 난다.
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (button.interactable) sound.ClickAnswer();
+        else sound.ClickGround();
     }
 
     void OnDisable()

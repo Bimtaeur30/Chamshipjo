@@ -7,6 +7,7 @@ using UnityEngine;
 /// 성적표를 아래에서 쑥 내밀고, 기록 숫자를 굴려 하나씩 탁 멈춘 다음, 도장을 쾅 찍는다.
 /// 게임 오버에서는 도장이 찍히는 순간 종이에 금이 간다.
 /// </summary>
+[RequireComponent(typeof(ResultSound))]
 public class ResultReport : MonoBehaviour
 {
     [Header("기록 (게임에서 Show를 부르면 그 값으로 바뀐다)")]
@@ -50,15 +51,19 @@ public class ResultReport : MonoBehaviour
     const float ChosenDelay = 0.35f;
 
     JellyPart[] jellyParts;
+    ResultSound sound;
+    int stoppedRows;
     bool shown;
     Coroutine choosing;
 
     void Awake()
     {
         jellyParts = GetComponentsInChildren<JellyPart>(true);
+        sound = GetComponent<ResultSound>();
         foreach (ResultAnswer answer in answers)
         {
             ResultAnswer chosen = answer;
+            answer.Setup(sound);
             answer.Button.onClick.AddListener(() => Choose(chosen));
         }
         Hide();
@@ -80,6 +85,8 @@ public class ResultReport : MonoBehaviour
 
     void Hide()
     {
+        sound.StopAll();
+        stoppedRows = 0;
         foreach (JellyPart part in jellyParts)
         {
             part.Speed = speed;
@@ -107,9 +114,9 @@ public class ResultReport : MonoBehaviour
         yield return Wait(0.12f);
 
         // 뒤에 멈추는 줄일수록 더 세게 멈춘다.
-        StartCoroutine(RollAndStop(solvedNumber, solved, FirstStop, 0.75f));
-        StartCoroutine(RollAndStop(parriedNumber, parried, FirstStop + StopInterval, 1f));
-        yield return RollAndStop(secondsNumber, seconds, FirstStop + StopInterval * 2f, 1.3f);
+        StartCoroutine(RollAndStop(0, solvedNumber, solved, FirstStop, 0.75f));
+        StartCoroutine(RollAndStop(1, parriedNumber, parried, FirstStop + StopInterval, 1f));
+        yield return RollAndStop(2, secondsNumber, seconds, FirstStop + StopInterval * 2f, 1.3f);
         yield return Wait(0.2f);
 
         yield return PressStamp();
@@ -119,6 +126,7 @@ public class ResultReport : MonoBehaviour
     // 아래에서 빼꼼 내다보고 몸을 웅크렸다가, 쑥 올라와 출렁이며 놓인다.
     IEnumerator HandIn()
     {
+        sound.PaperPeek();
         yield return Animate(0.18f, t => report.Pose(
             hop: Mathf.Lerp(-HiddenDistance, -PeekDistance, EaseOut(t)),
             tilt: -4f));
@@ -126,19 +134,27 @@ public class ResultReport : MonoBehaviour
             hop: Mathf.Lerp(-PeekDistance, -PeekDistance - 14f, EaseInOut(t)),
             squash: 0.04f * EaseInOut(t),
             tilt: Mathf.Lerp(-4f, -6f, EaseInOut(t))));
+        sound.PaperRise();
         yield return Animate(0.26f, t => report.Pose(
             hop: Mathf.Lerp(-PeekDistance - 14f, 0f, EaseLaunch(t)),
             squash: Mathf.Lerp(0.04f, -0.07f, EaseOut(t)),
             tilt: Mathf.Lerp(-6f, 0f, t)));
 
         // 올라오던 힘으로 지나쳤다가 돌아온다.
+        sound.PaperLand();
         report.Kick(hop: 24f, squash: 0.06f, tilt: 4f);
         yield return Ripple(4f, -0.08f);
     }
 
-    IEnumerator RollAndStop(RollingNumber number, int value, float seconds, float impact)
+    IEnumerator RollAndStop(int row, RollingNumber number, int value, float seconds, float impact)
     {
-        yield return number.Roll(value, seconds, speed, impact);
+        // 세 줄이 함께 구르므로, 다음에 멈출 줄의 소리만 내야 또로로록 느려지는 것이 들린다.
+        yield return number.Roll(value, seconds, speed, impact, () =>
+        {
+            if (row == stoppedRows) sound.RollTick();
+        });
+        stoppedRows++;
+        sound.RollStop();
         report.Kick(hop: -5f * impact);
     }
 
@@ -147,6 +163,7 @@ public class ResultReport : MonoBehaviour
     {
         stamp.Pose(hop: StampDistance, zoom: 0.6f, tilt: -24f);
         stamp.gameObject.SetActive(true);
+        sound.StampFly();
         yield return Animate(0.2f, t => stamp.Pose(
             hop: Mathf.Lerp(StampDistance, 14f, EaseOut(t)),
             zoom: 0.6f,
@@ -163,7 +180,12 @@ public class ResultReport : MonoBehaviour
             tilt: Mathf.Lerp(-15f, 0f, EaseIn(t))));
 
         // 찍히는 순간 납작하게 눌린 채로 아주 잠깐 멈춰야 묵직하게 느껴진다.
-        if (crack != null) StartCoroutine(Animate(CrackTime, t => crack.Show(EaseOut(t))));
+        sound.StampHit();
+        if (crack != null)
+        {
+            sound.PaperCrack();
+            StartCoroutine(Animate(CrackTime, t => crack.Show(EaseOut(t))));
+        }
         stamp.Pose(squash: 0.26f);
         report.Shake(6f);
         report.Kick(hop: -12f, squash: 0.03f);
@@ -193,12 +215,20 @@ public class ResultReport : MonoBehaviour
 
     IEnumerator CheckAndRun(ResultAnswer chosen)
     {
+        sound.DrawDown();
+        bool goingUp = false;
         for (float time = 0f; time < ResultAnswer.CheckTime; time += Time.unscaledDeltaTime * speed)
         {
+            if (!goingUp && time >= ResultAnswer.UpStart)
+            {
+                goingUp = true;
+                sound.DrawUp();
+            }
             chosen.DrawCheck(time);
             yield return null;
         }
         chosen.FinishCheck();
+        sound.CheckPop();
         yield return Wait(ChosenDelay);
         chosen.InvokeChosen();
     }

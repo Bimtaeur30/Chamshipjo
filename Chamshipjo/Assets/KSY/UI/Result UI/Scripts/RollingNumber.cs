@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,8 +39,8 @@ public class RollingNumber : MonoBehaviour
         reel.Rest();
     }
 
-    /// <summary>seconds 동안 굴러가다가 value에서 멈춘다. impact가 클수록 세게 멈춘다.</summary>
-    public IEnumerator Roll(int value, float seconds, float speed, float impact)
+    /// <summary>seconds 동안 굴러가다가 value에서 멈춘다. impact가 클수록 세게 멈춘다. 숫자가 하나 지나갈 때마다 onPass를 부른다.</summary>
+    public IEnumerator Roll(int value, float seconds, float speed, float impact, Action onPass)
     {
         // 값과 자릿수가 같은 숫자들이 차례로 지나가고, 마지막에 정확히 value가 온다.
         int range = 10;
@@ -48,6 +49,7 @@ public class RollingNumber : MonoBehaviour
 
         numberMask.enabled = true;
         float time = 0f;
+        int lastIndex = 0;
         for (; time < WindUpTime; time += Time.unscaledDeltaTime * speed)
         {
             reel.Pose(hop: -WindUp * EaseOut(time / WindUpTime));
@@ -57,6 +59,11 @@ public class RollingNumber : MonoBehaviour
         {
             float passed = count * EaseRoll((time - WindUpTime) / (seconds - WindUpTime));
             int index = (int)passed;
+            if (index != lastIndex)
+            {
+                lastIndex = index;
+                onPass();
+            }
             currentText.text = Wrap(value - count + index, range).ToString();
             nextText.text = Wrap(value - count + index + 1, range).ToString();
             reel.Pose(hop: (passed - index) * lineHeight);
