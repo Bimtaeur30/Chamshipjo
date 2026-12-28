@@ -1,3 +1,4 @@
+using Chamshipjo.Boss;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,6 +14,15 @@ namespace KTJ
         readonly List<Collider2D> contacts = new();
         float elapsed, readyAt;
         Transform owner;
+        public string Label => data.label;
+        public float Cooldown => Mathf.Max(0, readyAt - Time.time);
+        protected Transform Owner => owner;
+        protected virtual void Release() { }
+        protected virtual void OnPencil(PencilTip tip)
+        {
+            var away = tip.TipPosition - (Vector2)owner.position;
+            tip.Push((away.sqrMagnitude > .001f ? away.normalized : (Vector2)transform.right) * data.impulse);
+        }
 
         void Awake() => owner = GetComponentInParent<PlayerWeaponController>().transform;
         public bool Busy { get; private set; }
@@ -33,6 +43,7 @@ namespace KTJ
 
         public void Cancel()
         {
+            Release();
             Busy = false;
             Pose(0);
         }
@@ -43,7 +54,7 @@ namespace KTJ
             Cancel();
         }
 
-        public void Step(float dt)
+        public virtual void Step(float dt)
         {
             if (!Busy) return;
             elapsed += dt;
@@ -69,7 +80,10 @@ namespace KTJ
                 if (!Busy) break;
                 if (!hit || hit.transform.IsChildOf(owner)) continue;
                 Component id = hit.attachedRigidbody ? hit.attachedRigidbody : hit;
-                if (struck.Add(id)) Contact?.Invoke(hit);
+                if (!struck.Add(id)) continue;
+                var tip = hit.GetComponentInParent<PencilTip>();
+                if (tip && tip.Movable) OnPencil(tip);
+                Contact?.Invoke(hit);
             }
         }
 
@@ -77,4 +91,3 @@ namespace KTJ
         protected abstract void Query(ContactFilter2D filter, List<Collider2D> results);
     }
 }
-
