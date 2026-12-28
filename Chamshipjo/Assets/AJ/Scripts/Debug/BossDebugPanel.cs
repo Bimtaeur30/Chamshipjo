@@ -94,6 +94,13 @@ namespace Chamshipjo.DebugTools
                 }
             GUILayout.EndScrollView();
 
+            if (GUILayout.Button("시험지 찢기"))
+            {
+                pinned = null;
+                Stop();
+                var rip = FindAnyObjectByType<Chamshipjo.Game.PaperRip>();
+                if (rip) rip.Play();
+            }
             if (GUILayout.Button("멈추기"))
             {
                 pinned = null;

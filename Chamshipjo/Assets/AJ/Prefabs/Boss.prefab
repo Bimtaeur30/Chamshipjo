@@ -1857,7 +1857,12 @@ MonoBehaviour:
     rectFill: {fileID: 21300000, guid: 467bbee18e7d0194bb4c7756875656ca, type: 3}
   confidence: {fileID: 2800000, guid: 8cc6a7c1da0dcab4fb1bfef1c3c6c9ef, type: 3}
   pencilLine: {fileID: 2100000, guid: 0bee4c765a5c2954da272d370481f077, type: 2}
-  anger: {fileID: 2800000, guid: eb9fb03896fe66d4dab1e961eeeb3f86, type: 3}
+  fist: {fileID: 21300000, guid: 0449fa80b1128934c9cb511b1ca22005, type: 3}
+  openHand: {fileID: 21300000, guid: 4e77319565fe3d741896d139f69376b8, type: 3}
+  cupTop: {fileID: 21300000, guid: 6c1cd1eea01124f45b8c73263d278cc4, type: 3}
+  cupBottom: {fileID: 21300000, guid: 56f3c5c9911b9284496b462ea9557be3, type: 3}
+  sweep: {fileID: 21300000, guid: 38375381baf643142b0076256798e9ab, type: 3}
+  anger: {fileID: 0}
   angerOffset: {x: 2.8, y: -2}
 --- !u!1 &8674830809461400479
 GameObject:

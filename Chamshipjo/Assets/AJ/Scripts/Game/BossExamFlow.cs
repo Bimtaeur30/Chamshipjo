@@ -22,6 +22,10 @@ namespace Chamshipjo.Game
         [SerializeField] Sprite highlightSprite;
         [SerializeField] Material highlightMaterial;
 
+        [Header("폭발")]
+        [SerializeField, Min(0), Tooltip("이 번호의 답이 확정되면 시험지를 찢는다. 0이면 안 함")] int ripAfterQuestion = 5;
+        PaperRip rip;
+
         [Header("화면")]
         [SerializeField, Range(0f, 25f), Tooltip("카메라를 눕히는 각도. 클수록 원근이 강하다. 0이면 정면")] float tiltAngle = 10f;
 
@@ -38,6 +42,8 @@ namespace Chamshipjo.Game
             weapons = player.GetComponent<KTJ.PlayerWeaponController>();
             boss.Player = player.transform;
             boss.ExternalJudge = true;
+            rip = gameObject.AddComponent<PaperRip>();
+            rip.Setup(boss, player.transform);
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
         }
 
@@ -141,6 +147,7 @@ namespace Chamshipjo.Game
             boss.NotifyImpact(0.5f);
             boss.StopPhase();
             foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
+            if (ripAfterQuestion > 0 && result.QuestionIndex == ripAfterQuestion - 1) rip.Play();
         }
 
         void OnWeaponContact(Collider2D hit)

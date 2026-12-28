@@ -31,6 +31,17 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("정답 확신 표시 (31×31, 가로 2칸)")] Texture2D confidence;
         [SerializeField, Tooltip("색연필 선 (16×4, 가로 반복)")] Material pencilLine;
 
+        [SerializeField, Tooltip("시험지를 움켜쥐는 오른 주먹 (피벗 = 쥐는 곳)")] Sprite fist;
+        public Sprite Fist => fist;
+        [SerializeField, Tooltip("손가락을 편 왼손 (구기고 던질 때)")] Sprite openHand;
+        public Sprite OpenHand => openHand;
+        [SerializeField, Tooltip("뭉치를 위에서 덮는 손 (피벗 = 손 안쪽)")] Sprite cupTop;
+        [SerializeField, Tooltip("뭉치를 아래에서 받치는 손 (피벗 = 손바닥 위)")] Sprite cupBottom;
+        [SerializeField, Tooltip("옆으로 세워 쓸어 모으는 왼손")] Sprite sweep;
+        public Sprite CupTop => cupTop;
+        public Sprite CupBottom => cupBottom;
+        public Sprite Sweep => sweep;
+
         [Header("화남 표시")]
         [SerializeField, Tooltip("가로 2칸 (작게, 크게)")] Texture2D anger;
         [SerializeField, Tooltip("연필 끝 기준 위치 (손등 위)")] Vector2 angerOffset = new(2.8f, -2f);
