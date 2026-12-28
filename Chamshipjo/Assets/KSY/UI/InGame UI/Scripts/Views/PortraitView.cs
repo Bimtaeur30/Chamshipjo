@@ -12,22 +12,21 @@ namespace KSY.InGame
         [SerializeField, Min(0f)] float hurtTime = 0.8f;
 
         int lastHealth;
-        float hurtLeft;
+        HudCountdown hurt;
 
         protected override void Show(IHealth health, bool instant)
         {
-            hurtLeft = !instant && health.Current < lastHealth ? hurtTime : 0f;
+            if (!instant && health.Current < lastHealth) hurt.Start(hurtTime);
+            else hurt.Stop();
             lastHealth = health.Current;
             UpdateFace();
         }
 
         void Update()
         {
-            if (hurtLeft <= 0f) return;
-            hurtLeft -= Time.unscaledDeltaTime;
-            UpdateFace();
+            if (hurt.Tick()) UpdateFace();
         }
 
-        void UpdateFace() => face.sprite = hurtLeft > 0f || lastHealth == 0 ? hurtSprite : normalSprite;
+        void UpdateFace() => face.sprite = hurt.Running || lastHealth == 0 ? hurtSprite : normalSprite;
     }
 }

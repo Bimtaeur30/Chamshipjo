@@ -10,20 +10,19 @@ namespace KSY.InGame
         [SerializeField] Text label;
         [SerializeField, Min(0.1f)] float showTime = 3f;
 
-        float timeLeft;
+        HudCountdown shown;
 
         protected override void Show(INotice notice, bool instant)
         {
-            timeLeft = instant || string.IsNullOrEmpty(notice.Text) ? 0f : showTime;
+            if (instant || string.IsNullOrEmpty(notice.Text)) shown.Stop();
+            else shown.Start(showTime);
             label.text = notice.Text;
-            bubble.SetActive(timeLeft > 0f);
+            bubble.SetActive(shown.Running);
         }
 
         void Update()
         {
-            if (timeLeft <= 0f) return;
-            timeLeft -= Time.unscaledDeltaTime;
-            if (timeLeft <= 0f) bubble.SetActive(false);
+            if (shown.Tick()) bubble.SetActive(false);
         }
     }
 }

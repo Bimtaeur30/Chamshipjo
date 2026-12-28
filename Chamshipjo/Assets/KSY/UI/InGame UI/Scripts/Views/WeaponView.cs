@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 namespace KSY.InGame
@@ -34,7 +33,7 @@ namespace KSY.InGame
             if (!instant && index != shownIndex && isActiveAndEnabled)
             {
                 StopAllCoroutines();
-                StartCoroutine(Pop());
+                StartCoroutine(HudClock.Timeline.Animate(popTime, ShowPop));
             }
             shownIndex = index;
         }
@@ -45,14 +44,6 @@ namespace KSY.InGame
             else view.Clear();
         }
 
-        IEnumerator Pop()
-        {
-            for (float time = 0f; time < popTime; time += Time.unscaledDeltaTime)
-            {
-                current.transform.localScale = Vector3.one * Mathf.Lerp(popScale, 1f, time / popTime);
-                yield return null;
-            }
-            current.transform.localScale = Vector3.one;
-        }
+        void ShowPop(float t) => current.transform.localScale = Vector3.one * Mathf.Lerp(popScale, 1f, t);
     }
 }

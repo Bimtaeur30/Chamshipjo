@@ -12,14 +12,14 @@ namespace KSY.InGame
     public sealed class ExamItemSupplier : IDisposable
     {
         readonly ExamSheet sheet;
-        readonly KTJ.PlayerItemController bag;
+        readonly PlayerBag bag;
         readonly PencilControl pencil;
         readonly Notice notice;
         readonly IReadOnlyList<IItemEffect> effects;
 
         bool CanUse => sheet.IsQuestionReady && pencil.CanUse;
 
-        public ExamItemSupplier(ExamSheet sheet, KTJ.PlayerItemController bag, PencilControl pencil,
+        public ExamItemSupplier(ExamSheet sheet, PlayerBag bag, PencilControl pencil,
             Notice notice, IReadOnlyList<IItemEffect> effects)
         {
             this.sheet = sheet;
@@ -35,13 +35,8 @@ namespace KSY.InGame
         /// <summary>비어 있는 칸만 채운다. 고른 칸은 그대로 둔다.</summary>
         public void Refill()
         {
-            int start = bag.Index;
-            do
-            {
-                if (bag.Index < effects.Count) bag.TryAcquire(new Item(this, effects[bag.Index]));
-                bag.Next();
-            }
-            while (bag.Index != start);
+            int count = Math.Min(effects.Count, bag.Count);
+            for (int i = 0; i < count; i++) bag.Put(i, new Item(this, effects[i]));
         }
 
         void OnExamStarted()
