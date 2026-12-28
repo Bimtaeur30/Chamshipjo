@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.TextCore.LowLevel;
 
 namespace Exam
 {
@@ -42,16 +43,19 @@ namespace Exam
         [Header("표시")]
         [SerializeField] ExamPage page;
         [SerializeField] ExamCamera view;
-        [Tooltip("비워 두면 PC에 설치된 바탕체(없으면 맑은 고딕)를 쓴다. 빌드 전에 배포 가능한 한글 폰트를 넣을 것.")]
-        [SerializeField] TMP_FontAsset font;
-        [Tooltip("큰 제목 글꼴. 비워 두면 PC에 설치된 맑은 고딕 굵은 글꼴을 쓴다.")]
-        [SerializeField] TMP_FontAsset titleFont;
-        [SerializeField] TMP_Text titleText;
+        [Tooltip("문제, 보기 등 일반 글자에 쓰는 폰트 파일")]
+        [SerializeField] Font bodyFont;
+        [Tooltip("제목과 점수에 쓰는 폰트 파일")]
+        [SerializeField] Font titleFont;
+        [Tooltip("titleFont로 보여줄 글자. 나머지는 모두 bodyFont로 보여준다.")]
+        [SerializeField] TMP_Text[] titleTexts;
 
         readonly List<QuestionData> activeQuestions = new();
         Step step;
         float waitTimer;
         int gradedCount;
+        TMP_FontAsset bodyFontAsset;
+        TMP_FontAsset titleFontAsset;
 
         /// <summary>시험이 시작됨. 아직 전체 시험지가 보이는 상태.</summary>
         public event Action ExamStarted;
@@ -74,7 +78,7 @@ namespace Exam
         public int QuestionIndex { get; private set; }
         public int QuestionCount => activeQuestions.Count;
         public ExamScore Score { get; private set; }
-        public TMP_FontAsset Font => font;
+        public TMP_FontAsset Font => bodyFontAsset;
 
         public QuestionData CurrentQuestion => IsRunning ? activeQuestions[QuestionIndex] : null;
         /// <summary>시험지 위의 문제 칸. 순서는 문제 인덱스와 같다.</summary>
@@ -249,27 +253,20 @@ namespace Exam
 
         void ApplyFont()
         {
-            if (font == null) font = LoadInstalledFont();
-            if (font == null)
+            if (bodyFont == null || titleFont == null)
             {
-                Debug.LogWarning("[시험지] 바탕체와 맑은 고딕이 모두 없습니다. ExamSheet의 Font에 한글 폰트를 넣어 주세요.", this);
+                Debug.LogError("[시험지] ExamSheet의 Body Font와 Title Font에 한글 폰트 파일을 넣어 주세요.", this);
                 return;
             }
 
-            foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>(true)) text.font = font;
-
-            if (titleFont == null) titleFont = TMP_FontAsset.CreateFontAsset("Malgun Gothic", "Bold");
-            if (titleFont != null) titleText.font = titleFont;
+            if (bodyFontAsset == null) bodyFontAsset = CreateFontAsset(bodyFont);
+            if (titleFontAsset == null) titleFontAsset = CreateFontAsset(titleFont);
+            foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>(true)) text.font = bodyFontAsset;
+            foreach (TMP_Text text in titleTexts) text.font = titleFontAsset;
         }
 
-        static TMP_FontAsset LoadInstalledFont()
-        {
-            TMP_FontAsset gothic = TMP_FontAsset.CreateFontAsset("Malgun Gothic", "Regular");
-            TMP_FontAsset serif = TMP_FontAsset.CreateFontAsset("Batang", "Regular");
-            if (serif == null) return gothic;
-            // 바탕체에 없는 글자는 맑은 고딕으로 보여준다.
-            if (gothic != null) serif.fallbackFontAssetTable = new List<TMP_FontAsset> { gothic };
-            return serif;
-        }
+        // 글자는 화면에 처음 나올 때 채워진다. 96은 12픽셀 폰트인 Mona가 또렷하게 나오는 크기(12의 배수)다.
+        static TMP_FontAsset CreateFontAsset(Font file) =>
+            TMP_FontAsset.CreateFontAsset(file, 96, 9, GlyphRenderMode.SDFAA, 2048, 2048);
     }
 }

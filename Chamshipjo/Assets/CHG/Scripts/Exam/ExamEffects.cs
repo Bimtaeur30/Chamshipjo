@@ -14,7 +14,7 @@ namespace Exam
         [Header("채점")]
         [SerializeField] ExamCameraShake cameraShake;
         [Tooltip("틀렸을 때 화면이 흔들리는 폭 (문제를 풀 때의 월드 단위). 0이면 흔들리지 않는다.")]
-        [SerializeField, Min(0f)] float wrongShakeWidth = 0.2f;
+        [SerializeField, Min(0f)] float wrongShakeWidth = 0.15f;
         [SerializeField, Min(0.01f)] float wrongShakeDuration = 0.35f;
 
         [Header("점수")]
@@ -73,8 +73,8 @@ namespace Exam
         {
             scoreTime = 0f;
             scoreText.text = score.ToString();
-            scoreText.transform.localScale = Vector3.one * 2f;
             scoreText.gameObject.SetActive(true);
+            Tick(0f);
         }
 
         void HideScore()

@@ -1,15 +1,19 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace Exam
 {
     /// <summary>
     /// 시험지를 비추는 카메라. 시험지는 제자리에 있고 카메라가 전체를 보여주거나 한 문제로 다가간다.
-    /// StartExam을 부른 뒤로는 카메라의 위치와 크기를 이 컴포넌트가 정한다.
+    /// 직접 옮기는 것은 시네머신 카메라(rig)이고, 메인 카메라는 CinemachineBrain이 rig를 따라가게 한다.
+    /// StartExam을 부르기 전에는 rig가 꺼져 있어 메인 카메라를 건드리지 않는다.
     /// </summary>
     public class ExamCamera : MonoBehaviour
     {
         [Tooltip("비워 두면 메인 카메라를 쓴다.")]
         [SerializeField] Camera target;
+        [Tooltip("시험지를 비추는 시네머신 카메라. 시험을 시작할 때 켜진다.")]
+        [SerializeField] CinemachineCamera rig;
         [Tooltip("문제를 풀 때의 카메라 크기 (Orthographic Size)")]
         [SerializeField, Min(0.1f)] float questionSize = 5f;
         [Tooltip("전체를 보여줄 때 시험지가 화면에서 차지하는 비율")]
@@ -36,7 +40,7 @@ namespace Exam
         }
 
         /// <summary>문제를 풀 때보다 몇 배 넓게 보고 있는지</summary>
-        public float Widening => Target.orthographicSize / questionSize;
+        public float Widening => rig.Lens.OrthographicSize / questionSize;
 
         /// <summary>이 문제를 풀 때 화면에 보이는 영역 (월드 좌표)</summary>
         public Rect QuestionArea(Vector2 center)
@@ -52,6 +56,7 @@ namespace Exam
 
         public void SnapToWhole(Rect area)
         {
+            TakeOver();
             MoveToWhole(area);
             Tick(moveDuration);
         }
@@ -67,15 +72,29 @@ namespace Exam
             float zoom = Mathf.Lerp(fromZoom, toZoom, t);
             Vector2 center = Vector2.Lerp(fromCenter * fromZoom, toCenter * toZoom, t) / zoom;
 
-            Target.orthographicSize = 1f / zoom;
-            Target.transform.position = new Vector3(center.x, center.y, Target.transform.position.z);
+            rig.Lens.OrthographicSize = 1f / zoom;
+            rig.transform.position = new Vector3(center.x, center.y, Target.transform.position.z);
             return moveTime >= moveDuration;
+        }
+
+        // 메인 카메라가 시네머신 카메라를 따라가게 한다.
+        void TakeOver()
+        {
+            if (rig.gameObject.activeSelf) return;
+
+            if (!Target.TryGetComponent(out CinemachineBrain _))
+            {
+                var brain = Target.gameObject.AddComponent<CinemachineBrain>();
+                brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.Cut, 0f);
+            }
+            rig.Lens = LensSettings.FromCamera(Target);
+            rig.gameObject.SetActive(true);
         }
 
         void MoveTo(Vector2 center, float size)
         {
-            fromCenter = Target.transform.position;
-            fromSize = Target.orthographicSize;
+            fromCenter = rig.transform.position;
+            fromSize = rig.Lens.OrthographicSize;
             toCenter = center;
             toSize = size;
             moveTime = 0f;
