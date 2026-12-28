@@ -1,0 +1,10 @@
+설정 화면 효과음의 출처
+
+모두 아래 녹음을 자르고 겹쳐서 만들었다. 전부 CC0라서 상업 게임에도 자유롭게 쓸 수 있고, 이름을 밝히지 않아도 된다.
+
+1. SFX Kit (github.com/Robj1925/free-sfx-library)          CC0 1.0
+   분필, 지우개, 천, 스위치, 두드리는 소리
+2. Impact Sounds, Interface Sounds  Kenney (www.kenney.nl)   CC0 1.0
+   나무 부딪히는 소리, 저장 소리의 방울
+3. Micro Pack - Organic Wooshes  Ben Burnes (abstractionmusic.com)   CC0 1.0
+   칠판이 올라가는 소리

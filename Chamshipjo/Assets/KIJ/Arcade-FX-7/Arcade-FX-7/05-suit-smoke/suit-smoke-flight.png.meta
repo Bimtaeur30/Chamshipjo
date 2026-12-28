@@ -1,0 +1,1757 @@
+fileFormatVersion: 2
+guid: 8a83456a0ab66394dac192b3f63a12f7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7032395965583507344
+    second: suit-smoke-flight_0
+  - first:
+      213: -3028166821467194592
+    second: suit-smoke-flight_1
+  - first:
+      213: -7562260110437918324
+    second: suit-smoke-flight_2
+  - first:
+      213: -1951358166517415632
+    second: suit-smoke-flight_3
+  - first:
+      213: -3039576789840732249
+    second: suit-smoke-flight_4
+  - first:
+      213: -5219238967570742943
+    second: suit-smoke-flight_5
+  - first:
+      213: -1388585846626677603
+    second: suit-smoke-flight_6
+  - first:
+      213: 6973700280213581296
+    second: suit-smoke-flight_7
+  - first:
+      213: 4803671448814997472
+    second: suit-smoke-flight_8
+  - first:
+      213: 6272397324675064808
+    second: suit-smoke-flight_9
+  - first:
+      213: -5371049507895694794
+    second: suit-smoke-flight_10
+  - first:
+      213: 5043699645617455331
+    second: suit-smoke-flight_11
+  - first:
+      213: -4791280986860461131
+    second: suit-smoke-flight_12
+  - first:
+      213: 4798781161860145816
+    second: suit-smoke-flight_13
+  - first:
+      213: -1449677963975101317
+    second: suit-smoke-flight_14
+  - first:
+      213: 2821569611640701868
+    second: suit-smoke-flight_15
+  - first:
+      213: 8233348363869207381
+    second: suit-smoke-flight_16
+  - first:
+      213: -1183339577830398981
+    second: suit-smoke-flight_17
+  - first:
+      213: 6231832229868432229
+    second: suit-smoke-flight_18
+  - first:
+      213: 8025933757183933352
+    second: suit-smoke-flight_19
+  - first:
+      213: 1805095874371586422
+    second: suit-smoke-flight_20
+  - first:
+      213: 2093242047524071658
+    second: suit-smoke-flight_21
+  - first:
+      213: -8363137052363325890
+    second: suit-smoke-flight_22
+  - first:
+      213: -741453803808182513
+    second: suit-smoke-flight_23
+  - first:
+      213: 7597499216530459694
+    second: suit-smoke-flight_24
+  - first:
+      213: -567111073003218645
+    second: suit-smoke-flight_25
+  - first:
+      213: 5755251765868599345
+    second: suit-smoke-flight_26
+  - first:
+      213: -6064838397139851825
+    second: suit-smoke-flight_27
+  - first:
+      213: -8384497076776832340
+    second: suit-smoke-flight_28
+  - first:
+      213: -6406118928816906020
+    second: suit-smoke-flight_29
+  - first:
+      213: -7954182001482380858
+    second: suit-smoke-flight_30
+  - first:
+      213: 4234168766863180803
+    second: suit-smoke-flight_31
+  - first:
+      213: 8518770254505388116
+    second: suit-smoke-flight_32
+  - first:
+      213: -5013788863203042961
+    second: suit-smoke-flight_33
+  - first:
+      213: 1507312310409051612
+    second: suit-smoke-flight_34
+  - first:
+      213: -6200038198362454233
+    second: suit-smoke-flight_35
+  - first:
+      213: 7570202227812273796
+    second: suit-smoke-flight_36
+  - first:
+      213: 6652446021438450840
+    second: suit-smoke-flight_37
+  - first:
+      213: 8998382667841634992
+    second: suit-smoke-flight_38
+  - first:
+      213: -4764185052860543159
+    second: suit-smoke-flight_39
+  - first:
+      213: 1210177697280795171
+    second: suit-smoke-flight_40
+  - first:
+      213: -1921623043995451836
+    second: suit-smoke-flight_41
+  - first:
+      213: 5353001071697682778
+    second: suit-smoke-flight_42
+  - first:
+      213: -9060537604892176042
+    second: suit-smoke-flight_43
+  - first:
+      213: 3521251843585210648
+    second: suit-smoke-flight_44
+  - first:
+      213: 4920094317534563065
+    second: suit-smoke-flight_45
+  - first:
+      213: 3798443373724162852
+    second: suit-smoke-flight_46
+  - first:
+      213: 6283619529629186290
+    second: suit-smoke-flight_47
+  - first:
+      213: 303885670407086739
+    second: suit-smoke-flight_48
+  - first:
+      213: 5175623514272172099
+    second: suit-smoke-flight_49
+  - first:
+      213: -6302848019900607639
+    second: suit-smoke-flight_50
+  - first:
+      213: 3651343400033556313
+    second: suit-smoke-flight_51
+  - first:
+      213: 4808365594662945949
+    second: suit-smoke-flight_52
+  - first:
+      213: 5900310096813756870
+    second: suit-smoke-flight_53
+  - first:
+      213: 7176558051936198805
+    second: suit-smoke-flight_54
+  - first:
+      213: -4873854808989512814
+    second: suit-smoke-flight_55
+  - first:
+      213: -1578328071883912152
+    second: suit-smoke-flight_56
+  - first:
+      213: 8300364177402115851
+    second: suit-smoke-flight_57
+  - first:
+      213: 2664384590246072625
+    second: suit-smoke-flight_58
+  - first:
+      213: 3220368217768853671
+    second: suit-smoke-flight_59
+  - first:
+      213: -7560524316335696670
+    second: suit-smoke-flight_60
+  - first:
+      213: -5010838206090701801
+    second: suit-smoke-flight_61
+  - first:
+      213: 3014030185430845262
+    second: suit-smoke-flight_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: suit-smoke-flight_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 586
+        width: 21
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fbe781fd6189160800000000000000
+      internalID: 7032395965583507344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_1
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 585
+        width: 25
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02bf2ddd15ac9f5d0800000000000000
+      internalID: -3028166821467194592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_2
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 586
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89dd320f747d0790800000000000000
+      internalID: -7562260110437918324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_3
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 585
+        width: 28
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0310c2716126be4e0800000000000000
+      internalID: -1951358166517415632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_4
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 585
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7af5506930141d5d0800000000000000
+      internalID: -3039576789840732249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_5
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 585
+        width: 32
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161c11ccfc98197b0800000000000000
+      internalID: -5219238967570742943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_6
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 592
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9c8eaf8780cabce0800000000000000
+      internalID: -1388585846626677603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_7
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 503
+        width: 56
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd2c24e47f87c060800000000000000
+      internalID: 6973700280213581296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_8
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 501
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efcd445bb11aa240800000000000000
+      internalID: 4803671448814997472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_9
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 508
+        width: 35
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e32e5b52280c0750800000000000000
+      internalID: 6272397324675064808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_10
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 500
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a27dafde23675b0800000000000000
+      internalID: -5371049507895694794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_11
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 512
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0cac2ea12def540800000000000000
+      internalID: 5043699645617455331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_12
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 507
+        width: 43
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b36917e353f18db0800000000000000
+      internalID: -4791280986860461131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_13
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 499
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 892a28baa02b89240800000000000000
+      internalID: 4798781161860145816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_14
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 507
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b747d8e8295b1ebe0800000000000000
+      internalID: -1449677963975101317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_15
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 509
+        width: 34
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca381eacc9a382720800000000000000
+      internalID: 2821569611640701868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_16
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 417
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55bb77cf6bab24270800000000000000
+      internalID: 8233348363869207381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_17
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 428
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf322ce6ceee39fe0800000000000000
+      internalID: -1183339577830398981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_18
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 429
+        width: 36
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b6329356aeb7650800000000000000
+      internalID: 6231832229868432229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_19
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 424
+        width: 40
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8abb3cb9a38d16f60800000000000000
+      internalID: 8025933757183933352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_20
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 427
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6790179422dfc0910800000000000000
+      internalID: 1805095874371586422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_21
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 433
+        width: 32
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8659f3d80bc0d10800000000000000
+      internalID: 2093242047524071658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_22
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 423
+        width: 33
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ef9f1292b20fb80800000000000000
+      internalID: -8363137052363325890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_23
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 427
+        width: 57
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0fa6ae91b3d5b5f0800000000000000
+      internalID: -741453803808182513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_24
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 426
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2c4b9eb84dbf6960800000000000000
+      internalID: 7597499216530459694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_25
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 426
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29d379db773128f0800000000000000
+      internalID: -567111073003218645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_26
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 433
+        width: 38
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13899890df2cedf40800000000000000
+      internalID: 5755251765868599345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_27
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 345
+        width: 39
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc564565c9d55dba0800000000000000
+      internalID: -6064838397139851825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_28
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 351
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca27a66e45844ab80800000000000000
+      internalID: -8384497076776832340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_29
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 361
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd066fa76c4e817a0800000000000000
+      internalID: -6406118928816906020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_30
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 355
+        width: 33
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c946dadc911d9190800000000000000
+      internalID: -7954182001482380858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_31
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 344
+        width: 36
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3040fe35f0ac2ca30800000000000000
+      internalID: 4234168766863180803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_32
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 354
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45825fe7960c83670800000000000000
+      internalID: 8518770254505388116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_33
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 358
+        width: 32
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6919f5d7917b6ab0800000000000000
+      internalID: -5013788863203042961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_34
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 343
+        width: 54
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd318b6f8c0be410800000000000000
+      internalID: 1507312310409051612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_35
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 357
+        width: 34
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727c0c89b1a05f9a0800000000000000
+      internalID: -6200038198362454233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_36
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 345
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e0f9a41d2ce0960800000000000000
+      internalID: 7570202227812273796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_37
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 360
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cac4b096c325c50800000000000000
+      internalID: 6652446021438450840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_38
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 356
+        width: 39
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b28bb56c5da0ec70800000000000000
+      internalID: 8998382667841634992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_39
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 264
+        width: 40
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f8508afe632edb0800000000000000
+      internalID: -4764185052860543159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_40
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 279
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322a581343a6bc010800000000000000
+      internalID: 1210177697280795171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_41
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 279
+        width: 28
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e327ec5060555e0800000000000000
+      internalID: -1921623043995451836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_42
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 273
+        width: 42
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5163d00d1ea94a40800000000000000
+      internalID: 5353001071697682778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_43
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 288
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651555a9d01824280800000000000000
+      internalID: -9060537604892176042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_44
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 279
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 819f59535effdd030800000000000000
+      internalID: 3521251843585210648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_45
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 281
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fac01ac6bfa74440800000000000000
+      internalID: 4920094317534563065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_46
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 273
+        width: 46
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42bd3469f18c6b430800000000000000
+      internalID: 3798443373724162852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_47
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 281
+        width: 35
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8314f8ba6e33750800000000000000
+      internalID: 6283619529629186290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_48
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 273
+        width: 34
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39222fc386e973400800000000000000
+      internalID: 303885670407086739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_49
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 281
+        width: 41
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3480a532a2283d740800000000000000
+      internalID: 5175623514272172099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_50
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 277
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963dc8cae19c788a0800000000000000
+      internalID: -6302848019900607639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_51
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 192
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95797f70a7d2ca230800000000000000
+      internalID: 3651343400033556313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_52
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 199
+        width: 38
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d944814580fbab240800000000000000
+      internalID: 4808365594662945949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_53
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 117
+        width: 48
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c11c3995cc12e150800000000000000
+      internalID: 5900310096813756870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_54
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 201
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59060a37681489360800000000000000
+      internalID: 7176558051936198805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_55
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 201
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29bc95fbfd69c5cb0800000000000000
+      internalID: -4873854808989512814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_56
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 207
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c05502bf6a81ae0800000000000000
+      internalID: -1578328071883912152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_57
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 117
+        width: 40
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b073e6cfd31d03370800000000000000
+      internalID: 8300364177402115851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_58
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 199
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13154a61babc9f420800000000000000
+      internalID: 2664384590246072625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_59
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 208
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a00212f4db01bc20800000000000000
+      internalID: 3220368217768853671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_60
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 134
+        width: 34
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e49b11113f931790800000000000000
+      internalID: -7560524316335696670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_61
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 203
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714120b333de57ab0800000000000000
+      internalID: -5010838206090701801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: suit-smoke-flight_62
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 55
+        width: 37
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4709e01c7cf3d920800000000000000
+      internalID: 3014030185430845262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      suit-smoke-flight_0: 7032395965583507344
+      suit-smoke-flight_1: -3028166821467194592
+      suit-smoke-flight_10: -5371049507895694794
+      suit-smoke-flight_11: 5043699645617455331
+      suit-smoke-flight_12: -4791280986860461131
+      suit-smoke-flight_13: 4798781161860145816
+      suit-smoke-flight_14: -1449677963975101317
+      suit-smoke-flight_15: 2821569611640701868
+      suit-smoke-flight_16: 8233348363869207381
+      suit-smoke-flight_17: -1183339577830398981
+      suit-smoke-flight_18: 6231832229868432229
+      suit-smoke-flight_19: 8025933757183933352
+      suit-smoke-flight_2: -7562260110437918324
+      suit-smoke-flight_20: 1805095874371586422
+      suit-smoke-flight_21: 2093242047524071658
+      suit-smoke-flight_22: -8363137052363325890
+      suit-smoke-flight_23: -741453803808182513
+      suit-smoke-flight_24: 7597499216530459694
+      suit-smoke-flight_25: -567111073003218645
+      suit-smoke-flight_26: 5755251765868599345
+      suit-smoke-flight_27: -6064838397139851825
+      suit-smoke-flight_28: -8384497076776832340
+      suit-smoke-flight_29: -6406118928816906020
+      suit-smoke-flight_3: -1951358166517415632
+      suit-smoke-flight_30: -7954182001482380858
+      suit-smoke-flight_31: 4234168766863180803
+      suit-smoke-flight_32: 8518770254505388116
+      suit-smoke-flight_33: -5013788863203042961
+      suit-smoke-flight_34: 1507312310409051612
+      suit-smoke-flight_35: -6200038198362454233
+      suit-smoke-flight_36: 7570202227812273796
+      suit-smoke-flight_37: 6652446021438450840
+      suit-smoke-flight_38: 8998382667841634992
+      suit-smoke-flight_39: -4764185052860543159
+      suit-smoke-flight_4: -3039576789840732249
+      suit-smoke-flight_40: 1210177697280795171
+      suit-smoke-flight_41: -1921623043995451836
+      suit-smoke-flight_42: 5353001071697682778
+      suit-smoke-flight_43: -9060537604892176042
+      suit-smoke-flight_44: 3521251843585210648
+      suit-smoke-flight_45: 4920094317534563065
+      suit-smoke-flight_46: 3798443373724162852
+      suit-smoke-flight_47: 6283619529629186290
+      suit-smoke-flight_48: 303885670407086739
+      suit-smoke-flight_49: 5175623514272172099
+      suit-smoke-flight_5: -5219238967570742943
+      suit-smoke-flight_50: -6302848019900607639
+      suit-smoke-flight_51: 3651343400033556313
+      suit-smoke-flight_52: 4808365594662945949
+      suit-smoke-flight_53: 5900310096813756870
+      suit-smoke-flight_54: 7176558051936198805
+      suit-smoke-flight_55: -4873854808989512814
+      suit-smoke-flight_56: -1578328071883912152
+      suit-smoke-flight_57: 8300364177402115851
+      suit-smoke-flight_58: 2664384590246072625
+      suit-smoke-flight_59: 3220368217768853671
+      suit-smoke-flight_6: -1388585846626677603
+      suit-smoke-flight_60: -7560524316335696670
+      suit-smoke-flight_61: -5010838206090701801
+      suit-smoke-flight_62: 3014030185430845262
+      suit-smoke-flight_7: 6973700280213581296
+      suit-smoke-flight_8: 4803671448814997472
+      suit-smoke-flight_9: 6272397324675064808
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

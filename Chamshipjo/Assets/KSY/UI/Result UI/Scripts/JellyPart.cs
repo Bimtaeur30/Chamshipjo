@@ -94,7 +94,7 @@ public class JellyPart : MonoBehaviour
         }
 
         Vector2 offset = Vector2.up * hop.value + Random.insideUnitCircle * shake;
-        rect.anchoredPosition = home + new Vector2(Mathf.Round(offset.x), Mathf.Round(offset.y)) * pixelSize;
+        rect.anchoredPosition = home + PixelUIDots.Round(offset) * pixelSize;
         float size = 1f + zoom.value;
         rect.localScale = new Vector3(size * (1f + squash.value), size * (1f - squash.value), 1f);
         rect.localRotation = Quaternion.Euler(0f, 0f, tilt.value);

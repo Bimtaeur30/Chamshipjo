@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aeaeae8d6af0951bcadd57ff26bbe34, type: 3}
+  m_Name: Items
+  m_EditorClassIdentifier: 
+  rows:
+  - id: Brain
+    displayName: "\ube0c\ub808\uc778"
+    icon: {fileID: 21300000, guid: c81ab856ca86ff88662f74f2f9167406, type: 3}
+  - id: PostIt
+    displayName: "\ud3ec\uc2a4\ud2b8\uc787"
+    icon: {fileID: 21300000, guid: bac1eacaa76ec0018365ddf255f2e576, type: 3}
+  - id: Glue
+    displayName: "\ud480"
+    icon: {fileID: 21300000, guid: 07e5b83ac82af677513cf2f62bc4363b, type: 3}
+  - id: Web
+    displayName: "\uc6f9\uc288\ud130"
+    icon: {fileID: 21300000, guid: c1430d53b658414f9f00e8359fafb4e2, type: 3}
+  - id: Door
+    displayName: "\uc5b4\ub514\ub85c\ub4e0 \ubb38"
+    icon: {fileID: 21300000, guid: 7de5a3354747feab68db1207c059d813, type: 3}
+  - id: Eraser
+    displayName: "\uc9c0\uc6b0\uac1c"
+    icon: {fileID: 21300000, guid: d5c9c629acc859d24395d06b6594170f, type: 3}

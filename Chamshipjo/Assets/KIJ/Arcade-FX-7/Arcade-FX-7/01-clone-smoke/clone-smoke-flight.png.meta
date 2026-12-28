@@ -1,0 +1,2329 @@
+fileFormatVersion: 2
+guid: ed0edb1cb931ab848aafa5358d327953
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6226689222473338963
+    second: clone-smoke-flight_0
+  - first:
+      213: 8556703918388639121
+    second: clone-smoke-flight_1
+  - first:
+      213: 7822581350843854883
+    second: clone-smoke-flight_2
+  - first:
+      213: 2171111550630105845
+    second: clone-smoke-flight_3
+  - first:
+      213: -7548449875531041100
+    second: clone-smoke-flight_4
+  - first:
+      213: -8332112538932585220
+    second: clone-smoke-flight_5
+  - first:
+      213: 8358717276498137224
+    second: clone-smoke-flight_6
+  - first:
+      213: 4735646540232110294
+    second: clone-smoke-flight_7
+  - first:
+      213: -4279078614947655782
+    second: clone-smoke-flight_8
+  - first:
+      213: -8010769749355819480
+    second: clone-smoke-flight_9
+  - first:
+      213: -4373810644102690806
+    second: clone-smoke-flight_10
+  - first:
+      213: -3444405817049385605
+    second: clone-smoke-flight_11
+  - first:
+      213: -1250238866339664634
+    second: clone-smoke-flight_12
+  - first:
+      213: -8923122848814465270
+    second: clone-smoke-flight_13
+  - first:
+      213: -360435079168333959
+    second: clone-smoke-flight_14
+  - first:
+      213: 8669993452303169486
+    second: clone-smoke-flight_15
+  - first:
+      213: 1641040713225297179
+    second: clone-smoke-flight_16
+  - first:
+      213: 3454619295523897438
+    second: clone-smoke-flight_17
+  - first:
+      213: -4201343010380078134
+    second: clone-smoke-flight_18
+  - first:
+      213: -9088468195594018666
+    second: clone-smoke-flight_19
+  - first:
+      213: 5678550234680237449
+    second: clone-smoke-flight_20
+  - first:
+      213: -7324351601117953379
+    second: clone-smoke-flight_21
+  - first:
+      213: -2950967757598633836
+    second: clone-smoke-flight_22
+  - first:
+      213: 1006819317241017473
+    second: clone-smoke-flight_23
+  - first:
+      213: -5549628607667964653
+    second: clone-smoke-flight_24
+  - first:
+      213: 5898544623973230750
+    second: clone-smoke-flight_25
+  - first:
+      213: -2536570679676255540
+    second: clone-smoke-flight_26
+  - first:
+      213: 8344168565242089228
+    second: clone-smoke-flight_27
+  - first:
+      213: -9167630533744576956
+    second: clone-smoke-flight_28
+  - first:
+      213: 2815044007977377154
+    second: clone-smoke-flight_29
+  - first:
+      213: 3200108998190815327
+    second: clone-smoke-flight_30
+  - first:
+      213: -5830642032511412276
+    second: clone-smoke-flight_31
+  - first:
+      213: 4152776269996342551
+    second: clone-smoke-flight_32
+  - first:
+      213: 5133822417578073048
+    second: clone-smoke-flight_33
+  - first:
+      213: -538628879635112991
+    second: clone-smoke-flight_34
+  - first:
+      213: -7143628942653055841
+    second: clone-smoke-flight_35
+  - first:
+      213: -6945609546676649494
+    second: clone-smoke-flight_36
+  - first:
+      213: 2892363533550306565
+    second: clone-smoke-flight_37
+  - first:
+      213: 2703600567608237867
+    second: clone-smoke-flight_38
+  - first:
+      213: -6548172579244014290
+    second: clone-smoke-flight_39
+  - first:
+      213: -4596124377433033911
+    second: clone-smoke-flight_40
+  - first:
+      213: -823988127512758862
+    second: clone-smoke-flight_41
+  - first:
+      213: 2938741744026319260
+    second: clone-smoke-flight_42
+  - first:
+      213: -8875133122507827072
+    second: clone-smoke-flight_43
+  - first:
+      213: -443285033100694600
+    second: clone-smoke-flight_44
+  - first:
+      213: 5973957090579402255
+    second: clone-smoke-flight_45
+  - first:
+      213: -4973580785083293413
+    second: clone-smoke-flight_46
+  - first:
+      213: -6499090246168860591
+    second: clone-smoke-flight_47
+  - first:
+      213: 4809170430786019638
+    second: clone-smoke-flight_48
+  - first:
+      213: -1147541548359289624
+    second: clone-smoke-flight_49
+  - first:
+      213: -2213616921364039696
+    second: clone-smoke-flight_50
+  - first:
+      213: -3898405439227036435
+    second: clone-smoke-flight_51
+  - first:
+      213: 4666866694275050298
+    second: clone-smoke-flight_52
+  - first:
+      213: 8861850848286030244
+    second: clone-smoke-flight_53
+  - first:
+      213: -2036252964969967722
+    second: clone-smoke-flight_54
+  - first:
+      213: 2405395987646466604
+    second: clone-smoke-flight_55
+  - first:
+      213: 9088494073470658042
+    second: clone-smoke-flight_56
+  - first:
+      213: -6094817139318163736
+    second: clone-smoke-flight_57
+  - first:
+      213: 6427325613085594817
+    second: clone-smoke-flight_58
+  - first:
+      213: -8450123534007408161
+    second: clone-smoke-flight_59
+  - first:
+      213: -8782010527986229433
+    second: clone-smoke-flight_60
+  - first:
+      213: -911645283011606829
+    second: clone-smoke-flight_61
+  - first:
+      213: -8034538954774837249
+    second: clone-smoke-flight_62
+  - first:
+      213: 9074983211067783797
+    second: clone-smoke-flight_63
+  - first:
+      213: -3463863109820890408
+    second: clone-smoke-flight_64
+  - first:
+      213: -1017816735839786674
+    second: clone-smoke-flight_65
+  - first:
+      213: -8508465231994542679
+    second: clone-smoke-flight_66
+  - first:
+      213: 8674120438002001602
+    second: clone-smoke-flight_67
+  - first:
+      213: 6473214693042799012
+    second: clone-smoke-flight_68
+  - first:
+      213: 4163145468839031548
+    second: clone-smoke-flight_69
+  - first:
+      213: -862846435815707771
+    second: clone-smoke-flight_70
+  - first:
+      213: -5553542695346776146
+    second: clone-smoke-flight_71
+  - first:
+      213: -766165018207471469
+    second: clone-smoke-flight_72
+  - first:
+      213: -1069119141493937492
+    second: clone-smoke-flight_73
+  - first:
+      213: -1917614187902497940
+    second: clone-smoke-flight_74
+  - first:
+      213: 904998699108210561
+    second: clone-smoke-flight_75
+  - first:
+      213: -6433203284813947426
+    second: clone-smoke-flight_76
+  - first:
+      213: 2845551370627028353
+    second: clone-smoke-flight_77
+  - first:
+      213: -1221311411204180710
+    second: clone-smoke-flight_78
+  - first:
+      213: 8263217809616957507
+    second: clone-smoke-flight_79
+  - first:
+      213: -5361833980019765348
+    second: clone-smoke-flight_80
+  - first:
+      213: 923989445764164331
+    second: clone-smoke-flight_81
+  - first:
+      213: -1977716972568417393
+    second: clone-smoke-flight_82
+  - first:
+      213: -270953755863607243
+    second: clone-smoke-flight_83
+  - first:
+      213: 7070452965856502825
+    second: clone-smoke-flight_84
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: clone-smoke-flight_0
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 583
+        width: 28
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350d6408bd4a96650800000000000000
+      internalID: 6226689222473338963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_1
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 581
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1957fbfd0e48fb670800000000000000
+      internalID: 8556703918388639121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_2
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 580
+        width: 40
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320b4a3fa446f8c60800000000000000
+      internalID: 7822581350843854883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_3
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 588
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f21e07c376512e10800000000000000
+      internalID: 2171111550630105845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_4
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 580
+        width: 44
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b67124e4d48e3790800000000000000
+      internalID: -7548449875531041100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_5
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 595
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfc58509ac36e5c80800000000000000
+      internalID: -8332112538932585220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_6
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 510
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880979b9311200470800000000000000
+      internalID: 8358717276498137224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_7
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 500
+        width: 55
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0b754107568b140800000000000000
+      internalID: 4735646540232110294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 517
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f0316dba8ad94c0800000000000000
+      internalID: -4279078614947655782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_9
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 511
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e83381b5704d090800000000000000
+      internalID: -8010769749355819480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_10
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 521
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08cf63846a1d43c0800000000000000
+      internalID: -4373810644102690806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_11
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 501
+        width: 50
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b757b7c98230330d0800000000000000
+      internalID: -3444405817049385605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_12
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 514
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60def67006246aee0800000000000000
+      internalID: -1250238866339664634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_13
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 500
+        width: 70
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ffd35bb03ba2480800000000000000
+      internalID: -8923122848814465270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_14
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 502
+        width: 76
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977e495843a7ffaf0800000000000000
+      internalID: -360435079168333959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_15
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 503
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec73e79fb11025870800000000000000
+      internalID: 8669993452303169486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_16
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 502
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d5fb585d526c610800000000000000
+      internalID: 1641040713225297179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_17
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 499
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5089e722f541ff20800000000000000
+      internalID: 3454619295523897438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_18
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 502
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3a9beaac4d1b5c0800000000000000
+      internalID: -4201343010380078134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_19
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 419
+        width: 82
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690ee2134564fd180800000000000000
+      internalID: -9088468195594018666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_20
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 430
+        width: 72
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d93592a534ece40800000000000000
+      internalID: 5678550234680237449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_21
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 420
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d920d4d560daa5a90800000000000000
+      internalID: -7324351601117953379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_22
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 430
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 490d3b8957e0c07d0800000000000000
+      internalID: -2950967757598633836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_23
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 428
+        width: 45
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184f62da5d0f8fd00800000000000000
+      internalID: 1006819317241017473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_24
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 440
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315fa9c3f22cbf2b0800000000000000
+      internalID: -5549628607667964653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_25
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 447
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e98e6bb6517dbd150800000000000000
+      internalID: 5898544623973230750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_26
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 427
+        width: 49
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2c93af76a4cccd0800000000000000
+      internalID: -2536570679676255540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_27
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 420
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f4c3dc9117cc370800000000000000
+      internalID: 8344168565242089228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_28
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 437
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446312c0a9806c080800000000000000
+      internalID: -9167630533744576956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_29
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 424
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d559a4c9b011720800000000000000
+      internalID: 2815044007977377154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_30
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 421
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f58d1bfcd22196c20800000000000000
+      internalID: 3200108998190815327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_31
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 426
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc712b7a6f5651fa0800000000000000
+      internalID: -5830642032511412276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_32
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 419
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71dbdc4e300a1a930800000000000000
+      internalID: 4152776269996342551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_33
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 359
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db9da3e9400f3740800000000000000
+      internalID: 5133822417578073048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_34
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 340
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb159343e76688f0800000000000000
+      internalID: -538628879635112991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_35
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 346
+        width: 55
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c17f1435bbcdc90800000000000000
+      internalID: -7143628942653055841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_36
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 352
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae1c6cdaaec3c9f90800000000000000
+      internalID: -6945609546676649494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_37
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 362
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5054f823f4db32820800000000000000
+      internalID: 2892363533550306565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_38
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 346
+        width: 58
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f55d6546e158520800000000000000
+      internalID: 2703600567608237867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_39
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 351
+        width: 25
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25053e9bb73025a0800000000000000
+      internalID: -6548172579244014290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_40
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 366
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9433793ea394730c0800000000000000
+      internalID: -4596124377433033911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_41
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 354
+        width: 46
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b57678e92b9094f0800000000000000
+      internalID: -823988127512758862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_42
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 365
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99fc4bcb0288c820800000000000000
+      internalID: 2938741744026319260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_43
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 369
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0881e92927135d480800000000000000
+      internalID: -8875133122507827072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_44
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 353
+        width: 49
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb29cb6c9229d9f0800000000000000
+      internalID: -443285033100694600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_45
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 360
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e496f8252c7e250800000000000000
+      internalID: 5973957090579402255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_46
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 349
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11e66b80aa4afab0800000000000000
+      internalID: -4973580785083293413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_47
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 351
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15826e1dad79ec5a0800000000000000
+      internalID: -6499090246168860591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_48
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 349
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6312057d60b9db240800000000000000
+      internalID: 4809170430786019638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_49
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 269
+        width: 76
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4fa0daa0d1310f0800000000000000
+      internalID: -1147541548359289624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_50
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 269
+        width: 73
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f77d456327a741e0800000000000000
+      internalID: -2213616921364039696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_51
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 292
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: decfb6c58e416e9c0800000000000000
+      internalID: -3898405439227036435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_52
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 275
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bad56488a04c040800000000000000
+      internalID: 4666866694275050298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_53
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 282
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a93598f46e9bfa70800000000000000
+      internalID: 8861850848286030244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_54
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 287
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f012687b6cdb3e0800000000000000
+      internalID: -2036252964969967722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_55
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 278
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a41db08eea16120800000000000000
+      internalID: 2405395987646466604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_56
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 270
+        width: 58
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af52678f431d02e70800000000000000
+      internalID: 9088494073470658042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_57
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 295
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e67aff7a1cda6ba0800000000000000
+      internalID: -6094817139318163736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_58
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 292
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c49cb77792723950800000000000000
+      internalID: 6427325613085594817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_59
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 271
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9e15f9a612bba80800000000000000
+      internalID: -8450123534007408161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_60
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 284
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fd3a134f7002680800000000000000
+      internalID: -8782010527986229433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_61
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 272
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6cee8f17f2953f0800000000000000
+      internalID: -911645283011606829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_62
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 218
+        width: 22
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff78b92b3659f7090800000000000000
+      internalID: -8034538954774837249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_63
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 216
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a345e2621d0fd70800000000000000
+      internalID: 9074983211067783797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_64
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 216
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2cb8c9ad2edefc0800000000000000
+      internalID: -3463863109820890408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_65
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 223
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4962d5421dffd1f0800000000000000
+      internalID: -1017816735839786674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_66
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 215
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5243783fbdbe980800000000000000
+      internalID: -8508465231994542679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_67
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 206
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6a016b49aa06870800000000000000
+      internalID: 8674120438002001602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_68
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 193
+        width: 59
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1c7ad777a75d950800000000000000
+      internalID: 6473214693042799012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_69
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 209
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf27d622fb676c930800000000000000
+      internalID: 4163145468839031548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_70
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 196
+        width: 43
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b2e79fcbd8604f0800000000000000
+      internalID: -862846435815707771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_71
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 195
+        width: 36
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7d3eea75adde2b0800000000000000
+      internalID: -5553542695346776146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_72
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 206
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398b96aa9f80e55f0800000000000000
+      internalID: -766165018207471469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_73
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 198
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caaeea42ec9b921f0800000000000000
+      internalID: -1069119141493937492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_74
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 208
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b82d95e044365e0800000000000000
+      internalID: -1917614187902497940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_75
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 194
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187198e95833f8c00800000000000000
+      internalID: 904998699108210561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_76
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 197
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eddd9c072bba8b6a0800000000000000
+      internalID: -6433203284813947426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_77
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 197
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185995c25ed6d7720800000000000000
+      internalID: 2845551370627028353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_78
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 62
+        width: 37
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a153b070eb70d0fe0800000000000000
+      internalID: -1221311411204180710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_79
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 133
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34076e341d8dca270800000000000000
+      internalID: 8263217809616957507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_80
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 121
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f8d444760f695b0800000000000000
+      internalID: -5361833980019765348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_81
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 139
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beaabf2618ba2dc00800000000000000
+      internalID: 923989445764164331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_82
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 120
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b6ccf44ecbd84e0800000000000000
+      internalID: -1977716972568417393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_83
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 118
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538113f9ef06d3cf0800000000000000
+      internalID: -270953755863607243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: clone-smoke-flight_84
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 120
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924ebf6f28b4f1260800000000000000
+      internalID: 7070452965856502825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      clone-smoke-flight_0: 6226689222473338963
+      clone-smoke-flight_1: 8556703918388639121
+      clone-smoke-flight_10: -4373810644102690806
+      clone-smoke-flight_11: -3444405817049385605
+      clone-smoke-flight_12: -1250238866339664634
+      clone-smoke-flight_13: -8923122848814465270
+      clone-smoke-flight_14: -360435079168333959
+      clone-smoke-flight_15: 8669993452303169486
+      clone-smoke-flight_16: 1641040713225297179
+      clone-smoke-flight_17: 3454619295523897438
+      clone-smoke-flight_18: -4201343010380078134
+      clone-smoke-flight_19: -9088468195594018666
+      clone-smoke-flight_2: 7822581350843854883
+      clone-smoke-flight_20: 5678550234680237449
+      clone-smoke-flight_21: -7324351601117953379
+      clone-smoke-flight_22: -2950967757598633836
+      clone-smoke-flight_23: 1006819317241017473
+      clone-smoke-flight_24: -5549628607667964653
+      clone-smoke-flight_25: 5898544623973230750
+      clone-smoke-flight_26: -2536570679676255540
+      clone-smoke-flight_27: 8344168565242089228
+      clone-smoke-flight_28: -9167630533744576956
+      clone-smoke-flight_29: 2815044007977377154
+      clone-smoke-flight_3: 2171111550630105845
+      clone-smoke-flight_30: 3200108998190815327
+      clone-smoke-flight_31: -5830642032511412276
+      clone-smoke-flight_32: 4152776269996342551
+      clone-smoke-flight_33: 5133822417578073048
+      clone-smoke-flight_34: -538628879635112991
+      clone-smoke-flight_35: -7143628942653055841
+      clone-smoke-flight_36: -6945609546676649494
+      clone-smoke-flight_37: 2892363533550306565
+      clone-smoke-flight_38: 2703600567608237867
+      clone-smoke-flight_39: -6548172579244014290
+      clone-smoke-flight_4: -7548449875531041100
+      clone-smoke-flight_40: -4596124377433033911
+      clone-smoke-flight_41: -823988127512758862
+      clone-smoke-flight_42: 2938741744026319260
+      clone-smoke-flight_43: -8875133122507827072
+      clone-smoke-flight_44: -443285033100694600
+      clone-smoke-flight_45: 5973957090579402255
+      clone-smoke-flight_46: -4973580785083293413
+      clone-smoke-flight_47: -6499090246168860591
+      clone-smoke-flight_48: 4809170430786019638
+      clone-smoke-flight_49: -1147541548359289624
+      clone-smoke-flight_5: -8332112538932585220
+      clone-smoke-flight_50: -2213616921364039696
+      clone-smoke-flight_51: -3898405439227036435
+      clone-smoke-flight_52: 4666866694275050298
+      clone-smoke-flight_53: 8861850848286030244
+      clone-smoke-flight_54: -2036252964969967722
+      clone-smoke-flight_55: 2405395987646466604
+      clone-smoke-flight_56: 9088494073470658042
+      clone-smoke-flight_57: -6094817139318163736
+      clone-smoke-flight_58: 6427325613085594817
+      clone-smoke-flight_59: -8450123534007408161
+      clone-smoke-flight_6: 8358717276498137224
+      clone-smoke-flight_60: -8782010527986229433
+      clone-smoke-flight_61: -911645283011606829
+      clone-smoke-flight_62: -8034538954774837249
+      clone-smoke-flight_63: 9074983211067783797
+      clone-smoke-flight_64: -3463863109820890408
+      clone-smoke-flight_65: -1017816735839786674
+      clone-smoke-flight_66: -8508465231994542679
+      clone-smoke-flight_67: 8674120438002001602
+      clone-smoke-flight_68: 6473214693042799012
+      clone-smoke-flight_69: 4163145468839031548
+      clone-smoke-flight_7: 4735646540232110294
+      clone-smoke-flight_70: -862846435815707771
+      clone-smoke-flight_71: -5553542695346776146
+      clone-smoke-flight_72: -766165018207471469
+      clone-smoke-flight_73: -1069119141493937492
+      clone-smoke-flight_74: -1917614187902497940
+      clone-smoke-flight_75: 904998699108210561
+      clone-smoke-flight_76: -6433203284813947426
+      clone-smoke-flight_77: 2845551370627028353
+      clone-smoke-flight_78: -1221311411204180710
+      clone-smoke-flight_79: 8263217809616957507
+      clone-smoke-flight_8: -4279078614947655782
+      clone-smoke-flight_80: -5361833980019765348
+      clone-smoke-flight_81: 923989445764164331
+      clone-smoke-flight_82: -1977716972568417393
+      clone-smoke-flight_83: -270953755863607243
+      clone-smoke-flight_84: 7070452965856502825
+      clone-smoke-flight_9: -8010769749355819480
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &367079781
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2006232735}
+  - component: {fileID: 1649386429}
+  - component: {fileID: 673958949}
+  m_Layer: 0
+  m_Name: Game HUD Installer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2006232735
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367079781}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1649386429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367079781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02596656cb6e134ff0101d78910d16d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hudPrefab: {fileID: 1153159973718762740, guid: f2ecd6c9c3cba9fabbf086577d7a7f00, type: 3}
+  weaponCatalog: {fileID: 11400000, guid: 364752fb3d41311cc06eead8d1150fe8, type: 2}
+  itemCatalog: {fileID: 11400000, guid: 47d7861e55eb8b3df9a37f9717929b77, type: 2}
+  shownItemSlots: 4
+  player: {fileID: 0}
+  sheet: {fileID: 0}
+--- !u!114 &673958949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367079781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43035a2657310bc057da866ce7f63093, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  useSlots:
+  - m_Name: Use1
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 35cf3b26-19ed-6d5a-32bd-2b79ce501a70
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 7ae3e057-c307-6d37-d352-61a0cf1e2855
+      m_Path: <Keyboard>/1
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Use1
+      m_Flags: 0
+    m_Flags: 0
+  - m_Name: Use2
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 8b57b277-076f-55cb-b3f6-bb46925d93c8
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 85499ccb-c418-8c2a-4c1f-a215fa0e3233
+      m_Path: <Keyboard>/2
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Use2
+      m_Flags: 0
+    m_Flags: 0
+  - m_Name: Use3
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 42fd5998-b654-7789-b7e4-ad6cb28f11e1
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 8c4fb813-1087-ef7e-0404-383ba7b156f3
+      m_Path: <Keyboard>/3
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Use3
+      m_Flags: 0
+    m_Flags: 0
+  - m_Name: Use4
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 835ed651-976f-5792-66d9-736089811e05
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: f6e4c6e4-cc91-d4b7-82f9-65a5339dd9f4
+      m_Path: <Keyboard>/4
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Use4
+      m_Flags: 0
+    m_Flags: 0

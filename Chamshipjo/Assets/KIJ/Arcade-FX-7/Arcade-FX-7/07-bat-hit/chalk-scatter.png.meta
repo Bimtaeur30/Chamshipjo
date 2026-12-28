@@ -1,0 +1,4851 @@
+fileFormatVersion: 2
+guid: 706ce5d2021d4a34998314dfe7973211
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1753294013824824641
+    second: chalk-scatter_0
+  - first:
+      213: 8444772359059561409
+    second: chalk-scatter_1
+  - first:
+      213: -8387967200816152818
+    second: chalk-scatter_2
+  - first:
+      213: -8982078652302261931
+    second: chalk-scatter_3
+  - first:
+      213: -993926273471509308
+    second: chalk-scatter_4
+  - first:
+      213: 8262360087596469787
+    second: chalk-scatter_5
+  - first:
+      213: -9064517252022130915
+    second: chalk-scatter_6
+  - first:
+      213: 5207189152855002549
+    second: chalk-scatter_7
+  - first:
+      213: -6451729410162130400
+    second: chalk-scatter_8
+  - first:
+      213: -6405434310572841594
+    second: chalk-scatter_9
+  - first:
+      213: -9122166095214171551
+    second: chalk-scatter_10
+  - first:
+      213: -4663359258187649067
+    second: chalk-scatter_11
+  - first:
+      213: -6272141630947141328
+    second: chalk-scatter_12
+  - first:
+      213: 5258206545533619574
+    second: chalk-scatter_13
+  - first:
+      213: -3115980302734508418
+    second: chalk-scatter_14
+  - first:
+      213: -6345262992346311176
+    second: chalk-scatter_15
+  - first:
+      213: 7122867472411245804
+    second: chalk-scatter_16
+  - first:
+      213: -6138824864195292069
+    second: chalk-scatter_17
+  - first:
+      213: -6799849849187382616
+    second: chalk-scatter_18
+  - first:
+      213: -8467613875181486573
+    second: chalk-scatter_19
+  - first:
+      213: -7196397733720758446
+    second: chalk-scatter_20
+  - first:
+      213: -3607042807337950620
+    second: chalk-scatter_21
+  - first:
+      213: 365237032596401074
+    second: chalk-scatter_22
+  - first:
+      213: 3655942905460579047
+    second: chalk-scatter_23
+  - first:
+      213: -3080521769686055649
+    second: chalk-scatter_24
+  - first:
+      213: 3086321798730413555
+    second: chalk-scatter_25
+  - first:
+      213: 4827410109894927155
+    second: chalk-scatter_26
+  - first:
+      213: 6396360517989728291
+    second: chalk-scatter_27
+  - first:
+      213: -7318694239596766688
+    second: chalk-scatter_28
+  - first:
+      213: -5371239804563800047
+    second: chalk-scatter_29
+  - first:
+      213: -5632128640169340937
+    second: chalk-scatter_30
+  - first:
+      213: 2048351388159169365
+    second: chalk-scatter_31
+  - first:
+      213: 9184210605121506648
+    second: chalk-scatter_32
+  - first:
+      213: -8017559912194729916
+    second: chalk-scatter_33
+  - first:
+      213: -3234042025336361341
+    second: chalk-scatter_34
+  - first:
+      213: -8330003471807686356
+    second: chalk-scatter_35
+  - first:
+      213: 8107789988343426414
+    second: chalk-scatter_36
+  - first:
+      213: 4893658594000677689
+    second: chalk-scatter_37
+  - first:
+      213: 8037493148218655486
+    second: chalk-scatter_38
+  - first:
+      213: 6657178032937699248
+    second: chalk-scatter_39
+  - first:
+      213: -8048310884336627604
+    second: chalk-scatter_40
+  - first:
+      213: -7875020399838952348
+    second: chalk-scatter_41
+  - first:
+      213: -8940745920936495
+    second: chalk-scatter_42
+  - first:
+      213: 3349230116880067370
+    second: chalk-scatter_43
+  - first:
+      213: 5806143978670196077
+    second: chalk-scatter_44
+  - first:
+      213: -6335064293678097832
+    second: chalk-scatter_45
+  - first:
+      213: -1791115619863026869
+    second: chalk-scatter_46
+  - first:
+      213: -8262292260074050409
+    second: chalk-scatter_47
+  - first:
+      213: -5027613690485711992
+    second: chalk-scatter_48
+  - first:
+      213: -8512726418190949727
+    second: chalk-scatter_49
+  - first:
+      213: 2295027173628767024
+    second: chalk-scatter_50
+  - first:
+      213: -6517927019166115385
+    second: chalk-scatter_51
+  - first:
+      213: -4165248410633636681
+    second: chalk-scatter_52
+  - first:
+      213: -833774469552535810
+    second: chalk-scatter_53
+  - first:
+      213: 5890694124378392017
+    second: chalk-scatter_54
+  - first:
+      213: 4390643940843113824
+    second: chalk-scatter_55
+  - first:
+      213: 4031479248080535698
+    second: chalk-scatter_56
+  - first:
+      213: -5246849379920269125
+    second: chalk-scatter_57
+  - first:
+      213: 2095792648086827903
+    second: chalk-scatter_58
+  - first:
+      213: 5121840729918811287
+    second: chalk-scatter_59
+  - first:
+      213: 876044268121917390
+    second: chalk-scatter_60
+  - first:
+      213: 159947223333345865
+    second: chalk-scatter_61
+  - first:
+      213: -3698792938930360856
+    second: chalk-scatter_62
+  - first:
+      213: 7899187258620408040
+    second: chalk-scatter_63
+  - first:
+      213: 6863754095542812519
+    second: chalk-scatter_64
+  - first:
+      213: 3056907843906512176
+    second: chalk-scatter_65
+  - first:
+      213: 2685873429244014926
+    second: chalk-scatter_66
+  - first:
+      213: 823457345609411383
+    second: chalk-scatter_67
+  - first:
+      213: -5249568550447220919
+    second: chalk-scatter_68
+  - first:
+      213: -2779552472170239592
+    second: chalk-scatter_69
+  - first:
+      213: 5072768379757853355
+    second: chalk-scatter_70
+  - first:
+      213: -3302505765428754681
+    second: chalk-scatter_71
+  - first:
+      213: -638850385294115233
+    second: chalk-scatter_72
+  - first:
+      213: 4073395063370163225
+    second: chalk-scatter_73
+  - first:
+      213: 305499980471099413
+    second: chalk-scatter_74
+  - first:
+      213: 5909869060853436626
+    second: chalk-scatter_75
+  - first:
+      213: 7535843791713645001
+    second: chalk-scatter_76
+  - first:
+      213: -3294790344136156267
+    second: chalk-scatter_77
+  - first:
+      213: -308383972975158294
+    second: chalk-scatter_78
+  - first:
+      213: -5341045424858861407
+    second: chalk-scatter_79
+  - first:
+      213: 4980109894805390074
+    second: chalk-scatter_80
+  - first:
+      213: 3206330854096479716
+    second: chalk-scatter_81
+  - first:
+      213: -3017649435861844572
+    second: chalk-scatter_82
+  - first:
+      213: -6680895248916825639
+    second: chalk-scatter_83
+  - first:
+      213: 3756496281735349820
+    second: chalk-scatter_84
+  - first:
+      213: 3586985512503204467
+    second: chalk-scatter_85
+  - first:
+      213: 8942488794294826027
+    second: chalk-scatter_86
+  - first:
+      213: -724981007745922251
+    second: chalk-scatter_87
+  - first:
+      213: 2689864999460878295
+    second: chalk-scatter_88
+  - first:
+      213: 3011697350439617107
+    second: chalk-scatter_89
+  - first:
+      213: 6622000841972993205
+    second: chalk-scatter_90
+  - first:
+      213: -1490502692095608084
+    second: chalk-scatter_91
+  - first:
+      213: -4446389477461644637
+    second: chalk-scatter_92
+  - first:
+      213: -6974684430675163635
+    second: chalk-scatter_93
+  - first:
+      213: -5797626978862591982
+    second: chalk-scatter_94
+  - first:
+      213: -5506100509507036916
+    second: chalk-scatter_95
+  - first:
+      213: 2339346041298164802
+    second: chalk-scatter_96
+  - first:
+      213: -1968259479796626593
+    second: chalk-scatter_97
+  - first:
+      213: 6364264728063368395
+    second: chalk-scatter_98
+  - first:
+      213: -3449508660344518422
+    second: chalk-scatter_99
+  - first:
+      213: 8928260114024013855
+    second: chalk-scatter_100
+  - first:
+      213: 5034928106394151835
+    second: chalk-scatter_101
+  - first:
+      213: -1851094778983855923
+    second: chalk-scatter_102
+  - first:
+      213: -4121968048434688692
+    second: chalk-scatter_103
+  - first:
+      213: -3983041700908633024
+    second: chalk-scatter_104
+  - first:
+      213: -3240750136367014460
+    second: chalk-scatter_105
+  - first:
+      213: -9215946444168777510
+    second: chalk-scatter_106
+  - first:
+      213: -718854101582877309
+    second: chalk-scatter_107
+  - first:
+      213: 6989921086868262148
+    second: chalk-scatter_108
+  - first:
+      213: -2810045809763703076
+    second: chalk-scatter_109
+  - first:
+      213: -4150946453910977119
+    second: chalk-scatter_110
+  - first:
+      213: -1161862646267257853
+    second: chalk-scatter_111
+  - first:
+      213: 1086744951942858556
+    second: chalk-scatter_112
+  - first:
+      213: -362968490624686233
+    second: chalk-scatter_113
+  - first:
+      213: 4122258354138141761
+    second: chalk-scatter_114
+  - first:
+      213: -10710743277635506
+    second: chalk-scatter_115
+  - first:
+      213: 7803464466358763118
+    second: chalk-scatter_116
+  - first:
+      213: -6058121485946551327
+    second: chalk-scatter_117
+  - first:
+      213: -6248751344943632061
+    second: chalk-scatter_118
+  - first:
+      213: -1599436126802223016
+    second: chalk-scatter_119
+  - first:
+      213: -3154435909496232672
+    second: chalk-scatter_120
+  - first:
+      213: -7887862062965821400
+    second: chalk-scatter_121
+  - first:
+      213: -8064226089036905420
+    second: chalk-scatter_122
+  - first:
+      213: -2773457806376303844
+    second: chalk-scatter_123
+  - first:
+      213: -7033524081751891456
+    second: chalk-scatter_124
+  - first:
+      213: -1201916531467730369
+    second: chalk-scatter_125
+  - first:
+      213: 6530778403852629757
+    second: chalk-scatter_126
+  - first:
+      213: 6423479926713989736
+    second: chalk-scatter_127
+  - first:
+      213: -6034854431420309432
+    second: chalk-scatter_128
+  - first:
+      213: 5697286282815571925
+    second: chalk-scatter_129
+  - first:
+      213: 1298414610288721876
+    second: chalk-scatter_130
+  - first:
+      213: 8834453007616479903
+    second: chalk-scatter_131
+  - first:
+      213: 8978267052135056439
+    second: chalk-scatter_132
+  - first:
+      213: -336656383488440122
+    second: chalk-scatter_133
+  - first:
+      213: -8135847403675993063
+    second: chalk-scatter_134
+  - first:
+      213: 2930729786298423426
+    second: chalk-scatter_135
+  - first:
+      213: -832431465006404009
+    second: chalk-scatter_136
+  - first:
+      213: -7665065484353317012
+    second: chalk-scatter_137
+  - first:
+      213: 3678160281722710638
+    second: chalk-scatter_138
+  - first:
+      213: -8923740577072140597
+    second: chalk-scatter_139
+  - first:
+      213: 1433942361880343955
+    second: chalk-scatter_140
+  - first:
+      213: -7836245055492555961
+    second: chalk-scatter_141
+  - first:
+      213: 2180847197959474703
+    second: chalk-scatter_142
+  - first:
+      213: -6778216629006345469
+    second: chalk-scatter_143
+  - first:
+      213: -9196546134646312213
+    second: chalk-scatter_144
+  - first:
+      213: 3241116653202060144
+    second: chalk-scatter_145
+  - first:
+      213: 3484790180298019914
+    second: chalk-scatter_146
+  - first:
+      213: -8674564015009593626
+    second: chalk-scatter_147
+  - first:
+      213: 7110984271983449819
+    second: chalk-scatter_148
+  - first:
+      213: 880830421653004056
+    second: chalk-scatter_149
+  - first:
+      213: 2547667352190317302
+    second: chalk-scatter_150
+  - first:
+      213: 9130476221323758314
+    second: chalk-scatter_151
+  - first:
+      213: -6863933938498918949
+    second: chalk-scatter_152
+  - first:
+      213: -5935776141460794272
+    second: chalk-scatter_153
+  - first:
+      213: 3428656276438373666
+    second: chalk-scatter_154
+  - first:
+      213: -5078974282472876512
+    second: chalk-scatter_155
+  - first:
+      213: 7064617701962734239
+    second: chalk-scatter_156
+  - first:
+      213: -1516913930183741777
+    second: chalk-scatter_157
+  - first:
+      213: -4150479865770029869
+    second: chalk-scatter_158
+  - first:
+      213: -4873701268012501812
+    second: chalk-scatter_159
+  - first:
+      213: -2373705123304360822
+    second: chalk-scatter_160
+  - first:
+      213: 5686000220194724607
+    second: chalk-scatter_161
+  - first:
+      213: -8916893120878083096
+    second: chalk-scatter_162
+  - first:
+      213: 8155548673189912696
+    second: chalk-scatter_163
+  - first:
+      213: 4233987659023757600
+    second: chalk-scatter_164
+  - first:
+      213: -4587279855151997336
+    second: chalk-scatter_165
+  - first:
+      213: 1179942849336461027
+    second: chalk-scatter_166
+  - first:
+      213: -1834225124495298640
+    second: chalk-scatter_167
+  - first:
+      213: 730902194962373100
+    second: chalk-scatter_168
+  - first:
+      213: 5663877060057308230
+    second: chalk-scatter_169
+  - first:
+      213: 6899417975822852255
+    second: chalk-scatter_170
+  - first:
+      213: -8867067942918631260
+    second: chalk-scatter_171
+  - first:
+      213: 7350586192484998569
+    second: chalk-scatter_172
+  - first:
+      213: 5115779411808719968
+    second: chalk-scatter_173
+  - first:
+      213: -3312308628278900122
+    second: chalk-scatter_174
+  - first:
+      213: -9191293671294873297
+    second: chalk-scatter_175
+  - first:
+      213: -2348053057087657994
+    second: chalk-scatter_176
+  - first:
+      213: 4310809627302597927
+    second: chalk-scatter_177
+  - first:
+      213: 1618599507920424231
+    second: chalk-scatter_178
+  - first:
+      213: 281943088204560426
+    second: chalk-scatter_179
+  - first:
+      213: 4571038108496693982
+    second: chalk-scatter_180
+  - first:
+      213: -1313319374877265923
+    second: chalk-scatter_181
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chalk-scatter_0
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 487
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145f8d0cd93f45810800000000000000
+      internalID: 1753294013824824641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_1
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 513
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb58ced7bbd13570800000000000000
+      internalID: 8444772359059561409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_2
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 482
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0fb9bfa544f79b80800000000000000
+      internalID: -8387967200816152818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_3
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 513
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55187e80e0f395380800000000000000
+      internalID: -8982078652302261931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_4
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 482
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc8dc0025dd432f0800000000000000
+      internalID: -993926273471509308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_5
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 487
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e8d8b49bcc9a270800000000000000
+      internalID: 8262360087596469787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_6
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 513
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1722dcc59d543280800000000000000
+      internalID: -9064517252022130915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_7
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 482
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd803612f6a34840800000000000000
+      internalID: 5207189152855002549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_8
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 513
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0228850c84ad676a0800000000000000
+      internalID: -6451729410162130400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_9
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 482
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685e4369e635b17a0800000000000000
+      internalID: -6405434310572841594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_10
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 517
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16aa5a8844e876180800000000000000
+      internalID: -9122166095214171551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_11
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 487
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df22b3567b684fb0800000000000000
+      internalID: -4663359258187649067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_12
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 508
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039d47afa60e4f8a0800000000000000
+      internalID: -6272141630947141328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_13
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 485
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d4a267ef6e8f840800000000000000
+      internalID: 5258206545533619574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_14
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 470
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e35608c60d1c4d0800000000000000
+      internalID: -3115980302734508418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_15
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 513
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f514c65de811f7a0800000000000000
+      internalID: -6345262992346311176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_16
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 508
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cecb1434a3289d260800000000000000
+      internalID: 7122867472411245804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_17
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 492
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b54dd479f438ecaa0800000000000000
+      internalID: -6138824864195292069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_18
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 483
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa413dd69412a1a0800000000000000
+      internalID: -6799849849187382616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_19
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 514
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e73aa3b0efc7a80800000000000000
+      internalID: -8467613875181486573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_20
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 523
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257e52ba362412c90800000000000000
+      internalID: -7196397733720758446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_21
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 481
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4626efa7da531fdc0800000000000000
+      internalID: -3607042807337950620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_22
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 500
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbe9b26525911500800000000000000
+      internalID: 365237032596401074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_23
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 514
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea5617d3b48cb230800000000000000
+      internalID: 3655942905460579047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_24
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 521
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15410395c9cf35d0800000000000000
+      internalID: -3080521769686055649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_25
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 502
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5fedbe251d4da20800000000000000
+      internalID: 3086321798730413555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_26
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 480
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333aa611be76ef240800000000000000
+      internalID: 4827410109894927155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_27
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 516
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3208c12700074c850800000000000000
+      internalID: 6396360517989728291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_28
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 490
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a132d7d56ce6a90800000000000000
+      internalID: -7318694239596766688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_29
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 526
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11049851bd58575b0800000000000000
+      internalID: -5371239804563800047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_30
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 479
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff076197d8a6d1b0800000000000000
+      internalID: -5632128640169340937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_31
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 502
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553d7622cb43d6c10800000000000000
+      internalID: 2048351388159169365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_32
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 522
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d84a4a2eed47f70800000000000000
+      internalID: 9184210605121506648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_33
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 519
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 448983c1db7ebb090800000000000000
+      internalID: -8017559912194729916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_34
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 502
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e2423a9ef5e13d0800000000000000
+      internalID: -3234042025336361341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_35
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 478
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29d1250af1e56c80800000000000000
+      internalID: -8330003471807686356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_36
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 490
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6dada89908a48070800000000000000
+      internalID: 8107789988343426414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_37
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 479
+        width: 45
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ba2734094c9e340800000000000000
+      internalID: 4893658594000677689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_38
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 477
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef285301f69ea8f60800000000000000
+      internalID: 8037493148218655486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_39
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 502
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b709c3562c036c50800000000000000
+      internalID: 6657178032937699248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_40
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 520
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60943974e7ae4090800000000000000
+      internalID: -8048310884336627604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_41
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 62
+        width: 246
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46405a48bae46b290800000000000000
+      internalID: -7875020399838952348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_42
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 462
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d50b5f507c30eff0800000000000000
+      internalID: -8940745920936495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_43
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 457
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b2dabdb0bda7e20800000000000000
+      internalID: 3349230116880067370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_44
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 453
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d650963bf21939050800000000000000
+      internalID: 5806143978670196077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_45
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 386
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a5e0ae6945518a0800000000000000
+      internalID: -6335064293678097832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_46
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 393
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43296e55dda427e0800000000000000
+      internalID: -1791115619863026869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_47
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 397
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ca3d707f0765d80800000000000000
+      internalID: -8262292260074050409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_48
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 324
+        width: 64
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b55b66cf35a3ab0800000000000000
+      internalID: -5027613690485711992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_49
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 375
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a225adcc68bcd980800000000000000
+      internalID: -8512726418190949727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_50
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 367
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03be20a0e0399df10800000000000000
+      internalID: 2295027173628767024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_51
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 383
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9dea6d8ebab85a0800000000000000
+      internalID: -6517927019166115385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_52
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 369
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4fbe293a01236c0800000000000000
+      internalID: -4165248410633636681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_53
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 370
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef608879986dd64f0800000000000000
+      internalID: -833774469552535810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_54
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 377
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d50e0c8813ffb150800000000000000
+      internalID: 5890694124378392017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_55
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 372
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06dcc2dc663beec30800000000000000
+      internalID: 4390643940843113824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_56
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 379
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29003353401b2f730800000000000000
+      internalID: 4031479248080535698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_57
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 380
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0bfd7b9427f27b0800000000000000
+      internalID: -5246849379920269125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_58
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 356
+        width: 14
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7337183f40c51d10800000000000000
+      internalID: 2095792648086827903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_59
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 374
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c20f6d10f641740800000000000000
+      internalID: 5121840729918811287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_60
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 343
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec78ce0de95582c00800000000000000
+      internalID: 876044268121917390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_61
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 369
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a1895f62f383200800000000000000
+      internalID: 159947223333345865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_62
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 369
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed25594b6f3bacc0800000000000000
+      internalID: -3698792938930360856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_63
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 343
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e07c54c5fc8f9d60800000000000000
+      internalID: 7899187258620408040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_64
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 369
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f3672fbf3f04f50800000000000000
+      internalID: 6863754095542812519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_65
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 369
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0352723ec715c6a20800000000000000
+      internalID: 3056907843906512176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_66
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 361
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41ffbd47a3264520800000000000000
+      internalID: 2685873429244014926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_67
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 363
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b2cbcc7128d6b00800000000000000
+      internalID: 823457345609411383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_68
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 361
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947f78e7739c527b0800000000000000
+      internalID: -5249568550447220919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_69
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 361
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899ebb5d0cb0d69d0800000000000000
+      internalID: -2779552472170239592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_70
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 370
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baafc47f6f7166640800000000000000
+      internalID: 5072768379757853355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_71
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 363
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70780f6f0842b22d0800000000000000
+      internalID: -3302505765428754681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_72
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 338
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e3ce795f85227f0800000000000000
+      internalID: -638850385294115233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_73
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 338
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91422067a3b978830800000000000000
+      internalID: 4073395063370163225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_74
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 338
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5106ed61d9a5d3400800000000000000
+      internalID: 305499980471099413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_75
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 338
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d09d395992140250800000000000000
+      internalID: 5909869060853436626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_76
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 333
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1bcef7002b49860800000000000000
+      internalID: 7535843791713645001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_77
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 346
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b906873ad8642d0800000000000000
+      internalID: -3294790344136156267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_78
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 334
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb5464196668bbf0800000000000000
+      internalID: -308383972975158294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_79
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 356
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a0ff02fb7bc0e5b0800000000000000
+      internalID: -5341045424858861407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_80
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 325
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af288464097ec1540800000000000000
+      internalID: 4980109894805390074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_81
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 354
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e5abc68cec2f7c20800000000000000
+      internalID: 3206330854096479716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_82
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 329
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4adfbc683d72f16d0800000000000000
+      internalID: -3017649435861844572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_83
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 356
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9b7b20b21b843a0800000000000000
+      internalID: -6680895248916825639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_84
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 361
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3649e82771c12430800000000000000
+      internalID: 3756496281735349820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_85
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 350
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ad937a15887c130800000000000000
+      internalID: 3586985512503204467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_86
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 319
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b24bad7dd2a1a1c70800000000000000
+      internalID: 8942488794294826027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_87
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 326
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b46645d9950f5f0800000000000000
+      internalID: -724981007745922251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_88
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 356
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d73f9a27f1545520800000000000000
+      internalID: 2689864999460878295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_89
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 318
+        width: 17
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35240f798c2bbc920800000000000000
+      internalID: 3011697350439617107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_90
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 325
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc43205ea216eb50800000000000000
+      internalID: 6622000841972993205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_91
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 243
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceab0e4d2bba05be0800000000000000
+      internalID: -1490502692095608084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_92
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 235
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa2dd604504b42c0800000000000000
+      internalID: -4446389477461644637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_93
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 248
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06c829b671f43f90800000000000000
+      internalID: -6974684430675163635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_94
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 238
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2109ca8daf0ba8fa0800000000000000
+      internalID: -5797626978862591982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_95
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 253
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c095c3952c66693b0800000000000000
+      internalID: -5506100509507036916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_96
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 241
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c1b4684d6077020800000000000000
+      internalID: 2339346041298164802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_97
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 195
+        width: 45
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b4de07e665fa4e0800000000000000
+      internalID: -1968259479796626593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_98
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 199
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bccd3c40d09625850800000000000000
+      internalID: 6364264728063368395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_99
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 225
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae808825622e020d0800000000000000
+      internalID: -3449508660344518422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_100
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 225
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10a0be054d87eb70800000000000000
+      internalID: 8928260114024013855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_101
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 199
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9be043cf68afd540800000000000000
+      internalID: 5034928106394151835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_102
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 225
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc846152b179f46e0800000000000000
+      internalID: -1851094778983855923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_103
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 225
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d4a8926e3dbc6c0800000000000000
+      internalID: -4121968048434688692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_104
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 229
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 044f5c31da469b8c0800000000000000
+      internalID: -3983041700908633024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_105
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 225
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd9b04dbea8603d0800000000000000
+      internalID: -3240750136367014460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_106
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 222
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0bb4689816a1080800000000000000
+      internalID: -9215946444168777510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_107
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 224
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38de1d5d00e1606f0800000000000000
+      internalID: -718854101582877309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_108
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 224
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d8bceb130310160800000000000000
+      internalID: 6989921086868262148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_109
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 211
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6a57a6936b009d0800000000000000
+      internalID: -2810045809763703076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_110
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 218
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a508fc5130e466c0800000000000000
+      internalID: -4150946453910977119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_111
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 210
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cd17b341c30efe0800000000000000
+      internalID: -1161862646267257853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_112
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 218
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37c006a6c4e41f00800000000000000
+      internalID: 1086744951942858556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_113
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 209
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767e7a3b41a76faf0800000000000000
+      internalID: -362968490624686233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_114
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 207
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1445ac6e124353930800000000000000
+      internalID: 4122258354138141761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_115
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 201
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48f7afb2a2f9dff0800000000000000
+      internalID: -10710743277635506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_116
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 194
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e72be66997b4c60800000000000000
+      internalID: 7803464466358763118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_117
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 194
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e38ef71b9a3deba0800000000000000
+      internalID: -6058121485946551327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_118
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 194
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 341f3e252c9f749a0800000000000000
+      internalID: -6248751344943632061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_119
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 194
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850e60d1159adc9e0800000000000000
+      internalID: -1599436126802223016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_120
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 198
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025adb3d0413934d0800000000000000
+      internalID: -3154435909496232672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_121
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 202
+        width: 36
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82074a3de3fa88290800000000000000
+      internalID: -7887862062965821400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_122
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 193
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434848e191d161090800000000000000
+      internalID: -8064226089036905420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_123
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 203
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13086bc1d2b289d0800000000000000
+      internalID: -2773457806376303844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_124
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 201
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002e504ec17e36e90800000000000000
+      internalID: -7033524081751891456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_125
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 198
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32423c584fe15fe0800000000000000
+      internalID: -1201916531467730369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_126
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 201
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6bd645b5cf1aa50800000000000000
+      internalID: 6530778403852629757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_127
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 171
+        width: 53
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ab3a5d5f8c42950800000000000000
+      internalID: 6423479926713989736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_128
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 192
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84020006ed3ef3ca0800000000000000
+      internalID: -6034854431420309432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_129
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 184
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d78dee40b3d01f40800000000000000
+      internalID: 5697286282815571925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_130
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 191
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dfbf617535e40210800000000000000
+      internalID: 1298414610288721876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_131
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 195
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f929cd714384a9a70800000000000000
+      internalID: 8834453007616479903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_132
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 181
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7348a15a056399c70800000000000000
+      internalID: 8978267052135056439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_133
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 179
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8cdca8dc4f35bf0800000000000000
+      internalID: -336656383488440122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_134
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 176
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91cbb1554e9a71f80800000000000000
+      internalID: -8135847403675993063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_135
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 176
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28859f4863b0ca820800000000000000
+      internalID: 2930729786298423426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_136
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 179
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e6f643efb9274f0800000000000000
+      internalID: -832431465006404009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_137
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 184
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c675301ad8730a590800000000000000
+      internalID: -7665065484353317012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_138
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 173
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6a680bd9437b0330800000000000000
+      internalID: 3678160281722710638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_139
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 55
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce20e3a931882480800000000000000
+      internalID: -8923740577072140597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_140
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 81
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39533441bf266e310800000000000000
+      internalID: 1433942361880343955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_141
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 50
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b7476e3a0104390800000000000000
+      internalID: -7836245055492555961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_142
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 81
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ec7cfc8fce34e10800000000000000
+      internalID: 2180847197959474703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_143
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 50
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b5e6173efeee1a0800000000000000
+      internalID: -6778216629006345469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_144
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 55
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be23ae3140e4f5080800000000000000
+      internalID: -9196546134646312213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_145
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 81
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07336b58c62cafc20800000000000000
+      internalID: 3241116653202060144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_146
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 50
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44de6da4367c5030800000000000000
+      internalID: 3484790180298019914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_147
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 81
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e687f7fcf1cd9780800000000000000
+      internalID: -8674564015009593626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_148
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 50
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd696fe058a4fa260800000000000000
+      internalID: 7110984271983449819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_149
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 68
+        width: 25
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f1cf50a96593c00800000000000000
+      internalID: 880830421653004056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_150
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 51
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2f92d65f12b5320800000000000000
+      internalID: 2547667352190317302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_151
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 40
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea472a7fb7f5be70800000000000000
+      internalID: 9130476221323758314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_152
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 53
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5260a13786eb0a0800000000000000
+      internalID: -6863933938498918949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_153
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 81
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0649df56c03ef9da0800000000000000
+      internalID: -5935776141460794272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_154
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 75
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225d506b7b8059f20800000000000000
+      internalID: 3428656276438373666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_155
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 58
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0261cd5bccbd389b0800000000000000
+      internalID: -5078974282472876512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_156
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 53
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9adc67be509a0260800000000000000
+      internalID: 7064617701962734239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_157
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 80
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae6e8441d6d2fae0800000000000000
+      internalID: -1516913930183741777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_158
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 70
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dccd516d888666c0800000000000000
+      internalID: -4150479865770029869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_159
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 44
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc47ebac4822d5cb0800000000000000
+      internalID: -4873701268012501812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_160
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 62
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a843beb44c7ee0fd0800000000000000
+      internalID: -2373705123304360822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_161
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 31
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffadf75131bb8ee40800000000000000
+      internalID: 5686000220194724607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_162
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 79
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e300f543f4d04480800000000000000
+      internalID: -8916893120878083096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_163
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 91
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 870a4edee445e2170800000000000000
+      internalID: 8155548673189912696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_164
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 68
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 021bf7fd75522ca30800000000000000
+      internalID: 4233987659023757600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_165
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 46
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e1c54b645b650c0800000000000000
+      internalID: -4587279855151997336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_166
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 84
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e646f515cfff5010800000000000000
+      internalID: 1179942849336461027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_167
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 58
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf6c58a7f58b86e0800000000000000
+      internalID: -1834225124495298640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_168
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 70
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce919408cafa42a00800000000000000
+      internalID: 730902194962373100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_169
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 41
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c13387d222a9e40800000000000000
+      internalID: 5663877060057308230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_170
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 62
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f90add52818afbf50800000000000000
+      internalID: 6899417975822852255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_171
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 90
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0d4178fa8d1f480800000000000000
+      internalID: -8867067942918631260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_172
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 87
+        width: 28
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad95fd6237820660800000000000000
+      internalID: 7350586192484998569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_173
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 42
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0649d1e3546eef640800000000000000
+      internalID: 5115779411808719968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_174
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 67
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a89f81ad05802d0800000000000000
+      internalID: -3312308628278900122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_175
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 58
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f215c208a17f17080800000000000000
+      internalID: -9191293671294873297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_176
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 41
+        width: 47
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f725826f2a0a6fd0800000000000000
+      internalID: -2348053057087657994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_177
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 40
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72594b1348213db30800000000000000
+      internalID: 4310809627302597927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_178
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 89
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d083f3dab667610800000000000000
+      internalID: 1618599507920424231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_179
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 18
+        width: 65
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a283f43beb9a9e300800000000000000
+      internalID: 281943088204560426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_180
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 25
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eda08b7f0f69f6f30800000000000000
+      internalID: 4571038108496693982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_181
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 20
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff6dcf9cf626cde0800000000000000
+      internalID: -1313319374877265923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chalk-scatter_0: 1753294013824824641
+      chalk-scatter_1: 8444772359059561409
+      chalk-scatter_10: -9122166095214171551
+      chalk-scatter_100: 8928260114024013855
+      chalk-scatter_101: 5034928106394151835
+      chalk-scatter_102: -1851094778983855923
+      chalk-scatter_103: -4121968048434688692
+      chalk-scatter_104: -3983041700908633024
+      chalk-scatter_105: -3240750136367014460
+      chalk-scatter_106: -9215946444168777510
+      chalk-scatter_107: -718854101582877309
+      chalk-scatter_108: 6989921086868262148
+      chalk-scatter_109: -2810045809763703076
+      chalk-scatter_11: -4663359258187649067
+      chalk-scatter_110: -4150946453910977119
+      chalk-scatter_111: -1161862646267257853
+      chalk-scatter_112: 1086744951942858556
+      chalk-scatter_113: -362968490624686233
+      chalk-scatter_114: 4122258354138141761
+      chalk-scatter_115: -10710743277635506
+      chalk-scatter_116: 7803464466358763118
+      chalk-scatter_117: -6058121485946551327
+      chalk-scatter_118: -6248751344943632061
+      chalk-scatter_119: -1599436126802223016
+      chalk-scatter_12: -6272141630947141328
+      chalk-scatter_120: -3154435909496232672
+      chalk-scatter_121: -7887862062965821400
+      chalk-scatter_122: -8064226089036905420
+      chalk-scatter_123: -2773457806376303844
+      chalk-scatter_124: -7033524081751891456
+      chalk-scatter_125: -1201916531467730369
+      chalk-scatter_126: 6530778403852629757
+      chalk-scatter_127: 6423479926713989736
+      chalk-scatter_128: -6034854431420309432
+      chalk-scatter_129: 5697286282815571925
+      chalk-scatter_13: 5258206545533619574
+      chalk-scatter_130: 1298414610288721876
+      chalk-scatter_131: 8834453007616479903
+      chalk-scatter_132: 8978267052135056439
+      chalk-scatter_133: -336656383488440122
+      chalk-scatter_134: -8135847403675993063
+      chalk-scatter_135: 2930729786298423426
+      chalk-scatter_136: -832431465006404009
+      chalk-scatter_137: -7665065484353317012
+      chalk-scatter_138: 3678160281722710638
+      chalk-scatter_139: -8923740577072140597
+      chalk-scatter_14: -3115980302734508418
+      chalk-scatter_140: 1433942361880343955
+      chalk-scatter_141: -7836245055492555961
+      chalk-scatter_142: 2180847197959474703
+      chalk-scatter_143: -6778216629006345469
+      chalk-scatter_144: -9196546134646312213
+      chalk-scatter_145: 3241116653202060144
+      chalk-scatter_146: 3484790180298019914
+      chalk-scatter_147: -8674564015009593626
+      chalk-scatter_148: 7110984271983449819
+      chalk-scatter_149: 880830421653004056
+      chalk-scatter_15: -6345262992346311176
+      chalk-scatter_150: 2547667352190317302
+      chalk-scatter_151: 9130476221323758314
+      chalk-scatter_152: -6863933938498918949
+      chalk-scatter_153: -5935776141460794272
+      chalk-scatter_154: 3428656276438373666
+      chalk-scatter_155: -5078974282472876512
+      chalk-scatter_156: 7064617701962734239
+      chalk-scatter_157: -1516913930183741777
+      chalk-scatter_158: -4150479865770029869
+      chalk-scatter_159: -4873701268012501812
+      chalk-scatter_16: 7122867472411245804
+      chalk-scatter_160: -2373705123304360822
+      chalk-scatter_161: 5686000220194724607
+      chalk-scatter_162: -8916893120878083096
+      chalk-scatter_163: 8155548673189912696
+      chalk-scatter_164: 4233987659023757600
+      chalk-scatter_165: -4587279855151997336
+      chalk-scatter_166: 1179942849336461027
+      chalk-scatter_167: -1834225124495298640
+      chalk-scatter_168: 730902194962373100
+      chalk-scatter_169: 5663877060057308230
+      chalk-scatter_17: -6138824864195292069
+      chalk-scatter_170: 6899417975822852255
+      chalk-scatter_171: -8867067942918631260
+      chalk-scatter_172: 7350586192484998569
+      chalk-scatter_173: 5115779411808719968
+      chalk-scatter_174: -3312308628278900122
+      chalk-scatter_175: -9191293671294873297
+      chalk-scatter_176: -2348053057087657994
+      chalk-scatter_177: 4310809627302597927
+      chalk-scatter_178: 1618599507920424231
+      chalk-scatter_179: 281943088204560426
+      chalk-scatter_18: -6799849849187382616
+      chalk-scatter_180: 4571038108496693982
+      chalk-scatter_181: -1313319374877265923
+      chalk-scatter_19: -8467613875181486573
+      chalk-scatter_2: -8387967200816152818
+      chalk-scatter_20: -7196397733720758446
+      chalk-scatter_21: -3607042807337950620
+      chalk-scatter_22: 365237032596401074
+      chalk-scatter_23: 3655942905460579047
+      chalk-scatter_24: -3080521769686055649
+      chalk-scatter_25: 3086321798730413555
+      chalk-scatter_26: 4827410109894927155
+      chalk-scatter_27: 6396360517989728291
+      chalk-scatter_28: -7318694239596766688
+      chalk-scatter_29: -5371239804563800047
+      chalk-scatter_3: -8982078652302261931
+      chalk-scatter_30: -5632128640169340937
+      chalk-scatter_31: 2048351388159169365
+      chalk-scatter_32: 9184210605121506648
+      chalk-scatter_33: -8017559912194729916
+      chalk-scatter_34: -3234042025336361341
+      chalk-scatter_35: -8330003471807686356
+      chalk-scatter_36: 8107789988343426414
+      chalk-scatter_37: 4893658594000677689
+      chalk-scatter_38: 8037493148218655486
+      chalk-scatter_39: 6657178032937699248
+      chalk-scatter_4: -993926273471509308
+      chalk-scatter_40: -8048310884336627604
+      chalk-scatter_41: -7875020399838952348
+      chalk-scatter_42: -8940745920936495
+      chalk-scatter_43: 3349230116880067370
+      chalk-scatter_44: 5806143978670196077
+      chalk-scatter_45: -6335064293678097832
+      chalk-scatter_46: -1791115619863026869
+      chalk-scatter_47: -8262292260074050409
+      chalk-scatter_48: -5027613690485711992
+      chalk-scatter_49: -8512726418190949727
+      chalk-scatter_5: 8262360087596469787
+      chalk-scatter_50: 2295027173628767024
+      chalk-scatter_51: -6517927019166115385
+      chalk-scatter_52: -4165248410633636681
+      chalk-scatter_53: -833774469552535810
+      chalk-scatter_54: 5890694124378392017
+      chalk-scatter_55: 4390643940843113824
+      chalk-scatter_56: 4031479248080535698
+      chalk-scatter_57: -5246849379920269125
+      chalk-scatter_58: 2095792648086827903
+      chalk-scatter_59: 5121840729918811287
+      chalk-scatter_6: -9064517252022130915
+      chalk-scatter_60: 876044268121917390
+      chalk-scatter_61: 159947223333345865
+      chalk-scatter_62: -3698792938930360856
+      chalk-scatter_63: 7899187258620408040
+      chalk-scatter_64: 6863754095542812519
+      chalk-scatter_65: 3056907843906512176
+      chalk-scatter_66: 2685873429244014926
+      chalk-scatter_67: 823457345609411383
+      chalk-scatter_68: -5249568550447220919
+      chalk-scatter_69: -2779552472170239592
+      chalk-scatter_7: 5207189152855002549
+      chalk-scatter_70: 5072768379757853355
+      chalk-scatter_71: -3302505765428754681
+      chalk-scatter_72: -638850385294115233
+      chalk-scatter_73: 4073395063370163225
+      chalk-scatter_74: 305499980471099413
+      chalk-scatter_75: 5909869060853436626
+      chalk-scatter_76: 7535843791713645001
+      chalk-scatter_77: -3294790344136156267
+      chalk-scatter_78: -308383972975158294
+      chalk-scatter_79: -5341045424858861407
+      chalk-scatter_8: -6451729410162130400
+      chalk-scatter_80: 4980109894805390074
+      chalk-scatter_81: 3206330854096479716
+      chalk-scatter_82: -3017649435861844572
+      chalk-scatter_83: -6680895248916825639
+      chalk-scatter_84: 3756496281735349820
+      chalk-scatter_85: 3586985512503204467
+      chalk-scatter_86: 8942488794294826027
+      chalk-scatter_87: -724981007745922251
+      chalk-scatter_88: 2689864999460878295
+      chalk-scatter_89: 3011697350439617107
+      chalk-scatter_9: -6405434310572841594
+      chalk-scatter_90: 6622000841972993205
+      chalk-scatter_91: -1490502692095608084
+      chalk-scatter_92: -4446389477461644637
+      chalk-scatter_93: -6974684430675163635
+      chalk-scatter_94: -5797626978862591982
+      chalk-scatter_95: -5506100509507036916
+      chalk-scatter_96: 2339346041298164802
+      chalk-scatter_97: -1968259479796626593
+      chalk-scatter_98: 6364264728063368395
+      chalk-scatter_99: -3449508660344518422
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
