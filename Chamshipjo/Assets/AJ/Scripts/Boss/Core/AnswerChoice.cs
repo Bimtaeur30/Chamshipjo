@@ -17,6 +17,26 @@ namespace Chamshipjo.Boss
         public float Radius => radius;
         public int Number => number;
         public bool Correct { get => correct; set => correct = value; }
+        /// <summary>문제에서 학생이 착각하는 답으로 지정한 선택지.</summary>
+        public bool StudentPick { get; private set; }
+
+        /// <summary>실행 중에 외부 시험지의 선택지에 맞출 때 쓴다.</summary>
+        public void Configure(int newNumber, float newRadius, bool isCorrect, bool isStudentPick)
+        {
+            number = newNumber;
+            radius = newRadius;
+            correct = isCorrect;
+            StudentPick = isStudentPick;
+            ResetVisual();
+        }
+
+        /// <summary>평소에는 안 보이고 "이게 정답이다!" 할 때만 켜지는 원.</summary>
+        public void UseHighlightOnly(SpriteRenderer highlight)
+        {
+            ring = highlight;
+            idleColor = Color.clear;
+            ResetVisual();
+        }
 
         public bool Contains(Vector2 point) => Vector2.Distance(point, Position) <= radius;
 

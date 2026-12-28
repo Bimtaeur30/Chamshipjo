@@ -8,7 +8,10 @@ namespace KTJ
         [SerializeField] SpriteRenderer body;
         [SerializeField] Sprite effectCircle;
         [SerializeField] Sprite[] walkFrames;
+        [SerializeField] Sprite[] stepDustFrames;
+        StepDust dust;
         public Sprite EffectCircle => effectCircle;
+        public int WalkFrameIndex => facing * FramesPerRow + frame;
         // Each half of the eight-frame cycle has the same timing.
         static readonly float[] FrameSeconds = { .11f, .08f, .11f, .07f };
         const int FramesPerRow = 8;
@@ -16,6 +19,8 @@ namespace KTJ
         float elapsed;
         [SerializeField] SpriteRenderer direction;
         [SerializeField] Transform leftHand, rightHand;
+        SpriteRenderer leftImage, rightImage;
+        Sprite bareLeft, bareRight;
         public Transform LeftHand => leftHand;
         public Transform RightHand => rightHand;
         public Vector3 LeftRest { get; private set; }
@@ -28,10 +33,28 @@ namespace KTJ
             normal = body.color;
             LeftRest = leftHand.localPosition;
             RightRest = rightHand.localPosition;
+            leftImage = leftHand.GetComponent<SpriteRenderer>();
+            rightImage = rightHand.GetComponent<SpriteRenderer>();
+            bareLeft = leftImage.sprite;
+            bareRight = rightImage.sprite;
+            if (stepDustFrames != null && stepDustFrames.Length >= 12)
+                dust = new StepDust(body, stepDustFrames);
+        }
+
+        void LateUpdate() => dust?.Tick();
+        void OnDisable() => dust?.Clear();
+
+        public void EquipHands(Sprite sprite)
+        {
+            leftImage.sprite = rightImage.sprite = sprite;
+            rightImage.flipY = true;
         }
 
         public void ResetHands()
         {
+            leftImage.sprite = bareLeft;
+            rightImage.sprite = bareRight;
+            rightImage.flipY = false;
             leftHand.localPosition = LeftRest;
             rightHand.localPosition = RightRest;
             leftHand.localRotation = rightHand.localRotation = Quaternion.identity;
@@ -40,6 +63,7 @@ namespace KTJ
 
         public void ResetWalk()
         {
+            dust?.Clear();
             facing = 0;
             StepWalk(PlayerState.Idle, Vector2.zero, 0);
         }
@@ -59,6 +83,11 @@ namespace KTJ
                 {
                     elapsed -= FrameSeconds[frame % FrameSeconds.Length];
                     frame = (frame + 1) % FramesPerRow;
+                    if (frame % 2 == 0 && offset != Vector2.zero)
+                    {
+                        Vector2 feet = (Vector2)transform.position + Vector2.down * .4f;
+                        dust?.Emit(feet, offset.normalized, frame % 4 == 2);
+                    }
                 }
             }
             else
@@ -66,7 +95,7 @@ namespace KTJ
                 elapsed = 0;
                 frame = 0;
             }
-            body.sprite = walkFrames[facing * FramesPerRow + frame];
+            body.sprite = walkFrames[WalkFrameIndex];
         }
 
         public void Show(PlayerState state, bool immune)

@@ -13,6 +13,8 @@ namespace Chamshipjo.Boss
     /// </summary>
     public abstract class BossPattern : MonoBehaviour
     {
+        [SerializeField, Tooltip("콘솔에 찍히는 이름. 비우면 오브젝트 이름")] string displayName;
+
         [Header("선택 조건")]
         [SerializeField] BossMood moods = BossMood.Calm;
         [SerializeField, Min(0f)] float weight = 1f;
@@ -20,7 +22,9 @@ namespace Chamshipjo.Boss
 
         [Header("판정")]
         [SerializeField, Min(0f)] protected float damage = 1f;
+        [SerializeField, Min(0f), Tooltip("타격 때 카메라 흔들림. 0이면 안 흔들림")] protected float shake = 0.5f;
 
+        public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;
         public BossMood Moods => moods;
         public float Weight => weight;
         public int MinRound => minRound;

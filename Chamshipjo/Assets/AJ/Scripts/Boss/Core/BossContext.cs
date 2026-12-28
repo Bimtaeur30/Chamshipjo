@@ -9,6 +9,7 @@ namespace Chamshipjo.Boss
     {
         readonly BossController controller;
         readonly List<Telegraph> telegraphs = new();
+        readonly List<GameObject> spawned = new();
         readonly HashSet<IBossHittable> scratch = new();
 
         public BossContext(BossController controller) => this.controller = controller;
@@ -16,6 +17,7 @@ namespace Chamshipjo.Boss
         public HandActor LeftHand => controller.LeftHand;
         public HandActor RightHand => controller.RightHand;
         public Rect Arena => controller.Arena;
+        public Vector2 Offset => controller.Offset;
         public int Round { get; set; } = 1;
 
         /// <summary>라운드가 오를수록 빨라지는 배율.</summary>
@@ -23,6 +25,23 @@ namespace Chamshipjo.Boss
 
         public Vector2 PlayerPosition =>
             controller.Player ? (Vector2)controller.Player.position : Arena.center;
+
+        public bool ExternalJudge => controller.ExternalJudge;
+
+        public void SetAnswering(bool value) => controller.SetAnswering(value);
+
+        /// <summary>짜증 게이지 0~1.</summary>
+        public float Annoyance => controller.Mood.Normalized;
+
+        public BossVfx Vfx => controller.Vfx;
+
+        /// <summary>손바닥이 닿은 자리의 자국과 터지는 연출.</summary>
+        public void SlapEffect(Vector2 position, float power, bool hitStop)
+        {
+            if (Vfx) Vfx.Slap(LeftHand.Sprite, position, power, hitStop);
+        }
+
+        public void Shake(float force) => controller.NotifyImpact(force);
 
         public void AddAnnoyance(float amount) => controller.AddAnnoyance(amount);
 
@@ -56,8 +75,26 @@ namespace Chamshipjo.Boss
             return t;
         }
 
+        /// <summary>패턴이 만든 오브젝트. 페이즈가 중간에 끝나면 같이 지운다.</summary>
+        public void Track(GameObject go)
+        {
+            spawned.RemoveAll(x => !x);
+            spawned.Add(go);
+        }
+
+        /// <summary>Track 한 것 중 페이즈가 끝나도 남길 것.</summary>
+        public void Keep(GameObject go)
+        {
+            spawned.Remove(go);
+            if (Vfx) Vfx.Keep(go);
+        }
+
         public void ClearTelegraphs()
         {
+            foreach (var go in spawned)
+                if (go) Object.Destroy(go);
+            spawned.Clear();
+
             foreach (var t in telegraphs)
                 if (t) Object.Destroy(t.gameObject);
             telegraphs.Clear();
@@ -65,15 +102,23 @@ namespace Chamshipjo.Boss
 
         /// <param name="alreadyHit">지속 판정에서 같은 대상을 두 번 때리지 않게 넘긴다.</param>
         public void HitCircle(Vector2 center, float radius, float damage, BossPattern source,
-            HashSet<IBossHittable> alreadyHit = null) =>
-            Apply(Physics2D.OverlapCircleAll(center, radius), center, damage, source, alreadyHit);
+            HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>
+            Apply(Physics2D.OverlapCircleAll(center, radius), center, damage, source, alreadyHit, knockback);
 
         public void HitBox(Vector2 center, Vector2 size, float damage, BossPattern source,
-            HashSet<IBossHittable> alreadyHit = null) =>
-            Apply(Physics2D.OverlapBoxAll(center, size, 0f), center, damage, source, alreadyHit);
+            HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>
+            Apply(Physics2D.OverlapBoxAll(center, size, 0f), center, damage, source, alreadyHit, knockback);
+
+        /// <summary>범위와 상관없이 요정에게 바로 벌을 준다.</summary>
+        public void HitPlayer(float damage, BossPattern source)
+        {
+            if (!controller.Player) return;
+            var target = controller.Player.GetComponentInParent<IBossHittable>();
+            target?.OnBossHit(new BossHit(PlayerPosition, damage, source));
+        }
 
         void Apply(Collider2D[] colliders, Vector2 origin, float damage, BossPattern source,
-            HashSet<IBossHittable> alreadyHit)
+            HashSet<IBossHittable> alreadyHit, Vector2 knockback = default)
         {
             if (alreadyHit == null)
             {
@@ -85,7 +130,7 @@ namespace Chamshipjo.Boss
             {
                 var target = col.GetComponentInParent<IBossHittable>();
                 if (target != null && alreadyHit.Add(target))
-                    target.OnBossHit(new BossHit(origin, damage, source));
+                    target.OnBossHit(new BossHit(origin, damage, source, knockback));
             }
         }
     }
