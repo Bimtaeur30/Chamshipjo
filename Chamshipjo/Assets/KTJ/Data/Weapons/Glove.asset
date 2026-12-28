@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f845ebfc26729aa46820b0bf5029fdc2, type: 3}
   m_Name: Glove
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.WeaponDataSO
+  label: "\uAE00\uB7EC\uBE0C  /  \uBC00\uCE58\uAE30"
+  impulse: 5
   reach: 1.6
   attackSpeed: 10
   holdTime: 0.06

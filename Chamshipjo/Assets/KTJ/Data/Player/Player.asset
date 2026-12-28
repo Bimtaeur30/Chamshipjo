@@ -19,3 +19,6 @@ MonoBehaviour:
   dashCooldown: 0.8
   hitDuration: 0.15
   invulnerability: 1
+  grabRadius: 1.6
+  grabDoubleTap: 0.3
+  grabGrace: 0.45
