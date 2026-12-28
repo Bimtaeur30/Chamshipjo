@@ -69,7 +69,7 @@ namespace Chamshipjo.Boss
                 var side = new Vector2(-direction.y, direction.x) * (Random.value < 0.5f ? 1f : -1f);
                 var velocity = (side * Random.Range(1.5f, 6f) + Random.insideUnitCircle * 3f) * power;
                 float shade = Random.Range(0.8f, 1f);
-                float size = Random.Range(0.12f, 0.34f), life = Random.Range(0.45f, 0.9f);
+                float size = 6f / 18f, life = Random.Range(0.45f, 0.9f);
                 float angle = Random.Range(0f, 360f), spin = Random.Range(-500f, 500f);
                 // 흰 종이 위에서도 보이게 그림자 조각을 먼저 깐다.
                 Emit(scraps, position + new Vector2(0.07f, -0.09f), velocity, size, life,
@@ -82,42 +82,49 @@ namespace Chamshipjo.Boss
         {
             for (int i = 0; i < count; i++)
                 Emit(crumbs, position + Random.insideUnitCircle * 0.5f, Random.insideUnitCircle * 2.5f,
-                    Random.Range(0.1f, 0.22f), Random.Range(0.35f, 0.7f), new Color(0.55f, 0.52f, 0.55f),
+                    4f / 18f, Random.Range(0.35f, 0.7f), new Color(0.55f, 0.52f, 0.55f),
                     Random.Range(0f, 360f), Random.Range(-500f, 500f));
         }
 
         public void Sparkles(Vector2 position, int count, float spread, Color color)
         {
+            // 별 대신 작은 종이 조각이 흩날린다. 색연필 자리에서만 붉게 물든 조각.
+            bool red = color.r > 0.6f && color.g < 0.3f;
             for (int i = 0; i < count; i++)
-                Emit(sparkles, position + Random.insideUnitCircle * spread, Random.insideUnitCircle * 1.2f,
-                    Random.Range(0.25f, 0.6f), Random.Range(0.25f, 0.55f), color,
-                    Random.Range(0f, 360f), Random.Range(-300f, 300f));
+            {
+                float shade = Random.Range(0.85f, 1f);
+                var tint = red ? new Color(shade, 0.2f, 0.18f) : new Color(shade, shade * 0.98f, shade * 0.93f);
+                var at = position + Random.insideUnitCircle * spread;
+                var velocity = Random.insideUnitCircle * 2.5f + Vector2.up * Random.Range(0.3f, 1.8f);
+                float life = Random.Range(0.45f, 0.8f), angle = Random.Range(0f, 360f), spin = Random.Range(-500f, 500f);
+                // 흰 시험지 위에서도 보이게 그림자 조각을 먼저 깐다.
+                Emit(scraps, at + new Vector2(0.07f, -0.09f), velocity, 6f / 18f, life,
+                    new Color(0.1f, 0.07f, 0.05f, 0.4f), angle, spin);
+                Emit(scraps, at, velocity, 6f / 18f, life, tint, angle, spin);
+            }
         }
 
-        /// <summary>바깥에서 한 점으로 모여드는 빛 (예고).</summary>
+        /// <summary>바깥에서 한 점으로 모여드는 종이 조각 (예고).</summary>
         public void Gather(Vector2 position, float seconds)
         {
             for (int i = 0; i < 14; i++)
             {
                 var offset = Random.insideUnitCircle.normalized * Random.Range(1.2f, 2.2f);
-                Emit(gather, position + offset, -offset / seconds, Random.Range(0.2f, 0.45f), seconds,
-                    new Color(1f, 0.75f, 0.15f), Random.Range(0f, 360f), 300f);
+                Emit(gather, position + offset, -offset / seconds, 6f / 18f, seconds, new Color(0.96f, 0.93f, 0.86f),
+                    Random.Range(0f, 360f), Random.Range(-400f, 400f));
             }
         }
 
         public void Shockwave(Vector2 position, float radius, Color color) =>
-            Emit(shockwave, position, Vector2.zero, radius * 2f, 0.35f, color, 0f, 0f);
+            Emit(shockwave, position, Vector2.zero, radius * 2f, 0.25f, color, 0f, 0f);
 
-        /// <summary>손바닥이 닿을 때 피어오르는 연기. 프리팹(팀원 작업)을 넣기 전에는 아무것도 안 나온다.</summary>
-        public void Smoke(Vector2 position, int count, float spread)
+        /// <summary>손바닥이 닿을 때 바닥을 따라 퍼지는 연기. 그림이 퍼지는 동작을 가지고 있어 한 장을 제자리에 튼다.</summary>
+        public void Smoke(Vector2 position, float power)
         {
-            for (int i = 0; i < count; i++)
-            {
-                var direction = Random.insideUnitCircle.normalized;
-                Emit(smoke, position + direction * (spread * Random.Range(0.4f, 1f)), direction * Random.Range(1f, 2.6f),
-                    Random.Range(0.7f, 1.4f), Random.Range(0.45f, 0.8f), new Color(0.62f, 0.6f, 0.58f, 0.7f),
-                    Random.Range(0f, 360f), Random.Range(-60f, 60f));
-            }
+            // 손 밑에 깔리므로 손 밖으로 삐져나오게 3배(정수배)로 키운다. 접지점은 그림 아래에서 1/4.
+            float size = 32f / 18f * 3f;
+            Emit(smoke, position + Vector2.up * (size * 0.25f), Vector2.zero, size * power, 0.33f,
+                new Color(0.62f, 0.6f, 0.58f, 1f), 0f, 0f);
         }
 
         ParticleSystem Spawn(ParticleSystem prefab) => prefab ? Instantiate(prefab, transform) : null;

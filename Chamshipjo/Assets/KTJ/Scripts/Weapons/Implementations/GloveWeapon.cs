@@ -5,8 +5,7 @@ namespace KTJ
 {
     public sealed class GloveWeapon : WeaponBase
     {
-        [SerializeField] Sprite glove;
-        const float GloveScale = .64f;
+        float leftRadius, rightRadius;
         [SerializeField, Min(1)] int punches = 5;
         [SerializeField, Range(0,1)] float finisherShare = .72f;
         int punch;
@@ -20,8 +19,9 @@ namespace KTJ
 
         protected override void Begin()
         {
-            Visual.EquipHands(glove);
-            Visual.LeftHand.localScale = Visual.RightHand.localScale = Vector3.one * GloveScale;
+            Visual.ResetHands();
+            leftRadius = Visual.LeftHand.GetComponent<SpriteRenderer>().sprite.bounds.extents.x;
+            rightRadius = Visual.RightHand.GetComponent<SpriteRenderer>().sprite.bounds.extents.x;
         }
 
         protected override void Rest()
@@ -52,7 +52,7 @@ namespace KTJ
             Vector3 guardRest = Left ? Visual.RightRest : Visual.LeftRest;
             rest += new Vector3(.10f, Left ? .07f : -.07f);
             guardRest += new Vector3(.10f, Left ? -.07f : .07f);
-            guard.localScale = Vector3.one * GloveScale;
+            guard.localScale = Vector3.one;
             guard.localPosition = guardRest;
             Vector3 loaded = rest + new Vector3(-.36f, Left ? .08f : -.08f);
             float local = Elapsed - punch * cycle;
@@ -63,7 +63,7 @@ namespace KTJ
                 {
                     float load = Mathf.SmoothStep(0, 1, local / windup);
                     fist.localPosition = Vector3.Lerp(rest, loaded, load);
-                    fist.localScale = Vector3.one * (GloveScale * (1 + .65f * load));
+                    fist.localScale = Vector3.one * (1 + .65f * load);
                     if (local < dt) Fx.Kick(-Forward, .13f);
                     return;
                 }
@@ -80,8 +80,8 @@ namespace KTJ
             float t = back > 0 ? 1 - Mathf.SmoothStep(0, 1, back / Data.recovery) : 1 - (1 - travel) * (1 - travel);
             float stretch = Mathf.Sin(travel * Mathf.PI) * .26f - .1f * Mathf.Pow(t, 6);
             float weight = Finisher ? 1 + .65f * (back > 0 ? t : 1) : 1 + .28f * t;
-            fist.localScale = new Vector3(1 + stretch, 1 - .55f * stretch, 1) * (weight * GloveScale);
-            float radius = glove.bounds.extents.x * fist.localScale.x;
+            fist.localScale = new Vector3(1 + stretch, 1 - .55f * stretch, 1) * weight;
+            float radius = (Left ? leftRadius : rightRadius) * fist.localScale.x;
             Vector3 start = Finisher && back <= 0 ? loaded : rest;
             fist.localPosition = Vector3.Lerp(start, Vector3.right * (Reach - radius), t);
             guard.localPosition = guardRest - Vector3.right * (.12f * t);

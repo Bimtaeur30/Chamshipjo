@@ -35,6 +35,14 @@ namespace KTJ
 
         void Update()
         {
+            var pickup = weapons.HookPickup;
+            if (pickup && (pickup.Active || (fsm.CanAct && canMove && canAttack &&
+                !Grip.Holding && !weapons.Current.Busy && input.Grab && pickup.TryStart())))
+            {
+                Grip.Cancel();
+                weapons.ShowRange(false);
+                return;
+            }
             if (fsm.CanAct)
             {
                 if (!weapons.Current.Busy) aim.TrackPointer();
@@ -49,7 +57,7 @@ namespace KTJ
                 {
                     if (Grip.Holding && weapons.Current.Busy) weapons.Cancel();
                     if (canAttack && !Grip.Holding) weapons.Read(input.Switch, input.Attack);
-                    if (canUseItem && input.Item) items.TryUse();
+                    if (input.Item && canUseItem) items.TryUse();
                 }
             }
             weapons.ShowRange(fsm.CanAct && canAttack && !Grip.Holding);
@@ -58,6 +66,7 @@ namespace KTJ
 
         void FixedUpdate()
         {
+            if (weapons.HookPickup && weapons.HookPickup.Active) return;
             float dt = Time.fixedDeltaTime;
             Health.Tick(dt);
             Vector2 offset = fsm.Step(canMove ? input.Move : Vector2.zero, dt);
@@ -68,6 +77,7 @@ namespace KTJ
 
         public bool TakeDamage(int amount)
         {
+            if (weapons.HookPickup && weapons.HookPickup.Active) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
             if (weapons.Sounds) weapons.Sounds.Hurt();
             fsm.Hit(Health.Current == 0);

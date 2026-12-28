@@ -5,6 +5,7 @@ namespace KTJ
     public sealed class DriveWeapon : TransportWeapon
     {
         [SerializeField] bool gear;
+        internal bool IsGrapple => gear;
         protected override bool PlayImpact(Vector2 point) => Arcade.Attach(Target.transform, Forward, gear);
         protected override bool Pull => true;
         public override float Width => .48f;
@@ -94,7 +95,6 @@ namespace KTJ
             float tension = Connected ? Mathf.Exp(-AttachedTime * 5) * Mathf.Cos(AttachedTime * 26) : 0;
             if (Connected)
                 shape.localScale = Vector3.Scale(restSize, new Vector3(.85f - .38f * tension, 1.16f + .55f * tension, 1));
-            // The sprite pivots at its tip. Tuck the handle in near the player without moving the tip.
             if (Busy)
             {
                 var size = shape.localScale;

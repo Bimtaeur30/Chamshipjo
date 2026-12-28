@@ -14,6 +14,9 @@ namespace KTJ
         public WeaponSounds Sounds { get; private set; }
         int index;
         public WeaponBase Current => weapons[index];
+        internal QuestionHookPickup HookPickup { get; set; }
+        internal WeaponBase FindWeapon(char symbol) =>
+            Array.Find(weapons, weapon => weapon.Symbol == symbol);
         public event Action<Collider2D> Contact;
 
         void Awake()
@@ -43,15 +46,31 @@ namespace KTJ
             visual.ResetHands();
         }
 
+        void Equip(int slot)
+        {
+            Current.gameObject.SetActive(false);
+            visual.ResetHands();
+            index = slot;
+            Current.gameObject.SetActive(true);
+        }
+
+        internal void EquipReward(WeaponBase reward)
+        {
+            int slot = Array.IndexOf(weapons, reward);
+            if (slot >= 0) Equip(slot);
+        }
+
         internal void Read(int change, bool attack)
         {
             if (Current.Busy) return;
             if (change != 0)
             {
-                Current.gameObject.SetActive(false);
-                visual.ResetHands();
-                index = (index + change + weapons.Length) % weapons.Length;
-                Current.gameObject.SetActive(true);
+                int next = index;
+                do
+                {
+                    next = (next + change + weapons.Length) % weapons.Length;
+                } while (next != index && HookPickup && !HookPickup.Available(weapons[next]));
+                if (next != index) Equip(next);
             }
             if (attack) Current.TryAttack();
         }

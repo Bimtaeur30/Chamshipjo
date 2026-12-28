@@ -40,7 +40,7 @@ namespace Chamshipjo.Boss
             for (int i = 0; i < count; i++)
             {
                 yield return Stab(ctx, radius, warnTime, 1f);
-                if (ctx.Vfx) ctx.Vfx.Dent(hand.Position, 0.7f);
+                if (ctx.Vfx) ctx.Vfx.Dent(hand.Position, 0.45f);
                 ctx.Shake(shake);
                 yield return ctx.Wait(0.18f);
             }
@@ -51,7 +51,7 @@ namespace Chamshipjo.Boss
             ctx.Shake(1.4f);
             if (ctx.Vfx)
             {
-                ctx.Vfx.Dent(hand.Position, 1.5f);
+                ctx.Vfx.Dent(hand.Position, 0.9f);
                 ctx.Vfx.LeadBreak(hand.Position);
                 ctx.Vfx.Crunch(hand.Position);
             }
@@ -116,7 +116,7 @@ namespace Chamshipjo.Boss
                 if (released && !Near(position, released)) released = null;
                 if (sliding > 0f && !caught)
                 {
-                    var near = choices.FirstOrDefault(c => c != released && Near(position, c));
+                    var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
                     if (near)
                     {
                         caught = near;

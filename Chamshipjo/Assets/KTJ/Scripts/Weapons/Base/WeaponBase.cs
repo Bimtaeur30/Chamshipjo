@@ -32,6 +32,17 @@ namespace KTJ
         protected Vector2 Origin { get; private set; }
         protected Vector2 Forward { get; private set; }
         protected Vector2 Side => Vector2.Perpendicular(Forward);
+        internal char Symbol => this switch
+        {
+            DriveWeapon drive => drive.IsGrapple ? '?' : '⊥',
+            BaseballBatWeapon => '!',
+            CloneWeapon => '=',
+            GiantHandWeapon => '*',
+            SuitWeapon => '^',
+            _ => '\0'
+        };
+
+        internal virtual Sprite PrizeSprite => shape.GetComponent<SpriteRenderer>().sprite;
         public string Label => data.label;
         public float Cooldown => Mathf.Max(0, readyAt - Time.time);
         public bool Busy { get; private set; }
