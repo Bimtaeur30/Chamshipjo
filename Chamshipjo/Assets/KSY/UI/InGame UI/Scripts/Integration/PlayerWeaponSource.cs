@@ -50,11 +50,11 @@ namespace KSY.InGame
             return usable.Count != count || CurrentIndex != index;
         }
 
-        // 아직 줍지 않은 입체기동장치는 Tab이 건너뛰므로 화면에서도 뺀다.
+        // 아직 얻지 않은 무기는 Tab이 건너뛰므로 화면에서도 뺀다.
         bool CanEquip(KTJ.WeaponBase weapon)
         {
             var pickup = controller.HookPickup;
-            return pickup == null || pickup.Collected || weapon != pickup.Hook;
+            return pickup == null || pickup.Available(weapon);
         }
     }
 }
