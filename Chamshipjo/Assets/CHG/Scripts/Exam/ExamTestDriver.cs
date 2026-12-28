@@ -51,11 +51,7 @@ namespace Exam
             statusText.transform.localScale = statusScale * widening;
         }
 
-        void Restart()
-        {
-            sheet.StartExam();
-            if (sheet.Font != null) statusText.font = sheet.Font;
-        }
+        void Restart() => sheet.StartExam();
 
         void OnExamStarted() => statusText.text = "시험 시작!";
 

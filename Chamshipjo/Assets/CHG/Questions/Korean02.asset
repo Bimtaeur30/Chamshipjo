@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05c907fb8825ab2438c4f2feb3ee20ad, type: 3}
+  m_Name: Korean02
+  m_EditorClassIdentifier: Exam::Exam.QuestionData
+  passage: "'\uC0AC\uACFC'\uB294 \uBA87 \uAE00\uC790\uC77C\uAE4C\uC694?"
+  choices:
+  - "5\uAE00\uC790"
+  - "4\uAE00\uC790"
+  - "1\uAE00\uC790"
+  - "2\uAE00\uC790"
+  - "3\uAE00\uC790"
+  correctNumber: 4
+  studentNumber: 0

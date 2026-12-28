@@ -22,12 +22,14 @@ namespace Exam
         [Header("이동")]
         [Tooltip("다가가거나 다음 문제로 내려가는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] float moveDuration = 1f;
+        [Tooltip("채점할 때 다음 문제로 옮겨 가는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.01f)] float gradeMoveDuration = 0.6f;
         [Tooltip("클수록 처음에 더 빨리 가고 끝에서 더 천천히 멈춘다. 1이면 일정한 속도.")]
         [SerializeField, Range(1f, 8f)] float slowdown = 4f;
 
         Vector2 fromCenter, toCenter;
         float fromSize, toSize;
-        float moveTime;
+        float moveTime, duration;
 
         public Camera Target
         {
@@ -42,6 +44,10 @@ namespace Exam
         /// <summary>문제를 풀 때보다 몇 배 넓게 보고 있는지</summary>
         public float Widening => rig.Lens.OrthographicSize / questionSize;
 
+        /// <summary>확대해서 볼 때 이 문제를 보고 있는 정도. 보는 중이면 1이고 다른 문제로 옮겨 가면 0이 된다. 전체를 볼 때는 모두 1.</summary>
+        public float Focus(Vector2 center) =>
+            Mathf.Clamp01(Mathf.Max(2f - 2f * Vector2.Distance(center, rig.transform.position) / questionSize, Widening - 1f));
+
         /// <summary>이 문제를 풀 때 화면에 보이는 영역 (월드 좌표)</summary>
         public Rect QuestionArea(Vector2 center)
         {
@@ -49,23 +55,26 @@ namespace Exam
             return new Rect(center - size / 2f, size);
         }
 
-        public void MoveToQuestion(Vector2 center) => MoveTo(center, questionSize);
+        public void MoveToQuestion(Vector2 center) => MoveTo(center, questionSize, moveDuration);
+
+        /// <summary>채점할 문제를 풀 때와 같은 크기로 비춘다.</summary>
+        public void MoveToGrade(Vector2 center) => MoveTo(center, questionSize, gradeMoveDuration);
 
         public void MoveToWhole(Rect area) =>
-            MoveTo(area.center, Mathf.Max(area.height, area.width / Target.aspect) / 2f / overviewFill);
+            MoveTo(area.center, Mathf.Max(area.height, area.width / Target.aspect) / 2f / overviewFill, moveDuration);
 
         public void SnapToWhole(Rect area)
         {
             TakeOver();
             MoveToWhole(area);
-            Tick(moveDuration);
+            Tick(duration);
         }
 
         /// <returns>도착했으면 true</returns>
         public bool Tick(float deltaTime)
         {
-            moveTime = Mathf.Min(moveTime + deltaTime, moveDuration);
-            float t = 1f - Mathf.Pow(1f - moveTime / moveDuration, slowdown);
+            moveTime = Mathf.Min(moveTime + deltaTime, duration);
+            float t = 1f - Mathf.Pow(1f - moveTime / duration, slowdown);
 
             // 카메라 크기가 아니라 화면에 보이는 배율을 고르게 바꿔야 다가갈 때 급하게 확대되지 않는다.
             float fromZoom = 1f / fromSize, toZoom = 1f / toSize;
@@ -74,7 +83,7 @@ namespace Exam
 
             rig.Lens.OrthographicSize = 1f / zoom;
             rig.transform.position = new Vector3(center.x, center.y, Target.transform.position.z);
-            return moveTime >= moveDuration;
+            return moveTime >= duration;
         }
 
         // 메인 카메라가 시네머신 카메라를 따라가게 한다.
@@ -91,12 +100,13 @@ namespace Exam
             rig.gameObject.SetActive(true);
         }
 
-        void MoveTo(Vector2 center, float size)
+        void MoveTo(Vector2 center, float size, float seconds)
         {
             fromCenter = rig.transform.position;
             fromSize = rig.Lens.OrthographicSize;
             toCenter = center;
             toSize = size;
+            duration = seconds;
             moveTime = 0f;
         }
     }

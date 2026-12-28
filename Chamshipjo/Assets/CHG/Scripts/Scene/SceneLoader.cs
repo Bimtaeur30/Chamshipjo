@@ -1,0 +1,65 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// 전환 효과로 화면을 덮은 뒤 씬을 바꾸고 다시 연다. 새 씬은 화면이 다 열릴 때까지 멈춰 있다가 시작한다.
+/// SceneLoader.Load("씬이름")으로 부른다.
+/// 처음 부를 때 Resources의 프리팹으로 만들어지고 씬이 바뀌어도 남으므로 씬에 놓지 않아도 된다.
+/// </summary>
+public class SceneLoader : MonoBehaviour
+{
+    const string PrefabName = "SceneLoader";
+    // 로딩 직후처럼 프레임이 크게 끊겨도 움직임이 통째로 건너뛰지 않게 한다.
+    const float MaxFrameTime = 0.05f;
+
+    static SceneLoader instance;
+
+    [Tooltip("화면을 덮는 효과. 직접 재생하므로 Play On Start는 꺼 둔다.")]
+    [SerializeField] StarTransitionMotion transition;
+
+    bool loading;
+
+    /// <summary>씬을 바꾼다. 이미 바꾸는 중이면 무시한다.</summary>
+    /// <param name="sceneName">Build Profiles의 씬 목록에 들어 있는 씬 이름</param>
+    public static void Load(string sceneName)
+    {
+        if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogError($"'{sceneName}' 씬을 불러올 수 없습니다. 이름이 맞는지, Build Profiles의 씬 목록에 있는지 확인하세요.");
+            return;
+        }
+
+        if (instance == null)
+        {
+            instance = Instantiate(Resources.Load<SceneLoader>(PrefabName));
+            DontDestroyOnLoad(instance.gameObject);
+        }
+
+        if (!instance.loading) instance.StartCoroutine(instance.Run(sceneName));
+    }
+
+    IEnumerator Run(string sceneName)
+    {
+        loading = true;
+        yield return Animate(0f, 1f);
+        // 새 씬이 가려진 채로 먼저 진행되지 않도록 다 열릴 때까지 시간을 멈춘다.
+        Time.timeScale = 0f;
+        yield return SceneManager.LoadSceneAsync(sceneName);
+        yield return Animate(1f, 0f);
+        Time.timeScale = 1f;
+        loading = false;
+    }
+
+    // 시간이 멈춰 있어도 움직이도록 timeScale의 영향을 받지 않는 시간을 쓴다.
+    IEnumerator Animate(float from, float to)
+    {
+        float duration = transition.Duration;
+        for (float time = 0f; time < duration; time += Mathf.Min(Time.unscaledDeltaTime, MaxFrameTime))
+        {
+            transition.SetProgress(Mathf.Lerp(from, to, time / duration));
+            yield return null;
+        }
+        transition.SetProgress(to);
+    }
+}
