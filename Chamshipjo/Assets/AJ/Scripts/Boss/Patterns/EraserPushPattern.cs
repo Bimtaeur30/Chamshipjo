@@ -41,6 +41,7 @@ namespace Chamshipjo.Boss
                 yield return hand.MoveTo(start, 0f, ctx.Scaled(warnTime));
 
                 alreadyHit.Clear();
+                ctx.Shake(shake);
                 float duration = ctx.Scaled(strokeTime);
                 float previousX = startX;
                 for (float t = 0f; t < duration; )

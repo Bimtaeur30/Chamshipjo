@@ -48,6 +48,7 @@ namespace Chamshipjo.Boss
 
             nextPenalty = Time.time + penaltyCooldown;
             ctx.HitPlayer(damage, this);
+            ctx.Shake(shake);
         }
 
         protected override IEnumerator Recover(BossContext ctx)

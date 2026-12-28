@@ -9,6 +9,7 @@ namespace Chamshipjo.Boss
     {
         readonly BossController controller;
         readonly List<Telegraph> telegraphs = new();
+        readonly List<GameObject> spawned = new();
         readonly HashSet<IBossHittable> scratch = new();
 
         public BossContext(BossController controller) => this.controller = controller;
@@ -23,6 +24,15 @@ namespace Chamshipjo.Boss
 
         public Vector2 PlayerPosition =>
             controller.Player ? (Vector2)controller.Player.position : Arena.center;
+
+        public bool ExternalJudge => controller.ExternalJudge;
+
+        public void SetAnswering(bool value) => controller.SetAnswering(value);
+
+        /// <summary>짜증 게이지 0~1.</summary>
+        public float Annoyance => controller.Mood.Normalized;
+
+        public void Shake(float force) => controller.NotifyImpact(force);
 
         public void AddAnnoyance(float amount) => controller.AddAnnoyance(amount);
 
@@ -56,8 +66,19 @@ namespace Chamshipjo.Boss
             return t;
         }
 
+        /// <summary>패턴이 만든 오브젝트. 페이즈가 중간에 끝나면 같이 지운다.</summary>
+        public void Track(GameObject go)
+        {
+            spawned.RemoveAll(x => !x);
+            spawned.Add(go);
+        }
+
         public void ClearTelegraphs()
         {
+            foreach (var go in spawned)
+                if (go) Object.Destroy(go);
+            spawned.Clear();
+
             foreach (var t in telegraphs)
                 if (t) Object.Destroy(t.gameObject);
             telegraphs.Clear();
@@ -65,8 +86,8 @@ namespace Chamshipjo.Boss
 
         /// <param name="alreadyHit">지속 판정에서 같은 대상을 두 번 때리지 않게 넘긴다.</param>
         public void HitCircle(Vector2 center, float radius, float damage, BossPattern source,
-            HashSet<IBossHittable> alreadyHit = null) =>
-            Apply(Physics2D.OverlapCircleAll(center, radius), center, damage, source, alreadyHit);
+            HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>
+            Apply(Physics2D.OverlapCircleAll(center, radius), center, damage, source, alreadyHit, knockback);
 
         public void HitBox(Vector2 center, Vector2 size, float damage, BossPattern source,
             HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>

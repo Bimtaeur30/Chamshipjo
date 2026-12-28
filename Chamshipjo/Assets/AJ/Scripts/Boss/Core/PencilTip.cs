@@ -15,7 +15,7 @@ namespace Chamshipjo.Boss
     [RequireComponent(typeof(Collider2D))]
     public class PencilTip : MonoBehaviour, IPencilMovable
     {
-        [SerializeField, Min(0f)] float drag = 5f;
+        [SerializeField, Min(0f)] float drag = 3.8f;
         [SerializeField, Min(0f)] float maxSpeed = 10f;
 
         Vector2 velocity;
@@ -35,10 +35,15 @@ namespace Chamshipjo.Boss
 
         public void Push(Vector2 push)
         {
+            // 안 밀릴 때는 반응하지 않는다. 반응이 있으면 밀린 줄 알게 된다.
             if (!Movable) return;
+            if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
             velocity = Vector2.ClampMagnitude(velocity + push, maxSpeed);
             pushed += push;
         }
+
+        /// <summary>선택지에 걸렸을 때 남은 힘을 없앤다.</summary>
+        public void Brake() => velocity = Vector2.zero;
 
         /// <summary>이번 프레임에 요정 때문에 움직일 거리.</summary>
         public Vector2 Step(float deltaTime)

@@ -12,7 +12,7 @@ namespace Chamshipjo.Boss
 
         AnswerChoice rival;
         int count;
-        float waited;
+        float pause;
 
         public override bool CanRun(BossContext ctx) =>
             base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Any(c => c.Correct);
@@ -21,7 +21,7 @@ namespace Chamshipjo.Boss
         {
             rival = Choices.First(c => c.Correct);
             count = 0;
-            waited = 0f;
+            pause = 0f;
         }
 
         protected override Vector2 Think(BossContext ctx, Vector2 position, float deltaTime)
@@ -31,12 +31,12 @@ namespace Chamshipjo.Boss
             var next = Toward(ctx, position, target.Position, 1.3f, deltaTime);
 
             bool arrived = Arrived(next, target);
-            if (arrived) waited += deltaTime;
+            if (arrived) pause += deltaTime;
             Highlighted = decided && arrived ? Favorite : null;
 
-            if (waited >= (decided ? ConvincedTime : ponderTime))
+            if (pause >= (decided ? ConvincedTime : ponderTime))
             {
-                waited = 0f;
+                pause = 0f;
                 count = decided ? 0 : count + 1;
             }
             return next;

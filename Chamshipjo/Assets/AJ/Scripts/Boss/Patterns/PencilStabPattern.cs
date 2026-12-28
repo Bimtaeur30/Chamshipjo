@@ -30,6 +30,7 @@ namespace Chamshipjo.Boss
                 yield return hand.MoveTo(target, 0.6f, ctx.Scaled(warnTime));
                 yield return hand.MoveTo(target, 0f, ctx.Scaled(stabTime));
                 ctx.HitCircle(target, radius, damage, this);
+                ctx.Shake(shake);
                 yield return ctx.Wait(0.15f);
             }
         }

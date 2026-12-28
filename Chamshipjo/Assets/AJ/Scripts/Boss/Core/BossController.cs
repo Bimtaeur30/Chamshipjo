@@ -25,6 +25,7 @@ namespace Chamshipjo.Boss
         [SerializeField, Min(0f), Tooltip("패턴이 끝나고 다음 패턴까지 쉬는 시간(초)")] float gapBetweenPatterns = 1.5f;
         [SerializeField, Min(0f)] float speedUpPerRound = 0.1f;
         [SerializeField] bool playOnStart;
+        [SerializeField, Tooltip("패턴이 시작될 때마다 콘솔에 찍는다")] bool logPatterns = true;
         [SerializeField] BossMoodSystem mood = new();
 
         BossPattern[] patterns;
@@ -39,11 +40,63 @@ namespace Chamshipjo.Boss
         public float SpeedUpPerRound => speedUpPerRound;
         public BossMoodSystem Mood => mood;
         public bool IsRunning => phase != null;
+        /// <summary>켜면 답 확정을 외부 시험지가 판정하고, 패턴은 연필만 움직인다.</summary>
+        public bool ExternalJudge { get; set; }
+        /// <summary>연필이 답을 고르는 중인지. 외부 판정을 켜고 끄는 신호.</summary>
+        public event Action<bool> AnsweringChanged;
+
+        bool answering;
+
+        public void SetAnswering(bool value)
+        {
+            if (answering == value) return;
+            answering = value;
+            AnsweringChanged?.Invoke(value);
+        }
+
+        /// <summary>답이 확정될 때까지 찍기 패턴만 반복한다. 끝내려면 StopPhase.</summary>
+        public void StartAnswerPhase(int round)
+        {
+            StopPhase();
+            context.Round = Mathf.Max(1, round);
+            phase = StartCoroutine(AnswerRoutine());
+        }
+
+        IEnumerator AnswerRoutine()
+        {
+            while (true)
+            {
+                var usable = patterns
+                    .Where(p => p.isActiveAndEnabled && p.Weight > 0f && p is PencilChoosePattern choose &&
+                                choose.Confirmable && p.CanRun(context))
+                    .ToList();
+                if (usable.Count == 0)
+                {
+                    Debug.LogWarning("답을 고를 수 있는 찍기 패턴이 없습니다.", this);
+                    phase = null;
+                    yield break;
+                }
+
+                if (usable.Count > 1) usable.Remove(last);
+                last = Weighted(usable);
+                Log(last, mood.Current, "답안 선택");
+                PatternStarted?.Invoke(last, mood.Current);
+                yield return last.Run(context);
+                yield return null;
+            }
+        }
 
         /// <summary>UI, 표정, 사운드 연결용.</summary>
         public event Action<BossPattern, BossMood> PatternStarted;
         /// <summary>정해진 패턴 수를 다 쓰면 발생. 답안 선택 페이즈로 넘기면 된다.</summary>
         public event Action PhaseFinished;
+        /// <summary>책상을 치는 순간. 값은 충격의 세기(0~1 정도).</summary>
+        public event Action<float> Impact;
+
+        public void NotifyImpact(float force)
+        {
+            if (force > 0f) Impact?.Invoke(force);
+        }
         /// <summary>연필이 한 원에 충분히 머물러 답이 확정됨.</summary>
         public event Action<AnswerChoice> AnswerConfirmed;
 
@@ -79,6 +132,7 @@ namespace Chamshipjo.Boss
             StopAllCoroutines();
             phase = null;
             context.ClearTelegraphs();
+            SetAnswering(false);
             leftHand.ResetToHome();
             rightHand.ResetToHome();
             rightHand.SetPose(HandPose.Pencil);
@@ -94,7 +148,9 @@ namespace Chamshipjo.Boss
             for (int i = 0; i < patternsPerPhase; i++)
             {
                 var current = mood.Current;
-                var pattern = Pick(current);
+                // 첫 문제는 연필 미는 법부터 익히도록 기본 고르기로 시작한다.
+                var opening = context.Round == 1 && i == 0 ? Opening() : null;
+                var pattern = opening ? opening : Pick(current);
                 if (!pattern)
                 {
                     Debug.LogWarning("실행할 수 있는 보스 패턴이 없습니다.", this);
@@ -102,6 +158,7 @@ namespace Chamshipjo.Boss
                 }
 
                 last = pattern;
+                Log(pattern, current, $"보스 {i + 1}/{patternsPerPhase}");
                 PatternStarted?.Invoke(pattern, current);
                 yield return pattern.Run(context);
                 mood.OnPatternFinished(current);
@@ -110,6 +167,16 @@ namespace Chamshipjo.Boss
 
             phase = null;
             PhaseFinished?.Invoke();
+        }
+
+        BossPattern Opening() => patterns.FirstOrDefault(p =>
+            p.GetType() == typeof(PencilChoosePattern) && p.isActiveAndEnabled && p.CanRun(context));
+
+        void Log(BossPattern pattern, BossMood current, string step)
+        {
+            if (!logPatterns) return;
+            var state = current == BossMood.Annoyed ? "화남" : "평소";
+            Debug.Log($"[보스] {context.Round}번 문제 | {step} | {state} | {pattern.DisplayName} ({pattern.name})", pattern);
         }
 
         BossPattern Pick(BossMood current)

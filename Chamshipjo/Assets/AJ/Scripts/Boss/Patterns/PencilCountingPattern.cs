@@ -15,7 +15,7 @@ namespace Chamshipjo.Boss
 
         AnswerChoice[] order;
         int index, hop, hops;
-        float waited;
+        float pause;
 
         protected override void Begin(BossContext ctx)
         {
@@ -27,7 +27,7 @@ namespace Chamshipjo.Boss
         void StartCounting()
         {
             hop = 0;
-            waited = 0f;
+            pause = 0f;
             hops = Random.Range(minHops, maxHops + 1);
             // 정답에서 끝나지 않게 한 칸 더 센다.
             if (order[(index + hops) % order.Length].Correct) hops++;
@@ -40,14 +40,14 @@ namespace Chamshipjo.Boss
             var next = Toward(ctx, position, target.Position, stopped ? 1f : hopSpeed, deltaTime);
 
             bool arrived = Arrived(next, target);
-            if (arrived) waited += deltaTime;
+            if (arrived) pause += deltaTime;
             Highlighted = stopped && arrived ? target : null;
 
             float beat = stopped ? ConvincedTime : Mathf.Lerp(firstBeat, lastBeat, (float)hop / hops);
-            if (waited >= beat)
+            if (pause >= beat)
             {
                 if (stopped) StartCounting();
-                waited = 0f;
+                pause = 0f;
                 hop++;
                 index = (index + 1) % order.Length;
             }

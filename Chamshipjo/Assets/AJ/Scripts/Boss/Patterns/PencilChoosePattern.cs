@@ -16,12 +16,31 @@ namespace Chamshipjo.Boss
         [SerializeField] float glanceTime = 0.25f;
         [SerializeField, Tooltip("확신하는 답에서 멈춰 있는 시간")] float convincedTime = 1.5f;
 
+        [Header("맞았을 때")]
+        [SerializeField, Min(0f), Tooltip("맞은 뒤 학생이 주춤하는 시간(초)")] float staggerTime = 0.45f;
+        [SerializeField, Range(0f, 1f), Tooltip("주춤하는 동안 학생이 끄는 힘. 0이면 전혀 안 끈다")] float staggerControl = 0.1f;
+
+        [Header("원에 걸리기 (친 연필이 정답에 잘 멈추게)")]
+        [SerializeField, Min(0f), Tooltip("원 반지름의 몇 배 안에 들어오면 걸리는지")] float catchScale = 1.25f;
+        [SerializeField, Min(0f), Tooltip("친 뒤 이 시간 안에 지나가는 원에만 걸린다")] float catchWindow = 0.8f;
+        [SerializeField, Min(0f), Tooltip("원 중심으로 끌려 들어가는 속도")] float catchPull = 2.5f;
+        [SerializeField, Range(0f, 1f), Tooltip("걸린 동안 학생이 끄는 힘")] float caughtControl = 0.15f;
+
+        [Header("방해 (고르는 동안 왼손이 요정을 내려친다)")]
+        [SerializeField] bool harass = true;
+        [SerializeField, Tooltip("평소 간격(초)")] float harassInterval = 3f;
+        [SerializeField, Tooltip("짜증이 가득 찼을 때 간격(초)")] float harassAngryInterval = 1.6f;
+        [SerializeField] float harassWarnTime = 0.7f;
+        [SerializeField] float harassRadius = 1.2f;
+
         [Header("진행")]
         [SerializeField] float confirmTime = 3f;
         [SerializeField] float duration = 10f;
+        [SerializeField, Tooltip("요정이 밀어 넣은 답을 지키는 중이면 이만큼까지 종료를 미룬다")] float maxOvertime = 4f;
         [SerializeField] float annoyancePerHit = 15f;
 
         AnswerChoice[] choices;
+        bool slapping;
 
         AnswerChoice target;
         int glances;
@@ -37,6 +56,8 @@ namespace Chamshipjo.Boss
         protected virtual float PushScale => 1f;
         protected virtual HandPose Pose => HandPose.Pencil;
         protected virtual bool CanConfirm => true;
+        /// <summary>이 패턴 중에 답이 확정될 수 있는지.</summary>
+        public bool Confirmable => CanConfirm;
 
         /// <summary>요정이 연필을 밀거나 끌었을 때.</summary>
         protected virtual void OnFairyPush(BossContext ctx, Vector2 push, Vector2 tipPosition) { }
@@ -62,17 +83,60 @@ namespace Chamshipjo.Boss
 
             // 학생은 오답 하나를 정답이라고 믿는다.
             var wrong = choices.Where(c => !c.Correct).ToArray();
-            Favorite = wrong[Random.Range(0, wrong.Length)];
+            Favorite = wrong.FirstOrDefault(c => c.StudentPick);
+            if (!Favorite) Favorite = wrong[Random.Range(0, wrong.Length)];
             Highlighted = null;
             Begin(ctx);
 
+            if (CanConfirm) ctx.SetAnswering(true);
+
             float held = 0f;
+            float stagger = 0f;
+            float sliding = 0f;
+            float nextSlap = 1.2f;
+            slapping = false;
+            AnswerChoice caught = null, released = null;
             AnswerChoice holding = null;
 
-            for (float time = 0f; time < duration; time += Time.deltaTime)
+            // 요정이 밀어 넣은 원 안에 연필이 있으면, 확정될 기회를 주려고 시간이 다 돼도 잠깐 더 이어간다.
+            bool Defending(float time) =>
+                CanConfirm && caught && holding == caught && time < duration + maxOvertime;
+
+            for (float time = 0f; time < duration || Defending(time); time += Time.deltaTime)
             {
-                var position = Think(ctx, hand.Position, Time.deltaTime);
+                // 맞은 직후에는 학생이 손에 힘을 못 줘서 밀린 만큼 그대로 간다.
+                stagger -= Time.deltaTime;
+                Vector2 current = hand.Position;
+                var position = Think(ctx, current, Time.deltaTime);
+                if (stagger > 0f) position = Vector2.Lerp(current, position, staggerControl);
+                else if (caught) position = Vector2.Lerp(current, position, caughtControl);
                 position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * PushScale);
+
+                // 방금 친 연필이 원 근처를 지나가면 걸려서 멈춘다. 친 자리의 원에는 다시 안 걸린다.
+                sliding -= Time.deltaTime;
+
+                nextSlap -= Time.deltaTime;
+                if (harass && !slapping && nextSlap <= 0f)
+                {
+                    nextSlap = Mathf.Lerp(harassInterval, harassAngryInterval, ctx.Annoyance);
+                    ctx.Run(Slap(ctx));
+                }
+                if (released && !Near(position, released)) released = null;
+                if (sliding > 0f && !caught)
+                {
+                    var near = choices.FirstOrDefault(c => c != released && Near(position, c));
+                    if (near)
+                    {
+                        caught = near;
+                        tip.Brake();
+                        sliding = 0f;
+                    }
+                }
+                if (caught)
+                {
+                    position = Vector2.MoveTowards(position, caught.Position, catchPull * Time.deltaTime);
+                    if (!Near(position, caught)) caught = null;
+                }
                 hand.Place(position, 0f);
                 foreach (var c in choices) c.SetConvinced(c == Highlighted);
 
@@ -80,6 +144,11 @@ namespace Chamshipjo.Boss
                 {
                     ctx.AddAnnoyance(annoyancePerHit);
                     OnFairyPush(ctx, push, position);
+                    stagger = staggerTime;
+                    sliding = catchWindow;
+                    // 치면 걸린 것이 풀린다.
+                    released = caught ? caught : choices.FirstOrDefault(c => Near(position, c));
+                    caught = null;
                 }
 
                 var inside = choices.FirstOrDefault(c => c.Contains(position));
@@ -90,12 +159,13 @@ namespace Chamshipjo.Boss
                     held = 0f;
                 }
 
-                if (holding && CanConfirm)
+                if (holding && CanConfirm && !ctx.ExternalJudge)
                 {
                     held += Time.deltaTime;
                     holding.SetProgress(held / confirmTime);
                     if (held >= confirmTime)
                     {
+                        ctx.Shake(shake);
                         ctx.Confirm(holding);
                         break;
                     }
@@ -104,7 +174,9 @@ namespace Chamshipjo.Boss
                 yield return null;
             }
 
+            ctx.SetAnswering(false);
             tip.SetMovable(false);
+            while (slapping) yield return null;
             foreach (var c in choices) c.ResetVisual();
         }
 
@@ -112,6 +184,25 @@ namespace Chamshipjo.Boss
         {
             yield return ctx.RightHand.ReturnHome(ctx.Scaled(0.5f));
         }
+
+        IEnumerator Slap(BossContext ctx)
+        {
+            slapping = true;
+            var hand = ctx.LeftHand;
+            hand.SetPose(HandPose.Back);
+            var target = ctx.ClampToArena(ctx.PlayerPosition);
+            ctx.ShowCircle(target, harassRadius, harassWarnTime + 0.1f);
+            yield return hand.MoveTo(target, 1f, ctx.Scaled(harassWarnTime));
+            yield return hand.MoveTo(target, 0f, ctx.Scaled(0.1f));
+            ctx.HitCircle(target, harassRadius, damage, this);
+            ctx.Shake(0.6f);
+            yield return ctx.Wait(0.2f);
+            yield return hand.ReturnHome(ctx.Scaled(0.25f));
+            slapping = false;
+        }
+
+        bool Near(Vector2 position, AnswerChoice choice) =>
+            Vector2.Distance(position, choice.Position) <= choice.Radius * catchScale;
 
         /// <summary>고르기를 시작할 때 상태를 초기화한다.</summary>
         protected virtual void Begin(BossContext ctx)

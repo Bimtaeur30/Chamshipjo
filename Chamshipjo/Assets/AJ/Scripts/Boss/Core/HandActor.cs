@@ -15,11 +15,18 @@ namespace Chamshipjo.Boss
         {
             public HandPose pose;
             public Sprite sprite;
+            [Tooltip("손에 든 연필. 없으면 비운다")] public Sprite pencil;
+            [Tooltip("연필을 덮는 부분(손등). 없으면 비운다")] public Sprite over;
         }
 
         [SerializeField] SpriteRenderer visual;
         [SerializeField] SpriteRenderer shadow;
         [SerializeField] PoseSprite[] poses;
+        [Tooltip("손 아래에 그리는 연필 (오른손만)")]
+        [SerializeField] SpriteRenderer pencil;
+        [SerializeField] SpriteRenderer pencilShadow;
+        [Tooltip("연필 위에 겹치는 손등")]
+        [SerializeField] SpriteRenderer overlay;
         [SerializeField] Vector2 homePosition;
         [SerializeField] float liftOffset = 1.2f;
         [SerializeField] float liftScale = 0.25f;
@@ -37,6 +44,9 @@ namespace Chamshipjo.Boss
             {
                 if (p.pose != pose) continue;
                 visual.sprite = shadow.sprite = p.sprite;
+                if (pencil) pencil.sprite = p.pencil;
+                if (pencilShadow) pencilShadow.sprite = p.pencil;
+                if (overlay) overlay.sprite = p.over;
                 return;
             }
             Debug.LogWarning($"{name}: {pose} 포즈 스프라이트가 없습니다.", this);
@@ -49,6 +59,7 @@ namespace Chamshipjo.Boss
             visual.transform.localPosition = Vector3.up * (height * liftOffset);
             visual.transform.localScale = Vector3.one * (1f + height * liftScale);
             shadow.color = new Color(0f, 0f, 0f, Mathf.Lerp(0.4f, 0.2f, height));
+            if (pencilShadow) pencilShadow.color = shadow.color;
         }
 
         public IEnumerator MoveTo(Vector2 target, float targetHeight, float duration)

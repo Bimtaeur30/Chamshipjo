@@ -35,6 +35,7 @@ namespace Chamshipjo.Boss
             alreadyHit.Clear();
             float duration = ctx.Scaled(sweepTime);
             float previousX = startX;
+            ctx.Shake(shake);
             for (float t = 0f; previousX < endX; )
             {
                 t += Time.deltaTime;
