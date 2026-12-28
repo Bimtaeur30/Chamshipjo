@@ -31,9 +31,10 @@ Material:
     m_Floats:
     - _Burst: 0
     - _BurstSize: 0.35
+    - _Pixels: 48
     - _Progress: 0
-    - _Radius: 0.569
-    - _Thickness: 0.1
+    - _Radius: 0.59999996
+    - _Thickness: 0.083333336
     m_Colors:
     - _EndColor: {r: 0.9411765, g: 0.34509805, b: 0.10980392, a: 1}
     - _StartColor: {r: 1, g: 0.816, b: 0.17999998, a: 1}
