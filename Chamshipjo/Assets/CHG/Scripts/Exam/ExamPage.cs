@@ -18,8 +18,8 @@ namespace Exam
         [SerializeField, Min(1f)] float paperWidth = 18f;
         [Tooltip("제목과 점수가 들어가는 맨 위 공간의 높이")]
         [SerializeField, Min(0f)] float headerHeight = 6.5f;
-        [Tooltip("문제 한 칸의 높이이자 문제 사이의 거리. 화면 높이(10)보다 많이 작으면 옆 문제가 같이 보인다.")]
-        [SerializeField, Min(1f)] float blockHeight = 9f;
+        [Tooltip("문제 한 칸의 높이이자 문제 사이의 거리. 화면 높이(10, 카메라를 눕히면 약 10.8)보다 많이 작으면 옆 문제가 같이 보인다.")]
+        [SerializeField, Min(1f)] float blockHeight = 10.5f;
         [Tooltip("종이 맨 아래 여백")]
         [SerializeField, Min(0f)] float bottomMargin = 1.5f;
         [SerializeField] Vector2 shadowOffset = new(0.35f, -0.35f);
@@ -30,8 +30,13 @@ namespace Exam
         {
             ChoiceLayout.Row,
             ChoiceLayout.Row,
+            ChoiceLayout.Row,
+            ChoiceLayout.Row,
+            ChoiceLayout.Reversed,
             ChoiceLayout.Reversed,
             ChoiceLayout.Scattered,
+            ChoiceLayout.Scattered,
+            ChoiceLayout.Scattered | ChoiceLayout.ChoicesUpsideDown,
             ChoiceLayout.Scattered | ChoiceLayout.UpsideDown,
         };
 
@@ -64,8 +69,7 @@ namespace Exam
             paper.transform.localScale = new Vector3(paperWidth, height, 1f);
             paper.transform.localPosition = Vector3.down * (height / 2f);
             shadow.localScale = paper.transform.localScale;
-            // 종이와 같은 정렬 순서에서 뒤에 깔리도록 카메라에서 조금 멀리 둔다.
-            shadow.localPosition = paper.transform.localPosition + new Vector3(shadowOffset.x, shadowOffset.y, 0.1f);
+            shadow.localPosition = paper.transform.localPosition + (Vector3)shadowOffset;
         }
 
         ChoiceLayout LayoutOf(int index, int count)

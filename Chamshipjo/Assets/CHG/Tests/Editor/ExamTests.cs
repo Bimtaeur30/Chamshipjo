@@ -420,6 +420,77 @@ namespace Exam.Tests
         }
 
         [Test]
+        public void LastTwoQuestions_FlipOnlyTheChoices_ThenTheWholeQuestion()
+        {
+            var exam = new List<QuestionData>();
+            for (int i = 0; i < 10; i++) exam.Add(Question());
+            Begin(exam);
+            for (int b = 0; b < 10; b++)
+            {
+                Assert.AreEqual(b == 9 ? -1f : 1f, Blocks[b].transform.Find("Passage").up.y, 1e-3f, $"{b + 1}번 지문");
+                foreach (AnswerChoice c in Blocks[b].Choices)
+                    Assert.Greater(c.transform.up.y * (b >= 8 ? -1f : 1f), 0.9f, $"{b + 1}번 답");
+            }
+        }
+
+        [Test]
+        public void ChoicesUpsideDown_LabelsStayClearOfThePassage()
+        {
+            sheet.StartExam();
+            QuestionBlock block = Blocks[0];
+            var passage = block.transform.Find("Passage").GetComponent<TMPro.TMP_Text>();
+            float closest = float.MaxValue;
+            foreach (QuestionData q in Pool())
+                foreach (ChoiceLayout places in new[] { ChoiceLayout.Row, ChoiceLayout.Scattered, ChoiceLayout.Scattered, ChoiceLayout.Scattered, ChoiceLayout.Scattered })
+                {
+                    block.Show(10, q, places | ChoiceLayout.ChoicesUpsideDown);
+                    passage.ForceMeshUpdate();
+                    float bottom = passage.transform.TransformPoint(passage.textBounds.min).y;
+                    foreach (AnswerChoice c in block.Choices)
+                    {
+                        if (!c.gameObject.activeSelf) continue;
+                        var label = c.transform.Find("Label").GetComponent<TMPro.TMP_Text>();
+                        label.ForceMeshUpdate();
+                        closest = Mathf.Min(closest, bottom - Reach(label.transform, Corners(label.textBounds), 1f));
+                    }
+                }
+            Assert.Greater(closest, 0.1f, "뒤집힌 답이 지문에 닿는다");
+        }
+
+        static Vector3[] Corners(Bounds b) => new[] { b.min, b.max, new Vector3(b.min.x, b.max.y), new Vector3(b.max.x, b.min.y) };
+
+        readonly Dictionary<Sprite, Bounds> inks = new();
+
+        // 그림에서 투명한 여백을 뺀, 실제로 칠해진 영역 (스프라이트 기준 단위)
+        Bounds Ink(Sprite sprite)
+        {
+            if (inks.TryGetValue(sprite, out Bounds ink)) return ink;
+
+            var image = new Texture2D(2, 2);
+            created.Add(image);
+            image.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite.texture)));
+            Rect cell = sprite.rect;
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            for (int y = 0; y < cell.height; y++)
+                for (int x = 0; x < cell.width; x++)
+                {
+                    if (image.GetPixel((int)cell.x + x, (int)cell.y + y).a == 0f) continue;
+                    min = Vector2.Min(min, new Vector2(x, y));
+                    max = Vector2.Max(max, new Vector2(x + 1, y + 1));
+                }
+            ink.SetMinMax((min - sprite.pivot) / sprite.pixelsPerUnit, (max - sprite.pivot) / sprite.pixelsPerUnit);
+            return inks[sprite] = ink;
+        }
+
+        // 점들이 위(1)나 아래(-1)로 가장 멀리 닿는 월드 높이. 아래쪽은 부호를 뒤집어 준다.
+        static float Reach(Transform space, IEnumerable<Vector3> points, float direction)
+        {
+            float reach = float.MinValue;
+            foreach (Vector3 p in points) reach = Mathf.Max(reach, space.TransformPoint(p).y * direction);
+            return reach;
+        }
+
+        [Test]
         public void Scattered_NeverOverlapsOrLeavesTheBlock([Values(2, 3, 4, 5)] int count)
         {
             Begin(new[] { Question(count: count) });
@@ -459,31 +530,40 @@ namespace Exam.Tests
         public void Question_OnScreen_ShowsNoPartOfItsNeighbours()
         {
             const float circle = 0.91f; // 차오르는 테두리 바깥까지의 반지름
+            const float seen = 5.42f; // 카메라를 10도 눕혔을 때 문제 중심에서 화면 위아래 끝까지. 정면이면 5
             float closest = float.MaxValue;
             for (int n = 0; n < 40; n++)
             {
                 sheet.StartExam();
                 for (int i = 0; i < sheet.QuestionCount; i++)
-                {
-                    float center = Blocks[i].transform.position.y, reach = 0f;
-                    foreach (AnswerChoice c in Blocks[i].Choices) reach = Mathf.Max(reach, Mathf.Abs(c.Center.y - center) + circle);
-                    foreach (var text in Blocks[i].GetComponentsInChildren<TMPro.TMP_Text>())
+                    for (int side = -1; side <= 1; side += 2) // 아래(-1)와 위(1)
                     {
-                        text.ForceMeshUpdate();
-                        Bounds b = text.textBounds;
-                        foreach (var corner in new[] { b.min, b.max, new Vector3(b.min.x, b.max.y), new Vector3(b.max.x, b.min.y) })
-                            reach = Mathf.Max(reach, Mathf.Abs(text.transform.TransformPoint(corner).y - center));
+                        int k = i - side;
+                        if (k < 0 || k >= sheet.QuestionCount) continue;
+
+                        float reach = float.MinValue;
+                        foreach (AnswerChoice c in Blocks[i].Choices)
+                        {
+                            reach = Mathf.Max(reach, c.Center.y * side + circle);
+                            // 어느 답을 골랐든 그은 체크가 시험지에 남는다.
+                            MarkAnimation check = Check(c);
+                            check.Play();
+                            check.Tick(1f);
+                            reach = Mathf.Max(reach, Reach(check.transform, Corners(Ink(check.GetComponent<SpriteRenderer>().sprite)), side));
+                        }
+                        foreach (var text in Blocks[i].GetComponentsInChildren<TMPro.TMP_Text>())
+                        {
+                            text.ForceMeshUpdate();
+                            reach = Mathf.Max(reach, Reach(text.transform, Corners(text.textBounds), side));
+                        }
+                        closest = Mathf.Min(closest, Blocks[k].transform.position.y * side - seen - reach);
                     }
-                    for (int k = i - 1; k <= i + 1; k += 2)
-                        if (k >= 0 && k < sheet.QuestionCount)
-                            closest = Mathf.Min(closest, Mathf.Abs(Blocks[k].transform.position.y - center) - 5f - reach);
-                }
             }
             Assert.Greater(closest, 0f, "문제를 풀 때 옆 문제가 화면에 걸쳐 보인다");
         }
 
         [Test]
-        public void Scattered_LongLabels_DoNotTouchOtherCircles([Values("광개토대왕", "광개토대왕릉비 비문")] string words)
+        public void Scattered_LongLabels_DoNotTouchOtherCircles([Values("광개토대왕", "광개토대왕릉비 비문")] string words, [Values(ChoiceLayout.Scattered, ChoiceLayout.Scattered | ChoiceLayout.ChoicesUpsideDown)] ChoiceLayout layout)
         {
             const float circle = 0.91f; // 차오르는 테두리 바깥까지의 반지름
             QuestionData question = Question();
@@ -493,7 +573,7 @@ namespace Exam.Tests
             float closest = float.MaxValue;
             for (int n = 0; n < 300; n++)
             {
-                block.Show(1, question, ChoiceLayout.Scattered);
+                block.Show(1, question, layout);
                 foreach (AnswerChoice owner in block.Choices)
                 {
                     var label = owner.transform.Find("Label").GetComponent<TMPro.TMP_Text>();
@@ -535,6 +615,8 @@ namespace Exam.Tests
             List<Vector3> before = Places();
             block.Show(1, question, ChoiceLayout.Scattered | ChoiceLayout.UpsideDown);
             CollectionAssert.AreNotEqual(before, Places());
+            block.Show(1, question, ChoiceLayout.Scattered | ChoiceLayout.ChoicesUpsideDown);
+            CollectionAssert.AreNotEqual(before, Places());
             block.Show(1, question);
             CollectionAssert.AreEqual(before, Places());
             Assert.AreEqual(Quaternion.identity, block.transform.localRotation);
@@ -551,7 +633,7 @@ namespace Exam.Tests
                 Assert.IsTrue(sheet.IsQuestionReady);
                 Assert.AreEqual(i, sheet.QuestionIndex);
                 Vector2 block = sheet.CurrentBlock.transform.position;
-                Assert.AreEqual(0f, Vector2.Distance(block, sheet.transform.position + Vector3.down * (9f * i)), 1e-3f);
+                Assert.AreEqual(0f, Vector2.Distance(block, sheet.transform.position + Vector3.down * (10.5f * i)), 1e-3f);
                 Assert.AreEqual(0f, Vector2.Distance(block, Eye.transform.position), 1e-3f);
                 Assert.AreEqual(-10f, Eye.transform.position.z, 1e-3f);
                 Assert.AreEqual(5f, Eye.orthographicSize, 1e-3f);
@@ -944,7 +1026,7 @@ namespace Exam.Tests
             {
                 Vector3 p = Blocks[i].transform.position;
                 Assert.AreEqual(paper.center.x, p.x, 1e-3f);
-                if (i > 0) Assert.AreEqual(Blocks[i - 1].transform.position.y - 9f, p.y, 1e-3f);
+                if (i > 0) Assert.AreEqual(Blocks[i - 1].transform.position.y - 10.5f, p.y, 1e-3f);
                 foreach (AnswerChoice c in Blocks[i].Choices) Assert.IsTrue(paper.Contains((Vector3)c.Center + Vector3.forward * paper.center.z));
             }
         }
@@ -1048,6 +1130,16 @@ namespace Exam.Tests
             Assert.AreEqual(0f, widest[0], 1e-4f, "맞았을 때는 화면이 흔들리면 안 된다");
             Assert.Greater(widest[1], 0f);
             Assert.AreEqual(0f, last, 1e-4f, "점수가 나올 때는 멎어 있어야 한다");
+        }
+
+        // 순서가 같으면 카메라와의 거리로 정해져서, 원근 카메라에서는 그림자가 종이를 덮을 수 있다.
+        [Test]
+        public void Shadow_IsAlwaysDrawnBehindThePaper()
+        {
+            var paper = sheet.transform.Find("Page/Paper").GetComponent<SpriteRenderer>();
+            var shadow = sheet.transform.Find("Page/Shadow").GetComponent<SpriteRenderer>();
+            Assert.AreEqual(paper.sortingLayerID, shadow.sortingLayerID);
+            Assert.Less(shadow.sortingOrder, paper.sortingOrder);
         }
 
         [Test]
