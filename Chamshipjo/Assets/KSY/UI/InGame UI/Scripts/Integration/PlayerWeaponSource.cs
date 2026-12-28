@@ -27,8 +27,12 @@ namespace KSY.InGame
             Read();
         }
 
-        // 무기 프리팹의 이름이 곧 표의 id다.
-        public HudEntry GetWeapon(int index) => catalog.Find(usable[index].name);
+        // 이름은 무기 데이터에서, 그림은 표에서 가져온다. 무기 프리팹의 이름이 곧 표의 id다.
+        public HudEntry GetWeapon(int index)
+        {
+            KTJ.WeaponBase weapon = usable[index];
+            return new HudEntry(weapon.Label, catalog.Find(weapon.name).Icon);
+        }
 
         public void Poll()
         {

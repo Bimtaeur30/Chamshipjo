@@ -13,11 +13,14 @@ namespace KSY.InGame
         protected HudEntryCatalog ItemCatalog => itemCatalog;
 
         /// <summary>화면을 띄우고, 아이템 키를 아이템 칸에 연결한다.</summary>
-        protected void Install<TItems>(IExamProgress progress, IHealth health, IWeaponRack weapons, TItems items)
+        protected InGameHud Install<TItems>(IExamProgress progress, IHealth health, IWeaponRack weapons, TItems items,
+            INotice notice)
             where TItems : class, IItemSlots, IItemUser
         {
-            Instantiate(hudPrefab).Bind(progress, health, weapons, items);
+            InGameHud hud = Instantiate(hudPrefab);
+            hud.Bind(progress, health, weapons, items, notice);
             GetComponent<ItemUseInput>().Bind(items);
+            return hud;
         }
     }
 }
