@@ -47,6 +47,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.SuitWeapon
   data: {fileID: 11400000, guid: ba3f7bb9fe28c0842b569544583684a9, type: 2}
+  fin: {fileID: 83327762, guid: afce8e03f15b62744b2f165b20bd90dc, type: 3}
+  thruster: {fileID: 1773808706, guid: afce8e03f15b62744b2f165b20bd90dc, type: 3}
+  core: {fileID: 1581526961, guid: afce8e03f15b62744b2f165b20bd90dc, type: 3}
   shape: {fileID: 3200598703500092985}
   targets:
     serializedVersion: 2

@@ -61,8 +61,8 @@ namespace KTJ
             float dt = Time.fixedDeltaTime;
             Health.Tick(dt);
             Vector2 offset = fsm.Step(canMove ? input.Move : Vector2.zero, dt);
-            movement.Step(offset);
-            visual.StepWalk(State, offset, dt);
+            Vector2 displacement = movement.Step(offset);
+            visual.StepWalk(State, displacement, dt);
             weapons.Step(dt);
         }
 

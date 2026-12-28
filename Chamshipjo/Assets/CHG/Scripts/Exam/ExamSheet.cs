@@ -8,14 +8,14 @@ namespace Exam
 {
     /// <summary>
     /// 시험 진행. 전체 시험지를 보여준 뒤 한 문제씩 확대해 연필 끝으로 답을 확정하고,
-    /// 다 풀면 1번부터 다시 한 문제씩 확대해 채점하고 전체 시험지로 돌아온다.
+    /// 다 풀면 1번부터 다시 한 문제씩 확대해 채점하고 맨 위로 올라가 점수를 보여준다.
     ///
     /// 연결 방법
     ///  - 연필: PencilTip에 연필 끝 Transform을 넣는다. 학생이 노리는 위치는 StudentTargetPosition.
     ///  - 페이즈: StartExam()으로 시작한다. QuestionShown(문제가 화면에 도착함)이 올 때마다
     ///           보스 패턴을 진행하고, 끝나면 BeginAnswerPhase()를 부른다.
     ///           답이 확정되면 AnswerConfirmed가 오고 답안 페이즈는 자동으로 끝난다.
-    ///  - 채점: 마지막 문제까지 풀면 QuestionGraded가 한 문제씩 오고, 끝나면 전체 시험지로 돌아온 뒤 ExamFinished가 온다.
+    ///  - 채점: 마지막 문제까지 풀면 QuestionGraded가 한 문제씩 오고, 끝나면 시험지 맨 위로 올라간 뒤 ExamFinished가 온다.
     /// </summary>
     public class ExamSheet : MonoBehaviour
     {
@@ -61,7 +61,7 @@ namespace Exam
         public event Action<AnswerResult> AnswerConfirmed;
         /// <summary>다 푼 뒤 확대해서 보여주는 문제를 채점함. 1번부터 차례로 온다.</summary>
         public event Action<AnswerResult> QuestionGraded;
-        /// <summary>마지막 문제까지 채점하고 전체 시험지로 돌아옴 (총점)</summary>
+        /// <summary>마지막 문제까지 채점하고 시험지 맨 위에 도착함 (총점)</summary>
         public event Action<int> ExamFinished;
 
         public Transform PencilTip { get => pencilTip; set => pencilTip = value; }
@@ -202,7 +202,7 @@ namespace Exam
                     }
                     else
                     {
-                        view.MoveToWhole(page.Area);
+                        view.MoveToHeader(page.Header);
                         step = Step.MovingToResult;
                     }
                     break;

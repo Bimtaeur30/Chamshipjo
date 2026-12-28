@@ -11,6 +11,7 @@ Shader "Exam/RingGauge"
 
         _Radius ("테두리 반지름", Range(0, 1)) = 0.569
         _Thickness ("테두리 두께", Range(0, 0.3)) = 0.07
+        _Pixels ("가로로 나눈 픽셀 수. 48이면 번호 글자와 픽셀 크기가 같다.", Float) = 48
         _BurstSize ("확정될 때 퍼지는 크기", Range(0, 0.5)) = 0.35
 
         // RingGauge 컴포넌트가 넣는 값
@@ -38,6 +39,7 @@ Shader "Exam/RingGauge"
                 half4 _EndColor;
                 float _Radius;
                 float _Thickness;
+                float _Pixels;
                 float _BurstSize;
                 float _Progress;
                 float _Burst;
@@ -65,18 +67,17 @@ Shader "Exam/RingGauge"
 
             half4 Fragment(Varyings input) : SV_Target
             {
-                float2 p = input.uv * 2 - 1;
-                float pixel = fwidth(p.x);
+                // 픽셀 폰트와 어울리도록 칸마다 한 가지 색으로 칠한다. 칸 하나의 중심이 원의 중심에 온다.
+                float2 p = round((input.uv - 0.5) * _Pixels) * 2 / _Pixels;
                 float r = length(p);
                 float turn = frac(atan2(p.x, p.y) / TWO_PI); // 12시 = 0, 시계 방향으로 한 바퀴 = 1
 
                 // 테두리. 확정되면 바깥으로 퍼지며 사라진다.
-                float band = abs(r - _Radius * (1 + _BurstSize * _Burst)) - _Thickness * 0.5;
-                float ring = saturate(0.5 - band / pixel) * (1 - _Burst);
+                float radius = _Radius * (1 + _BurstSize * _Burst);
+                float ring = step(abs(r - radius), _Thickness * 0.5) * (1 - _Burst);
 
-                // 시곗바늘이 지나간 만큼만 보인다. 양 끝은 중심을 향해 반듯하게 잘린다.
-                if (_Progress < 1)
-                    ring *= saturate(min(turn, _Progress - turn) * TWO_PI * r / pixel + 0.5);
+                // 시곗바늘이 지나간 만큼만 보인다.
+                if (_Progress < 1) ring *= step(turn, _Progress);
 
                 // 찰수록 테두리 전체의 색이 진해진다.
                 return half4(lerp(_StartColor.rgb, _EndColor.rgb, _Progress), ring);

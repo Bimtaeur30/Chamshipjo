@@ -5,6 +5,8 @@ namespace KTJ
     public sealed class CloneWeapon : WeaponBase
     {
         [SerializeField] Transform twin;
+        [SerializeField] Sprite[] echoFrames;
+        readonly SpriteRenderer[] images = new SpriteRenderer[2];
         [SerializeField] float stagger = .27f;
         [SerializeField] float retreat = .42f;
         const float Diameter = .64f;
@@ -15,20 +17,13 @@ namespace KTJ
         protected override void Awake()
         {
             base.Awake();
-            var visual = Owner.GetComponent<PlayerVisual>();
-            Prepare(shape, visual);
-            Prepare(twin, visual);
-        }
-
-        static void Prepare(Transform clone, PlayerVisual visual)
-        {
-            var body = visual.Body;
-            var image = clone.GetComponent<SpriteRenderer>();
-            image.sprite = body.sprite;
-            clone.localScale = body.transform.localScale;
-            var color = body.color;
-            color.a = .53f;
-            image.color = color;
+            images[0] = shape.GetComponent<SpriteRenderer>();
+            images[1] = twin.GetComponent<SpriteRenderer>();
+            foreach (var image in images)
+            {
+                image.color = new Color(1, 1, 1, .68f);
+                image.gameObject.SetActive(false);
+            }
         }
 
         protected override void Rest()
@@ -63,7 +58,7 @@ namespace KTJ
             float y = side * .46f * back * (1 - Mathf.SmoothStep(0, 1, t * 4));
             clone.position = Origin + Forward * x + Side * y;
             clone.rotation = Quaternion.identity;
-            clone.GetComponent<SpriteRenderer>().sprite = Visual.Body.sprite;
+            images[index].sprite = echoFrames[Visual.WalkFrameIndex];
             float stretch = .52f * Mathf.Sin(t * Mathf.PI) - .25f * wind;
             clone.localScale = new Vector3(1 + stretch, 1 - .48f * stretch, 1) * (Diameter * (1 - fade));
             float flying = (time - launch) / SpeedMultiplier;
