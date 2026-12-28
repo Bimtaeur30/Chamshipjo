@@ -60,7 +60,9 @@ namespace KTJ
         {
             float dt = Time.fixedDeltaTime;
             Health.Tick(dt);
-            movement.Step(fsm.Step(canMove ? input.Move : Vector2.zero, dt));
+            Vector2 offset = fsm.Step(canMove ? input.Move : Vector2.zero, dt);
+            Vector2 displacement = movement.Step(offset);
+            visual.StepWalk(State, displacement, dt);
             weapons.Step(dt);
         }
 
@@ -95,6 +97,7 @@ namespace KTJ
         public void ResetPlayer()
         {
             fsm.Reset();
+            visual.ResetWalk();
             Grip.Cancel();
             weapons.ResetWeapons();
             items.Clear();

@@ -15,6 +15,7 @@ namespace Chamshipjo.BossTest
         [SerializeField] float power = 6f;
 
         float flash, cooldown;
+        Vector2 knockback;
         public int HitCount { get; private set; }
 
         void Update()
@@ -29,7 +30,8 @@ namespace Chamshipjo.BossTest
                 if (keys.wKey.isPressed || keys.upArrowKey.isPressed) move.y += 1f;
             }
 
-            Vector2 p = (Vector2)transform.position + move.normalized * (speed * Time.deltaTime);
+            Vector2 p = (Vector2)transform.position + (move.normalized * speed + knockback) * Time.deltaTime;
+            knockback *= Mathf.Exp(-6f * Time.deltaTime);
             var arena = boss.Arena;
             transform.position = new Vector2(
                 Mathf.Clamp(p.x, arena.xMin, arena.xMax),
@@ -64,6 +66,7 @@ namespace Chamshipjo.BossTest
         {
             HitCount++;
             flash = 0.3f;
+            knockback = hit.Knockback;
             Debug.Log($"요정 피격: {hit.Source.name} ({HitCount}회)");
         }
     }

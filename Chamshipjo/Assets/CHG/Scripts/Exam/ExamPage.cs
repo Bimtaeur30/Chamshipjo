@@ -18,8 +18,8 @@ namespace Exam
         [SerializeField, Min(1f)] float paperWidth = 18f;
         [Tooltip("제목과 점수가 들어가는 맨 위 공간의 높이")]
         [SerializeField, Min(0f)] float headerHeight = 6.5f;
-        [Tooltip("문제 한 칸의 높이. 화면 높이(10)에 가까울수록 한 문제가 화면을 꽉 채운다.")]
-        [SerializeField, Min(1f)] float blockHeight = 8f;
+        [Tooltip("문제 한 칸의 높이이자 문제 사이의 거리. 화면 높이(10)보다 많이 작으면 옆 문제가 같이 보인다.")]
+        [SerializeField, Min(1f)] float blockHeight = 9f;
         [Tooltip("종이 맨 아래 여백")]
         [SerializeField, Min(0f)] float bottomMargin = 1.5f;
         [SerializeField] Vector2 shadowOffset = new(0.35f, -0.35f);
@@ -40,6 +40,8 @@ namespace Exam
         public IReadOnlyList<QuestionBlock> Blocks => blocks;
         /// <summary>종이가 놓인 영역 (월드 좌표)</summary>
         public Rect Area => new(paper.bounds.min, paper.bounds.size);
+        /// <summary>종이 맨 위의 제목과 점수가 들어가는 영역 (월드 좌표)</summary>
+        public Rect Header => new(Area.xMin, Area.yMax - headerHeight, Area.width, headerHeight);
 
         public void Build(IReadOnlyList<QuestionData> questions)
         {

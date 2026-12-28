@@ -5,9 +5,12 @@ namespace KTJ
 {
     public sealed class SuitWeapon : TransportWeapon
     {
+        [SerializeField] Sprite fin, thruster, core;
         [SerializeField, Min(.01f)] float interval = .15f;
         [SerializeField, Min(.01f)] float flightTime = .43f;
         readonly Transform[] plates = new Transform[5];
+        readonly float[] nextPuff = new float[5];
+        float nextJet;
         PencilTip candidate;
         bool assembled;
         int locked;
@@ -44,9 +47,12 @@ namespace KTJ
             {
                 var part = plates[i];
                 part.name = $"Plate {i+1}";
-                part.localScale = new Vector3(.32f, .2f, 1);
-                part.GetComponent<SpriteRenderer>().color = i % 2 == 0
-                    ? new Color(.96f,.31f,.11f) : new Color(.2f,.29f,.43f);
+                part.localScale = new Vector3(.64f, .64f, 1);
+                var image = part.GetComponent<SpriteRenderer>();
+                image.sprite = i == 2 ? core : i == 0 || i == 4 ? fin : thruster;
+                image.flipY = i > 2;
+                image.color = Color.white;
+                image.sortingOrder = 35 - Mathf.Abs(i - 2);
                 part.gameObject.SetActive(false);
             }
         }
@@ -57,6 +63,8 @@ namespace KTJ
             candidate = null;
             assembled = false;
             locked = 0;
+            nextJet = 0;
+            System.Array.Clear(nextPuff, 0, nextPuff.Length);
             shape.gameObject.SetActive(false);
             shaft.gameObject.SetActive(false);
             foreach (var plate in plates) if (plate) plate.gameObject.SetActive(false);
@@ -85,6 +93,15 @@ namespace KTJ
 
         protected override void OnDrive(Vector2 position, Vector2 direction)
         {
+            if (Arcade)
+            {
+                if (AttachedTime / SpeedMultiplier >= nextJet)
+                {
+                    Arcade.Exhaust(position - direction * .46f, direction, 1.65f);
+                    nextJet += ArcadeWeaponFx.PuffInterval;
+                }
+                return;
+            }
             float flicker = Mathf.Sin(AttachedTime * 61);
             var jet = position - direction * .92f;
             Fx.Mark(jet, -direction, new Vector2(.86f + .26f * flicker, .18f),
@@ -99,7 +116,7 @@ namespace KTJ
             {
                 Vector2 away = Quaternion.Euler(0,0,(i-2)*39) * -Forward;
                 Fx.Mark(plates[i].position, away, new Vector2(.26f,.16f),
-                    plates[i].GetComponent<SpriteRenderer>().color, .16f, .54f);
+                    i % 2 == 0 ? Accent : Color.cyan, .16f, .54f);
             }
             Cancel();
         }
@@ -114,16 +131,26 @@ namespace KTJ
                 if (t <= 0) continue;
                 float side = i % 2 == 0 ? 1 : -1;
                 float angle = (i - 2) * 36;
-                Vector2 offset = Quaternion.Euler(0, 0, angle) * -Forward;
                 Vector2 start = Origin - Forward * (1.05f + i * .17f) + Side * side * .36f;
                 float lockPulse = assembled ? .08f * Mathf.Exp(-AttachedTime * 7) * Mathf.Cos(AttachedTime * 30) : 0;
-                part.position = Vector2.Lerp(start, end + offset * (.37f - lockPulse), t * t)
+                int lane = Mathf.Abs(i - 2);
+                Vector2 socket = end - Forward * ((lane == 1 ? .51f : .24f) - lockPulse)
+                    + Side * ((2 - i) * .245f);
+                part.position = Vector2.Lerp(start, socket, t * t)
                     + Side * (side * .65f * Mathf.Sin(t * Mathf.PI));
-                part.localRotation = Quaternion.Euler(0, 0, angle + 160 * side * (1 - t) * (1 - t));
+                part.localRotation = Quaternion.Euler(0, 0, (angle + 160 * side) * (1 - t) * (1 - t));
                 if (t < 1)
                 {
                     Vector2 velocity = (end - start) * (2*t) + Side * (side * 2.04f * Mathf.Cos(t * Mathf.PI));
-                    Fx.Mark(part.position, -velocity.normalized, new Vector2(.27f,.055f),
+                    if (Arcade)
+                    {
+                        if (t * flightTime / SpeedMultiplier >= nextPuff[i])
+                        {
+                            Arcade.Exhaust(part.position, velocity.normalized, .87f);
+                            nextPuff[i] += ArcadeWeaponFx.PuffInterval;
+                        }
+                    }
+                    else Fx.Mark(part.position, -velocity.normalized, new Vector2(.27f,.055f),
                         new Color(1,.5f,.09f,.62f), .085f, .12f);
                 }
                 else if (i >= locked)

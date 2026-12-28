@@ -23,7 +23,7 @@ namespace Exam
         [SerializeField] Transform[] heading;
 
         [Header("흩뿌리기")]
-        [SerializeField, Min(0f)] float headingRaise = 0.6f;
+        [SerializeField, Min(0f)] float headingRaise = 1f;
         [Tooltip("선택지가 흩어지는 영역의 가운데 높이")]
         [SerializeField] float scatterCenterY = -0.35f;
         [Tooltip("선택지가 흩어지는 영역의 크기 (원의 중심 기준)")]
