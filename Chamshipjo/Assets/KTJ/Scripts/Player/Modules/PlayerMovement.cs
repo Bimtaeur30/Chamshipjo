@@ -8,6 +8,7 @@ namespace KTJ
         [SerializeField] Rect area = new Rect(-6, -4.5f, 12, 9);
         Rigidbody2D body;
         CircleCollider2D hitBox;
+        public Rect Area => area;
 
         void Awake()
         {

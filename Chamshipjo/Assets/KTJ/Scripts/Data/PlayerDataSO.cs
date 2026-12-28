@@ -12,5 +12,8 @@ namespace KTJ
         [Min(0)] public float dashCooldown = .8f;
         [Min(0)] public float hitDuration = .15f;
         [Min(0)] public float invulnerability = 1;
+        [Header("연필 붙잡기")]
+        [Min(.05f)] public float grabDoubleTap = .3f;
+        [Min(.05f)] public float grabGrace = .45f;
     }
 }

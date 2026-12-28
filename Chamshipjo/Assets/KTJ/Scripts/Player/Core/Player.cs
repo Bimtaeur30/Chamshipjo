@@ -17,6 +17,7 @@ namespace KTJ
         bool canMove = true, canAttack = true, canDamage = true, canUseItem = true;
 
         public PlayerHealth Health { get; private set; }
+        public PencilGrip Grip { get; private set; }
         public PlayerState State => fsm.State;
 
         void Awake()
@@ -28,6 +29,7 @@ namespace KTJ
             weapons = GetComponent<PlayerWeaponController>();
             items = GetComponent<PlayerItemController>();
             Health = new PlayerHealth(data);
+            Grip = new PencilGrip(data, GetComponent<CircleCollider2D>());
             fsm = new PlayerStateMachine(data);
         }
 
@@ -36,14 +38,21 @@ namespace KTJ
             if (fsm.CanAct)
             {
                 if (!weapons.Current.Busy) aim.TrackPointer();
-                if (canMove && input.Dash && fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
+                if (canMove) Grip.ReadGrab(input.Grab);
+                if (canMove && !Grip.Holding && input.Dash &&
+                    fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
+                {
+                    Grip.Cancel();
                     weapons.Cancel();
+                }
                 else
                 {
-                    if (canAttack) weapons.Read(input.Switch, input.Attack);
+                    if (Grip.Holding && weapons.Current.Busy) weapons.Cancel();
+                    if (canAttack && !Grip.Holding) weapons.Read(input.Switch, input.Attack);
                     if (canUseItem && input.Item) items.TryUse();
                 }
             }
+            weapons.ShowRange(fsm.CanAct && canAttack && !Grip.Holding);
             visual.Show(State, Health.Invulnerable);
         }
 
@@ -59,6 +68,7 @@ namespace KTJ
         {
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
             fsm.Hit(Health.Current == 0);
+            Grip.Cancel();
             weapons.Cancel();
             return true;
         }
@@ -66,7 +76,11 @@ namespace KTJ
         public void SetMovementEnabled(bool value)
         {
             canMove = value;
-            if (!value) fsm.StopMoving();
+            if (!value)
+            {
+                fsm.StopMoving();
+                Grip.Cancel();
+            }
         }
 
         public void SetAttackEnabled(bool value)
@@ -81,6 +95,7 @@ namespace KTJ
         public void ResetPlayer()
         {
             fsm.Reset();
+            Grip.Cancel();
             weapons.ResetWeapons();
             items.Clear();
             Health.Reset();

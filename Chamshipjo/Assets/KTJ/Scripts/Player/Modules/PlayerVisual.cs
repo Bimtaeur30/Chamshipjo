@@ -5,6 +5,9 @@ namespace KTJ
     public sealed class PlayerVisual : MonoBehaviour
     {
         [SerializeField] SpriteRenderer body;
+        [SerializeField] SpriteRenderer direction;
+        public SpriteRenderer Body => body;
+        public SpriteRenderer Direction => direction;
         Color normal;
         void Awake() => normal = body.color;
 

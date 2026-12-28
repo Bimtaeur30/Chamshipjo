@@ -4,60 +4,45 @@ using UnityEngine;
 
 namespace Exam
 {
-    /// <summary>시험지 위의 문제 한 칸: 지문, 가로로 놓인 선택지, 채점 표시.</summary>
+    /// <summary>시험지 위의 문제 한 칸: 지문, 선택지, 채점 표시.</summary>
     public class QuestionBlock : MonoBehaviour
     {
         [SerializeField] TMP_Text passageText;
         [SerializeField] AnswerChoice[] choices;
-
-        [Header("채점")]
-        [SerializeField] PenStroke correctMark;
-        [SerializeField] PenStroke wrongMark;
-        [SerializeField, Min(0.01f)] float markDuration = 0.35f;
-
-        PenStroke activeMark;
-        float markTime;
+        [SerializeField] GradeEffect gradeEffect;
+        [SerializeField] QuestionLayout layout;
 
         public IReadOnlyList<AnswerChoice> Choices => choices;
 
-        void Update() => Tick(Time.deltaTime);
-
-        public void Show(int number, QuestionData question)
+        public void Show(int number, QuestionData question, ChoiceLayout choiceLayout = ChoiceLayout.Row)
         {
             gameObject.SetActive(true);
-            passageText.text = $"{number}. {question.passage}";
+            passageText.text = $"Q{number}. {question.passage}";
             for (int i = 0; i < choices.Length; i++)
             {
                 if (i < question.choices.Length) choices[i].Show(question.choices[i]);
                 else choices[i].Hide();
             }
 
-            activeMark = null;
-            correctMark.Draw(0f);
-            wrongMark.Draw(0f);
+            layout.Apply(choiceLayout, question.choices.Length);
+            gradeEffect.Clear();
         }
 
         public void Hide() => gameObject.SetActive(false);
 
         /// <summary>정답이면 동그라미, 오답이면 빗금을 긋는다. 그은 표시는 시험지에 남는다.</summary>
-        public void Grade(bool correct)
-        {
-            activeMark = correct ? correctMark : wrongMark;
-            markTime = 0f;
-        }
+        public void Grade(bool correct) => gradeEffect.Play(correct);
 
         public void ResetHolds()
         {
             foreach (AnswerChoice choice in choices) choice.ResetHold();
         }
 
-        /// <summary>채점 표시를 한 프레임 그린다. 평소에는 Update가 부른다.</summary>
-        public void Tick(float deltaTime)
+        /// <summary>고른 답을 칠한다. 다른 원에 남아 있던 게이지는 지운다.</summary>
+        public void Mark(int choiceIndex)
         {
-            if (activeMark == null) return;
-            markTime += deltaTime;
-            activeMark.Draw(markTime / markDuration);
-            if (markTime >= markDuration) activeMark = null;
+            ResetHolds();
+            choices[choiceIndex].Mark();
         }
     }
 }

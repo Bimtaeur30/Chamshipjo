@@ -3,24 +3,32 @@ using UnityEngine;
 
 namespace Exam
 {
-    /// <summary>선택지 하나: 판정 원 + 번호 + 내용 + 차오르는 표시.</summary>
+    /// <summary>선택지 하나: 판정 원 + 번호 + 내용 + 테두리 게이지.</summary>
     public class AnswerChoice : MonoBehaviour
     {
         [Tooltip("판정 원의 반지름 (로컬 단위)")]
         [SerializeField, Min(0.01f)] float radius = 0.4f;
         [SerializeField] TMP_Text label;
-        [Tooltip("유지 시간에 비례해 커지는 원. 다 차면 그대로 마킹이 된다.")]
-        [SerializeField] Transform fill;
+        [Tooltip("연필이 올라가 있는 동안 테두리를 따라 도는 게이지")]
+        [SerializeField] RingGauge gauge;
+        [Tooltip("확정된 순간 원 안이 검게 마킹되는 시간(초)")]
+        [SerializeField, Min(0.01f)] float markDuration = 0.35f;
 
         readonly HoldTimer timer = new();
+        float markTime;
 
         public Vector2 Center => transform.position;
         public float HeldTime => timer.Elapsed;
+        /// <summary>이 선택지가 답으로 확정되었는지</summary>
+        public bool IsMarked { get; private set; }
+
+        void Update() => Tick(Time.deltaTime);
 
         public void Show(string text)
         {
             gameObject.SetActive(true);
             label.text = text;
+            IsMarked = false;
             ResetHold();
         }
 
@@ -36,17 +44,32 @@ namespace Exam
         public bool TickHold(bool inside, float deltaTime, float duration, float drainRate)
         {
             bool confirmed = timer.Tick(inside, deltaTime, duration, drainRate);
-            SetFill(timer.Elapsed / duration);
+            gauge.Draw(timer.Elapsed / duration);
             return confirmed;
         }
 
         public void ResetHold()
         {
             timer.Reset();
-            SetFill(0f);
+            gauge.Draw(0f);
         }
 
-        void SetFill(float ratio) => fill.localScale = new Vector3(ratio, ratio, 1f);
+        /// <summary>답으로 확정한다. 원 안이 검게 마킹되어 시험지에 남는다.</summary>
+        public void Mark()
+        {
+            IsMarked = true;
+            markTime = 0f;
+            Tick(0f);
+        }
+
+        /// <summary>확정 연출을 한 프레임 그린다. 평소에는 Update가 부른다.</summary>
+        public void Tick(float deltaTime)
+        {
+            if (!IsMarked || markTime >= markDuration) return;
+
+            markTime += deltaTime;
+            gauge.Draw(1f, Mathf.Clamp01(markTime / markDuration));
+        }
 
         void OnDrawGizmosSelected()
         {

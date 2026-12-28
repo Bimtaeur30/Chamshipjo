@@ -14,12 +14,19 @@ namespace Exam
         [SerializeField] Transform tip;
         [SerializeField] TMP_Text statusText;
 
+        // 카메라가 움직여도 글자가 화면 같은 자리에 같은 크기로 보이게 한다.
+        Vector3 statusOffset, statusScale;
+        float cameraSize;
+
         void Start()
         {
+            statusOffset = statusText.transform.position - Camera.main.transform.position;
+            statusScale = statusText.transform.localScale;
+            cameraSize = Camera.main.orthographicSize;
+
             sheet.PencilTip = tip;
             sheet.ExamStarted += OnExamStarted;
             sheet.QuestionShown += OnQuestionShown;
-            sheet.AnswerConfirmed += OnAnswerConfirmed;
             sheet.ExamFinished += OnExamFinished;
             Restart();
         }
@@ -35,6 +42,14 @@ namespace Exam
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) Restart();
         }
 
+        void LateUpdate()
+        {
+            float widening = Camera.main.orthographicSize / cameraSize;
+            Vector3 offset = new(statusOffset.x * widening, statusOffset.y * widening, statusOffset.z);
+            statusText.transform.position = Camera.main.transform.position + offset;
+            statusText.transform.localScale = statusScale * widening;
+        }
+
         void Restart()
         {
             sheet.StartExam();
@@ -45,12 +60,9 @@ namespace Exam
 
         void OnQuestionShown(int index)
         {
-            statusText.text = $"{index + 1} / {sheet.QuestionCount}\n현재 {sheet.Score.Score}점";
+            statusText.text = $"{index + 1} / {sheet.QuestionCount}"; // 점수를 띄우면 정답 여부가 미리 드러난다.
             sheet.BeginAnswerPhase();
         }
-
-        void OnAnswerConfirmed(AnswerResult result) =>
-            statusText.text = $"{(result.IsCorrect ? "정답!" : "오답")}\n현재 {sheet.Score.Score}점";
 
         void OnExamFinished(int score) => statusText.text = $"시험 끝\n총점 {score}점\n\nR: 다시 시작";
     }
