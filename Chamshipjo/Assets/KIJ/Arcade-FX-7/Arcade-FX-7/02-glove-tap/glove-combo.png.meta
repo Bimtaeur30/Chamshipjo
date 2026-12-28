@@ -1,0 +1,2225 @@
+fileFormatVersion: 2
+guid: cc2c92e9f34fba64d83e598d4305c357
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3239991558660980024
+    second: glove-combo_0
+  - first:
+      213: 4889770769286626934
+    second: glove-combo_1
+  - first:
+      213: -4975264182971808488
+    second: glove-combo_2
+  - first:
+      213: 1989873858927320983
+    second: glove-combo_3
+  - first:
+      213: -1023648874297593273
+    second: glove-combo_4
+  - first:
+      213: 3237795423556935143
+    second: glove-combo_5
+  - first:
+      213: 7628041316671600755
+    second: glove-combo_6
+  - first:
+      213: 6519721541178851430
+    second: glove-combo_7
+  - first:
+      213: 3087813519448436450
+    second: glove-combo_8
+  - first:
+      213: -4758966329165308012
+    second: glove-combo_9
+  - first:
+      213: 4361941426284267655
+    second: glove-combo_10
+  - first:
+      213: -7678080945693742462
+    second: glove-combo_11
+  - first:
+      213: -1324569761682400930
+    second: glove-combo_12
+  - first:
+      213: 1749388118945419222
+    second: glove-combo_13
+  - first:
+      213: -6382464427699555893
+    second: glove-combo_14
+  - first:
+      213: 2821633781899504908
+    second: glove-combo_15
+  - first:
+      213: -216336231987955890
+    second: glove-combo_16
+  - first:
+      213: -3643538589923846509
+    second: glove-combo_17
+  - first:
+      213: -8510753722924543208
+    second: glove-combo_18
+  - first:
+      213: 7561169257808891488
+    second: glove-combo_19
+  - first:
+      213: -4761352685466057942
+    second: glove-combo_20
+  - first:
+      213: -4724495702778970783
+    second: glove-combo_21
+  - first:
+      213: 1652898319271851403
+    second: glove-combo_22
+  - first:
+      213: 5472380496180194336
+    second: glove-combo_23
+  - first:
+      213: 1592589234905762489
+    second: glove-combo_24
+  - first:
+      213: -7020460237179828084
+    second: glove-combo_25
+  - first:
+      213: -7176457256647390348
+    second: glove-combo_26
+  - first:
+      213: -8529178592967530943
+    second: glove-combo_27
+  - first:
+      213: -4372906708862131783
+    second: glove-combo_28
+  - first:
+      213: 8158571776158102061
+    second: glove-combo_29
+  - first:
+      213: -4086389079710370062
+    second: glove-combo_30
+  - first:
+      213: 7455662346497527607
+    second: glove-combo_31
+  - first:
+      213: -4391837225375269710
+    second: glove-combo_32
+  - first:
+      213: 6909101330448881697
+    second: glove-combo_33
+  - first:
+      213: -3332703245334182946
+    second: glove-combo_34
+  - first:
+      213: 6955408945539040248
+    second: glove-combo_35
+  - first:
+      213: 8685865065856037681
+    second: glove-combo_36
+  - first:
+      213: -1056259208669648768
+    second: glove-combo_37
+  - first:
+      213: 4265862010238892397
+    second: glove-combo_38
+  - first:
+      213: -3312205334537491908
+    second: glove-combo_39
+  - first:
+      213: 1989021499004769941
+    second: glove-combo_40
+  - first:
+      213: -6240977870082985068
+    second: glove-combo_41
+  - first:
+      213: -3723038575877691411
+    second: glove-combo_42
+  - first:
+      213: 1383043081301479935
+    second: glove-combo_43
+  - first:
+      213: -8077155900719240268
+    second: glove-combo_44
+  - first:
+      213: 6603724885640031631
+    second: glove-combo_45
+  - first:
+      213: -3223521355433877119
+    second: glove-combo_46
+  - first:
+      213: 4504647450029079052
+    second: glove-combo_47
+  - first:
+      213: -1846107669920541722
+    second: glove-combo_48
+  - first:
+      213: -8390660306049411102
+    second: glove-combo_49
+  - first:
+      213: -1621995013738714436
+    second: glove-combo_50
+  - first:
+      213: 9074180845199977687
+    second: glove-combo_51
+  - first:
+      213: -681843019904931724
+    second: glove-combo_52
+  - first:
+      213: 3833126891954255113
+    second: glove-combo_53
+  - first:
+      213: 818109679841361519
+    second: glove-combo_54
+  - first:
+      213: 8786037336940113960
+    second: glove-combo_55
+  - first:
+      213: -7579876002930651174
+    second: glove-combo_56
+  - first:
+      213: -4247787626016249248
+    second: glove-combo_57
+  - first:
+      213: 3483069959430487559
+    second: glove-combo_58
+  - first:
+      213: -4473334491563458939
+    second: glove-combo_59
+  - first:
+      213: -6383699914241554097
+    second: glove-combo_60
+  - first:
+      213: 8153016709115944809
+    second: glove-combo_61
+  - first:
+      213: 5452300852726361264
+    second: glove-combo_62
+  - first:
+      213: -8568013406979460795
+    second: glove-combo_63
+  - first:
+      213: 2517982509621496290
+    second: glove-combo_64
+  - first:
+      213: 5795673204211182269
+    second: glove-combo_65
+  - first:
+      213: 5245756452086615279
+    second: glove-combo_66
+  - first:
+      213: 335582253537806351
+    second: glove-combo_67
+  - first:
+      213: -2835543683325901710
+    second: glove-combo_68
+  - first:
+      213: -1100098849200904118
+    second: glove-combo_69
+  - first:
+      213: 9057004450980052746
+    second: glove-combo_70
+  - first:
+      213: -117745349132025872
+    second: glove-combo_71
+  - first:
+      213: 2697266640830223492
+    second: glove-combo_72
+  - first:
+      213: -269046244031992863
+    second: glove-combo_73
+  - first:
+      213: -4354640911046020223
+    second: glove-combo_74
+  - first:
+      213: 7475186680125940347
+    second: glove-combo_75
+  - first:
+      213: -4687169204337898975
+    second: glove-combo_76
+  - first:
+      213: 8381073098508602283
+    second: glove-combo_77
+  - first:
+      213: 2896054483843547771
+    second: glove-combo_78
+  - first:
+      213: -615119309705490406
+    second: glove-combo_79
+  - first:
+      213: 5375063445574134505
+    second: glove-combo_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: glove-combo_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 347
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d70490823c6fc20800000000000000
+      internalID: 3239991558660980024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_1
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 347
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67efa688b94fbd340800000000000000
+      internalID: 4889770769286626934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_2
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 362
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815cd3ee59f44fab0800000000000000
+      internalID: -4975264182971808488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 354
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fd23d5bb37d9b10800000000000000
+      internalID: 1989873858927320983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_4
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 370
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74273c8b5c44bc1f0800000000000000
+      internalID: -1023648874297593273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_5
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 341
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed1f7c78c5feec20800000000000000
+      internalID: 3237795423556935143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_6
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 363
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378b634992f3cd960800000000000000
+      internalID: 7628041316671600755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_7
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 363
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6608d60e234ba7a50800000000000000
+      internalID: 6519721541178851430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_8
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 362
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee6f57390e1ada20800000000000000
+      internalID: 3087813519448436450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_9
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 358
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49f9e047651c4fdb0800000000000000
+      internalID: -4758966329165308012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_10
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 352
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7880cbcdd9ab88c30800000000000000
+      internalID: 4361941426284267655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_11
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 346
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28aaa336f0af17590800000000000000
+      internalID: -7678080945693742462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_12
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 353
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5952b2d1de2e9de0800000000000000
+      internalID: -1324569761682400930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_13
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 352
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfc70cb933174810800000000000000
+      internalID: 1749388118945419222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_14
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 342
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1b6633b6eec67a0800000000000000
+      internalID: -6382464427699555893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_15
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 260
+        width: 30
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0dac5899f4782720800000000000000
+      internalID: 2821633781899504908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_16
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 285
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47bf4cd75b6ffcf0800000000000000
+      internalID: -216336231987955890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_17
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 284
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 396592ee4fc8f6dc0800000000000000
+      internalID: -3643538589923846509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_18
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 294
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813df36b49ab3e980800000000000000
+      internalID: -8510753722924543208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_19
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 286
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e8d42116baee860800000000000000
+      internalID: 7561169257808891488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_20
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 288
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23817495f64cedb0800000000000000
+      internalID: -4761352685466057942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_21
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 288
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16dfff490383f6eb0800000000000000
+      internalID: -4724495702778970783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_22
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 280
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85f902934640f610800000000000000
+      internalID: 1652898319271851403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_23
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 287
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ca89e311dc1fb40800000000000000
+      internalID: 5472380496180194336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_24
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 282
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba4ba3a8730a1610800000000000000
+      internalID: 1592589234905762489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_25
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 273
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88442b3c90529e90800000000000000
+      internalID: -7020460237179828084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_26
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 285
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b02c7c52a186c90800000000000000
+      internalID: -7176457256647390348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_27
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 265
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146ed4c524542a980800000000000000
+      internalID: -8529178592967530943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_28
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 280
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1a95654805053c0800000000000000
+      internalID: -4372906708862131783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_29
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 265
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d227e60fdc1193170800000000000000
+      internalID: 8158571776158102061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_30
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 271
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6f3d958ca3a47c0800000000000000
+      internalID: -4086389079710370062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_31
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 271
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f8d300765d77760800000000000000
+      internalID: 7455662346497527607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_32
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 272
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc7b2eff4f0d03c0800000000000000
+      internalID: -4391837225375269710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_33
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 198
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1289596dd0f02ef50800000000000000
+      internalID: 6909101330448881697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_34
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 192
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed380184e0cdfb1d0800000000000000
+      internalID: -3332703245334182946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_35
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 198
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3cd6aa593968060800000000000000
+      internalID: 6955408945539040248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_36
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 187
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133f259f1446a8870800000000000000
+      internalID: 8685865065856037681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_37
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 196
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088a28498d96751f0800000000000000
+      internalID: -1056259208669648768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_38
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 192
+        width: 36
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d697f1595e2633b30800000000000000
+      internalID: 4265862010238892397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_39
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 192
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3a2dbb0ccea802d0800000000000000
+      internalID: -3312205334537491908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_40
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 203
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5965bcad38c6a9b10800000000000000
+      internalID: 1989021499004769941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_41
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 199
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49331aa71b79369a0800000000000000
+      internalID: -6240977870082985068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_42
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 192
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7ebb7042c155cc0800000000000000
+      internalID: -3723038575877691411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_43
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 190
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff15902da5e813310800000000000000
+      internalID: 1383043081301479935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_44
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 190
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbed2eb08d28ef80800000000000000
+      internalID: -8077155900719240268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_45
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 193
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d2bf2abc425ab50800000000000000
+      internalID: 6603724885640031631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_46
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 178
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1816a7bf760c343d0800000000000000
+      internalID: -3223521355433877119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_47
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 190
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0a3a593df8b38e30800000000000000
+      internalID: 4504647450029079052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_48
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 192
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e31345fade4166e0800000000000000
+      internalID: -1846107669920541722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_49
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 188
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e754f248e26e8b80800000000000000
+      internalID: -8390660306049411102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_50
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 186
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba26a2f0248d79e0800000000000000
+      internalID: -1621995013738714436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_51
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 184
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc6cc1d667fded70800000000000000
+      internalID: 9074180845199977687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_52
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 181
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478acfdc26b9986f0800000000000000
+      internalID: -681843019904931724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_53
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 179
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9053ee57990023530800000000000000
+      internalID: 3833126891954255113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_54
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 125
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6eb0465b628a5b00800000000000000
+      internalID: 818109679841361519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_55
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 119
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82072a358664ee970800000000000000
+      internalID: 8786037336940113960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_56
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 123
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf8fcb6feedec690800000000000000
+      internalID: -7579876002930651174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_57
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 102
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a600ee8a3dc05c0800000000000000
+      internalID: -4247787626016249248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_58
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 125
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e30bb8ca9565030800000000000000
+      internalID: 3483069959430487559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_59
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 120
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e7bdc0bf58be1c0800000000000000
+      internalID: -4473334491563458939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_60
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 123
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49c0f210ca8867a0800000000000000
+      internalID: -6383699914241554097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_61
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 38
+        width: 32
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f1eaa1085552170800000000000000
+      internalID: 8153016709115944809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_62
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 125
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc605fecb67aab40800000000000000
+      internalID: 5452300852726361264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_63
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 121
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541743e933d481980800000000000000
+      internalID: -8568013406979460795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_64
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 123
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9c2ac60cba1f220800000000000000
+      internalID: 2517982509621496290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_65
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 118
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbae14b821e5e6050800000000000000
+      internalID: 5795673204211182269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_66
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 110
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec06d033bbacc840800000000000000
+      internalID: 5245756452086615279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_67
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 127
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f08cb07184a38a400800000000000000
+      internalID: 335582253537806351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_68
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 121
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274c14a1b0026a8d0800000000000000
+      internalID: -2835543683325901710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_69
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 118
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48609bdce9abb0f0800000000000000
+      internalID: -1100098849200904118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_70
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 104
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f3cc5ef81f0bd70800000000000000
+      internalID: 9057004450980052746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_71
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 115
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fff7039a3fad5ef0800000000000000
+      internalID: -117745349132025872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_72
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 114
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484523718bd9e6520800000000000000
+      internalID: 2697266640830223492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_73
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 114
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ebe154ddd7244cf0800000000000000
+      internalID: -269046244031992863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_74
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 108
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183f7bcc9253193c0800000000000000
+      internalID: -4354640911046020223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_75
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 104
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7263aa2ea23db760800000000000000
+      internalID: 7475186680125940347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_76
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 104
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a0a4d3174d3feb0800000000000000
+      internalID: -4687169204337898975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_77
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 23
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bab0039049d8f4470800000000000000
+      internalID: 8381073098508602283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_78
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 42
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b720ca7853ad03820800000000000000
+      internalID: 2896054483843547771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_79
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 38
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1055823f38a677f0800000000000000
+      internalID: -615119309705490406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-combo_80
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 22
+        width: 34
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ea22a6b9bf089a40800000000000000
+      internalID: 5375063445574134505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      glove-combo_0: 3239991558660980024
+      glove-combo_1: 4889770769286626934
+      glove-combo_10: 4361941426284267655
+      glove-combo_11: -7678080945693742462
+      glove-combo_12: -1324569761682400930
+      glove-combo_13: 1749388118945419222
+      glove-combo_14: -6382464427699555893
+      glove-combo_15: 2821633781899504908
+      glove-combo_16: -216336231987955890
+      glove-combo_17: -3643538589923846509
+      glove-combo_18: -8510753722924543208
+      glove-combo_19: 7561169257808891488
+      glove-combo_2: -4975264182971808488
+      glove-combo_20: -4761352685466057942
+      glove-combo_21: -4724495702778970783
+      glove-combo_22: 1652898319271851403
+      glove-combo_23: 5472380496180194336
+      glove-combo_24: 1592589234905762489
+      glove-combo_25: -7020460237179828084
+      glove-combo_26: -7176457256647390348
+      glove-combo_27: -8529178592967530943
+      glove-combo_28: -4372906708862131783
+      glove-combo_29: 8158571776158102061
+      glove-combo_3: 1989873858927320983
+      glove-combo_30: -4086389079710370062
+      glove-combo_31: 7455662346497527607
+      glove-combo_32: -4391837225375269710
+      glove-combo_33: 6909101330448881697
+      glove-combo_34: -3332703245334182946
+      glove-combo_35: 6955408945539040248
+      glove-combo_36: 8685865065856037681
+      glove-combo_37: -1056259208669648768
+      glove-combo_38: 4265862010238892397
+      glove-combo_39: -3312205334537491908
+      glove-combo_4: -1023648874297593273
+      glove-combo_40: 1989021499004769941
+      glove-combo_41: -6240977870082985068
+      glove-combo_42: -3723038575877691411
+      glove-combo_43: 1383043081301479935
+      glove-combo_44: -8077155900719240268
+      glove-combo_45: 6603724885640031631
+      glove-combo_46: -3223521355433877119
+      glove-combo_47: 4504647450029079052
+      glove-combo_48: -1846107669920541722
+      glove-combo_49: -8390660306049411102
+      glove-combo_5: 3237795423556935143
+      glove-combo_50: -1621995013738714436
+      glove-combo_51: 9074180845199977687
+      glove-combo_52: -681843019904931724
+      glove-combo_53: 3833126891954255113
+      glove-combo_54: 818109679841361519
+      glove-combo_55: 8786037336940113960
+      glove-combo_56: -7579876002930651174
+      glove-combo_57: -4247787626016249248
+      glove-combo_58: 3483069959430487559
+      glove-combo_59: -4473334491563458939
+      glove-combo_6: 7628041316671600755
+      glove-combo_60: -6383699914241554097
+      glove-combo_61: 8153016709115944809
+      glove-combo_62: 5452300852726361264
+      glove-combo_63: -8568013406979460795
+      glove-combo_64: 2517982509621496290
+      glove-combo_65: 5795673204211182269
+      glove-combo_66: 5245756452086615279
+      glove-combo_67: 335582253537806351
+      glove-combo_68: -2835543683325901710
+      glove-combo_69: -1100098849200904118
+      glove-combo_7: 6519721541178851430
+      glove-combo_70: 9057004450980052746
+      glove-combo_71: -117745349132025872
+      glove-combo_72: 2697266640830223492
+      glove-combo_73: -269046244031992863
+      glove-combo_74: -4354640911046020223
+      glove-combo_75: 7475186680125940347
+      glove-combo_76: -4687169204337898975
+      glove-combo_77: 8381073098508602283
+      glove-combo_78: 2896054483843547771
+      glove-combo_79: -615119309705490406
+      glove-combo_8: 3087813519448436450
+      glove-combo_80: 5375063445574134505
+      glove-combo_9: -4758966329165308012
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
