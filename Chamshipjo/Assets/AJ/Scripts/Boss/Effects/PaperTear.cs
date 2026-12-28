@@ -52,6 +52,7 @@ namespace Chamshipjo.Boss
 
             material = new Material(source);
             material.SetTexture(TearTex, texture);
+            material.SetVector("_Area", new Vector4(area.xMin, area.yMin, area.width, area.height));
             if (scale > 1f)
             {
                 // 틈은 배율만큼, 결과 그림자는 덜 넓어진다.

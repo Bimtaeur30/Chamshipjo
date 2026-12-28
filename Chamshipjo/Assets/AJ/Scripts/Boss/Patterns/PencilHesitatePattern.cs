@@ -15,11 +15,11 @@ namespace Chamshipjo.Boss
         float pause;
 
         public override bool CanRun(BossContext ctx) =>
-            base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Count(c => !c.Correct) >= 2;
+            base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Count(c => c.OpenWrong) >= 2;
 
         protected override void Begin(BossContext ctx)
         {
-            var others = Choices.Where(c => !c.Correct && c != Favorite).ToArray();
+            var others = Choices.Where(c => c.OpenWrong && c != Favorite).ToArray();
             rival = others[Random.Range(0, others.Length)];
             count = 0;
             pause = 0f;

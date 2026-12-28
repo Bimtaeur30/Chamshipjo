@@ -73,7 +73,7 @@ namespace Chamshipjo.Boss
 
         public override bool CanRun(BossContext ctx) =>
             ctx.RightHand.TryGetComponent<PencilTip>(out _) &&
-            FindObjectsByType<AnswerChoice>().Any(c => !c.Correct);
+            FindObjectsByType<AnswerChoice>().Any(c => c.OpenWrong);
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
@@ -90,7 +90,7 @@ namespace Chamshipjo.Boss
             tip.SetMovable(true);
 
             // 학생은 오답 하나를 정답이라고 믿는다.
-            var wrong = choices.Where(c => !c.Correct).ToArray();
+            var wrong = choices.Where(c => c.OpenWrong).ToArray();
             Favorite = wrong.FirstOrDefault(c => c.StudentPick);
             if (!Favorite) Favorite = wrong[Random.Range(0, wrong.Length)];
             Highlighted = null;
@@ -132,7 +132,7 @@ namespace Chamshipjo.Boss
                 if (released && !Near(position, released)) released = null;
                 if (sliding > 0f && !caught)
                 {
-                    var near = choices.FirstOrDefault(c => c != released && Near(position, c));
+                    var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
                     if (near)
                     {
                         caught = near;
@@ -257,7 +257,7 @@ namespace Chamshipjo.Boss
         AnswerChoice NextGlance(AnswerChoice current)
         {
             // 학생은 정답을 절대 고르지 않는다. 기웃거리는 것도 오답뿐.
-            var others = choices.Where(c => !c.Correct && c != Favorite && c != current).ToArray();
+            var others = choices.Where(c => c.OpenWrong && c != Favorite && c != current).ToArray();
             return others.Length > 0 ? others[Random.Range(0, others.Length)] : Favorite;
         }
     }

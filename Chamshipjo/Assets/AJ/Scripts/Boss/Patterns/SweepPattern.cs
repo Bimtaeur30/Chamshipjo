@@ -159,8 +159,10 @@ namespace Chamshipjo.Boss
             patch.transform.SetPositionAndRotation(center, Quaternion.identity);
             patch.transform.localScale = size;
             // 붙인 종이는 남고, 덮은 곳의 글자와 선택지는 보이지 않는다.
-            Lay(ctx, patch);
-            shadow.sortingOrder = BossVfx.MarkOrder;
+            var covered = patch.bounds;
+            if (ctx.Vfx) ctx.Vfx.Cover(new Rect(covered.min, covered.size));
+            Lay(ctx, patch, BossVfx.PatchOrder);
+            shadow.sortingOrder = BossVfx.PatchOrder - 1;
             shadow.transform.position = new Vector3(center.x + 0.06f, center.y - 0.09f,
                 patch.transform.position.z + 0.0005f);
             // 덮인 틈은 더는 위험하지 않다.
@@ -183,9 +185,8 @@ namespace Chamshipjo.Boss
             yield return hand.MoveTo(position, 0f, ctx.Scaled(0.1f));
 
             var tape = Piece(ctx, "Tape", tapeSprite, tapeSize, 8);
-            tape.color = new Color(1f, 1f, 1f, 0.82f);
             tape.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, angle));
-            Lay(ctx, tape);
+            Lay(ctx, tape, BossVfx.MarkOrder);
             ctx.HitCircle(position, tapeRadius, damage, this);
             ctx.Shake(0.6f);
             if (ctx.Vfx) ctx.Vfx.Thud(position, 0.6f);
@@ -193,9 +194,9 @@ namespace Chamshipjo.Boss
         }
 
         /// <summary>시험지에 붙어 남는 조각: 인쇄된 글자 위.</summary>
-        static void Lay(BossContext ctx, SpriteRenderer view)
+        static void Lay(BossContext ctx, SpriteRenderer view, int order)
         {
-            view.sortingOrder = BossVfx.MarkOrder;
+            view.sortingOrder = order;
             var position = view.transform.position;
             view.transform.position = new Vector3(position.x, position.y, ctx.Vfx ? ctx.Vfx.NextDepth() : -0.01f);
             ctx.Keep(view.gameObject);

@@ -1,86 +1,133 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 namespace Chamshipjo.Boss
 {
     /// <summary>
-    /// 학생이 빨간 색연필을 꺼내 온다. 이 동안에는 정답 쪽으로 밀거나 끌면 요정이 벌을 받고, 답은 확정되지 않는다.
-    /// 지나간 자리에 색연필 선이 남고, 끝나면 지우개로 지운다.
+    /// 학생이 빨간 색연필을 꺼내 "이건 아니야" 하며 선택지에 X표를 친다.
+    /// 오답에 치는 건 내버려 둬도 되지만, 정답에 치려고 하면 요정이 연필을 때려 막아야 한다.
+    /// X를 긋는 중이거나 원 근처에서 맞으면 학생은 그 선택지를 포기한다.
+    /// 다 그어진 X는 남고, 그 선택지는 이번 문제에서 다시 체크할 수 없다.
     /// </summary>
     public class ColorChangePattern : PencilChoosePattern
     {
-        [Header("색 바뀜")]
+        [Header("색연필 꺼내기")]
         [SerializeField, Tooltip("손이 화면 밖으로 나가거나 들어오는 시간(초)")] float fetchTime = 0.35f;
         [SerializeField, Tooltip("화면 밖으로 치는 거리 (화면 가운데에서 아래로)")] float fetchDepth = 7f;
-        [SerializeField, Range(0f, 1f), Tooltip("클수록 정답을 똑바로 향할 때만 걸림")] float strictness = 0.5f;
-        [SerializeField] float penaltyCooldown = 0.6f;
 
-        float nextPenalty;
+        [Header("X표")]
+        [SerializeField, Min(0), Tooltip("정답 말고 X를 치는 오답 수")] int wrongMarks = 2;
+        [SerializeField] float approachSpeed = 2.6f;
+        [SerializeField, Tooltip("X를 다 긋는 데 걸리는 시간. 길수록 막기 쉽다")] float drawTime = 1.1f;
+        [SerializeField, Tooltip("원 반지름의 몇 배 안에서 맞으면 포기하는지")] float giveUpScale = 1.5f;
+        [SerializeField, Min(0f), Tooltip("밀리는 거리 배율")] float pushScale = 2f;
 
         protected override HandPose Pose => HandPose.RedPencil;
         protected override bool CanConfirm => false;
 
         public override bool CanRun(BossContext ctx) =>
-            base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Any(c => c.Correct);
+            // 고를 수 있는 오답이 하나는 남아야 해서, 두 개 이상 있을 때만 나온다.
+            base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Count(c => c.OpenWrong) >= 2 &&
+            FindObjectsByType<AnswerChoice>().Any(c => c.Correct && !c.Crossed);
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
-            nextPenalty = 0f;
             PrepareChoices();
-            var hand = ctx.RightHand;
-
             // 노란 연필을 들고 나갔다가 빨간 색연필을 가져온다.
             yield return Fetch(ctx, HandPose.RedPencil, ctx.Arena.center);
+            if (ctx.Vfx) ctx.Vfx.RedBurst(ctx.RightHand.Position);
+            ctx.Shake(0.45f);
+            yield return ctx.Wait(0.3f);
+        }
 
-            // 색연필로 거칠게 죽죽 두 번
-            var start = ctx.Arena.center;
-            for (int i = 0; i < 2; i++)
+        protected override IEnumerator Strike(BossContext ctx)
+        {
+            var tip = ctx.RightHand.GetComponent<PencilTip>();
+            tip.SetMovable(true);
+
+            // 오답 몇 개 사이에 정답을 섞는다. 맨 처음은 오답이라 규칙을 먼저 보게 된다.
+            var open = Choices.Where(c => c.OpenWrong).ToList();
+            var targets = open.OrderBy(_ => Random.value).Take(Mathf.Min(wrongMarks, open.Count - 1)).ToList();
+            var correct = Choices.FirstOrDefault(c => c.Correct && !c.Crossed);
+            if (correct) targets.Insert(Random.Range(Mathf.Min(1, targets.Count), targets.Count + 1), correct);
+
+            foreach (var target in targets) yield return Cross(ctx, tip, target);
+
+            tip.SetMovable(false);
+        }
+
+        /// <summary>한 선택지에 X를 치러 간다.</summary>
+        IEnumerator Cross(BossContext ctx, PencilTip tip, AnswerChoice target)
+        {
+            var hand = ctx.RightHand;
+            float half = target.Radius * 0.75f;
+            var mark = new List<LineRenderer>();
+            float drawn = 0f;
+            tip.ConsumePushed(out _);
+
+            while (drawn < 1f)
             {
-                var from = start + new Vector2(-1.8f, 0.9f - i * 1.1f);
-                var to = start + new Vector2(1.8f, 0.2f - i * 1.1f);
-                yield return hand.MoveTo(from, 0f, ctx.Scaled(0.12f));
-                float duration = ctx.Scaled(0.16f);
-                for (float t = 0f; t < duration; t += Time.deltaTime)
+                var position = hand.Position;
+                bool drawing = mark.Count > 0;
+                if (!drawing)
                 {
-                    var point = Vector2.Lerp(from, to, t / duration);
-                    hand.Place(point, 0f);
-                    if (ctx.Vfx) ctx.Vfx.RedLine(point);
-                    yield return null;
+                    // 첫 획의 시작점으로 다가간다.
+                    var start = target.Position + new Vector2(-half, half);
+                    position = Vector2.MoveTowards(position, start, approachSpeed * ctx.Speed * Time.deltaTime);
+                    if (position == start && ctx.Vfx) mark = ctx.Vfx.BeginCross();
+                    else if (position == start) drawn = 1f;
                 }
-                if (ctx.Vfx) ctx.Vfx.RedBurst(to);
-                ctx.Shake(0.45f);
+                else
+                {
+                    drawn += Time.deltaTime / ctx.Scaled(drawTime);
+                    position = ctx.Vfx.DrawCross(mark, target.Position, half, Mathf.Clamp01(drawn));
+                }
+                position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * pushScale);
+                hand.Place(position, 0f);
+
+                if (tip.ConsumePushed(out _))
+                {
+                    ctx.AddAnnoyance(10f);
+                    if (drawing || Vector2.Distance(position, target.Position) <= target.Radius * giveUpScale)
+                    {
+                        // 막았다: 긋던 선은 지워지고 학생은 이 선택지를 포기한다.
+                        if (ctx.Vfx) ctx.Vfx.BreakCross(mark);
+                        ctx.Shake(0.5f);
+                        yield return Slide(ctx, tip, 0.5f);
+                        yield break;
+                    }
+                }
+                yield return null;
             }
-            yield return hand.MoveTo(start, 0f, ctx.Scaled(0.2f));
+
+            // 다 그은 X는 남고, 이 선택지는 다시 체크할 수 없다.
+            target.Crossed = true;
+            if (ctx.Vfx) ctx.Vfx.KeepCross(mark);
+            ctx.Shake(0.3f);
+            if (target.Correct)
+            {
+                // 정답에 X가 쳐졌다.
+                ctx.HitPlayer(damage, this);
+                ctx.Shake(shake);
+                if (ctx.Vfx) ctx.Vfx.RedBurst(target.Position);
+            }
+            yield return ctx.Wait(0.25f);
         }
 
-        protected override void OnTick(BossContext ctx, Vector2 tipPosition, float deltaTime)
+        IEnumerator Slide(BossContext ctx, PencilTip tip, float seconds)
         {
-            if (ctx.Vfx) ctx.Vfx.RedLine(tipPosition);
-        }
-
-        protected override void OnFairyPush(BossContext ctx, Vector2 push, Vector2 tipPosition)
-        {
-            if (Time.time < nextPenalty) return;
-
-            bool towardCorrect = Choices.Any(c => c.Correct &&
-                Vector2.Dot(push.normalized, (c.Position - tipPosition).normalized) > strictness);
-            if (!towardCorrect) return;
-
-            nextPenalty = Time.time + penaltyCooldown;
-            ctx.HitPlayer(damage, this);
-            ctx.Shake(shake);
-            if (ctx.Vfx) ctx.Vfx.Slash(ctx.PlayerPosition);
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                ctx.RightHand.Place(ctx.ClampToArena(ctx.RightHand.Position + tip.Step(Time.deltaTime) * pushScale), 0f);
+                yield return null;
+            }
         }
 
         protected override IEnumerator Recover(BossContext ctx)
         {
-            if (ctx.Vfx && ctx.Vfx.HasRed)
-            {
-                yield return Fetch(ctx, HandPose.Eraser, ctx.Arena.center);
-                yield return ctx.Vfx.EraseRed(ctx);
-            }
-            // 지우개를 내려놓고 다시 노란 연필
+            // X표는 지우지 않는다. 다시 노란 연필로.
             yield return Fetch(ctx, HandPose.Pencil, ctx.RightHand.HomePosition);
         }
 
