@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -17,6 +18,8 @@ namespace Exam.Tests
         ExamSheet sheet;
         Transform tip;
         Camera eye;
+        CinemachineBrain brain;
+        static int frame;
 
         [SetUp]
         public void SetUp()
@@ -30,6 +33,10 @@ namespace Exam.Tests
             eye.orthographic = true;
             eye.aspect = 16f / 9f;
             eye.transform.position = Vector3.back * 10f;
+            CinemachineCore.CurrentTimeOverride = 1f; // 시네머신의 시계도 테스트가 직접 진행한다.
+            brain = eye.gameObject.AddComponent<CinemachineBrain>();
+            brain.UpdateMethod = CinemachineBrain.UpdateMethods.ManualUpdate;
+            brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.Cut, 0f);
             sheet.GetComponent<ExamCamera>().Target = eye;
             created.Add(eye.gameObject);
             created.Add(sheet.gameObject);
@@ -41,6 +48,29 @@ namespace Exam.Tests
         {
             foreach (Object o in created) Object.DestroyImmediate(o);
             created.Clear();
+            CinemachineCore.CurrentTimeOverride = -1f;
+            CinemachineImpulseManager.Instance.Clear();
+        }
+
+        // 시네머신이 실제 카메라를 옮기게 한 뒤 그 카메라를 준다. 시간은 흐르지 않아 흔들리지 않는다.
+        Camera Eye
+        {
+            get
+            {
+                brain.ManualUpdate(++frame, -1f);
+                return eye;
+            }
+        }
+
+        // 흔들림을 한 프레임 진행하고 카메라가 제자리에서 벗어난 거리를 잰다 (문제를 풀 때의 월드 단위).
+        float Shake(float deltaTime)
+        {
+            var view = sheet.GetComponent<ExamCamera>();
+            CinemachineCore.CurrentTimeOverride += deltaTime;
+            sheet.GetComponent<ExamCameraShake>().Tick(deltaTime);
+            brain.ManualUpdate(++frame, deltaTime);
+            Vector2 home = sheet.GetComponentInChildren<CinemachineCamera>().transform.position;
+            return Vector2.Distance(home, eye.transform.position) / view.Widening;
         }
 
         QuestionData Question(int correct = 1, int student = 2, int count = 5)
@@ -321,6 +351,49 @@ namespace Exam.Tests
         }
 
         [Test]
+        public void Fonts_TitleAndScoreUseDnf_EverythingElseUsesMona()
+        {
+            sheet.StartExam();
+            int titles = 0;
+            foreach (var text in sheet.GetComponentsInChildren<TMPro.TMP_Text>(true))
+            {
+                bool isTitle = text.name is "Title" or "Score";
+                if (isTitle) titles++;
+                Assert.AreEqual(isTitle ? "DNF Bit Bit v2" : "Mona12 Text KR", text.font.faceInfo.familyName, text.name);
+                string words = Regex.Replace(text.text + "0123456789", "<.*?>", "");
+                Assert.IsTrue(text.font.HasCharacters(words, out uint[] _, false, true), $"폰트에 없는 글자가 있다: {words}");
+            }
+            Assert.AreEqual(2, titles);
+        }
+
+        [Test]
+        public void Question_OnScreen_ShowsNoPartOfItsNeighbours()
+        {
+            const float circle = 0.87f; // 차오르는 테두리 바깥까지의 반지름
+            float closest = float.MaxValue;
+            for (int n = 0; n < 40; n++)
+            {
+                sheet.StartExam();
+                for (int i = 0; i < sheet.QuestionCount; i++)
+                {
+                    float center = Blocks[i].transform.position.y, reach = 0f;
+                    foreach (AnswerChoice c in Blocks[i].Choices) reach = Mathf.Max(reach, Mathf.Abs(c.Center.y - center) + circle);
+                    foreach (var text in Blocks[i].GetComponentsInChildren<TMPro.TMP_Text>())
+                    {
+                        text.ForceMeshUpdate();
+                        Bounds b = text.textBounds;
+                        foreach (var corner in new[] { b.min, b.max, new Vector3(b.min.x, b.max.y), new Vector3(b.max.x, b.min.y) })
+                            reach = Mathf.Max(reach, Mathf.Abs(text.transform.TransformPoint(corner).y - center));
+                    }
+                    for (int k = i - 1; k <= i + 1; k += 2)
+                        if (k >= 0 && k < sheet.QuestionCount)
+                            closest = Mathf.Min(closest, Mathf.Abs(Blocks[k].transform.position.y - center) - 5f - reach);
+                }
+            }
+            Assert.Greater(closest, 0f, "문제를 풀 때 옆 문제가 화면에 걸쳐 보인다");
+        }
+
+        [Test]
         public void Scattered_LongLabels_DoNotTouchOtherCircles([Values("광개토대왕", "광개토대왕릉비 비문")] string words)
         {
             const float circle = 0.87f; // 차오르는 테두리 바깥까지의 반지름
@@ -389,10 +462,10 @@ namespace Exam.Tests
                 Assert.IsTrue(sheet.IsQuestionReady);
                 Assert.AreEqual(i, sheet.QuestionIndex);
                 Vector2 block = sheet.CurrentBlock.transform.position;
-                Assert.AreEqual(0f, Vector2.Distance(block, sheet.transform.position + Vector3.down * (8f * i)), 1e-3f);
-                Assert.AreEqual(0f, Vector2.Distance(block, eye.transform.position), 1e-3f);
-                Assert.AreEqual(-10f, eye.transform.position.z, 1e-3f);
-                Assert.AreEqual(5f, eye.orthographicSize, 1e-3f);
+                Assert.AreEqual(0f, Vector2.Distance(block, sheet.transform.position + Vector3.down * (9f * i)), 1e-3f);
+                Assert.AreEqual(0f, Vector2.Distance(block, Eye.transform.position), 1e-3f);
+                Assert.AreEqual(-10f, Eye.transform.position.z, 1e-3f);
+                Assert.AreEqual(5f, Eye.orthographicSize, 1e-3f);
                 Assert.AreEqual(0f, Vector2.Distance(block, sheet.QuestionArea.center), 1e-3f);
                 Assert.AreEqual(10f, sheet.QuestionArea.height, 1e-3f);
                 Assert.AreEqual(pagePosition, page.position);
@@ -407,7 +480,7 @@ namespace Exam.Tests
             void AssertWholeSheetVisible()
             {
                 Bounds paper = sheet.transform.Find("Page/Paper").GetComponent<SpriteRenderer>().bounds;
-                Vector2 min = eye.WorldToViewportPoint(paper.min), max = eye.WorldToViewportPoint(paper.max);
+                Vector2 min = Eye.WorldToViewportPoint(paper.min), max = Eye.WorldToViewportPoint(paper.max);
                 Assert.Greater(min.x, 0f);
                 Assert.Greater(min.y, 0f);
                 Assert.Less(max.x, 1f);
@@ -474,22 +547,20 @@ namespace Exam.Tests
         [Test]
         public void CameraShakes_OnlyWhileCharging_AndHarderNearTheEnd()
         {
-            var shake = sheet.GetComponent<ExamCameraShake>();
             float Widest(float seconds)
             {
                 float widest = 0f;
                 for (int i = 0; i < seconds / 0.02f; i++)
                 {
                     sheet.Tick(0.02f);
-                    shake.Tick(0.02f);
-                    widest = Mathf.Max(widest, shake.Offset.magnitude);
+                    widest = Mathf.Max(widest, Shake(0.02f));
                 }
                 return widest;
             }
 
             Begin(new[] { Question() });
             sheet.BeginAnswerPhase();
-            Assert.AreEqual(0f, Widest(1f), "원 밖에서는 흔들리면 안 된다");
+            Assert.AreEqual(0f, Widest(1f), 1e-4f, "원 밖에서는 흔들리면 안 된다");
 
             tip.position = sheet.CorrectPosition;
             float early = Widest(1f);
@@ -498,12 +569,12 @@ namespace Exam.Tests
 
             tip.position = Outside;
             Widest(0.3f);
-            Assert.AreEqual(0f, Widest(0.3f), "벗어나면 게이지가 남아 있어도 멈춰야 한다");
+            Assert.AreEqual(0f, Widest(0.3f), 1e-4f, "벗어나면 게이지가 남아 있어도 멈춰야 한다");
 
             tip.position = sheet.CorrectPosition;
             Widest(1.5f);
             Assert.IsTrue(Blocks[0].Choices[0].IsMarked);
-            Assert.AreEqual(0f, Widest(0.3f), "확정되면 멈춰야 한다");
+            Assert.AreEqual(0f, Widest(0.3f), 1e-4f, "확정되면 멈춰야 한다");
         }
 
         [Test]
@@ -585,7 +656,7 @@ namespace Exam.Tests
             {
                 Vector3 p = Blocks[i].transform.position;
                 Assert.AreEqual(paper.center.x, p.x, 1e-3f);
-                if (i > 0) Assert.AreEqual(Blocks[i - 1].transform.position.y - 8f, p.y, 1e-3f);
+                if (i > 0) Assert.AreEqual(Blocks[i - 1].transform.position.y - 9f, p.y, 1e-3f);
                 foreach (AnswerChoice c in Blocks[i].Choices) Assert.IsTrue(paper.Contains((Vector3)c.Center + Vector3.forward * paper.center.z));
             }
         }
@@ -604,8 +675,8 @@ namespace Exam.Tests
             for (int i = 0; i < 10; i++)
             {
                 arrived = view.Tick(0.1001f);
-                Assert.AreEqual(5f, eye.orthographicSize, 1e-3f, "문제끼리 이동할 때는 크기가 그대로여야 한다");
-                float gone = Vector2.Distance(from, eye.transform.position) / Vector2.Distance(from, to);
+                Assert.AreEqual(5f, Eye.orthographicSize, 1e-3f, "문제끼리 이동할 때는 크기가 그대로여야 한다");
+                float gone = Vector2.Distance(from, Eye.transform.position) / Vector2.Distance(from, to);
                 if (i == 2) Assert.Greater(gone, 0.6f, "초반에 대부분 이동해야 한다");
                 Assert.Less(gone - last, lastStep, "갈수록 느려져야 한다");
                 lastStep = gone - last;
@@ -617,15 +688,13 @@ namespace Exam.Tests
 
         [TestCase(true)]
         [TestCase(false)]
-        public void GradeEffect_FlashesThenLeavesOnlyTheMark(bool correct)
+        public void GradeEffect_PlaysThenLeavesOnlyTheMark(bool correct)
         {
             Begin(new[] { Question() });
             QuestionBlock block = Blocks[0];
             var effect = block.GetComponent<GradeEffect>();
-            var flash = block.transform.Find("Flash").GetComponent<SpriteRenderer>();
             var sparkle = block.GetComponentInChildren<ParticleSystem>();
             Vector3 home = block.transform.localPosition;
-            Assert.IsFalse(flash.enabled);
 
             block.Grade(correct);
             Assert.AreEqual(correct, sparkle.isPlaying, "반짝이는 맞았을 때만 나온다");
@@ -636,16 +705,16 @@ namespace Exam.Tests
                 moved = Mathf.Max(moved, Vector3.Distance(block.transform.localPosition, home));
                 grown = Mathf.Max(grown, block.transform.localScale.x - 1f);
             }
-            Assert.IsTrue(flash.enabled);
-            Assert.AreEqual(correct, flash.color.g > flash.color.r, "맞으면 초록, 틀리면 빨강");
             Assert.AreEqual(correct, grown > 0f, "맞았을 때만 커진다");
             Assert.AreEqual(!correct, moved > 0f, "틀렸을 때만 흔들린다");
 
             effect.Tick(1f);
-            Assert.IsFalse(flash.enabled);
             Assert.AreEqual(home, block.transform.localPosition);
             Assert.AreEqual(Vector3.one, block.transform.localScale);
-            Assert.IsTrue(MarkVisible(block, correct ? "CorrectMark" : "WrongMark"));
+            string mark = correct ? "CorrectMark" : "WrongMark";
+            Assert.IsTrue(MarkVisible(block, mark));
+            Color ink = block.transform.Find(mark).GetComponent<LineRenderer>().startColor;
+            Assert.AreEqual(correct, ink.g > ink.r, "맞으면 초록, 틀리면 빨강");
         }
 
         [TestCase(true)]
@@ -665,7 +734,6 @@ namespace Exam.Tests
             effect.Tick(0.05f);
             Assert.AreEqual(home, block.transform.localPosition);
             Assert.AreEqual(Vector3.one, block.transform.localScale);
-            Assert.IsFalse(block.transform.Find("Flash").GetComponent<SpriteRenderer>().enabled);
             Assert.IsFalse(block.GetComponentInChildren<ParticleSystem>().isPlaying);
             Assert.AreEqual("-", Grades());
         }
@@ -674,7 +742,7 @@ namespace Exam.Tests
         public void CameraKicks_OnlyWhenGradedWrong()
         {
             Effects();
-            var shake = sheet.GetComponent<ExamCameraShake>();
+            float last = 0f;
             var widest = new List<float>();
             sheet.QuestionGraded += _ => widest.Add(0f);
             Begin(new[] { Question(), Question() });
@@ -686,13 +754,13 @@ namespace Exam.Tests
             for (int i = 0; i < 1000 && sheet.IsRunning; i++)
             {
                 sheet.Tick(0.02f);
-                shake.Tick(0.02f);
-                if (widest.Count > 0) widest[^1] = Mathf.Max(widest[^1], shake.Offset.magnitude);
+                last = Shake(0.02f);
+                if (widest.Count > 0) widest[^1] = Mathf.Max(widest[^1], last);
             }
             Assert.AreEqual(2, widest.Count);
-            Assert.AreEqual(0f, widest[0], "맞았을 때는 화면이 흔들리면 안 된다");
+            Assert.AreEqual(0f, widest[0], 1e-4f, "맞았을 때는 화면이 흔들리면 안 된다");
             Assert.Greater(widest[1], 0f);
-            Assert.AreEqual(Vector2.zero, shake.Offset, "점수가 나올 때는 멎어 있어야 한다");
+            Assert.AreEqual(0f, last, 1e-4f, "점수가 나올 때는 멎어 있어야 한다");
         }
 
         [Test]
@@ -727,7 +795,12 @@ namespace Exam.Tests
             Answer(true);
             Answer(false);
             Assert.IsFalse(score.gameObject.activeSelf, "채점이 끝나기 전에 점수가 보이면 안 된다");
-            RunUntil(() => !sheet.IsRunning);
+            for (int i = 0; i < 2000 && sheet.IsRunning; i++)
+            {
+                Assert.IsFalse(score.gameObject.activeSelf, "채점하는 동안에는 점수가 보이면 안 된다");
+                sheet.Tick(0.02f);
+                effects.Tick(0.02f);
+            }
             effects.Tick(1f);
             Assert.IsTrue(score.gameObject.activeSelf);
             Assert.AreEqual("50", score.GetComponent<TMPro.TMP_Text>().text);
@@ -736,6 +809,40 @@ namespace Exam.Tests
             Begin(exam);
             Assert.IsFalse(score.gameObject.activeSelf);
             Assert.IsFalse(underline.enabled);
+        }
+
+        [Test]
+        public void Camera_IsLeftAlone_UntilTheExamStarts()
+        {
+            Object.DestroyImmediate(brain);
+            eye.transform.position = new Vector3(3f, 2f, -10f);
+            Assert.IsNull(sheet.GetComponentInChildren<CinemachineCamera>(), "시작하기 전에는 시네머신 카메라가 꺼져 있어야 한다");
+            Assert.IsFalse(eye.TryGetComponent(out CinemachineBrain _));
+
+            sheet.StartExam(new[] { Question() });
+            Assert.IsNotNull(sheet.GetComponentInChildren<CinemachineCamera>());
+            Assert.IsTrue(eye.TryGetComponent(out brain), "씬에 준비가 없어도 메인 카메라가 시네머신을 따라가야 한다");
+            Assert.AreEqual(CinemachineBlendDefinition.Styles.Cut, brain.DefaultBlend.Style);
+            brain.UpdateMethod = CinemachineBrain.UpdateMethods.ManualUpdate;
+            Vector2 whole = sheet.GetComponentInChildren<ExamPage>().Area.center;
+            Assert.AreEqual(0f, Vector2.Distance(whole, Eye.transform.position), 1e-3f);
+            Assert.AreEqual(-10f, eye.transform.position.z, 1e-3f);
+        }
+
+        [Test]
+        public void Shake_ComesFromCinemachine_WithTheExpectedWidth()
+        {
+            Begin(new[] { Question() });
+            sheet.GetComponent<ExamCameraShake>().Kick(0.2f, 0.35f);
+            float widest = 0f, last = 0f;
+            for (int i = 0; i < 25; i++)
+            {
+                last = Shake(0.02f);
+                widest = Mathf.Max(widest, last);
+                Assert.AreEqual(0f, eye.transform.eulerAngles.z, 1e-3f, "화면이 돌아가면 안 된다");
+            }
+            Assert.That(widest, Is.InRange(0.15f, 0.21f));
+            Assert.AreEqual(0f, last, 1e-4f, "정한 시간이 지나면 멎어야 한다");
         }
 
         [Test]
