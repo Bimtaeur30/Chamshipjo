@@ -6,28 +6,48 @@ namespace KTJ
     {
         public override float Arc => Data.arc;
         public override float Width => .18f;
-        protected override float Impact => 1.42f;
-        protected override float HitStop => .08f;
+        protected override float Impact => 1.65f;
+        protected override float HitStop => .10f;
         protected override bool PlayImpact(Vector2 point) => Arcade.Bat(point, Forward);
-        const float Windup = .13f;
+        const float Windup = .20f;
+        const float Pullback = .43f;
         float swept;
-        void OnEnable() => Pose(0);
+        bool connected;
+        void OnEnable()
+        {
+            // Keep the authored pixel scale and align the barrel tip with the end of the hitbox.
+            float halfLength = shape.GetComponent<SpriteRenderer>().sprite.bounds.extents.x * shape.localScale.x;
+            shape.localPosition = Vector3.right * (Reach - halfLength);
+            Pose(0);
+        }
         protected override void Rest() => Pose(0);
         protected override void Begin()
         {
             swept = 0;
-            Fx.Kick(-Forward, .085f);
+            connected = false;
+            Fx.Kick(-Forward, .12f);
+        }
+
+        protected override void OnPencil(Chamshipjo.Boss.PencilTip tip)
+        {
+            base.OnPencil(tip);
+            connected = true;
+            for (int i = -1; i <= 1; i++)
+            {
+                Vector2 ray = Quaternion.Euler(0, 0, 32 * i) * Forward;
+                Fx.Mark(tip.TipPosition + ray * .18f, ray,
+                    new Vector2(i == 0 ? .64f : .38f, .08f),
+                    new Color(1f, .83f, .38f), .11f, .48f, false, 42);
+            }
         }
 
         void Pose(float t)
         {
             transform.localRotation = Quaternion.Euler(0, 0, Arc * (.5f - t));
-            shape.localPosition = Vector3.right * (Reach * .5f);
-            shape.localScale = new Vector3(Reach, Width, 1);
             if (!isActiveAndEnabled || !Visual) return;
             // Positions are in bat space so both grips stay fixed throughout the arc.
-            Grip(Visual.LeftHand, .57f);
-            Grip(Visual.RightHand, .34f);
+            Grip(Visual.LeftHand, Reach * .31f);
+            Grip(Visual.RightHand, Reach * .18f);
         }
 
         void Grip(Transform hand, float distance)
@@ -41,13 +61,17 @@ namespace KTJ
         {
             if (Elapsed < Windup)
             {
-                Pose(-.34f * Mathf.Sin(Mathf.PI * Elapsed / Windup));
+                // Hold the loaded pose briefly, then accelerate into the active arc.
+                float load = Mathf.SmoothStep(0, 1, Elapsed / .12f);
+                float release = Mathf.Clamp01((Elapsed - .15f) / (Windup - .15f));
+                Pose(-Pullback * load * (1 - release * release));
                 return;
             }
 
-            float duration = Reach * Arc * Mathf.Deg2Rad / Data.attackSpeed;
+            if (Elapsed - dt < Windup) Fx.Kick(Forward, .14f);
+            float duration = .72f * Reach * Arc * Mathf.Deg2Rad / Data.attackSpeed;
             float swing = Mathf.Clamp01((Elapsed - Windup) / duration);
-            float goal = Mathf.SmoothStep(0, 1, swing);
+            float goal = Mathf.Lerp(swing, Mathf.SmoothStep(0, 1, swing), .45f);
             // Sample intermediate angles during the fastest part of the swing.
             while (swept < goal)
             {
@@ -59,25 +83,30 @@ namespace KTJ
                 float weight = Mathf.Sin(next * Mathf.PI);
                 Vector2 mid = (before + after) * (.5f * Reach);
                 Fx.Mark((Vector2)transform.position + mid, chord.normalized,
-                    new Vector2(chord.magnitude + .035f, .07f + .16f * weight),
-                    new Color(.94f, .32f, .055f, .9f), .15f);
-                Fx.Mark((Vector2)transform.position + mid * .85f, chord.normalized,
-                    new Vector2(chord.magnitude + .02f, .055f),
-                    new Color(1, .69f, .11f, .9f), .105f);
+                    new Vector2(chord.magnitude + .035f, .035f + .23f * weight),
+                    new Color(.94f, .32f, .055f, .85f), .13f);
+                Fx.Mark((Vector2)transform.position + mid * .94f, chord.normalized,
+                    new Vector2(chord.magnitude + .02f, .02f + .07f * weight),
+                    new Color(1, .86f, .43f, .96f), .085f);
                 swept = next;
-                CheckBox(shape.position, shape.lossyScale, shape.eulerAngles.z);
+                CheckBox(transform.TransformPoint(Vector3.right * (Reach * .5f)),
+                    Vector2.Scale(new Vector2(Reach, Width), transform.lossyScale),
+                    shape.eulerAngles.z);
                 if (InHitStop) return;
             }
             float recovery = Elapsed - Windup - duration;
             if (recovery < 0) return;
+            float follow = connected ? .23f : .15f;
             if (recovery < Data.holdTime)
             {
-                Pose(1 + .1f * Mathf.Sin(Mathf.PI * recovery / Data.holdTime));
+                float remaining = 1 - recovery / Data.holdTime;
+                Pose(1 + follow * (1 - remaining * remaining));
                 return;
             }
-            float t = (recovery - Data.holdTime) / (Data.recovery + .05f);
+            float t = (recovery - Data.holdTime) / (Data.recovery + .07f);
             if (t >= 1) Cancel();
-            else Pose(1 - Mathf.SmoothStep(0, 1, t) - .08f * Mathf.Sin(t * Mathf.PI));
+            else if (t < .8f) Pose(Mathf.SmoothStep(1 + follow, -.07f, t / .8f));
+            else Pose(Mathf.SmoothStep(-.07f, 0, (t - .8f) / .2f));
         }
     }
 }
