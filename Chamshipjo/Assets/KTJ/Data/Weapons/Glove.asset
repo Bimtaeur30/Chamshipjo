@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f845ebfc26729aa46820b0bf5029fdc2, type: 3}
+  m_Name: Glove
+  m_EditorClassIdentifier: Assembly-CSharp::KTJ.WeaponDataSO
+  label: "\uAE00\uB7EC\uBE0C  /  \uBC00\uCE58\uAE30"
+  impulse: 5
+  reach: 1.1
+  attackSpeed: 10
+  holdTime: 0.02
+  recovery: 0.09
+  cooldown: 1.3
+  arc: 120

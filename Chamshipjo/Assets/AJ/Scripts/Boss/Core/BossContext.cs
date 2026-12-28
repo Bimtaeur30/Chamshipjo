@@ -1,0 +1,92 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Chamshipjo.Boss
+{
+    /// <summary>패턴이 쓰는 공용 기능 모음. 패턴끼리 공유할 것은 여기에 추가한다.</summary>
+    public class BossContext
+    {
+        readonly BossController controller;
+        readonly List<Telegraph> telegraphs = new();
+        readonly HashSet<IBossHittable> scratch = new();
+
+        public BossContext(BossController controller) => this.controller = controller;
+
+        public HandActor LeftHand => controller.LeftHand;
+        public HandActor RightHand => controller.RightHand;
+        public Rect Arena => controller.Arena;
+        public int Round { get; set; } = 1;
+
+        /// <summary>라운드가 오를수록 빨라지는 배율.</summary>
+        public float Speed => 1f + (Round - 1) * controller.SpeedUpPerRound;
+
+        public Vector2 PlayerPosition =>
+            controller.Player ? (Vector2)controller.Player.position : Arena.center;
+
+        public void AddAnnoyance(float amount) => controller.AddAnnoyance(amount);
+
+        public void Confirm(AnswerChoice choice) => controller.NotifyAnswerConfirmed(choice);
+
+        public float Scaled(float seconds) => seconds / Speed;
+
+        public WaitForSeconds Wait(float seconds) => new(Scaled(seconds));
+
+        /// <summary>동시에 돌릴 코루틴용.</summary>
+        public Coroutine Run(IEnumerator routine) => controller.StartCoroutine(routine);
+
+        public Vector2 ClampToArena(Vector2 p) => new(
+            Mathf.Clamp(p.x, Arena.xMin, Arena.xMax),
+            Mathf.Clamp(p.y, Arena.yMin, Arena.yMax));
+
+        public Vector2 RandomPoint() => new(
+            Random.Range(Arena.xMin, Arena.xMax),
+            Random.Range(Arena.yMin, Arena.yMax));
+
+        public Telegraph ShowCircle(Vector2 center, float radius, float duration) =>
+            Track(Telegraph.Circle(center, radius, Scaled(duration)));
+
+        public Telegraph ShowBox(Vector2 center, Vector2 size, float duration) =>
+            Track(Telegraph.Box(center, size, Scaled(duration)));
+
+        Telegraph Track(Telegraph t)
+        {
+            telegraphs.RemoveAll(x => !x);
+            telegraphs.Add(t);
+            return t;
+        }
+
+        public void ClearTelegraphs()
+        {
+            foreach (var t in telegraphs)
+                if (t) Object.Destroy(t.gameObject);
+            telegraphs.Clear();
+        }
+
+        /// <param name="alreadyHit">지속 판정에서 같은 대상을 두 번 때리지 않게 넘긴다.</param>
+        public void HitCircle(Vector2 center, float radius, float damage, BossPattern source,
+            HashSet<IBossHittable> alreadyHit = null) =>
+            Apply(Physics2D.OverlapCircleAll(center, radius), center, damage, source, alreadyHit);
+
+        public void HitBox(Vector2 center, Vector2 size, float damage, BossPattern source,
+            HashSet<IBossHittable> alreadyHit = null) =>
+            Apply(Physics2D.OverlapBoxAll(center, size, 0f), center, damage, source, alreadyHit);
+
+        void Apply(Collider2D[] colliders, Vector2 origin, float damage, BossPattern source,
+            HashSet<IBossHittable> alreadyHit)
+        {
+            if (alreadyHit == null)
+            {
+                scratch.Clear();
+                alreadyHit = scratch;
+            }
+
+            foreach (var col in colliders)
+            {
+                var target = col.GetComponentInParent<IBossHittable>();
+                if (target != null && alreadyHit.Add(target))
+                    target.OnBossHit(new BossHit(origin, damage, source));
+            }
+        }
+    }
+}

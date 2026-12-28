@@ -1,0 +1,59 @@
+using UnityEngine;
+
+namespace Chamshipjo.Boss
+{
+    /// <summary>요정의 무기/아이템이 연필을 움직일 때 쓰는 창구.</summary>
+    public interface IPencilMovable
+    {
+        Vector2 TipPosition { get; }
+
+        /// <summary>밀기는 요정 반대쪽, 끌기는 요정 쪽 속도를 넘긴다.</summary>
+        void Push(Vector2 velocity);
+    }
+
+    /// <summary>오른손(연필) 오브젝트에 붙인다. 받은 힘은 서서히 줄어든다.</summary>
+    [RequireComponent(typeof(Collider2D))]
+    public class PencilTip : MonoBehaviour, IPencilMovable
+    {
+        [SerializeField, Min(0f)] float drag = 5f;
+        [SerializeField, Min(0f)] float maxSpeed = 10f;
+
+        Vector2 velocity;
+        bool pushed;
+
+        public Vector2 TipPosition => transform.position;
+
+        /// <summary>고르기 패턴이 도는 동안에만 밀린다.</summary>
+        public bool Movable { get; private set; }
+
+        public void SetMovable(bool value)
+        {
+            Movable = value;
+            velocity = Vector2.zero;
+            pushed = false;
+        }
+
+        public void Push(Vector2 push)
+        {
+            if (!Movable) return;
+            velocity = Vector2.ClampMagnitude(velocity + push, maxSpeed);
+            pushed = true;
+        }
+
+        /// <summary>이번 프레임에 요정 때문에 움직일 거리.</summary>
+        public Vector2 Step(float deltaTime)
+        {
+            var move = velocity * deltaTime;
+            velocity *= Mathf.Exp(-drag * deltaTime);
+            return move;
+        }
+
+        /// <summary>마지막 확인 뒤로 맞은 적이 있는지.</summary>
+        public bool ConsumePushed()
+        {
+            bool result = pushed;
+            pushed = false;
+            return result;
+        }
+    }
+}
