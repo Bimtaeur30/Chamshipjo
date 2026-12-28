@@ -6,20 +6,27 @@ namespace KTJ
     public sealed class PlayerWeaponController : MonoBehaviour
     {
         [SerializeField] WeaponBase[] weapons;
+        [SerializeField] bool showRange = true;
+        WeaponRangeView rangeView;
+        public WeaponFeedback Feedback { get; private set; }
         int index;
         public WeaponBase Current => weapons[index];
         public event Action<Collider2D> Contact;
 
         void Awake()
         {
+            Feedback = gameObject.AddComponent<WeaponFeedback>();
             foreach (var weapon in weapons) weapon.Contact += ForwardContact;
             ResetWeapons();
+            rangeView = gameObject.AddComponent<WeaponRangeView>();
+            rangeView.Init(Current.transform.parent, GetComponent<PlayerVisual>().Body);
         }
 
         void ForwardContact(Collider2D hit) => Contact?.Invoke(hit);
 
         public void ResetWeapons()
         {
+            Feedback.Clear();
             index = 0;
             foreach (var weapon in weapons)
             {
@@ -41,6 +48,7 @@ namespace KTJ
         }
 
         internal void Step(float dt) => Current.Step(dt);
+        internal void ShowRange(bool allowed) => rangeView.Show(Current, showRange && allowed);
         internal void Cancel() => Current.Cancel();
     }
 }

@@ -227,15 +227,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 4528014651637844226}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de6aa36c980bdf643a5dbb7358cfc878, type: 3}
+  m_Script: {fileID: 11500000, guid: b49022c87cce4172ae62a9ea938e52c5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KTJ.DriveWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::KTJ.GiantHandWeapon
   data: {fileID: 11400000, guid: 1e2941eff233fc94e978ffd61d0a54f6, type: 2}
   shape: {fileID: 4476626876963387878}
   targets:
     serializedVersion: 2
     m_Bits: 4294967295
-  pull: 0
   shaft: {fileID: 626462966305925184}
   transportSpeed: 6
   maxDistance: 4

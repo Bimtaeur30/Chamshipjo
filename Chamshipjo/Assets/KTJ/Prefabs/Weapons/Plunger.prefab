@@ -51,7 +51,6 @@ MonoBehaviour:
   targets:
     serializedVersion: 2
     m_Bits: 4294967295
-  pull: 1
   shaft: {fileID: 6642279496985715439}
   transportSpeed: 7
   maxDistance: 8

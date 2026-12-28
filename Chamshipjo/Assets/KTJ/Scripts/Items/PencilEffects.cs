@@ -11,6 +11,7 @@ namespace KTJ
         [SerializeField, Min(.1f)] float duration = 4;
         [SerializeField, Range(0,1)] float glueFactor = .2f;
         Vector2 drive;
+        internal Vector2 PendingDrive => drive;
         float frozenUntil, slowUntil, zoneUntil;
         public bool Frozen => Time.time < frozenUntil;
         public bool Slowed => Time.time < slowUntil;
