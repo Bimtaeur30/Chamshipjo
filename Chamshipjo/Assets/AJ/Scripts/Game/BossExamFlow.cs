@@ -163,9 +163,12 @@ namespace Chamshipjo.Game
                 proxies[i].gameObject.SetActive(used);
                 if (!used) continue;
                 proxies[i].transform.position = choices[i].Center;
-                proxies[i].Configure(i + 1, choiceRadius, i == question.CorrectIndex, i == question.StudentIndex);
+                proxies[i].Configure(i + 1, choiceRadius, i == question.CorrectIndex, IsStudentPick(choices[i]));
             }
         }
+
+        /// <summary>학생이 이번 시험에서 고르려는 오답인지. 시험지가 문제마다 정해 둔다.</summary>
+        bool IsStudentPick(ExamChoice choice) => (choice.Center - sheet.StudentTargetPosition).sqrMagnitude < 0.01f;
 
         AnswerChoice CreateProxy()
         {
