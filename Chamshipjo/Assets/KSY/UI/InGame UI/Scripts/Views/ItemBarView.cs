@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace KSY.InGame
@@ -9,26 +8,18 @@ namespace KSY.InGame
         [Tooltip("복제해서 쓰는 카드. 꺼 둔 채로 둔다.")]
         [SerializeField] ItemCardView cardTemplate;
 
-        readonly List<ItemCardView> cards = new();
+        TemplateList<ItemCardView> cards;
 
         protected override void Show(IItemSlots items, bool instant)
         {
-            while (cards.Count < items.Count) cards.Add(CreateCard());
-            for (int i = 0; i < cards.Count; i++)
+            cards ??= new TemplateList<ItemCardView>(cardTemplate, (card, index) => card.SetNumber(index + 1));
+            cards.SetCount(items.Count);
+            for (int i = 0; i < items.Count; i++)
             {
-                cards[i].gameObject.SetActive(i < items.Count);
-                if (i >= items.Count) continue;
                 if (items.TryGetItem(i, out HudEntry item)) cards[i].ShowItem(item);
                 else cards[i].ShowEmpty();
                 cards[i].SetSelected(i == items.SelectedIndex);
             }
-        }
-
-        ItemCardView CreateCard()
-        {
-            ItemCardView card = Instantiate(cardTemplate, cardTemplate.transform.parent);
-            card.SetNumber(cards.Count + 1);
-            return card;
         }
     }
 }

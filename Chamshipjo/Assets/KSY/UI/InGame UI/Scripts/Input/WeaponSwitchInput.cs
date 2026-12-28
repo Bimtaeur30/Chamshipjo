@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,17 +8,13 @@ namespace KSY.InGame
     /// Tab을 누르면 다음 무기로 바꾼다.
     /// 플레이어가 이미 Tab을 처리하는 씬에서는 붙이지 않는다. 두 번 바뀐다.
     /// </summary>
-    public sealed class WeaponSwitchInput : MonoBehaviour
+    public sealed class WeaponSwitchInput : HudInput<IWeaponSwitcher>
     {
         [SerializeField] InputAction switchNext =
             new InputAction("SwitchNext", InputActionType.Button, "<Keyboard>/tab");
 
-        IWeaponSwitcher weapons;
+        protected override IReadOnlyList<InputAction> Actions => new[] { switchNext };
 
-        public void Bind(IWeaponSwitcher switcher) => weapons = switcher;
-
-        void Awake() => switchNext.performed += _ => weapons?.SwitchNext();
-        void OnEnable() => switchNext.Enable();
-        void OnDisable() => switchNext.Disable();
+        protected override void OnPressed(IWeaponSwitcher weapons, int index) => weapons.SwitchNext();
     }
 }

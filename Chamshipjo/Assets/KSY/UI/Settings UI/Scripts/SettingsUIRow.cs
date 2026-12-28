@@ -1,9 +1,8 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>설정 항목 한 줄. 분필로 써지고 지워지는 것과 마우스를 올렸을 때의 반응을 맡는다.</summary>
-public abstract class SettingsUIRow : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public abstract class SettingsUIRow : PixelUIHoverable
 {
     [SerializeField] SettingsUIKey key;
     [SerializeField] Text label;
@@ -15,13 +14,12 @@ public abstract class SettingsUIRow : MonoBehaviour, IPointerEnterHandler, IPoin
     const float NudgeDistance = 3f;
 
     SettingsUIWipe[] wipes;
-    TitleUISpring nudge;
+    PixelUISpring nudge;
     Vector2 labelHome;
     Color labelColor;
-    bool hovered;
 
-    protected SettingsUI Owner { get; private set; }
-    protected float PixelSize { get; private set; }
+    protected SettingsUIBoard Board { get; private set; }
+    protected float PixelSize => Board.PixelSize;
 
     public SettingsUIKey Key => key;
     protected int Value => SettingsUIData.Get(key);
@@ -36,26 +34,19 @@ public abstract class SettingsUIRow : MonoBehaviour, IPointerEnterHandler, IPoin
     /// <summary>자석이나 버튼까지 모두 붙었으면 참.</summary>
     public abstract bool Complete { get; }
 
-    protected virtual bool Highlighted => hovered;
+    protected virtual bool Highlighted => Hovered;
 
-    public virtual void Setup(SettingsUI owner, RectTransform board, Transform fallingLayer, SettingsUIErase erase, float pixelSize)
+    public virtual void Setup(SettingsUIBoard board)
     {
-        Owner = owner;
-        PixelSize = pixelSize;
-        Vector2 corner = ((RectTransform)transform).anchoredPosition / pixelSize;
+        Board = board;
+        Vector2 corner = ((RectTransform)transform).anchoredPosition / PixelSize;
         leftEdge = corner.x;
         CenterLine = -corner.y + CenterFromTop;
         labelHome = label.rectTransform.anchoredPosition;
         labelColor = label.color;
         wipes = GetComponentsInChildren<SettingsUIWipe>(true);
-        foreach (SettingsUIWipe wipe in wipes) wipe.Setup(board, erase, pixelSize);
+        foreach (SettingsUIWipe wipe in wipes) wipe.Setup(board.Rect, board.Erase, PixelSize);
     }
-
-    public void OnPointerEnter(PointerEventData eventData) => hovered = true;
-
-    public void OnPointerExit(PointerEventData eventData) => hovered = false;
-
-    protected virtual void OnDisable() => hovered = false;
 
     /// <summary>왼쪽부터 amount(0~1)만큼 쓴 모습으로 만든다. 지운 자리가 바뀌었을 때도 부른다.</summary>
     public void Write(float amount)
@@ -93,5 +84,12 @@ public abstract class SettingsUIRow : MonoBehaviour, IPointerEnterHandler, IPoin
         label.color = moved >= 2f ? highlight : labelColor;
     }
 
-    protected static bool Reached(float x, float left, float right, float direction) => direction > 0f ? right >= x : left <= x;
+    /// <summary>x에 붙어 있는 조각이 지우개에 닿았으면 떨어뜨린다.</summary>
+    protected void KnockPiece(SettingsUIPiece piece, float x, float left, float right, float direction)
+    {
+        bool reached = direction > 0f ? right >= x : left <= x;
+        if (!piece.Attached || !reached) return;
+        piece.Knock(direction);
+        Board.Sound.Knock();
+    }
 }

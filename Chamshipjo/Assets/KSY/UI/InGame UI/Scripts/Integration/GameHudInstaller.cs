@@ -8,11 +8,8 @@ namespace KSY.InGame
     /// 팀원의 코드가 바뀌면 이 폴더(Integration)만 고치면 된다.
     /// </summary>
     [RequireComponent(typeof(ItemUseInput))]
-    public sealed class GameHudInstaller : MonoBehaviour
+    public sealed class GameHudInstaller : HudInstaller
     {
-        [SerializeField] InGameHud hudPrefab;
-        [SerializeField] HudEntryCatalog weaponCatalog;
-        [SerializeField] HudEntryCatalog itemCatalog;
         [SerializeField, Min(1)] int shownItemSlots = 4;
 
         [Header("씬에 있는 것 (비워 두면 시작할 때 찾는다)")]
@@ -37,11 +34,10 @@ namespace KSY.InGame
 
             health = new PlayerHealthSource(player.Health);
             progress = new ExamSheetSource(sheet);
-            weapons = new PlayerWeaponSource(player.GetComponent<KTJ.PlayerWeaponController>(), weaponCatalog);
-            items = new PlayerItemSource(player, itemCatalog, shownItemSlots);
+            weapons = new PlayerWeaponSource(player.GetComponent<KTJ.PlayerWeaponController>(), WeaponCatalog);
+            items = new PlayerItemSource(player, ItemCatalog, shownItemSlots);
 
-            Instantiate(hudPrefab).Bind(progress, health, weapons, items);
-            GetComponent<ItemUseInput>().Bind(items);
+            Install(progress, health, weapons, items);
         }
 
         // 플레이어가 이번 프레임의 입력을 처리한 뒤에 확인한다.

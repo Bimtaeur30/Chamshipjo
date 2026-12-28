@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>목표 값을 향해 출렁이며 다가가는 숫자 하나. 툭 치면 튕겼다가 제자리로 돌아온다.</summary>
-public struct TitleUISpring
+public struct PixelUISpring
 {
     const float LongestStep = 1f / 120f;
 

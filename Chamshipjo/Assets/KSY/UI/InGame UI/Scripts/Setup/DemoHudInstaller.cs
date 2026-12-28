@@ -9,11 +9,8 @@ namespace KSY.InGame
     /// H 대미지, J 회복, N 문제 풀기, R 처음으로. Tab과 1~4는 게임과 같다.
     /// </summary>
     [RequireComponent(typeof(WeaponSwitchInput), typeof(ItemUseInput))]
-    public sealed class DemoHudInstaller : MonoBehaviour
+    public sealed class DemoHudInstaller : HudInstaller
     {
-        [SerializeField] InGameHud hudPrefab;
-        [SerializeField] HudEntryCatalog weaponCatalog;
-        [SerializeField] HudEntryCatalog itemCatalog;
         [SerializeField, Min(1)] int maxHealth = 3;
         [SerializeField, Min(1)] int questionCount = 10;
         [SerializeField, Min(1)] int itemSlotCount = 4;
@@ -28,13 +25,12 @@ namespace KSY.InGame
             progress = new ExamProgress(questionCount);
             items = new ItemBelt(itemSlotCount);
             var weaponEntries = new List<HudEntry>();
-            for (int i = 0; i < weaponCatalog.Count; i++) weaponEntries.Add(weaponCatalog.GetAt(i));
+            for (int i = 0; i < WeaponCatalog.Count; i++) weaponEntries.Add(WeaponCatalog.GetAt(i));
             var weapons = new WeaponRack(weaponEntries);
             FillItems();
 
-            Instantiate(hudPrefab).Bind(progress, health, weapons, items);
+            Install(progress, health, weapons, items);
             GetComponent<WeaponSwitchInput>().Bind(weapons);
-            GetComponent<ItemUseInput>().Bind(items);
         }
 
         void Update()
@@ -59,7 +55,7 @@ namespace KSY.InGame
         {
             for (int i = 0; i < itemSlotCount; i++)
             {
-                HudEntry entry = itemCatalog.GetAt(i);
+                HudEntry entry = ItemCatalog.GetAt(i);
                 items.TryAdd(new ActionItem(entry, () =>
                 {
                     Debug.Log($"{entry.Name} 사용");

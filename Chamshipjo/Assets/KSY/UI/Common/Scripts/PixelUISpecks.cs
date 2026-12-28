@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>튀는 잉크, 지우개 가루, 연필이 돌 때의 잔상처럼 작은 도트를 한꺼번에 그린다.</summary>
-public class TitleUISpecks : MaskableGraphic
+public class PixelUISpecks : MaskableGraphic
 {
     struct Speck
     {

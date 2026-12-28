@@ -25,14 +25,14 @@ public class SettingsUIPiece : MonoBehaviour
     /// <summary>칠판에 붙어 있으면 참.</summary>
     public bool Attached { get; private set; }
 
-    public void Setup(Transform layer, float dotSize)
+    public void Setup(SettingsUIBoard board)
     {
         rect = (RectTransform)transform;
         parent = rect.parent;
         siblingIndex = rect.GetSiblingIndex();
         home = rect.anchoredPosition;
-        fallingLayer = layer;
-        pixelSize = dotSize;
+        fallingLayer = board.FallingLayer;
+        pixelSize = board.PixelSize;
         Remove();
     }
 
@@ -53,8 +53,8 @@ public class SettingsUIPiece : MonoBehaviour
     /// <summary>원래 자리에서 offset(도트, 위가 +)만큼 옮기고 frame번째 장면을 보여 준다.</summary>
     public void Place(Vector2 offset, int frame)
     {
-        rect.anchoredPosition = home + Snap(offset) * pixelSize;
-        face.uvRect = new Rect((float)Mathf.Min(frame, frames - 1) / frames, 0f, 1f / frames, 1f);
+        rect.anchoredPosition = home + PixelUIDots.Round(offset) * pixelSize;
+        face.uvRect = PixelUIFrames.Cell(Mathf.Min(frame, frames - 1), frames);
     }
 
     /// <summary>direction(-1 왼쪽, 1 오른쪽)으로 튕겨 나가 화면 아래로 떨어진다.</summary>
@@ -73,7 +73,7 @@ public class SettingsUIPiece : MonoBehaviour
         if (!falling) return;
         velocity.y -= Gravity * deltaTime;
         position += velocity * deltaTime;
-        rect.anchoredPosition = Snap(position) * pixelSize;
+        rect.anchoredPosition = PixelUIDots.Round(position) * pixelSize;
         if (position.y < LostBelow) Remove();
     }
 
@@ -87,6 +87,4 @@ public class SettingsUIPiece : MonoBehaviour
         falling = false;
         rect.anchoredPosition = home;
     }
-
-    static Vector2 Snap(Vector2 dots) => new Vector2(Mathf.Round(dots.x), Mathf.Round(dots.y));
 }

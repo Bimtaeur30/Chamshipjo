@@ -4,7 +4,7 @@ using UnityEngine;
 /// 지우개가 지나간 자리. 칠판을 네 줄로 나누어 줄마다 어디부터 어디까지 지웠는지 기억한다.
 /// 거리는 칠판의 왼쪽 위에서 잰 도트 단위다.
 /// </summary>
-public class SettingsUIErase
+public class SettingsUIErasedArea
 {
     public const int BandCount = 4;
     public const float BandHeight = 25f;
