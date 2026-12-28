@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace KTJ
@@ -6,20 +5,75 @@ namespace KTJ
     public sealed class CloneWeapon : WeaponBase
     {
         [SerializeField] Transform twin;
+        [SerializeField] float stagger = .27f;
+        [SerializeField] float retreat = .42f;
+        const float Diameter = .64f;
+        public override float Width => Diameter;
+        protected override Color Accent => new Color(.03f, .73f, 1);
 
-        protected override void Pose(float extension)
+        protected override void Awake()
         {
-            float x = Mathf.Lerp(.32f, Data.reach, extension);
-            shape.localPosition = new Vector3(x, .28f);
-            twin.localPosition = new Vector3(x, -.28f);
-            shape.gameObject.SetActive(Busy);
-            twin.gameObject.SetActive(Busy);
+            base.Awake();
+            var visual = Owner.GetComponent<PlayerVisual>();
+            Prepare(shape, visual);
+            Prepare(twin, visual);
         }
 
-        protected override void Query(ContactFilter2D filter, List<Collider2D> results)
+        static void Prepare(Transform clone, PlayerVisual visual)
         {
-            Physics2D.OverlapBox((shape.position + twin.position) * .5f, new Vector2(.48f, 1.04f),
-                transform.eulerAngles.z, filter, results);
+            var body = visual.Body;
+            var image = clone.GetComponent<SpriteRenderer>();
+            image.sprite = body.sprite;
+            clone.localScale = body.transform.localScale;
+            var color = body.color;
+            color.a = .53f;
+            image.color = color;
+            if (!visual.Direction) return;
+            var marker = Instantiate(visual.Direction, clone, false);
+            marker.transform.localPosition /= Diameter;
+            marker.transform.localScale /= Diameter;
+            marker.sortingOrder = image.sortingOrder + 1;
+            marker.color = new Color(marker.color.r, marker.color.g, marker.color.b, .53f);
+        }
+
+        protected override void Rest()
+        {
+            shape.gameObject.SetActive(false);
+            twin.gameObject.SetActive(false);
+        }
+
+        protected override void Advance(float dt)
+        {
+            float launch = retreat + stagger + .08f;
+            float duration = (Reach + 1) / Data.attackSpeed;
+            Animate(shape, 0, launch, duration, dt);
+            Animate(twin, 1, launch, duration, dt);
+            if (Elapsed >= launch + stagger + duration + .12f) Cancel();
+        }
+
+        void Animate(Transform clone, int index, float launch, float duration, float dt)
+        {
+            float time = Elapsed - index * stagger;
+            float t = Mathf.Clamp01((time - launch) / duration);
+            float fade = Mathf.Clamp01((time - launch - duration) / .12f);
+            clone.gameObject.SetActive(time >= 0 && fade < 1);
+            if (!clone.gameObject.activeSelf) return;
+            float u = Mathf.Clamp01(time / retreat) - 1;
+            float back = 1 + 2.6f * u * u * u + 1.6f * u * u;
+            float side = index == 0 ? 1 : -1;
+            float charge = Mathf.Clamp01((time - launch + .17f) / .17f);
+            float wind = Mathf.Sin(charge * Mathf.PI);
+            float x = Mathf.Lerp(-back - .15f * wind, Reach - Diameter * .5f, t * (1.55f - .55f * t));
+            float y = side * .46f * back * (1 - Mathf.SmoothStep(0, 1, t * 4));
+            clone.position = Origin + Forward * x + Side * y;
+            float stretch = .52f * Mathf.Sin(t * Mathf.PI) - .25f * wind;
+            clone.localScale = new Vector3(1 + stretch, 1 - .48f * stretch, 1) * (Diameter * (1 - fade));
+            if (t > 0 && fade == 0)
+                Fx.Mark(clone.position, Forward, new Vector2(.74f,.42f), new Color(.07f,.7f,1,.25f), .12f, -.16f, true);
+            if (time >= launch + duration && time - dt < launch + duration)
+                Fx.Burst(clone.position, Forward, Accent, .48f);
+            if (t > 0 && time - dt < launch + duration)
+                Sweep(Origin, Mathf.Max(0, x - Diameter * .5f), x + Diameter * .5f, index);
         }
     }
 }

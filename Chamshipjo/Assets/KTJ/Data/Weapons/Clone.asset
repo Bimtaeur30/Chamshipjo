@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Clone
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.WeaponDataSO
   label: "\uBD84\uC2E0  /  \uBC00\uCE58\uAE30"
-  impulse: 4
+  impulse: 3
   reach: 3
   attackSpeed: 12
   holdTime: 0.06
   recovery: 0.14
-  cooldown: 0.38
+  cooldown: 1.6
   arc: 120

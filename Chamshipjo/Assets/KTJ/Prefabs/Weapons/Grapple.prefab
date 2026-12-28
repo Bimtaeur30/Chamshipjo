@@ -51,9 +51,8 @@ MonoBehaviour:
   targets:
     serializedVersion: 2
     m_Bits: 4294967295
-  pull: 1
   shaft: {fileID: 1394718226204987210}
-  transportSpeed: 11
+  transportSpeed: 7
   maxDistance: 11
 --- !u!1 &4851206217368435907
 GameObject:

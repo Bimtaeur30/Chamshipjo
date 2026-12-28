@@ -1,51 +1,60 @@
-using Chamshipjo.Boss;
 using System;
 using System.Collections.Generic;
+using Chamshipjo.Boss;
 using UnityEngine;
 
 namespace KTJ
 {
     public abstract class WeaponBase : MonoBehaviour
     {
+        internal const int SpeedMultiplier = 2;
         [SerializeField] WeaponDataSO data;
         [SerializeField] protected Transform shape;
         [SerializeField] LayerMask targets = ~0;
-        readonly HashSet<Component> struck = new();
+        readonly HashSet<(Component, int)> struck = new();
         readonly List<Collider2D> contacts = new();
-        float elapsed, readyAt;
-        Transform owner;
+        float readyAt;
+        protected float Elapsed { get; private set; }
+        protected WeaponDataSO Data => data;
+        protected Transform Owner { get; private set; }
+        PlayerWeaponController controller;
+        protected WeaponFeedback Fx => controller.Feedback;
+        protected virtual float Impact => .75f;
+        protected virtual Color Accent => new Color(.98f, .38f, .11f);
+        protected Vector2 Origin { get; private set; }
+        protected Vector2 Forward { get; private set; }
+        protected Vector2 Side => Vector2.Perpendicular(Forward);
         public string Label => data.label;
         public float Cooldown => Mathf.Max(0, readyAt - Time.time);
-        protected Transform Owner => owner;
-        protected virtual void Release() { }
-        protected virtual void OnPencil(PencilTip tip)
-        {
-            var away = tip.TipPosition - (Vector2)owner.position;
-            tip.Push((away.sqrMagnitude > .001f ? away.normalized : (Vector2)transform.right) * data.impulse);
-        }
-
-        void Awake() => owner = GetComponentInParent<PlayerWeaponController>().transform;
         public bool Busy { get; private set; }
+        public float Reach => data.reach;
+        public virtual float Arc => 0;
+        public abstract float Width { get; }
         public event Action<Collider2D> Contact;
-        protected WeaponDataSO Data => data;
-        protected virtual float Travel => data.reach;
+
+        protected virtual void Awake()
+        {
+            controller = GetComponentInParent<PlayerWeaponController>();
+            Owner = controller.transform;
+        }
 
         public bool TryAttack()
         {
             if (Busy || Time.time < readyAt) return false;
             Busy = true;
-            readyAt = Time.time + data.cooldown;
-            elapsed = 0;
+            readyAt = Time.time + data.cooldown / SpeedMultiplier;
+            Elapsed = 0;
+            Origin = transform.position;
+            Forward = transform.parent.right;
             struck.Clear();
-            Pose(0);
+            Begin();
             return true;
         }
 
         public void Cancel()
         {
-            Release();
             Busy = false;
-            Pose(0);
+            Rest();
         }
 
         public void ResetWeapon()
@@ -54,40 +63,63 @@ namespace KTJ
             Cancel();
         }
 
-        public virtual void Step(float dt)
+        public void Step(float dt)
         {
-            if (!Busy) return;
-            elapsed += dt;
-            float duration = Travel / data.attackSpeed;
-            float recoveryTime = elapsed - duration - data.holdTime;
-            if (recoveryTime >= data.recovery)
+            for (int i = 0; i < SpeedMultiplier && Busy; i++)
             {
-                Cancel();
-                return;
-            }
-            if (recoveryTime > 0)
-            {
-                Pose(1 - recoveryTime / data.recovery);
-                return;
-            }
-            Pose(Mathf.Min(1, elapsed / duration));
-            contacts.Clear();
-            var filter = new ContactFilter2D { useTriggers = true };
-            filter.SetLayerMask(targets);
-            Query(filter, contacts);
-            foreach (var hit in contacts)
-            {
-                if (!Busy) break;
-                if (!hit || hit.transform.IsChildOf(owner)) continue;
-                Component id = hit.attachedRigidbody ? hit.attachedRigidbody : hit;
-                if (!struck.Add(id)) continue;
-                var tip = hit.GetComponentInParent<PencilTip>();
-                if (tip && tip.Movable) OnPencil(tip);
-                Contact?.Invoke(hit);
+                Elapsed += dt;
+                Advance(dt);
             }
         }
 
-        protected abstract void Pose(float extension);
-        protected abstract void Query(ContactFilter2D filter, List<Collider2D> results);
+        protected virtual void Begin() { }
+        protected abstract void Advance(float dt);
+        protected abstract void Rest();
+
+        protected virtual void OnPencil(PencilTip tip) => tip.Push(Forward * data.impulse);
+
+        // Sweep the whole travelled interval, including the final step at maximum range.
+        protected void Sweep(Vector2 origin, float from, float to, int strike = 0)
+        {
+            if (to <= from) return;
+            CheckBox(origin + Forward * ((from + to) * .5f), new Vector2(to - from, Width),
+                transform.parent.eulerAngles.z, strike);
+        }
+
+        protected PencilTip FindTip(Vector2 center, Vector2 size)
+        {
+            var filter = new ContactFilter2D { useTriggers = true };
+            filter.SetLayerMask(targets);
+            Physics2D.OverlapBox(center, size, transform.parent.eulerAngles.z, filter, contacts);
+            foreach (var hit in contacts)
+            {
+                var tip = hit.GetComponentInParent<PencilTip>();
+                if (tip && tip.Movable) return tip;
+            }
+            return null;
+        }
+
+        protected void CheckBox(Vector2 center, Vector2 size, float angle, int strike = 0)
+        {
+            var filter = new ContactFilter2D { useTriggers = true };
+            filter.SetLayerMask(targets);
+            Physics2D.OverlapBox(center, size, angle, filter, contacts);
+            foreach (var hit in contacts)
+            {
+                if (!Busy) break;
+                if (!hit || hit.transform.IsChildOf(Owner)) continue;
+                Component id = hit.attachedRigidbody ? hit.attachedRigidbody : hit;
+                if (!struck.Add((id, strike))) continue;
+                var tip = hit.GetComponentInParent<PencilTip>();
+                if (tip && tip.Movable)
+                {
+                    OnPencil(tip);
+                    Fx.Burst(tip.TipPosition, Forward, Accent, Impact);
+                    Fx.Kick(-Forward, .10f * Impact);
+                }
+                Contact?.Invoke(hit);
+                if (tip && tip.Movable) break;
+            }
+        }
     }
 }

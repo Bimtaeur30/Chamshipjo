@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.WeaponDataSO
   label: "\uAE00\uB7EC\uBE0C  /  \uBC00\uCE58\uAE30"
   impulse: 5
-  reach: 1.6
+  reach: 1.1
   attackSpeed: 10
-  holdTime: 0.06
-  recovery: 0.14
-  cooldown: 0.5
+  holdTime: 0.02
+  recovery: 0.09
+  cooldown: 1.3
   arc: 120

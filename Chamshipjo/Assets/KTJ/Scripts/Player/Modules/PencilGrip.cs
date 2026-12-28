@@ -5,22 +5,39 @@ namespace KTJ
     public sealed class PencilGrip
     {
         readonly PlayerDataSO data;
-        readonly Transform owner;
-        Transform target;
+        readonly CircleCollider2D owner;
+        CircleCollider2D target;
         float secondTapBy, releaseAt;
 
-        public PencilGrip(PlayerDataSO data, Transform owner)
+        public PencilGrip(PlayerDataSO data, CircleCollider2D owner)
         {
             this.data = data;
             this.owner = owner;
         }
 
-        public bool InReach => target && Vector2.Distance(owner.position, target.position) <= data.grabRadius;
+        public bool InReach
+        {
+            get
+            {
+                if (!owner || !owner.isActiveAndEnabled || !target || !target.isActiveAndEnabled) return false;
+                // The hand moves by Transform between physics ticks. Use its current pose.
+                Vector2 a = owner.transform.TransformPoint(owner.offset);
+                Vector2 b = target.transform.TransformPoint(target.offset);
+                float radius = WorldRadius(owner) + WorldRadius(target);
+                return (a - b).sqrMagnitude < radius * radius;
+            }
+        }
         public bool Waiting => Time.time < secondTapBy && InReach;
         public bool Holding => Time.time < releaseAt && InReach;
         public float SecondsLeft => Mathf.Max(0, releaseAt - Time.time);
 
-        public void SetTarget(Transform value)
+        static float WorldRadius(CircleCollider2D collider)
+        {
+            var scale = collider.transform.lossyScale;
+            return collider.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y));
+        }
+
+        public void SetTarget(CircleCollider2D value)
         {
             Cancel();
             target = value;
@@ -30,6 +47,11 @@ namespace KTJ
         {
             secondTapBy = 0;
             releaseAt = 0;
+        }
+
+        public void CheckRelease()
+        {
+            if ((secondTapBy > 0 || releaseAt > 0) && !InReach) Cancel();
         }
 
         public void ReadGrab(bool pressed)

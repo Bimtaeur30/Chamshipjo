@@ -163,6 +163,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.PlayerVisual
   body: {fileID: 5949331321537862878}
+  direction: {fileID: 4287978303515511234}
 --- !u!114 &5043859306798635483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,9 +590,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de6aa36c980bdf643a5dbb7358cfc878, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e834d5065a44d2d86eed4b70a0ebe3a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KTJ.DriveWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::KTJ.SuitWeapon
 --- !u!4 &8476364077501000666 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8032058586395091025, guid: 552558d0d90f10a42b79561d11532137, type: 3}
@@ -666,9 +667,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de6aa36c980bdf643a5dbb7358cfc878, type: 3}
+  m_Script: {fileID: 11500000, guid: b49022c87cce4172ae62a9ea938e52c5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KTJ.DriveWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::KTJ.GiantHandWeapon
 --- !u!4 &7321193187652206541 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5700450016177422729, guid: 71ada0064b18f0643860aff6a57531a9, type: 3}

@@ -29,7 +29,7 @@ namespace KTJ
             weapons = GetComponent<PlayerWeaponController>();
             items = GetComponent<PlayerItemController>();
             Health = new PlayerHealth(data);
-            Grip = new PencilGrip(data, transform);
+            Grip = new PencilGrip(data, GetComponent<CircleCollider2D>());
             fsm = new PlayerStateMachine(data);
         }
 
@@ -52,6 +52,7 @@ namespace KTJ
                     if (canUseItem && input.Item) items.TryUse();
                 }
             }
+            weapons.ShowRange(fsm.CanAct && canAttack && !Grip.Holding);
             visual.Show(State, Health.Invulnerable);
         }
 
