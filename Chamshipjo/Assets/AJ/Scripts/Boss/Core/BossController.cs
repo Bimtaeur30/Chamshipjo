@@ -1,0 +1,143 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Chamshipjo.Boss
+{
+    /// <summary>
+    /// 보스 패턴 페이즈 진행. 게임 흐름 쪽에서는 StartPhase / StopPhase / PhaseFinished 만 쓰면 된다.
+    /// </summary>
+    public class BossController : MonoBehaviour
+    {
+        [Header("참조")]
+        [SerializeField] HandActor leftHand;
+        [SerializeField] HandActor rightHand;
+        [SerializeField] Transform player;
+
+        [Header("책상 영역")]
+        [SerializeField] Rect arena = new(-7.5f, -3.5f, 15f, 7.5f);
+
+        [Header("진행")]
+        [SerializeField, Min(1)] int patternsPerPhase = 6;
+        [SerializeField, Min(0f)] float gapBetweenPatterns = 0.6f;
+        [SerializeField, Min(0f)] float speedUpPerRound = 0.1f;
+        [SerializeField] bool playOnStart;
+        [SerializeField] BossMoodSystem mood = new();
+
+        BossPattern[] patterns;
+        BossPattern last;
+        BossContext context;
+        Coroutine phase;
+
+        public HandActor LeftHand => leftHand;
+        public HandActor RightHand => rightHand;
+        public Transform Player { get => player; set => player = value; }
+        public Rect Arena => arena;
+        public float SpeedUpPerRound => speedUpPerRound;
+        public BossMoodSystem Mood => mood;
+        public bool IsRunning => phase != null;
+
+        /// <summary>UI, 표정, 사운드 연결용.</summary>
+        public event Action<BossPattern, BossMood> PatternStarted;
+        /// <summary>정해진 패턴 수를 다 쓰면 발생. 답안 선택 페이즈로 넘기면 된다.</summary>
+        public event Action PhaseFinished;
+        /// <summary>연필이 한 원에 충분히 머물러 답이 확정됨.</summary>
+        public event Action<AnswerChoice> AnswerConfirmed;
+
+        public void NotifyAnswerConfirmed(AnswerChoice choice)
+        {
+            Debug.Log($"답 확정: {choice.Number}번 ({(choice.Correct ? "정답" : "오답")})");
+            AnswerConfirmed?.Invoke(choice);
+        }
+
+        void Awake()
+        {
+            context = new BossContext(this);
+            // ComboPattern 의 자식 패턴은 콤보가 직접 실행하므로 제외한다.
+            patterns = GetComponentsInChildren<BossPattern>()
+                .Where(p => !p.transform.parent || !p.transform.parent.GetComponentInParent<ComboPattern>())
+                .ToArray();
+        }
+
+        void Start()
+        {
+            if (playOnStart) StartPhase(1);
+        }
+
+        public void StartPhase(int round)
+        {
+            StopPhase();
+            context.Round = Mathf.Max(1, round);
+            phase = StartCoroutine(PhaseRoutine());
+        }
+
+        public void StopPhase()
+        {
+            StopAllCoroutines();
+            phase = null;
+            context.ClearTelegraphs();
+            leftHand.ResetToHome();
+            rightHand.ResetToHome();
+            if (rightHand.TryGetComponent(out PencilTip tip)) tip.SetMovable(false);
+            foreach (var choice in FindObjectsByType<AnswerChoice>()) choice.ResetVisual();
+        }
+
+        /// <summary>요정이 연필을 때리는 등 거슬리는 행동을 하면 호출.</summary>
+        public void AddAnnoyance(float amount) => mood.Add(amount);
+
+        IEnumerator PhaseRoutine()
+        {
+            for (int i = 0; i < patternsPerPhase; i++)
+            {
+                var current = mood.Current;
+                var pattern = Pick(current);
+                if (!pattern)
+                {
+                    Debug.LogWarning("실행할 수 있는 보스 패턴이 없습니다.", this);
+                    break;
+                }
+
+                last = pattern;
+                PatternStarted?.Invoke(pattern, current);
+                yield return pattern.Run(context);
+                mood.OnPatternFinished(current);
+                yield return context.Wait(gapBetweenPatterns);
+            }
+
+            phase = null;
+            PhaseFinished?.Invoke();
+        }
+
+        BossPattern Pick(BossMood current)
+        {
+            var usable = patterns
+                .Where(p => p.isActiveAndEnabled && p.Weight > 0f && p.MinRound <= context.Round && p.CanRun(context))
+                .ToList();
+
+            var matched = usable.Where(p => (p.Moods & current) != 0).ToList();
+            var pool = matched.Count > 0 ? matched : usable;
+            if (pool.Count > 1) pool.Remove(last);
+            return Weighted(pool);
+        }
+
+        static BossPattern Weighted(List<BossPattern> pool)
+        {
+            float roll = Random.value * pool.Sum(p => p.Weight);
+            foreach (var p in pool)
+            {
+                roll -= p.Weight;
+                if (roll <= 0f) return p;
+            }
+            return pool.LastOrDefault();
+        }
+
+        void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireCube(arena.center, arena.size);
+        }
+    }
+}
