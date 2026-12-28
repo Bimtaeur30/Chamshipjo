@@ -19,7 +19,7 @@ namespace Chamshipjo.Boss
 
         protected override void Begin(BossContext ctx)
         {
-            order = Choices.OrderBy(c => c.Position.x).ToArray();
+            order = Choices.Where(c => !c.Correct).OrderBy(c => c.Position.x).ToArray();
             index = 0;
             StartCounting();
         }
@@ -29,8 +29,6 @@ namespace Chamshipjo.Boss
             hop = 0;
             pause = 0f;
             hops = Random.Range(minHops, maxHops + 1);
-            // 정답에서 끝나지 않게 한 칸 더 센다.
-            if (order[(index + hops) % order.Length].Correct) hops++;
         }
 
         protected override Vector2 Think(BossContext ctx, Vector2 position, float deltaTime)

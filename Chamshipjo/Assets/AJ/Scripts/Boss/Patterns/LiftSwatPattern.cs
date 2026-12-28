@@ -16,7 +16,7 @@ namespace Chamshipjo.Boss
         {
             ctx.RightHand.SetPose(HandPose.Pencil);
             ctx.LeftHand.SetPose(HandPose.Back);
-            yield return ctx.RightHand.MoveTo(liftedPosition, 1f, ctx.Scaled(liftTime));
+            yield return ctx.RightHand.MoveTo(liftedPosition + ctx.Offset, 1f, ctx.Scaled(liftTime));
         }
 
         protected override IEnumerator Strike(BossContext ctx)
@@ -27,6 +27,7 @@ namespace Chamshipjo.Boss
             yield return ctx.LeftHand.MoveTo(target, 0f, ctx.Scaled(slamTime));
             ctx.HitCircle(target, radius, damage, this);
             ctx.Shake(shake);
+            ctx.SlapEffect(target, 0.85f, true);
             yield return ctx.Wait(0.35f);
         }
 

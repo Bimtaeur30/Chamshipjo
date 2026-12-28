@@ -9,7 +9,6 @@ namespace Chamshipjo.Boss
     public class PaperTear : MonoBehaviour
     {
         const int TexelsPerUnit = 24;
-        const float Range = 1f;
 
         static readonly int TearTex = Shader.PropertyToID("_TearTex");
         static readonly int RangeId = Shader.PropertyToID("_Range");
@@ -17,6 +16,7 @@ namespace Chamshipjo.Boss
         static readonly int Widen = Shader.PropertyToID("_Widen");
 
         Rect area;
+        float range = 1f;
         int width, height;
         Color[] field;
         Texture2D texture;
@@ -25,15 +25,16 @@ namespace Chamshipjo.Boss
         float born, widenTime = -10f;
         bool dirty;
 
-        public static PaperTear Create(Rect deskArea, Material source)
+        /// <param name="scale">틈의 폭 배율. 1 = 연필로 그은 자국.</param>
+        public static PaperTear Create(Rect deskArea, Material source, float scale = 1f)
         {
             var go = new GameObject("PaperTear");
             var tear = go.AddComponent<PaperTear>();
-            tear.Setup(deskArea, source);
+            tear.Setup(deskArea, source, scale);
             return tear;
         }
 
-        void Setup(Rect deskArea, Material source)
+        void Setup(Rect deskArea, Material source, float scale)
         {
             // 책상 가장자리에서 그어도 잘리지 않게 여유를 둔다.
             area = new Rect(deskArea.xMin - 1f, deskArea.yMin - 1f, deskArea.width + 2f, deskArea.height + 2f);
@@ -51,7 +52,17 @@ namespace Chamshipjo.Boss
 
             material = new Material(source);
             material.SetTexture(TearTex, texture);
-            material.SetFloat(RangeId, Range);
+            if (scale > 1f)
+            {
+                // 틈은 배율만큼, 결과 그림자는 덜 넓어진다.
+                float soft = Mathf.Sqrt(scale);
+                material.SetFloat("_GapWidth", material.GetFloat("_GapWidth") * scale);
+                foreach (var name in new[] { "_Fiber", "_Flap", "_Shadow" })
+                    material.SetFloat(name, material.GetFloat(name) * soft);
+                material.SetFloat("_Jag", material.GetFloat("_Jag") * soft * 0.9f);
+                range = 1f + (scale - 1f) * 0.65f;
+            }
+            material.SetFloat(RangeId, range);
 
             mesh = new Mesh
             {
@@ -74,10 +85,10 @@ namespace Chamshipjo.Boss
             float now = Time.time - born;
             Vector2 segment = b - a;
             float lengthSquared = Mathf.Max(segment.sqrMagnitude, 0.00001f);
-            ForTexels(Vector2.Min(a, b) - Vector2.one * Range, Vector2.Max(a, b) + Vector2.one * Range, (index, point) =>
+            ForTexels(Vector2.Min(a, b) - Vector2.one * range, Vector2.Max(a, b) + Vector2.one * range, (index, point) =>
             {
                 float t = Mathf.Clamp01(Vector2.Dot(point - a, segment) / lengthSquared);
-                float distance = Vector2.Distance(point, a + segment * t) / Range;
+                float distance = Vector2.Distance(point, a + segment * t) / range;
                 var texel = field[index];
                 if (distance >= texel.r) return;
                 // 처음 찢긴 시각은 남겨서, 다시 지나가도 벌어지는 연출이 반복되지 않게 한다.
@@ -107,7 +118,7 @@ namespace Chamshipjo.Boss
         {
             int x = (int)((point.x - area.xMin) * TexelsPerUnit), y = (int)((point.y - area.yMin) * TexelsPerUnit);
             if (x < 0 || y < 0 || x >= width || y >= height) return false;
-            return field[y * width + x].r * Range <= radius;
+            return field[y * width + x].r * range <= radius;
         }
 
         /// <summary>다 긋고 난 뒤 틈이 한 번 더 크게 벌어진다.</summary>

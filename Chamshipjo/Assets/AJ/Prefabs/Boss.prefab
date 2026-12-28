@@ -238,6 +238,7 @@ MonoBehaviour:
   glancesBeforeConvinced: 1
   glanceTime: 0.25
   convincedTime: 1.5
+  knockbackScale: 2.2
   staggerTime: 0.45
   staggerControl: 0.1
   catchScale: 1.25
@@ -245,8 +246,8 @@ MonoBehaviour:
   catchPull: 2.5
   caughtControl: 0.15
   harass: 1
-  harassInterval: 3
-  harassAngryInterval: 1.6
+  harassInterval: 4.5
+  harassAngryInterval: 2.8
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -311,6 +312,7 @@ MonoBehaviour:
   glancesBeforeConvinced: 1
   glanceTime: 0.25
   convincedTime: 1.5
+  knockbackScale: 2.2
   staggerTime: 0.45
   staggerControl: 0.1
   catchScale: 1.25
@@ -318,8 +320,8 @@ MonoBehaviour:
   catchPull: 2.5
   caughtControl: 0.15
   harass: 1
-  harassInterval: 3
-  harassAngryInterval: 1.6
+  harassInterval: 4.5
+  harassAngryInterval: 2.8
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -532,6 +534,7 @@ MonoBehaviour:
   glancesBeforeConvinced: 1
   glanceTime: 0.25
   convincedTime: 1.5
+  knockbackScale: 2.2
   staggerTime: 0.45
   staggerControl: 0.1
   catchScale: 1.25
@@ -539,8 +542,8 @@ MonoBehaviour:
   catchPull: 2.5
   caughtControl: 0.15
   harass: 1
-  harassInterval: 3
-  harassAngryInterval: 1.6
+  harassInterval: 4.5
+  harassAngryInterval: 2.8
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -606,6 +609,7 @@ MonoBehaviour:
   glancesBeforeConvinced: 1
   glanceTime: 0.25
   convincedTime: 1.5
+  knockbackScale: 2.2
   staggerTime: 0.45
   staggerControl: 0.1
   catchScale: 1.25
@@ -613,8 +617,8 @@ MonoBehaviour:
   catchPull: 2.5
   caughtControl: 0.15
   harass: 1
-  harassInterval: 3
-  harassAngryInterval: 1.6
+  harassInterval: 4.5
+  harassAngryInterval: 2.8
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -668,7 +672,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PencilStabPattern
   displayName: "\uC5F0\uD544 \uCF55\uCF55"
-  moods: 2
+  moods: 3
   weight: 1
   minRound: 1
   damage: 1
@@ -781,8 +785,9 @@ GameObject:
   - component: {fileID: 1566872070723474531}
   - component: {fileID: 5217966849892994639}
   - component: {fileID: 3259071989961812456}
-  - component: {fileID: 3608766068079808466}
   - component: {fileID: 2250679492647757109}
+  - component: {fileID: 2360586899371936638}
+  - component: {fileID: 1254793026005543903}
   m_Layer: 0
   m_Name: RightHand
   m_TagString: Untagged
@@ -834,6 +839,10 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 57652ca9b92cbe84d898a7243b135888, type: 3}
     pencil: {fileID: 0}
     over: {fileID: 0}
+  - pose: 5
+    sprite: {fileID: 21300000, guid: fec79ee57dd11bf41af3986145c50084, type: 3}
+    pencil: {fileID: 0}
+    over: {fileID: 0}
   pencil: {fileID: 2986563251773144947}
   pencilShadow: {fileID: 3841025056672371101}
   overlay: {fileID: 8151125446098897962}
@@ -854,8 +863,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PencilTip
   drag: 3.8
   maxSpeed: 10
---- !u!60 &3608766068079808466
-PolygonCollider2D:
+--- !u!114 &2250679492647757109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3452871344555646202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3e356143516139418614fe2ae2c7538, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.SpriteFlash
+  target: {fileID: 2986563251773144947}
+  material: {fileID: 2100000, guid: 7177404cafe2e2b4d8f48463c71da3a4, type: 2}
+  color: {r: 1, g: 0.25, b: 0.2, a: 1}
+  duration: 0.15
+--- !u!58 &2360586899371936638
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -888,39 +913,35 @@ PolygonCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.011399984, y: 0.49980003}
-      - {x: 6.0636, y: -4.2587996}
-      - {x: 5.5692, y: -4.8876}
-      - {x: -0.483, y: -0.12900002}
-  m_UseDelaunayMesh: 1
---- !u!114 &2250679492647757109
-MonoBehaviour:
+  m_Offset: {x: 0.23580001, y: -0.1854}
+  m_Radius: 0.65
+--- !u!50 &1254793026005543903
+Rigidbody2D:
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3452871344555646202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3e356143516139418614fe2ae2c7538, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.SpriteFlash
-  target: {fileID: 2986563251773144947}
-  material: {fileID: 2100000, guid: 7177404cafe2e2b4d8f48463c71da3a4, type: 2}
-  color: {r: 1, g: 0.25, b: 0.2, a: 1}
-  duration: 0.15
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!1 &3516063582518733303
 GameObject:
   m_ObjectHideFlags: 0
@@ -1059,7 +1080,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.SlapPattern
   displayName: "\uC190\uBC14\uB2E5 \uB0B4\uB824\uCE58\uAE30"
   moods: 1
-  weight: 0.4
+  weight: 1
   minRound: 1
   damage: 1
   shake: 1
@@ -1176,17 +1197,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0df625c3b7d029049841d89c98e7923d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.SweepPattern
-  displayName: "\uC190 \uD729\uC4F8\uAE30"
-  moods: 2
-  weight: 1
+  displayName: "\uC190 \uD729\uC4F8\uAE30 \u2192 \uB55C\uC9C8"
+  moods: 3
+  weight: 1.2
   minRound: 1
   damage: 1
   shake: 0.6
   reach: 0.75
-  laneHeight: 3.2
+  laneHeight: 2.2
   hitWidth: 3.5
   warnTime: 1
   sweepTime: 0.55
+  tearMaterial: {fileID: 2100000, guid: 20f6a7c8f3ae5e84086152d59d2582d5, type: 2}
+  tearScale: 3
+  tearHitRadius: 0.45
+  openTime: 0.8
+  patchSprite: {fileID: 21300000, guid: a94729ebc53141c478e8db400a8284e9, type: 3}
+  tapeSprite: {fileID: 21300000, guid: 28f2c6a96e07721478f0a405c4ee8d8c, type: 3}
+  spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  patchHeight: 1.6
+  tapeSize: {x: 1.9, y: 0.65}
+  gripOffset: {x: 2.4, y: -1.9}
+  carryTime: 0.7
+  tapeRadius: 1.1
+  tapeWarnTime: 0.4
 --- !u!1 &6472302438918028435
 GameObject:
   m_ObjectHideFlags: 0
@@ -1380,8 +1414,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.DoodlePattern
   displayName: "\uB099\uC11C \u2192 \uC9C0\uC6B0\uAC1C"
-  moods: 3
-  weight: 2
+  moods: 2
+  weight: 1
   minRound: 1
   damage: 1
   shake: 0.3
@@ -1453,6 +1487,7 @@ MonoBehaviour:
   glancesBeforeConvinced: 1
   glanceTime: 0.25
   convincedTime: 1.5
+  knockbackScale: 2.2
   staggerTime: 0.45
   staggerControl: 0.1
   catchScale: 1.25
@@ -1460,8 +1495,8 @@ MonoBehaviour:
   catchPull: 2.5
   caughtControl: 0.15
   harass: 1
-  harassInterval: 3
-  harassAngryInterval: 1.6
+  harassInterval: 4.5
+  harassAngryInterval: 2.8
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -1522,6 +1557,7 @@ MonoBehaviour:
   glancesBeforeConvinced: 1
   glanceTime: 0.25
   convincedTime: 1.5
+  knockbackScale: 2.2
   staggerTime: 0.45
   staggerControl: 0.1
   catchScale: 1.25
@@ -1529,8 +1565,8 @@ MonoBehaviour:
   catchPull: 2.5
   caughtControl: 0.15
   harass: 1
-  harassInterval: 3
-  harassAngryInterval: 1.6
+  harassInterval: 4.5
+  harassAngryInterval: 2.8
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -1553,6 +1589,7 @@ GameObject:
   - component: {fileID: 6108683316334196704}
   - component: {fileID: 8683241514567042764}
   - component: {fileID: 6273181840281976874}
+  - component: {fileID: 3928598263205291034}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -1684,6 +1721,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.BossCameraShake
   strength: 0.25
+--- !u!114 &3928598263205291034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7998322009776984051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cc1a371e918bb44e882ab5dd81db0a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.BossVfx
+  printMaterial: {fileID: 2100000, guid: 67e2049d58d6432448cfb81bcd347b8e, type: 2}
+  effectMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
 --- !u!1 &8674830809461400479
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Chamshipjo.Boss
 {
-    /// <summary>둘 중 고민: 믿는 오답과 진짜 정답 사이를 왔다갔다. 정답 쪽에 있을 때가 기회.</summary>
+    /// <summary>둘 중 고민: 오답 두 개 사이를 왔다갔다. 정답은 건드리지 않는다.</summary>
     public class PencilHesitatePattern : PencilChoosePattern
     {
         [Header("고민")]
@@ -15,11 +15,12 @@ namespace Chamshipjo.Boss
         float pause;
 
         public override bool CanRun(BossContext ctx) =>
-            base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Any(c => c.Correct);
+            base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Count(c => !c.Correct) >= 2;
 
         protected override void Begin(BossContext ctx)
         {
-            rival = Choices.First(c => c.Correct);
+            var others = Choices.Where(c => !c.Correct && c != Favorite).ToArray();
+            rival = others[Random.Range(0, others.Length)];
             count = 0;
             pause = 0f;
         }

@@ -20,6 +20,9 @@ namespace Chamshipjo.Boss
 
         static Sprite scrap, star, square;
 
+        /// <summary>카메라를 당기는 배율. 1 = 그대로. 시험지 카메라 연결이 읽는다.</summary>
+        public static float CameraZoom { get; private set; } = 1f;
+
         readonly List<Bit> bits = new();
         Material material;
         SpriteRenderer dim, flash;
@@ -167,7 +170,11 @@ namespace Chamshipjo.Boss
             flash.color = new Color(1f, 1f, 1f, flashAlpha);
 
             if (!view) return;
-            zoom = Mathf.MoveTowards(zoom, zoomTarget, dt * 0.35f);
+            // 당기지 않는 연출은 카메라를 건드리지 않는다.
+            float next = Mathf.MoveTowards(zoom, zoomTarget, dt * 0.35f);
+            if (next == zoom) return;
+            zoom = next;
+            CameraZoom = zoom;
             SetSize(baseSize * zoom);
         }
 
@@ -180,7 +187,11 @@ namespace Chamshipjo.Boss
 
         void OnDestroy()
         {
-            if (view) SetSize(baseSize);
+            if (view && zoom != 1f)
+            {
+                CameraZoom = 1f;
+                SetSize(baseSize);
+            }
             if (frozen) Time.timeScale = 1f;
         }
 
@@ -201,6 +212,7 @@ namespace Chamshipjo.Boss
         {
             var renderer = new GameObject(name).AddComponent<SpriteRenderer>();
             renderer.transform.SetParent(transform, false);
+            if (Camera.main) renderer.transform.position = (Vector2)Camera.main.transform.position;
             renderer.transform.localScale = new Vector3(60f, 40f, 1f);
             renderer.sprite = Shape(new Vector2[] { new(-0.1f, -0.1f), new(-0.1f, 1.1f), new(1.1f, 1.1f), new(1.1f, -0.1f) });
             renderer.sharedMaterial = material;

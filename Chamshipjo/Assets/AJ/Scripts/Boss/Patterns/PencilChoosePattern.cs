@@ -17,6 +17,7 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("확신하는 답에서 멈춰 있는 시간")] float convincedTime = 1.5f;
 
         [Header("맞았을 때")]
+        [SerializeField, Min(0f), Tooltip("밀리는 거리 배율. 클수록 넉백이 크다")] float knockbackScale = 2.2f;
         [SerializeField, Min(0f), Tooltip("맞은 뒤 학생이 주춤하는 시간(초)")] float staggerTime = 0.45f;
         [SerializeField, Range(0f, 1f), Tooltip("주춤하는 동안 학생이 끄는 힘. 0이면 전혀 안 끈다")] float staggerControl = 0.1f;
 
@@ -92,7 +93,7 @@ namespace Chamshipjo.Boss
 
             float held = 0f;
             float stagger = 0f;
-            float sliding = 0f;
+            float sliding = -99f;
             float nextSlap = 1.2f;
             slapping = false;
             AnswerChoice caught = null, released = null;
@@ -110,7 +111,7 @@ namespace Chamshipjo.Boss
                 var position = Think(ctx, current, Time.deltaTime);
                 if (stagger > 0f) position = Vector2.Lerp(current, position, staggerControl);
                 else if (caught) position = Vector2.Lerp(current, position, caughtControl);
-                position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * PushScale);
+                position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * (PushScale * knockbackScale));
 
                 // 방금 친 연필이 원 근처를 지나가면 걸려서 멈춘다. 친 자리의 원에는 다시 안 걸린다.
                 sliding -= Time.deltaTime;
@@ -131,6 +132,12 @@ namespace Chamshipjo.Boss
                         tip.Brake();
                         sliding = 0f;
                     }
+                }
+                // 요정이 밀어 넣은 정답 원은 힘이 다한 뒤에도 붙잡아 준다. 학생이 지나가는 것은 잡지 않는다.
+                if (!caught && sliding <= 0f && sliding > -0.5f && CanConfirm)
+                {
+                    var correct = choices.FirstOrDefault(c => c.Correct && c.Contains(position));
+                    if (correct) caught = correct;
                 }
                 if (caught)
                 {
@@ -196,6 +203,7 @@ namespace Chamshipjo.Boss
             yield return hand.MoveTo(target, 0f, ctx.Scaled(0.1f));
             ctx.HitCircle(target, harassRadius, damage, this);
             ctx.Shake(0.6f);
+            ctx.SlapEffect(target, 0.65f, false);
             yield return ctx.Wait(0.2f);
             yield return hand.ReturnHome(ctx.Scaled(0.25f));
             slapping = false;
@@ -240,7 +248,8 @@ namespace Chamshipjo.Boss
 
         AnswerChoice NextGlance(AnswerChoice current)
         {
-            var others = choices.Where(c => c != Favorite && c != current).ToArray();
+            // 학생은 정답을 절대 고르지 않는다. 기웃거리는 것도 오답뿐.
+            var others = choices.Where(c => !c.Correct && c != Favorite && c != current).ToArray();
             return others.Length > 0 ? others[Random.Range(0, others.Length)] : Favorite;
         }
     }

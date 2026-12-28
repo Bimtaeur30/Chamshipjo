@@ -22,23 +22,21 @@ namespace Chamshipjo.Game
         [SerializeField] Sprite highlightSprite;
         [SerializeField] Material highlightMaterial;
 
-        [Header("요정 무기")]
-        [Tooltip("무기가 연필에 닿았을 때 주는 속도")]
-        [SerializeField, Min(0f)] float pushPower = 10f;
+        [Header("타격감")]
         [SerializeField, Min(0f), Tooltip("연필을 친 순간 멈칫하는 시간(초)")] float hitStopTime = 0.06f;
 
         readonly List<AnswerChoice> proxies = new();
         KTJ.PlayerWeaponController weapons;
-        KTJ.PlayerAim aim;
         bool gameOver, hitStopping;
         Vector3 playerStart;
 
         void Awake()
         {
             weapons = player.GetComponent<KTJ.PlayerWeaponController>();
-            aim = player.GetComponent<KTJ.PlayerAim>();
             boss.Player = player.transform;
             boss.ExternalJudge = true;
+            // 시험이 시작되기 전에 카메라부터 잇는다.
+            gameObject.AddComponent<ExamCameraBridge>().Setup(sheet.GetComponent<Exam.ExamCamera>());
         }
 
         void OnEnable()
@@ -73,6 +71,9 @@ namespace Chamshipjo.Game
             if (!gameOver) return;
             boss.StopPhase();
             boss.Mood.Reset();
+            if (boss.Vfx) boss.Vfx.ClearMarks();
+            boss.MoveArea(Vector2.zero);
+            player.GetComponent<KTJ.PlayerMovement>().SetBounds(boss.Arena);
             player.ResetPlayer();
             var body = player.GetComponent<Rigidbody2D>();
             body.position = playerStart;
@@ -99,8 +100,21 @@ namespace Chamshipjo.Game
         void OnQuestionShown(int index)
         {
             if (gameOver) return;
+            MoveToQuestion();
             PlaceProxies();
             boss.StartPhase(index + 1);
+        }
+
+        /// <summary>보스와 요정의 활동 범위를 지금 문제가 보이는 곳으로 옮긴다.</summary>
+        void MoveToQuestion()
+        {
+            var offset = sheet.QuestionArea.center;
+            var delta = offset - boss.Offset;
+            boss.MoveArea(offset);
+            player.GetComponent<KTJ.PlayerMovement>().SetBounds(boss.Arena);
+            var body = player.GetComponent<Rigidbody2D>();
+            body.position += delta;
+            player.transform.position = body.position;
         }
 
         void OnBossPhaseFinished() => boss.StartAnswerPhase(sheet.QuestionIndex + 1);
@@ -120,11 +134,8 @@ namespace Chamshipjo.Game
 
         void OnWeaponContact(Collider2D hit)
         {
-            var pencil = hit.GetComponentInParent<IPencilMovable>();
-            if (pencil == null) return;
-            // 연필 어디를 치든 휘두른(조준한) 방향으로 밀린다.
-            pencil.Push(aim.Direction * pushPower);
-            // 고르는 중이 아니라 안 밀릴 때는 흔들지 않는다.
+            // 연필을 미는 것은 무기(KTJ)가 직접 한다. 여기서는 타격감만 더한다.
+            if (hit.GetComponentInParent<IPencilMovable>() == null) return;
             if (!boss.RightHand.TryGetComponent(out PencilTip tip) || !tip.Movable) return;
             boss.NotifyImpact(0.25f);
             if (!hitStopping) StartCoroutine(HitStop());
@@ -134,10 +145,10 @@ namespace Chamshipjo.Game
         System.Collections.IEnumerator HitStop()
         {
             hitStopping = true;
-            float previous = Time.timeScale;
             Time.timeScale = 0.05f;
             yield return new WaitForSecondsRealtime(hitStopTime);
-            Time.timeScale = previous;
+            // 다른 멈칫과 겹쳐도 느린 채로 남지 않게 항상 1로 돌린다.
+            Time.timeScale = 1f;
             hitStopping = false;
         }
 

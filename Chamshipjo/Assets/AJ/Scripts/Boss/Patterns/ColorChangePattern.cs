@@ -16,6 +16,7 @@ namespace Chamshipjo.Boss
         [SerializeField] float penaltyCooldown = 0.6f;
 
         float nextPenalty;
+        GameObject aura;
 
         protected override HandPose Pose => HandPose.RedPencil;
         protected override bool CanConfirm => false;
@@ -34,8 +35,11 @@ namespace Chamshipjo.Boss
                 ctx.RightHand.SetPose(HandPose.Pencil);
                 yield return ctx.Wait(blinkTime);
                 ctx.RightHand.SetPose(HandPose.RedPencil);
+                if (ctx.Vfx) ctx.Vfx.Heartbeat(ctx.RightHand.Position);
+                ctx.Shake(0.35f);
                 yield return ctx.Wait(blinkTime);
             }
+            aura = ctx.Vfx ? ctx.Vfx.BeginAura(ctx.RightHand.transform) : null;
         }
 
         protected override void OnFairyPush(BossContext ctx, Vector2 push, Vector2 tipPosition)
@@ -49,11 +53,22 @@ namespace Chamshipjo.Boss
             nextPenalty = Time.time + penaltyCooldown;
             ctx.HitPlayer(damage, this);
             ctx.Shake(shake);
+            if (ctx.Vfx) ctx.Vfx.Slash(ctx.PlayerPosition);
         }
 
         protected override IEnumerator Recover(BossContext ctx)
         {
             ctx.RightHand.SetPose(HandPose.Pencil);
+            if (ctx.Vfx)
+            {
+                ctx.Vfx.EndAura(aura, ctx.RightHand.Position);
+                // 그동안 그은 빨간 빗금을 지우개로 지운다.
+                if (ctx.Vfx.HasSlashes)
+                {
+                    yield return ctx.Vfx.EraseSlashes(ctx);
+                    ctx.RightHand.SetPose(HandPose.Pencil);
+                }
+            }
             yield return base.Recover(ctx);
         }
     }

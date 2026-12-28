@@ -53,6 +53,9 @@ namespace Chamshipjo.Boss
             return move;
         }
 
+        /// <summary>마지막 확인 뒤로 맞은 적이 있는지. 팀원 코드도 쓰므로 모양을 바꾸지 말 것.</summary>
+        public bool ConsumePushed() => ConsumePushed(out _);
+
         /// <summary>마지막 확인 뒤로 맞은 적이 있는지. push 는 그동안 받은 힘의 합.</summary>
         public bool ConsumePushed(out Vector2 push)
         {

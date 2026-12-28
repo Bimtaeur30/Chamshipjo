@@ -30,13 +30,30 @@ namespace Chamshipjo.Boss
 
         BossPattern[] patterns;
         BossPattern last;
+        readonly Queue<BossPattern> recent = new();
         BossContext context;
         Coroutine phase;
+        BossVfx vfx;
 
         public HandActor LeftHand => leftHand;
+        /// <summary>연출 담당. 없으면 null.</summary>
+        public BossVfx Vfx => vfx;
         public HandActor RightHand => rightHand;
         public Transform Player { get => player; set => player = value; }
-        public Rect Arena => arena;
+        public Rect Arena => new(arena.position + Offset, arena.size);
+        /// <summary>책상 영역이 처음 자리에서 옮겨진 거리.</summary>
+        public Vector2 Offset { get; private set; }
+
+        /// <summary>화면이 다른 문제로 옮겨 가면 책상 영역과 손의 대기 위치를 함께 옮긴다.</summary>
+        public void MoveArea(Vector2 offset)
+        {
+            StopPhase();
+            Offset = offset;
+            leftHand.Offset = offset;
+            rightHand.Offset = offset;
+            leftHand.ResetToHome();
+            rightHand.ResetToHome();
+        }
         public float SpeedUpPerRound => speedUpPerRound;
         public BossMoodSystem Mood => mood;
         public bool IsRunning => phase != null;
@@ -109,6 +126,7 @@ namespace Chamshipjo.Boss
         void Awake()
         {
             context = new BossContext(this);
+            TryGetComponent(out vfx);
             // ComboPattern 의 자식 패턴은 콤보가 직접 실행하므로 제외한다.
             patterns = GetComponentsInChildren<BossPattern>()
                 .Where(p => !p.transform.parent || !p.transform.parent.GetComponentInParent<ComboPattern>())
@@ -132,6 +150,7 @@ namespace Chamshipjo.Boss
             StopAllCoroutines();
             phase = null;
             context.ClearTelegraphs();
+            if (vfx) vfx.Clear();
             SetAnswering(false);
             leftHand.ResetToHome();
             rightHand.ResetToHome();
@@ -187,8 +206,16 @@ namespace Chamshipjo.Boss
 
             var matched = usable.Where(p => (p.Moods & current) != 0).ToList();
             var pool = matched.Count > 0 ? matched : usable;
-            if (pool.Count > 1) pool.Remove(last);
-            return Weighted(pool);
+
+            // 최근에 나온 것은 빼서 여러 패턴이 골고루 보이게 한다.
+            var fresh = pool.Where(p => !recent.Contains(p)).ToList();
+            if (fresh.Count > 0) pool = fresh;
+            else if (pool.Count > 1) pool.Remove(last);
+
+            var picked = Weighted(pool);
+            recent.Enqueue(picked);
+            while (recent.Count > 4) recent.Dequeue();
+            return picked;
         }
 
         static BossPattern Weighted(List<BossPattern> pool)

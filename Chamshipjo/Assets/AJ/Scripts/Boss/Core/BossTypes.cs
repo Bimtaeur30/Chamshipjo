@@ -7,7 +7,7 @@ namespace Chamshipjo.Boss
     [Flags]
     public enum BossMood { Calm = 1, Annoyed = 2 }
 
-    public enum HandPose { Back, Sweep, Pencil, RedPencil, Eraser }
+    public enum HandPose { Back, Sweep, Pencil, RedPencil, Eraser, Hold }
 
     public readonly struct BossHit
     {

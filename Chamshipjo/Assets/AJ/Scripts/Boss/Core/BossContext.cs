@@ -17,6 +17,7 @@ namespace Chamshipjo.Boss
         public HandActor LeftHand => controller.LeftHand;
         public HandActor RightHand => controller.RightHand;
         public Rect Arena => controller.Arena;
+        public Vector2 Offset => controller.Offset;
         public int Round { get; set; } = 1;
 
         /// <summary>라운드가 오를수록 빨라지는 배율.</summary>
@@ -31,6 +32,14 @@ namespace Chamshipjo.Boss
 
         /// <summary>짜증 게이지 0~1.</summary>
         public float Annoyance => controller.Mood.Normalized;
+
+        public BossVfx Vfx => controller.Vfx;
+
+        /// <summary>손바닥이 닿은 자리의 자국과 터지는 연출.</summary>
+        public void SlapEffect(Vector2 position, float power, bool hitStop)
+        {
+            if (Vfx) Vfx.Slap(LeftHand.Sprite, position, power, hitStop);
+        }
 
         public void Shake(float force) => controller.NotifyImpact(force);
 
@@ -71,6 +80,13 @@ namespace Chamshipjo.Boss
         {
             spawned.RemoveAll(x => !x);
             spawned.Add(go);
+        }
+
+        /// <summary>Track 한 것 중 페이즈가 끝나도 남길 것.</summary>
+        public void Keep(GameObject go)
+        {
+            spawned.Remove(go);
+            if (Vfx) Vfx.Keep(go);
         }
 
         public void ClearTelegraphs()

@@ -33,9 +33,10 @@ namespace Chamshipjo.Boss
                 if (turn <= 0f)
                 {
                     turn = turnTime;
-                    point = new Vector2(
-                        Random.Range(Choices.Min(c => c.Position.x), Choices.Max(c => c.Position.x)),
-                        Choices[0].Position.y + Random.Range(-wanderHeight, wanderHeight));
+                    // 휘젓더라도 향하는 곳은 오답 근처
+                    var wrong = Choices.Where(c => !c.Correct).ToArray();
+                    point = wrong[Random.Range(0, wrong.Length)].Position
+                        + new Vector2(Random.Range(-0.8f, 0.8f), Random.Range(-wanderHeight, wanderHeight));
                 }
 
                 if (elapsed >= wanderTime)

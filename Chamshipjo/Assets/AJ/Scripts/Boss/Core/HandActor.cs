@@ -34,7 +34,9 @@ namespace Chamshipjo.Boss
         float height;
 
         public Vector2 Position => transform.position;
-        public Vector2 HomePosition => homePosition;
+        public Sprite Sprite => visual.sprite;
+        public Vector2 HomePosition => homePosition + Offset;
+        public Vector2 Offset { get; set; }
 
         void Awake() => ResetToHome();
 
@@ -75,8 +77,8 @@ namespace Chamshipjo.Boss
             Place(target, targetHeight);
         }
 
-        public IEnumerator ReturnHome(float duration) => MoveTo(homePosition, 0f, duration);
+        public IEnumerator ReturnHome(float duration) => MoveTo(HomePosition, 0f, duration);
 
-        public void ResetToHome() => Place(homePosition, 0f);
+        public void ResetToHome() => Place(HomePosition, 0f);
     }
 }
