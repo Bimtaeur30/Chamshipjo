@@ -15,6 +15,7 @@ namespace KSY.InGame
         [SerializeField, Min(1)] int questionCount = 10;
         [SerializeField, Min(1)] int itemSlotCount = 4;
 
+        readonly Notice notice = new();
         Health health;
         ExamProgress progress;
         ItemBelt items;
@@ -29,7 +30,7 @@ namespace KSY.InGame
             var weapons = new WeaponRack(weaponEntries);
             FillItems();
 
-            Install(progress, health, weapons, items);
+            Install(progress, health, weapons, items, notice);
             GetComponent<WeaponSwitchInput>().Bind(weapons);
         }
 
@@ -58,7 +59,7 @@ namespace KSY.InGame
                 HudEntry entry = ItemCatalog.GetAt(i);
                 items.TryAdd(new ActionItem(entry, () =>
                 {
-                    Debug.Log($"{entry.Name} 사용");
+                    notice.Say($"{entry.Name} 사용!");
                     return true;
                 }));
             }

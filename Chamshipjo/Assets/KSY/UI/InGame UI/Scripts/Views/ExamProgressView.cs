@@ -24,7 +24,7 @@ namespace KSY.InGame
 
         void Update()
         {
-            if (shown != target) SetFill(Mathf.MoveTowards(shown, target, fillSpeed * Time.unscaledDeltaTime));
+            if (shown != target) SetFill(Mathf.MoveTowards(shown, target, fillSpeed * HudClock.Timeline.Delta));
         }
 
         void SetFill(float amount)

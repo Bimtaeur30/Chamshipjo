@@ -2,12 +2,11 @@ using System;
 
 namespace KSY.InGame
 {
-    public sealed class ExamProgress : IExamProgress
+    public sealed class ExamProgress : HudSource, IExamProgress
     {
         public int SolvedCount { get; private set; }
         public int TotalCount { get; }
         public int CurrentNumber => Math.Min(SolvedCount + 1, TotalCount);
-        public event Action Changed;
 
         public ExamProgress(int totalCount) => TotalCount = totalCount;
 
@@ -16,13 +15,13 @@ namespace KSY.InGame
         {
             if (SolvedCount == TotalCount) return;
             SolvedCount++;
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public void Reset()
         {
             SolvedCount = 0;
-            Changed?.Invoke();
+            NotifyChanged();
         }
     }
 }

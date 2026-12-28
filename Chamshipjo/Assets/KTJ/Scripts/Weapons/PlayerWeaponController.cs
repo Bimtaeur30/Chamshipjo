@@ -14,7 +14,8 @@ namespace KTJ
         int index;
         public WeaponBase Current => weapons[index];
         internal QuestionHookPickup HookPickup { get; set; }
-        internal DriveWeapon Grapple => Array.Find(weapons, w => w is DriveWeapon d && d.IsGrapple) as DriveWeapon;
+        internal WeaponBase FindWeapon(char symbol) =>
+            Array.Find(weapons, weapon => weapon.Symbol == symbol);
         public event Action<Collider2D> Contact;
 
         void Awake()
@@ -51,16 +52,10 @@ namespace KTJ
             Current.gameObject.SetActive(true);
         }
 
-        internal void LockHook()
+        internal void EquipReward(WeaponBase reward)
         {
-            if (Current != HookPickup.Hook) return;
-            Current.Cancel();
-            Equip(Array.FindIndex(weapons, w => w != HookPickup.Hook));
-        }
-
-        internal void EquipHook()
-        {
-            Equip(Array.IndexOf(weapons, HookPickup.Hook));
+            int slot = Array.IndexOf(weapons, reward);
+            if (slot >= 0) Equip(slot);
         }
 
         internal void Read(int change, bool attack)
@@ -68,10 +63,12 @@ namespace KTJ
             if (Current.Busy) return;
             if (change != 0)
             {
-                int next = (index + change + weapons.Length) % weapons.Length;
-                if (HookPickup && !HookPickup.Collected && weapons[next] == HookPickup.Hook)
+                int next = index;
+                do
+                {
                     next = (next + change + weapons.Length) % weapons.Length;
-                Equip(next);
+                } while (next != index && HookPickup && !HookPickup.Available(weapons[next]));
+                if (next != index) Equip(next);
             }
             if (attack) Current.TryAttack();
         }

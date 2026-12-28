@@ -31,8 +31,10 @@ namespace KTJ
         float side;
         bool directionVisible;
         const float Beat = .53f;
-        internal DriveWeapon Hook { get; private set; }
-        internal bool Collected { get; private set; }
+        const string Symbols = "?!=⊥*^";
+        readonly System.Collections.Generic.HashSet<WeaponBase> unlocked = new();
+        WeaponBase reward;
+        internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
         bool InReach => sheet.IsQuestionReady && Vector2.Distance(player.transform.position,mark) <= 1.35f;
 
@@ -43,13 +45,11 @@ namespace KTJ
             body = player.GetComponent<Rigidbody2D>();
             input = player.GetComponent<PlayerInputReader>();
             rig = sheet.GetComponentInChildren<CinemachineCamera>(true);
-            Hook = weapons.Grapple;
         }
 
         void OnEnable()
         {
             weapons.HookPickup = this;
-            Hook.SetSymbol(true);
             sheet.ExamStarted += ResetPickup;
             sheet.QuestionShown += Place;
             sheet.AnswerConfirmed += OnAnswerConfirmed;
@@ -60,11 +60,10 @@ namespace KTJ
             sheet.ExamStarted -= ResetPickup;
             sheet.QuestionShown -= Place;
             sheet.AnswerConfirmed -= OnAnswerConfirmed;
-            if (player && weapons && Hook)
+            if (player && weapons)
             {
                 Restore();
                 weapons.HookPickup = null;
-                Hook.SetSymbol(false);
             }
             fx?.Dispose();
             fx = null;
@@ -73,34 +72,51 @@ namespace KTJ
         void ResetPickup()
         {
             Restore();
-            Collected = false;
-            weapons.LockHook();
-            fx?.Clear();
+            unlocked.Clear();
+            weapons.ResetWeapons();
         }
 
         void Place(int index)
         {
-            ResetPickup();
+            Restore();
+            reward = null;
+            for (int i = 0; i < Symbols.Length; i++)
+            {
+                var candidate = weapons.FindWeapon(Symbols[(index+i)%Symbols.Length]);
+                if (!candidate || Available(candidate)) continue;
+                reward = candidate;
+                break;
+            }
+            if (!reward) return;
             passage = sheet.CurrentBlock.Passage;
             passage.ForceMeshUpdate();
+            fx ??= new HookPresentation(transform, passage.font, cartoon, glyphShader);
+            char symbol = reward.Symbol;
+            if (symbol == '⊥' && !passage.font.HasCharacter(symbol, false, true)) symbol = 'T';
+            fx.Prepare(symbol, reward);
+            // Never erase an operator needed to solve an equation.
+            glyphIndex = -1;
             for (int i = passage.textInfo.characterCount - 1; i >= 0; i--)
             {
                 var glyph = passage.textInfo.characterInfo[i];
-                if (!glyph.isVisible || glyph.character != '?') continue;
-                mark = passage.transform.TransformPoint((glyph.bottomLeft + glyph.topRight) * .5f);
-                glyphIndex = glyph.index;
+                if (!glyph.isVisible || glyph.character != symbol || symbol is not ('?' or '!')) continue;
                 printed = glyph;
-                fx ??= new HookPresentation(transform,glyph.fontAsset,cartoon,glyphShader);
-                Enter(Phase.Ready);
-                return;
+                glyphIndex = glyph.index;
+                break;
             }
+            if (glyphIndex < 0)
+            {
+                // Print a separate mark in the margin without reflowing the question.
+                passage = fx.PrintInMargin(passage);
+                printed = passage.textInfo.characterInfo[0];
+            }
+            mark = passage.transform.TransformPoint((printed.bottomLeft + printed.topRight) * .5f);
+            Enter(Phase.Ready);
         }
 
         void OnAnswerConfirmed(AnswerResult result)
         {
-            if (Collected) return;
             Restore();
-            fx?.Clear();
         }
 
         void Enter(Phase next)
@@ -111,7 +127,7 @@ namespace KTJ
 
         public bool TryStart()
         {
-            if (phase != Phase.Ready || !InReach) return false;
+            if (phase != Phase.Ready || !InReach || weapons.Current.Busy) return false;
             startFrame = Time.frameCount;
             hits = 0;
             lastBeat = -1;
@@ -159,6 +175,7 @@ namespace KTJ
             if (age >= 5f)
             {
                 Restore();
+                if (glyphIndex < 0) passage.enabled = true;
                 Enter(Phase.Ready);
                 return;
             }
@@ -205,8 +222,9 @@ namespace KTJ
         void Release(Vector3 pose)
         {
             // Only remove the ink on success. Preserve line breaks and the original glyph advance.
-            passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,"<color=#00000000>?</color>");
-            Collected = true;
+            if (glyphIndex >= 0)
+                passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
+                    $"<color=#00000000>{printed.character}</color>");
             fx.Clear();
             stance = pose;
             Rect area = player.GetComponent<PlayerMovement>().Area;
@@ -253,33 +271,54 @@ namespace KTJ
 
         void Reveal()
         {
-            // Crouch first. The prize, hands, light and lens all hit on the same beat.
+            // Hold the first full-size weapon pose for a few frames, then catch up
+            // before the exit. Only the presentation clock is affected.
+            const float change = .88f, peak = .075f, hold = .045f;
+            float elapsed = age - change;
+            float magic = elapsed - Clamp(elapsed-peak,0,hold)
+                + hold*SmoothStep(0,1,(elapsed-peak-hold)/.42f);
+            float brace = Sin(PI*Clamp01((magic+.13f)/.13f));
+            float kick = magic < 0 ? 0 : 1-Pow(1-Clamp01(magic/peak),3);
+            float decay = Max(0,magic-peak);
+            float rebound = kick*Cos(decay*28)*Exp(-decay*14);
             float strike = age-.18f;
             float crouch = Sin(PI*Clamp01(age/.18f));
             float up = Clamp01(strike/.145f);
             float settle = Max(0,strike-.145f);
             float pop = Sin(up*PI)*.24f + .12f*Sin(settle*25)*Exp(-settle*8);
-            float exit = SmoothStep(0,1,(age-1.13f)/.34f);
+            float exit = SmoothStep(0,1,(age-1.62f)/.34f);
             float zoom = SmoothStep(0,1,age/.31f)*(1-exit);
             float punch = Exp(-Abs(strike-.13f)*14);
             Vector3 target = new Vector3(landing.x,landing.y+.44f,cameraOrigin.z);
-            rig.transform.position = Vector3.Lerp(cameraOrigin,target,zoom) + Jolt(age,.052f*punch);
-            rig.Lens.OrthographicSize = Lerp(savedSize,1.75f,zoom)-.21f*punch;
+            rig.transform.position = Vector3.Lerp(cameraOrigin,target,zoom)+Vector3.up*(.035f*rebound);
+            rig.Lens.OrthographicSize = Lerp(savedSize,1.75f,zoom)-.09f*punch+.04f*brace-.12f*rebound;
             float lift = 1-Pow(1-up,3);
             Vector3 pos = landing + Vector3.up*(.1f*pop-.11f*crouch+.12f*Sin(PI*Clamp01(strike/.37f)));
-            Vector3 hand = pos + Vector3.up*(.08f+(.4f*lift+.25f*pop)*(1-exit));
-            Pose(pos,side*crouch*12,1-.26f*crouch+.72f*pop,hand+Vector3.left*.20f,hand+Vector3.right*.20f);
+            float spring = rebound-brace;
+            Vector3 hand = pos + Vector3.up*(.08f+(.4f*lift+.25f*pop+.08f*spring)*(1-exit));
+            Vector3 reach = Vector3.right*(.20f+.06f*spring);
+            Pose(pos,side*crouch*12,1-.26f*crouch+.72f*pop+.11f*spring,hand-reach,hand+reach);
             Vector3 prize = pos+new Vector3(-side*.44f*(1-lift),.26f+.70f*lift+.42f*pop);
-            Vector3 aim = weapons.Current.transform.parent.right;
-            Vector3 equipped = landing + aim*.68f;
-            fx.Shine(pos+Vector3.up*.4f,Max(0,strike),lift*(1-exit)*(1+pop+.055f*Sin(age*12)));
-            fx.Burst(pos+Vector3.up*.62f,strike/1.06f,1.76f,true);
-            float angle = LerpAngle(-side*16*crouch,DriveWeapon.SymbolAngle(aim),exit);
-            fx.Display(Vector3.Lerp(prize,equipped,exit),Lerp(1+.25f*lift+.7f*pop,.96f,exit),angle);
-            if (age < 1.47f) return;
+            prize.y += .09f*spring;
+            float charge = SmoothStep(0,1,(age-.38f)/.50f);
+            float collapse = SmoothStep(0,1,(age-.62f)/.26f);
+            float flash = Exp(-Abs(magic)*(magic < 0 ? 16 : 42));
+            fx.Shine(pos+Vector3.up*.4f,Max(0,strike),lift*(1-exit)*(1+pop+.32f*flash+.055f*Sin(age*12)));
+            if (magic < 0)
+            {
+                fx.Display(prize,(1+.25f*lift+.7f*pop)*(1-.78f*collapse),-side*16*crouch+360*collapse);
+            }
+            else
+            {
+                float grow = kick+.23f*rebound;
+                float bob = .10f*Sin(magic*18)*Exp(-magic*4);
+                fx.ShowWeapon(Vector3.Lerp(prize+Vector3.up*bob,landing,exit),grow*(1-exit),magic);
+            }
+            fx.Magic(prize, visual.LeftHand.position, visual.RightHand.position, charge, flash, magic);
+            if (age < 1.96f) return;
             Restore();
-            fx.Equip(Hook.SymbolAnchor);
-            weapons.EquipHook();
+            unlocked.Add(reward);
+            weapons.EquipReward(reward);
         }
 
         void Pose(Vector3 pos, float angle, float stretch, Vector3 left, Vector3 right)
@@ -312,8 +351,8 @@ namespace KTJ
                 visual.ResetHands();
                 visual.Direction.enabled = directionVisible;
                 weapons.Current.gameObject.SetActive(true);
-                fx.Clear();
             }
+            fx?.Clear();
             Enter(Phase.Hidden);
         }
     }

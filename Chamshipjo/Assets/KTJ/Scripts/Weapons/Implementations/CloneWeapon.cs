@@ -11,6 +11,7 @@ namespace KTJ
         [SerializeField] float retreat = .42f;
         const float Diameter = .64f;
         readonly float[] nextPuff = new float[2];
+        internal override Sprite PrizeSprite => echoFrames[0];
         public override float Width => Diameter;
         protected override Color Accent => new Color(.03f, .73f, 1);
 
