@@ -12,8 +12,10 @@ namespace Chamshipjo.Boss
     public class BossVfx : MonoBehaviour
     {
         // 남는 자국은 글자(1)·선택지(2) 위, 채점 표시(4) 아래. 덧댄 종이는 덮은 곳을 가린다.
-        public const int PatchOrder = 3;   // 덧댄 종이
-        public const int MarkOrder = 4;    // 테이프, 손·연필 자국, X표
+        public const int PatchOrder = 4;   // 방금 붙인 종이
+        const int OldPatchOrder = 3;       // 그 전에 붙인 종이 (새 종이 밑)
+        public const int MarkOrder = 5;    // 테이프, 손·연필 자국, X표
+        readonly List<SpriteRenderer> patches = new();
         int layers;
 
         /// <summary>자국끼리는 나중에 생긴 것이 위에 오도록 깊이를 조금씩 당긴다.</summary>
@@ -28,6 +30,13 @@ namespace Chamshipjo.Boss
         [SerializeField] TelegraphSkin telegraphs = new();
         [SerializeField, Tooltip("정답 확신 표시 (31×31, 가로 2칸)")] Texture2D confidence;
         [SerializeField, Tooltip("색연필 선 (16×4, 가로 반복)")] Material pencilLine;
+
+        [Header("화남 표시")]
+        [SerializeField, Tooltip("가로 2칸 (작게, 크게)")] Texture2D anger;
+        [SerializeField, Tooltip("연필 끝 기준 위치 (손등 위)")] Vector2 angerOffset = new(2.8f, -2f);
+        BossController controller;
+        SpriteRenderer angerView;
+        Sprite[] angerFrames;
         Sprite[] confidenceFrames;
 
         /// <summary>"이게 정답이다!" 표시의 두 프레임.</summary>
@@ -47,7 +56,45 @@ namespace Chamshipjo.Boss
             }
         }
 
-        void Awake() => Telegraph.Skin = telegraphs;
+        void Awake()
+        {
+            Telegraph.Skin = telegraphs;
+            controller = GetComponent<BossController>();
+        }
+
+        /// <summary>학생이 화난 동안 손 옆에 화남 표시가 두근거린다.</summary>
+        void LateUpdate()
+        {
+            if (!anger || !controller) return;
+            bool angry = controller.IsRunning && controller.Mood.Current == BossMood.Annoyed;
+            if (!angry)
+            {
+                if (angerView) angerView.enabled = false;
+                return;
+            }
+
+            if (!angerView) CreateAnger();
+            angerView.enabled = true;
+            angerView.sprite = angerFrames[(int)(Time.time / 0.18f) % angerFrames.Length];
+            // 손이 화면 밖으로 가도 표시는 책상 안에 둔다.
+            var area = controller.Arena;
+            var position = controller.RightHand.Position + angerOffset;
+            angerView.transform.position = new Vector2(
+                Mathf.Clamp(position.x, area.xMin + 1.2f, area.xMax - 1.2f),
+                Mathf.Clamp(position.y, area.yMin + 1.2f, area.yMax - 1.2f));
+        }
+
+        void CreateAnger()
+        {
+            int side = anger.height;
+            angerFrames = new Sprite[anger.width / side];
+            for (int i = 0; i < angerFrames.Length; i++)
+                angerFrames[i] = Sprite.Create(anger, new Rect(i * side, 0, side, side),
+                    Vector2.one * 0.5f, TelegraphSkin.PixelsPerUnit);
+            angerView = new GameObject("AngerMark").AddComponent<SpriteRenderer>();
+            angerView.transform.SetParent(transform, false);
+            angerView.sortingOrder = 26; // 손과 연필 위
+        }
 
         readonly List<GameObject> spawned = new();
         readonly List<GameObject> marks = new();
@@ -100,13 +147,39 @@ namespace Chamshipjo.Boss
             Fx.Crumbs(position, Mathf.RoundToInt(10 * power));
         }
 
-        /// <summary>덧댄 종이 밑에 깔리게 된 이전 자국을 치운다.</summary>
-        public void Cover(Rect area)
+        /// <summary>
+        /// 새 종이를 붙이면 그 전에 생긴 자국은 종이 모양 안에서 안 보이게 한다.
+        /// 종이 뒤에 생기는 자국은 영향을 받지 않아 종이 위에 그대로 남는다.
+        /// </summary>
+        public void Cover(SpriteRenderer patch)
         {
-            foreach (var go in marks)
+            var mask = patch.gameObject.AddComponent<SpriteMask>();
+            mask.sprite = patch.sprite;
+            mask.alphaCutoff = 0.1f;
+            // 가리개는 자국 층에만 적용한다. 종이까지 가리면 먼저 붙인 종이가 자기 가리개에 걸려 사라진다.
+            mask.isCustomRangeActive = true;
+            mask.backSortingOrder = MarkOrder - 1;
+            mask.frontSortingOrder = MarkOrder;
+
+            patches.RemoveAll(x => !x);
+            foreach (var old in patches) old.sortingOrder = OldPatchOrder;
+            patches.Add(patch);
+
+            foreach (var go in marks) HideUnderPaper(go);
+            foreach (var go in spawned) HideUnderPaper(go);
+            // 긋던 선을 이어 그으면 가려진 채로 남으므로 새 선에서 다시 시작한다.
+            scratch = null;
+            redLine = null;
+        }
+
+        static void HideUnderPaper(GameObject go)
+        {
+            if (!go) return;
+            foreach (var view in go.GetComponentsInChildren<Renderer>())
             {
-                if (!go || !go.TryGetComponent(out Renderer view)) continue;
-                if (area.Contains((Vector2)view.bounds.center)) Destroy(go);
+                if (view is SpriteRenderer sprite) sprite.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+                else if (view is LineRenderer line) line.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
+                else if (view is TrailRenderer trail) trail.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
             }
         }
 
@@ -166,9 +239,8 @@ namespace Chamshipjo.Boss
             var block = new MaterialPropertyBlock();
             block.SetFloat(Fade, 0.45f);
             // 손바닥의 붉은 그늘·거친 뜯김은 구멍처럼 보여서, 옅은 회색의 완만한 눌림으로.
-            block.SetColor("_Ink", new Color(0.55f, 0.5f, 0.45f, 1f));
+            block.SetColor("_Ink", new Color(0.3f, 0.28f, 0.28f, 1f));
             block.SetFloat("_Jag", 7f);
-            block.SetFloat("_Toon", 1f);
             // 손바닥용 팔 자르기를 끈다.
             block.SetFloat("_CutY", -1f);
             view.SetPropertyBlock(block);
@@ -230,23 +302,43 @@ namespace Chamshipjo.Boss
         public List<LineRenderer> BeginCross()
         {
             var strokes = new List<LineRenderer> { PixelLine("Cross", MarkOrder), PixelLine("Cross", MarkOrder) };
-            foreach (var stroke in strokes) stroke.positionCount = 0;
+            foreach (var stroke in strokes)
+            {
+                stroke.positionCount = 0;
+                // 필기체처럼: 살짝 눌러 시작해서 끝은 가늘게 빠진다.
+                stroke.widthCurve = new AnimationCurve(new Keyframe(0f, 0.7f), new Keyframe(0.3f, 1.15f), new Keyframe(1f, 0.45f));
+            }
             return strokes;
         }
 
         /// <summary>X를 progress(0~1)만큼 긋고, 지금 색연필 끝이 있을 자리를 돌려준다.</summary>
         public Vector2 DrawCross(List<LineRenderer> strokes, Vector2 center, float half, float progress)
         {
-            Vector2 a = center + new Vector2(-half, half), b = center + new Vector2(half, -half);
-            Vector2 c = center + new Vector2(half, half), d = center + new Vector2(-half, -half);
+            // 손으로 흘려 쓴 X: 첫 획은 살짝 올렸다가 내려와 끝을 삐치고, 둘째 획은 둥글게 쓸어내린다.
+            Vector2 P(float x, float y) => center + new Vector2(x, y) * half;
+            Vector2 a0 = P(-1.05f, 0.85f), a1 = P(-0.55f, 1.15f), a2 = P(0.2f, -1f), a3 = P(1.15f, -0.8f);
+            Vector2 b0 = P(1.05f, 1f), b1 = P(0.2f, 0.55f), b2 = P(-0.25f, -0.75f), b3 = P(-1.15f, -0.9f);
+
             // 0~0.4 첫 획, 0.4~0.6 옮기기, 0.6~1 둘째 획
-            var first = Vector2.Lerp(a, b, progress / 0.4f);
-            Bend(strokes[0], a, first);
+            var first = Curve(strokes[0], a0, a1, a2, a3, Mathf.Clamp01(progress / 0.4f));
             if (progress < 0.4f) return first;
-            if (progress < 0.6f) return Vector2.Lerp(b, c, (progress - 0.4f) / 0.2f);
-            var second = Vector2.Lerp(c, d, (progress - 0.6f) / 0.4f);
-            Bend(strokes[1], c, second);
-            return second;
+            if (progress < 0.6f) return Vector2.Lerp(a3, b0, (progress - 0.4f) / 0.2f);
+            return Curve(strokes[1], b0, b1, b2, b3, (progress - 0.6f) / 0.4f);
+        }
+
+        // 베지어 곡선을 t 까지만 그리고 그 끝점을 돌려준다.
+        static Vector2 Curve(LineRenderer line, Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float t)
+        {
+            const int count = 24;
+            line.positionCount = count;
+            Vector2 point = p0;
+            for (int i = 0; i < count; i++)
+            {
+                float k = t * i / (count - 1), u = 1f - k;
+                point = u * u * u * p0 + 3f * u * u * k * p1 + 3f * u * k * k * p2 + k * k * k * p3;
+                line.SetPosition(i, point);
+            }
+            return point;
         }
 
         /// <summary>다 그은 X는 시험지에 남긴다.</summary>
@@ -266,19 +358,6 @@ namespace Chamshipjo.Boss
                 Destroy(stroke.gameObject);
             }
             strokes.Clear();
-        }
-
-        // 손으로 그은 듯 살짝 휘고 떨리는 선
-        static void Bend(LineRenderer line, Vector2 from, Vector2 to)
-        {
-            var side = Vector2.Perpendicular((to - from).normalized);
-            line.positionCount = 9;
-            for (int i = 0; i < 9; i++)
-            {
-                float k = i / 8f;
-                float wobble = Mathf.Sin(k * Mathf.PI) * 0.16f + (i % 2 == 0 ? 0.03f : -0.03f);
-                line.SetPosition(i, Vector2.Lerp(from, to, k) + side * wobble);
-            }
         }
 
         /// <summary>색연필 끝이 지나간 자리를 잇는다. 지우기 쉽게 짧은 토막으로 나눈다.</summary>

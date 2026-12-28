@@ -159,10 +159,9 @@ namespace Chamshipjo.Boss
             patch.transform.SetPositionAndRotation(center, Quaternion.identity);
             patch.transform.localScale = size;
             // 붙인 종이는 남고, 덮은 곳의 글자와 선택지는 보이지 않는다.
-            var covered = patch.bounds;
-            if (ctx.Vfx) ctx.Vfx.Cover(new Rect(covered.min, covered.size));
+            if (ctx.Vfx) ctx.Vfx.Cover(patch);
             Lay(ctx, patch, BossVfx.PatchOrder);
-            shadow.sortingOrder = BossVfx.PatchOrder - 1;
+            shadow.sortingOrder = BossVfx.PatchOrder - 2;
             shadow.transform.position = new Vector3(center.x + 0.06f, center.y - 0.09f,
                 patch.transform.position.z + 0.0005f);
             // 덮인 틈은 더는 위험하지 않다.

@@ -250,6 +250,8 @@ MonoBehaviour:
   harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
+  doubtAfter: 2
+  doubtTime: 0.7
   confirmTime: 3
   duration: 6
   maxOvertime: 4
@@ -327,6 +329,8 @@ MonoBehaviour:
   harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
+  doubtAfter: 2
+  doubtTime: 0.7
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -549,6 +553,8 @@ MonoBehaviour:
   harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
+  doubtAfter: 2
+  doubtTime: 0.7
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -624,6 +630,8 @@ MonoBehaviour:
   harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
+  doubtAfter: 2
+  doubtTime: 0.7
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -1509,6 +1517,8 @@ MonoBehaviour:
   harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
+  doubtAfter: 2
+  doubtTime: 0.7
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -1579,6 +1589,8 @@ MonoBehaviour:
   harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
+  doubtAfter: 2
+  doubtTime: 0.7
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -1845,6 +1857,8 @@ MonoBehaviour:
     rectFill: {fileID: 21300000, guid: 467bbee18e7d0194bb4c7756875656ca, type: 3}
   confidence: {fileID: 2800000, guid: 8cc6a7c1da0dcab4fb1bfef1c3c6c9ef, type: 3}
   pencilLine: {fileID: 2100000, guid: 0bee4c765a5c2954da272d370481f077, type: 2}
+  anger: {fileID: 2800000, guid: eb9fb03896fe66d4dab1e961eeeb3f86, type: 3}
+  angerOffset: {x: 2.8, y: -2}
 --- !u!1 &8674830809461400479
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,6 +20,7 @@ namespace Chamshipjo.Boss
 
         Vector2 velocity;
         Vector2 pushed;
+        PencilHint hint;
 
         public Vector2 TipPosition => transform.position;
 
@@ -31,6 +32,15 @@ namespace Chamshipjo.Boss
             Movable = value;
             velocity = Vector2.zero;
             pushed = Vector2.zero;
+            ShowHint(value);
+        }
+
+        // 연필심을 감싸는 링. 실제로 맞는 원(콜라이더)과 같은 자리, 같은 크기로.
+        void ShowHint(bool show)
+        {
+            if (show && !hint && TryGetComponent(out CircleCollider2D hit))
+                hint = PencilHint.Create(transform, hit.offset, hit.radius);
+            if (hint) hint.Show(show);
         }
 
         public void Push(Vector2 push)
@@ -38,6 +48,7 @@ namespace Chamshipjo.Boss
             // 안 밀릴 때는 반응하지 않는다. 반응이 있으면 밀린 줄 알게 된다.
             if (!Movable) return;
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
+            if (hint) hint.Bump();
             velocity = Vector2.ClampMagnitude(velocity + push, maxSpeed);
             pushed += push;
         }

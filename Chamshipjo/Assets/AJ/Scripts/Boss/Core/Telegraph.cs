@@ -5,7 +5,7 @@ namespace Chamshipjo.Boss
     /// <summary>공격 예고 장판. 옅은 바깥 영역 안에서 진한 영역이 차오르면 타격.</summary>
     public class Telegraph : MonoBehaviour
     {
-        const int SortingOrder = 5;
+        const int SortingOrder = 7;   // 자국(5)보다 위
         static Sprite circle, square;
 
         /// <summary>픽셀 그림. BossVfx 가 넣어 준다.</summary>
@@ -47,7 +47,7 @@ namespace Chamshipjo.Boss
             outline.drawMode = SpriteDrawMode.Sliced;
             outline.size = size;
 
-            // 채움은 아래에서 위로 드러난다.
+            // 채움은 손이 지나가는 방향대로 왼쪽에서 오른쪽으로 드러난다.
             var inner = Child(telegraph, Vector3.zero);
             telegraph.slicedFill = Paint(inner, Skin.rectFill, Color.white, SortingOrder + 1);
             telegraph.slicedFill.drawMode = SpriteDrawMode.Sliced;
@@ -117,10 +117,10 @@ namespace Chamshipjo.Boss
         {
             if (slicedFill)
             {
-                float height = size.y * k;
-                slicedFill.enabled = height > 0.05f;
-                slicedFill.size = new Vector2(size.x, height);
-                fill.localPosition = new Vector3(0f, (height - size.y) * 0.5f, 0f);
+                float width = size.x * k;
+                slicedFill.enabled = width > 0.05f;
+                slicedFill.size = new Vector2(width, size.y);
+                fill.localPosition = new Vector3((width - size.x) * 0.5f, 0f, 0f);
             }
             else fill.localScale = Vector3.one * k;
         }

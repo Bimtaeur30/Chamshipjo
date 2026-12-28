@@ -38,14 +38,9 @@ Material:
     - _EnableExternalAlpha: 0
     - _Fade: 1
     - _Jag: 20
-    - _PixelsPerUnit: 18
-    - _Toon: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Floor: {r: 0.83, g: 0.79, b: 0.7, a: 1}
     - _Ink: {r: 0.36, g: 0.17, b: 0.15, a: 1}
-    - _Light: {r: 1, g: 0.98, b: 0.92, a: 1}
-    - _Outline: {r: 0.19, g: 0.1, b: 0.07, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
