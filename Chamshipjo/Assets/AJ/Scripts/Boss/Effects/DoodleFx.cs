@@ -88,19 +88,30 @@ namespace Chamshipjo.Boss
 
         public void Sparkles(Vector2 position, int count, float spread, Color color)
         {
-            // 픽셀 반짝이는 색이 그림에 들어 있어서 color 는 쓰지 않는다.
+            // 별 대신 작은 종이 조각이 흩날린다. 색연필 자리에서만 붉게 물든 조각.
+            bool red = color.r > 0.6f && color.g < 0.3f;
             for (int i = 0; i < count; i++)
-                Emit(sparkles, position + Random.insideUnitCircle * spread, Random.insideUnitCircle * 1.2f,
-                    11f / 18f, 0.2f, Color.white, 0f, 0f);
+            {
+                float shade = Random.Range(0.85f, 1f);
+                var tint = red ? new Color(shade, 0.2f, 0.18f) : new Color(shade, shade * 0.98f, shade * 0.93f);
+                var at = position + Random.insideUnitCircle * spread;
+                var velocity = Random.insideUnitCircle * 2.5f + Vector2.up * Random.Range(0.3f, 1.8f);
+                float life = Random.Range(0.45f, 0.8f), angle = Random.Range(0f, 360f), spin = Random.Range(-500f, 500f);
+                // 흰 시험지 위에서도 보이게 그림자 조각을 먼저 깐다.
+                Emit(scraps, at + new Vector2(0.07f, -0.09f), velocity, 6f / 18f, life,
+                    new Color(0.1f, 0.07f, 0.05f, 0.4f), angle, spin);
+                Emit(scraps, at, velocity, 6f / 18f, life, tint, angle, spin);
+            }
         }
 
-        /// <summary>바깥에서 한 점으로 모여드는 빛 (예고).</summary>
+        /// <summary>바깥에서 한 점으로 모여드는 종이 조각 (예고).</summary>
         public void Gather(Vector2 position, float seconds)
         {
             for (int i = 0; i < 14; i++)
             {
                 var offset = Random.insideUnitCircle.normalized * Random.Range(1.2f, 2.2f);
-                Emit(gather, position + offset, -offset / seconds, 11f / 18f, seconds, Color.white, 0f, 0f);
+                Emit(gather, position + offset, -offset / seconds, 6f / 18f, seconds, new Color(0.96f, 0.93f, 0.86f),
+                    Random.Range(0f, 360f), Random.Range(-400f, 400f));
             }
         }
 
