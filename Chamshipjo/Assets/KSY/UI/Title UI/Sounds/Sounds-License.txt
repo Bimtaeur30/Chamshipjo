@@ -1,0 +1,14 @@
+타이틀 효과음의 출처
+
+UIClick        직접 넣은 MOUSE_IN_UI_CLICK.mp3에서 앞의 빈 구간을 자른 것
+MouseClick     직접 넣은 MOUSE_CLICK.mp3에서 앞의 빈 구간을 자른 것
+DrawDown, DrawUp   직접 넣은 PENCIL01.mp3를 둘로 나누고, 아래 1과 2의 녹음을 얹은 것
+나머지          아래 1~4의 녹음을 자르고 겹쳐서 만든 것
+
+1. Books, Paper, Writing (Jan 2021)  Ben Burnes (abstractionmusic.com)  CC0
+2. Micro Pack - Organic Wooshes      Ben Burnes (abstractionmusic.com)  CC0
+3. Impact Sounds                     Kenney (www.kenney.nl)  CC0
+4. Interface Sounds, UI Audio        Kenney (www.kenney.nl)  CC0
+
+CC0는 상업 게임에도 자유롭게 쓸 수 있고, 이름을 밝히지 않아도 된다.
+직접 넣은 mp3 세 개의 라이선스는 받은 곳에서 확인해야 한다.

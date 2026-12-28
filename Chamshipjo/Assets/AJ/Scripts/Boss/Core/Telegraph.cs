@@ -5,42 +5,97 @@ namespace Chamshipjo.Boss
     /// <summary>공격 예고 장판. 옅은 바깥 영역 안에서 진한 영역이 차오르면 타격.</summary>
     public class Telegraph : MonoBehaviour
     {
-        const int SortingOrder = 5;
+        const int SortingOrder = 7;   // 자국(5)보다 위
         static Sprite circle, square;
 
+        /// <summary>픽셀 그림. BossVfx 가 넣어 준다.</summary>
+        public static TelegraphSkin Skin { get; set; }
+
         Transform fill;
+        SpriteRenderer slicedFill;
+        Vector2 size;
         float duration, elapsed;
 
-        public static Telegraph Circle(Vector2 center, float radius, float duration) =>
-            Create(circle ? circle : circle = MakeSprite(128, true), center, Vector2.one * radius * 2f, duration);
+        public static Telegraph Circle(Vector2 center, float radius, float duration)
+        {
+            if (Skin == null || !Skin.HasCircles)
+                return Create(circle ? circle : circle = MakeSprite(128, true), center, Vector2.one * radius * 2f, duration);
 
-        public static Telegraph Box(Vector2 center, Vector2 size, float duration) =>
-            Create(square ? square : square = MakeSprite(4, false), center, size, duration);
+            // 지름에 맞는 원본을 골라야 외곽선 두께가 일정하다. 범위를 넘으면 가장 큰 것을 늘린다.
+            float pixels = radius * 2f * TelegraphSkin.PixelsPerUnit;
+            int index = Mathf.Clamp(Mathf.RoundToInt(pixels) - TelegraphSkin.MinDiameter, 0, Skin.circles.Length - 1);
+            float scale = pixels / (TelegraphSkin.MinDiameter + index);
+            if (Mathf.Abs(scale - 1f) < 0.05f) scale = 1f;
 
-        static Telegraph Create(Sprite sprite, Vector2 center, Vector2 size, float duration)
+            var telegraph = Build(center, duration);
+            telegraph.transform.localScale = new Vector3(scale, scale, 1f);
+            Paint(telegraph.gameObject, Skin.circles[index], Color.white, SortingOrder);
+            var inner = Child(telegraph, Vector3.zero);
+            Paint(inner, Skin.circleFills[index], Color.white, SortingOrder + 1);
+            inner.transform.localScale = Vector3.zero;
+            telegraph.fill = inner.transform;
+            return telegraph;
+        }
+
+        public static Telegraph Box(Vector2 center, Vector2 size, float duration)
+        {
+            if (Skin == null || !Skin.HasRect)
+                return Create(square ? square : square = MakeSprite(4, false), center, size, duration);
+
+            var telegraph = Build(center, duration);
+            var outline = Paint(telegraph.gameObject, Skin.rect, Color.white, SortingOrder);
+            outline.drawMode = SpriteDrawMode.Sliced;
+            outline.size = size;
+
+            // 채움은 손이 지나가는 방향대로 왼쪽에서 오른쪽으로 드러난다.
+            var inner = Child(telegraph, Vector3.zero);
+            telegraph.slicedFill = Paint(inner, Skin.rectFill, Color.white, SortingOrder + 1);
+            telegraph.slicedFill.drawMode = SpriteDrawMode.Sliced;
+            telegraph.fill = inner.transform;
+            telegraph.size = size;
+            telegraph.Grow(0f);
+            return telegraph;
+        }
+
+        static Telegraph Build(Vector2 center, float duration)
         {
             var go = new GameObject("Telegraph");
             go.transform.position = center;
-            go.transform.localScale = new Vector3(size.x, size.y, 1f);
-            Paint(go, sprite, 0.18f, SortingOrder);
-
-            var inner = new GameObject("Fill");
-            inner.transform.SetParent(go.transform, false);
-            inner.transform.localScale = Vector3.zero;
-            Paint(inner, sprite, 0.35f, SortingOrder + 1);
-
             var telegraph = go.AddComponent<Telegraph>();
-            telegraph.fill = inner.transform;
             telegraph.duration = Mathf.Max(0.01f, duration);
             return telegraph;
         }
 
-        static void Paint(GameObject go, Sprite sprite, float alpha, int order)
+        static GameObject Child(Telegraph parent, Vector3 position)
+        {
+            var go = new GameObject("Fill");
+            go.transform.SetParent(parent.transform, false);
+            go.transform.localPosition = position;
+            return go;
+        }
+
+        static Telegraph Create(Sprite sprite, Vector2 center, Vector2 size, float duration)
+        {
+            var telegraph = Build(center, duration);
+            telegraph.transform.localScale = new Vector3(size.x, size.y, 1f);
+            var red = new Color(1f, 0.15f, 0.1f, 0.18f);
+            Paint(telegraph.gameObject, sprite, red, SortingOrder);
+
+            var inner = Child(telegraph, Vector3.zero);
+            inner.transform.localScale = Vector3.zero;
+            red.a = 0.35f;
+            Paint(inner, sprite, red, SortingOrder + 1);
+            telegraph.fill = inner.transform;
+            return telegraph;
+        }
+
+        static SpriteRenderer Paint(GameObject go, Sprite sprite, Color color, int order)
         {
             var renderer = go.AddComponent<SpriteRenderer>();
             renderer.sprite = sprite;
-            renderer.color = new Color(1f, 0.15f, 0.1f, alpha);
+            renderer.color = color;
             renderer.sortingOrder = order;
+            return renderer;
         }
 
         static Sprite MakeSprite(int size, bool round)
@@ -58,10 +113,22 @@ namespace Chamshipjo.Boss
             return Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * 0.5f, size);
         }
 
+        void Grow(float k)
+        {
+            if (slicedFill)
+            {
+                float width = size.x * k;
+                slicedFill.enabled = width > 0.05f;
+                slicedFill.size = new Vector2(width, size.y);
+                fill.localPosition = new Vector3((width - size.x) * 0.5f, 0f, 0f);
+            }
+            else fill.localScale = Vector3.one * k;
+        }
+
         void Update()
         {
             elapsed += Time.deltaTime;
-            fill.localScale = Vector3.one * Mathf.Clamp01(elapsed / duration);
+            Grow(Mathf.Clamp01(elapsed / duration));
             if (elapsed >= duration) Destroy(gameObject);
         }
     }

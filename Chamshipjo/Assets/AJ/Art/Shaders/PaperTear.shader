@@ -10,6 +10,7 @@ Shader "Chamshipjo/Paper Tear"
         _PaperColor ("Torn Fiber", Color) = (1,0.98,0.93,1)
         _PaperShade ("Fiber Shade", Color) = (0.72,0.68,0.62,1)
         _Graphite ("Graphite", Color) = (0.16,0.16,0.18,1)
+        _PixelsPerUnit ("Pixels Per Unit (0 = smooth)", Float) = 18
         _GapWidth ("Gap Half Width", Float) = 0.135
         _Fiber ("Fiber Width", Float) = 0.085
         _Flap ("Flap Size", Float) = 0.26
@@ -37,7 +38,8 @@ Shader "Chamshipjo/Paper Tear"
                 float4 _TearTex_TexelSize;
                 half4 _DeskColor, _DeskDark, _PaperColor, _PaperShade, _Graphite;
                 float _GapWidth, _Fiber, _Flap, _Shadow, _Jag;
-                float _Range, _Now, _Widen;
+                float _Range, _Now, _Widen, _PixelsPerUnit;
+                float4 _Area;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
@@ -75,6 +77,12 @@ Shader "Chamshipjo/Paper Tear"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                // 월드 좌표를 픽셀 격자에 맞춰 끊는다. 도트가 종이에 붙어 있어서 원근에도 같이 기울어진다.
+                if (_PixelsPerUnit > 0)
+                {
+                    i.world = (floor(i.world * _PixelsPerUnit) + 0.5) / _PixelsPerUnit;
+                    i.uv = (i.world - _Area.xy) / _Area.zw;
+                }
                 float4 field = SAMPLE_TEXTURE2D_LOD(_TearTex, sampler_TearTex, i.uv, 0);
                 float d = field.r * _Range;
                 if (d > _Range * 0.97) discard;
@@ -147,6 +155,8 @@ Shader "Chamshipjo/Paper Tear"
                 float crease = Noise(float2(dot(p, float2(3.1, 1.7)), dot(p, float2(-1.2, 2.3))) + Noise(p * 1.9) * 2.0);
                 alpha = max(alpha, smoothstep(0.55, 0.6, crease) * near * 0.13);
 
+                // 그림자도 계단으로 끊어 도트 그림처럼
+                if (_PixelsPerUnit > 0) alpha = floor(alpha * 4 + 0.5) / 4;
                 return half4(0.12, 0.1, 0.09, alpha);
             }
             ENDHLSL
