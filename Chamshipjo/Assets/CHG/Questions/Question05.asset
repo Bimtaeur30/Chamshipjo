@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05c907fb8825ab2438c4f2feb3ee20ad, type: 3}
+  m_Name: Question05
+  m_EditorClassIdentifier: Exam::Exam.QuestionData
+  passage: "\uBB3C\uC758 \uD654\uD559\uC2DD\uC740?"
+  choices:
+  - "CO\u2082"
+  - "O\u2082"
+  - NaCl
+  - "H\u2082O\u2082"
+  - "H\u2082O"
+  correctNumber: 5
+  studentNumber: 4
