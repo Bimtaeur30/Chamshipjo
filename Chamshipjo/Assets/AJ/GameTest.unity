@@ -529,7 +529,7 @@ MonoBehaviour:
   choiceRadius: 0.85
   highlightSprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   highlightMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  tiltAngle: 10
+  tiltAngle: 15
   hitStopTime: 0.06
 --- !u!4 &736096806
 Transform:
