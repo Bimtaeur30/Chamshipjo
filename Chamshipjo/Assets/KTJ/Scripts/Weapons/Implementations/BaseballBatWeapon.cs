@@ -8,8 +8,10 @@ namespace KTJ
         public override float Width => .18f;
         protected override float Impact => 1.42f;
         protected override float HitStop => .08f;
+        protected override bool PlayImpact(Vector2 point) => Arcade.Bat(point, Forward);
         const float Windup = .13f;
         float swept;
+        void OnEnable() => Pose(0);
         protected override void Rest() => Pose(0);
         protected override void Begin()
         {
@@ -22,6 +24,17 @@ namespace KTJ
             transform.localRotation = Quaternion.Euler(0, 0, Arc * (.5f - t));
             shape.localPosition = Vector3.right * (Reach * .5f);
             shape.localScale = new Vector3(Reach, Width, 1);
+            if (!isActiveAndEnabled || !Visual) return;
+            // Positions are in bat space so both grips stay fixed throughout the arc.
+            Grip(Visual.LeftHand, .57f);
+            Grip(Visual.RightHand, .34f);
+        }
+
+        void Grip(Transform hand, float distance)
+        {
+            hand.position = transform.TransformPoint(Vector3.right * distance);
+            hand.rotation = transform.rotation;
+            hand.localScale = Vector3.one * 1.12f;
         }
 
         protected override void Advance(float dt)

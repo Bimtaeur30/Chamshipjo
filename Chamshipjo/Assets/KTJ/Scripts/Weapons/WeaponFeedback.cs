@@ -28,7 +28,7 @@ namespace KTJ
         void Awake()
         {
             var visual = GetComponent<PlayerVisual>();
-            circle = visual.Body.sprite;
+            circle = visual.EffectCircle;
             square = visual.Direction.sprite;
             body = visual.Body.transform;
             rest = body.localPosition;
@@ -55,10 +55,11 @@ namespace KTJ
                 if (stroke.image) stroke.image.enabled = false;
         }
 
-        public void Hit(PencilTip tip, Vector2 direction, Color tint, float strength)
+        public void Hit(PencilTip tip, Vector2 direction, Color tint, float strength, bool custom = false)
         {
             Kick(-direction, .135f * strength);
             hand.Strike(tip, direction, strength);
+            if (custom) return;
             Vector2 point = tip.TipPosition;
             Burst(point, direction, tint, strength);
             if (strength < .7f) return;
@@ -141,7 +142,7 @@ namespace KTJ
             float squash = recoil.magnitude * pulse * 1.35f;
             body.localPosition = rest + (Vector3)(recoil * pulse);
             body.localScale = Vector3.Scale(size, new Vector3(1 - squash, 1 + squash, 1));
-            body.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(recoil.y, recoil.x) * Mathf.Rad2Deg);
+            body.localRotation = rotation * Quaternion.Euler(0, 0, -recoil.x * pulse * 60f);
             if (t >= 1)
             {
                 recoil = Vector2.zero;

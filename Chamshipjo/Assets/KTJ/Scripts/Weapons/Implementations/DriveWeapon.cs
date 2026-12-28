@@ -4,6 +4,8 @@ namespace KTJ
 {
     public sealed class DriveWeapon : TransportWeapon
     {
+        [SerializeField] bool gear;
+        protected override bool PlayImpact(Vector2 point) => Arcade.Attach(Target.transform, Forward, gear);
         protected override bool Pull => true;
         public override float Width => .48f;
         protected override Color Accent => tint;

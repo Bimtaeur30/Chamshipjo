@@ -19,8 +19,11 @@ namespace KTJ
         protected float Elapsed { get; private set; }
         protected WeaponDataSO Data => data;
         protected Transform Owner { get; private set; }
+        protected PlayerVisual Visual { get; private set; }
         PlayerWeaponController controller;
         protected WeaponFeedback Fx => controller.Feedback;
+        protected ArcadeWeaponFx Arcade => controller.Arcade;
+        protected virtual bool PlayImpact(Vector2 point) => false;
         protected virtual float Impact => .75f;
         protected virtual float HitStop => Impact >= 1 ? .065f : .03f;
         protected virtual Vector2 ImpactDirection => Forward;
@@ -40,6 +43,7 @@ namespace KTJ
         {
             controller = GetComponentInParent<PlayerWeaponController>();
             Owner = controller.transform;
+            Visual = Owner.GetComponent<PlayerVisual>();
         }
 
         public bool TryAttack()
@@ -127,7 +131,8 @@ namespace KTJ
                 {
                     OnPencil(tip);
                     pauseLeft = HitStop;
-                    Fx.Hit(tip, ImpactDirection, Accent, Impact);
+                    bool custom = Arcade && PlayImpact(tip.TipPosition);
+                    Fx.Hit(tip, ImpactDirection, Accent, Impact, custom);
                 }
                 Contact?.Invoke(hit);
                 if (tip && tip.Movable) break;
