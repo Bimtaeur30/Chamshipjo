@@ -70,6 +70,7 @@ namespace Exam
         /// <summary>카메라가 멈춰 있고 문제를 풀 수 있는 상태인지</summary>
         public bool IsQuestionReady => step == Step.Question;
         /// <summary>연필 끝이 올라가 있는 원이 찬 정도 (0~1). 원 밖에 있으면 0.</summary>
+        public Func<bool, float, float> AdjustHoldDuration { get; set; }
         public float HoldProgress { get; private set; }
         public int QuestionIndex { get; private set; }
         public int QuestionCount => activeQuestions.Count;
@@ -237,13 +238,14 @@ namespace Exam
             for (int i = 0; i < CurrentQuestion.choices.Length; i++)
             {
                 bool inside = choices[i].Contains(tip);
-                if (choices[i].TickHold(inside, deltaTime, holdDuration, drainRate))
+                float duration = AdjustHoldDuration?.Invoke(i == CurrentQuestion.CorrectIndex, holdDuration) ?? holdDuration;
+                if (choices[i].TickHold(inside, deltaTime, duration, drainRate))
                 {
                     Confirm(i);
                     return;
                 }
 
-                if (inside) HoldProgress = choices[i].HeldTime / holdDuration;
+                if (inside) HoldProgress = choices[i].HeldTime / duration;
             }
         }
 

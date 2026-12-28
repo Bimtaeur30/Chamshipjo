@@ -12,6 +12,7 @@ namespace KTJ
         MeshRenderer fill;
         Mesh mesh;
         WeaponBase shown;
+        float shownReach;
 
         public void Init(Transform pivot, SpriteRenderer body)
         {
@@ -59,8 +60,9 @@ namespace KTJ
         {
             suit = visible ? weapon as SuitWeapon : null;
             outline.enabled = shadow.enabled = fill.enabled = visible && !weapon.Busy;
-            if (!outline.enabled || shown == weapon) return;
+            if (!outline.enabled || (shown == weapon && shownReach == weapon.Reach)) return;
             shown = weapon;
+            shownReach = weapon.Reach;
 
             Vector3[] points;
             if (weapon.Arc > 0)

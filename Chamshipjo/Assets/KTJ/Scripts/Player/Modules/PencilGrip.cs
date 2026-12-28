@@ -6,13 +6,15 @@ namespace KTJ
     {
         readonly PlayerDataSO data;
         readonly CircleCollider2D owner;
+        readonly PlayerRelics relics;
         CircleCollider2D target;
         float secondTapBy, releaseAt;
 
-        public PencilGrip(PlayerDataSO data, CircleCollider2D owner)
+        public PencilGrip(PlayerDataSO data, CircleCollider2D owner, PlayerRelics relics = null)
         {
             this.data = data;
             this.owner = owner;
+            this.relics = relics;
         }
 
         public bool InReach
@@ -66,7 +68,7 @@ namespace KTJ
             if (Waiting || Holding)
             {
                 secondTapBy = 0;
-                releaseAt = Time.time + data.grabGrace;
+                releaseAt = Time.time + data.grabGrace / (relics?.TapRate ?? 1);
             }
             else
             {
