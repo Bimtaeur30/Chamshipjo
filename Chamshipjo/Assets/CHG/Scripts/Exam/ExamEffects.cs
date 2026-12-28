@@ -11,6 +11,12 @@ namespace Exam
     {
         [SerializeField] ExamSheet sheet;
 
+        [Header("채점")]
+        [SerializeField] ExamCameraShake cameraShake;
+        [Tooltip("틀렸을 때 화면이 흔들리는 폭 (문제를 풀 때의 월드 단위). 0이면 흔들리지 않는다.")]
+        [SerializeField, Min(0f)] float wrongShakeWidth = 0.2f;
+        [SerializeField, Min(0.01f)] float wrongShakeDuration = 0.35f;
+
         [Header("점수")]
         [SerializeField] TMP_Text scoreText;
         [SerializeField] PenStroke[] scoreUnderlines;
@@ -29,7 +35,7 @@ namespace Exam
             if (subscribed) return;
             subscribed = true;
             sheet.ExamStarted += OnExamStarted;
-            sheet.AnswerConfirmed += OnAnswerConfirmed;
+            sheet.QuestionGraded += OnQuestionGraded;
             sheet.ExamFinished += OnExamFinished;
             HideScore();
         }
@@ -39,7 +45,7 @@ namespace Exam
             if (!subscribed) return;
             subscribed = false;
             sheet.ExamStarted -= OnExamStarted;
-            sheet.AnswerConfirmed -= OnAnswerConfirmed;
+            sheet.QuestionGraded -= OnQuestionGraded;
             sheet.ExamFinished -= OnExamFinished;
         }
 
@@ -55,7 +61,11 @@ namespace Exam
                 scoreUnderlines[i].Draw((scoreTime - scorePopDuration - i * underlineDuration) / underlineDuration);
         }
 
-        void OnAnswerConfirmed(AnswerResult result) => sheet.CurrentBlock.Grade(result.IsCorrect);
+        void OnQuestionGraded(AnswerResult result)
+        {
+            sheet.Blocks[result.QuestionIndex].Grade(result.IsCorrect);
+            if (!result.IsCorrect) cameraShake.Kick(wrongShakeWidth, wrongShakeDuration);
+        }
 
         void OnExamStarted() => HideScore();
 
