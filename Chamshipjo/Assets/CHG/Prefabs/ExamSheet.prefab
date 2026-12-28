@@ -62,7 +62,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -126314358336096354, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108,8 +108,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC810 \uC218 :"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
+  m_sharedMaterial: {fileID: -126314358336096354, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -335,7 +335,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 4958052317319425316, guid: a9297324cb02136489331685c05a9fd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -381,8 +381,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 100
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
+  m_sharedMaterial: {fileID: 4958052317319425316, guid: a9297324cb02136489331685c05a9fd8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -505,24 +505,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Exam::Exam.ExamSheet
   questions:
-  - {fileID: 11400000, guid: c231f0a1431bb5748baefd3d826b8120, type: 2}
-  - {fileID: 11400000, guid: 47dbee41b97fe8c43a4fdf2bd9de0355, type: 2}
-  - {fileID: 11400000, guid: 10aca378ab1f7934c8e4f1a0bd0c07a9, type: 2}
-  - {fileID: 11400000, guid: d374d091cf706d543bcdb86a0d59f4fe, type: 2}
-  - {fileID: 11400000, guid: 193655fca64c0a040aa142440308a992, type: 2}
+  - {fileID: 11400000, guid: 81ad8042e9088ff43a4340b37c2f409c, type: 2}
+  - {fileID: 11400000, guid: c3696699f77878741983d2a68b15452a, type: 2}
+  - {fileID: 11400000, guid: 58c5b9137b16c304ab7f6302d5895699, type: 2}
+  - {fileID: 11400000, guid: 7f5f1a077af3e794ab3f918b0ce8b698, type: 2}
+  - {fileID: 11400000, guid: bfd33c3d8159b98468f911e16465fbae, type: 2}
+  - {fileID: 11400000, guid: e601ef24f69a7654ba5fe4a8fc6dc815, type: 2}
+  - {fileID: 11400000, guid: 1959ffab8f9e3ca4497724c9daacdc1d, type: 2}
+  - {fileID: 11400000, guid: a81e8598b0583e8459c10611c7c86523, type: 2}
+  - {fileID: 11400000, guid: 9a2c9678fc102e144964cd5b2bc5fbc8, type: 2}
+  - {fileID: 11400000, guid: 38c1a5fe445a8664aa4888b78ab1694c, type: 2}
+  - {fileID: 11400000, guid: 308a43b3cf226434da4559bf03b2f5ce, type: 2}
+  - {fileID: 11400000, guid: ef9d5f6782289f34ca39cc784d4dafc6, type: 2}
+  - {fileID: 11400000, guid: f37c6587adeec5e4d91d54709c315d4b, type: 2}
+  - {fileID: 11400000, guid: f21655ce5bdcb8946b584e305640899c, type: 2}
+  - {fileID: 11400000, guid: 493cf7a81b246d441bd3bdf11155adca, type: 2}
+  - {fileID: 11400000, guid: 7783f29a62f8c014daaee7d5293900f2, type: 2}
+  - {fileID: 11400000, guid: dc19cafaade5a9b438186e4b30941cd0, type: 2}
+  - {fileID: 11400000, guid: 82e6db6464c12f3459f9872220b00fb4, type: 2}
+  - {fileID: 11400000, guid: 0f22cf04e4b28064792740f63797e0aa, type: 2}
+  - {fileID: 11400000, guid: 6cc078e9466423b4fa2d136843d30b0d, type: 2}
+  - {fileID: 11400000, guid: 3ea45e6a59944df4e91960d9ab2ae6ca, type: 2}
+  - {fileID: 11400000, guid: 02926e7483fc2334e8a91084eaa96c9d, type: 2}
+  - {fileID: 11400000, guid: 22ff6e31e0845e34ca15a3bc05442fab, type: 2}
+  - {fileID: 11400000, guid: 9d569197b4e1c2b46be37cfa00108a0c, type: 2}
+  - {fileID: 11400000, guid: c69335a0acad3564f9a253b7b703f7ac, type: 2}
+  - {fileID: 11400000, guid: 3d35d5971a625374a83b84289e60a55a, type: 2}
+  - {fileID: 11400000, guid: 7720f6e9bc7d6374488ee9432692e655, type: 2}
+  - {fileID: 11400000, guid: c7f5aa3cdbecf414d97c1e85f5718783, type: 2}
+  - {fileID: 11400000, guid: 0e68cd3453d8b8644a13664dc4a0042f, type: 2}
+  - {fileID: 11400000, guid: 0a19b914996ef704ba76862291562e9b, type: 2}
+  - {fileID: 11400000, guid: de711b05e3dabd9438536b00a265b044, type: 2}
+  - {fileID: 11400000, guid: 517ab9e9ee9d8d2468d1d591d410a2f6, type: 2}
+  - {fileID: 11400000, guid: 59540a9b4b5f4ff4bbbd1b304741ae4b, type: 2}
+  - {fileID: 11400000, guid: fadcd90bdd6447e42a6a73b3432ae589, type: 2}
+  - {fileID: 11400000, guid: fdf80da1bc2a49a4e90b7cc8f8b968cb, type: 2}
+  - {fileID: 11400000, guid: fce04b53f85fa954ab6897267fbd6cb7, type: 2}
+  - {fileID: 11400000, guid: 01070df824d5a954a96a2ec7e0f82dc8, type: 2}
+  - {fileID: 11400000, guid: 3175749961c35b74aa127508d0893263, type: 2}
+  - {fileID: 11400000, guid: 985495d35daba6f44b40b066df376d1a, type: 2}
+  - {fileID: 11400000, guid: 18ffc459c12fbc149abe983a7b295a50, type: 2}
+  - {fileID: 11400000, guid: 18335a0f796f6e44386e60b393e9acc3, type: 2}
+  - {fileID: 11400000, guid: ebf9992b3f9ee21409743459b10b9bd3, type: 2}
+  - {fileID: 11400000, guid: 71a1567f2a74c884294582a983266435, type: 2}
+  - {fileID: 11400000, guid: ec48a1a31c5d51442917c0827cafba33, type: 2}
+  - {fileID: 11400000, guid: 656869596f5e0c14098b14e91539c0f2, type: 2}
+  questionsPerExam: 10
   pencilTip: {fileID: 0}
   holdDuration: 3
   drainRate: 1
   introDuration: 1
   nextQuestionDelay: 0.6
-  gradeInterval: 0.8
+  gradeDuration: 0.9
   page: {fileID: 7338314304194092687}
   view: {fileID: 7199093720356852937}
-  bodyFont: {fileID: 12800000, guid: 4b9753b0dc097da4bb7ac5fec6e0d599, type: 3}
-  titleFont: {fileID: 12800000, guid: 3ae422ea4b64cb14495fa177874e0e5f, type: 3}
-  titleTexts:
-  - {fileID: 2123357326707104434}
-  - {fileID: 6794397158161301031}
 --- !u!114 &2983365591722855251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -536,6 +572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Exam::Exam.ExamEffects
   sheet: {fileID: 8228679132595578440}
+  view: {fileID: 7199093720356852937}
   cameraShake: {fileID: 2163651621095025239}
   wrongShakeWidth: 0.15
   wrongShakeDuration: 0.35
@@ -583,6 +620,7 @@ MonoBehaviour:
   questionSize: 5
   overviewFill: 0.94
   moveDuration: 1
+  gradeMoveDuration: 0.6
   slowdown: 4
 --- !u!114 &2622580176905645748
 MonoBehaviour:
@@ -1069,7 +1107,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -126314358336096354, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1115,8 +1153,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC81C 2\uD559\uAE30 \uAE30\uB9D0\uACE0\uC0AC \uBB38\uC81C\uC9C0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
+  m_sharedMaterial: {fileID: -126314358336096354, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1593,7 +1631,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 4958052317319425316, guid: a9297324cb02136489331685c05a9fd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1639,8 +1677,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uAE30\uB9D0\uACE0\uC0AC"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
+  m_sharedMaterial: {fileID: 4958052317319425316, guid: a9297324cb02136489331685c05a9fd8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1866,7 +1904,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -126314358336096354, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1912,8 +1950,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\uC131 \uBA85 :"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
+  m_sharedMaterial: {fileID: -126314358336096354, guid: d3584c36bc76c134080cea5f67f71623, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
