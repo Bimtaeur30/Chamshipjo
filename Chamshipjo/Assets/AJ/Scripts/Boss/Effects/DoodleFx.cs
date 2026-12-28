@@ -11,34 +11,31 @@ namespace Chamshipjo.Boss
     /// </summary>
     public class DoodleFx : MonoBehaviour
     {
-        class Bit
-        {
-            public SpriteRenderer View;
-            public Vector2 Velocity;
-            public float Spin, Life, Age, Size;
-        }
-
-        static Sprite scrap, star, square;
-
-        /// <summary>카메라를 당기는 배율. 1 = 그대로. 시험지 카메라 연결이 읽는다.</summary>
-        public static float CameraZoom { get; private set; } = 1f;
-
-        readonly List<Bit> bits = new();
+        ParticleSystem scraps, crumbs, sparkles, gather, shockwave, smoke;
         Material material;
         SpriteRenderer dim, flash;
         float dimTarget, flashAlpha, zoomTarget = 1f, zoom = 1f, baseSize;
         CinemachineCamera view;
         bool frozen;
 
-        public static DoodleFx Create(Material material)
+        public static DoodleFx Create(Material material, FxPrefabs prefabs)
         {
             var fx = new GameObject("DoodleFx").AddComponent<DoodleFx>();
             fx.material = material;
             // 어둡게 하는 막은 시험지 위, 찢김·손·요정 아래
             fx.dim = fx.Quad("Dim", 5, new Color(0.04f, 0.02f, 0.08f, 0f));
-            fx.flash = fx.Quad("Flash", 60, new Color(1f, 1f, 1f, 0f));
+            fx.flash = fx.Quad("Flash", 18, new Color(1f, 1f, 1f, 0f));
             fx.view = FindAnyObjectByType<CinemachineCamera>();
             if (fx.view) fx.baseSize = fx.view.Lens.OrthographicSize;
+            if (prefabs != null)
+            {
+                fx.scraps = fx.Spawn(prefabs.scraps);
+                fx.crumbs = fx.Spawn(prefabs.crumbs);
+                fx.sparkles = fx.Spawn(prefabs.sparkles);
+                fx.gather = fx.Spawn(prefabs.gather);
+                fx.shockwave = fx.Spawn(prefabs.shockwave);
+                fx.smoke = fx.Spawn(prefabs.smoke);
+            }
             return fx;
         }
 
@@ -67,100 +64,83 @@ namespace Chamshipjo.Boss
         /// <summary>뜯겨 튀는 종잇조각.</summary>
         public void Scraps(Vector2 position, Vector2 direction, int count, float power = 1f)
         {
-            if (!scrap) scrap = Shape(new Vector2[] { new(0.1f, 0.2f), new(0.55f, 0.95f), new(0.65f, 0.6f), new(0.95f, 0.45f), new(0.5f, 0.05f) });
             for (int i = 0; i < count; i++)
             {
                 var side = new Vector2(-direction.y, direction.x) * (Random.value < 0.5f ? 1f : -1f);
                 var velocity = (side * Random.Range(1.5f, 6f) + Random.insideUnitCircle * 3f) * power;
                 float shade = Random.Range(0.8f, 1f);
-                Add(scrap, position, velocity, Random.Range(0.12f, 0.34f), Random.Range(0.45f, 0.9f),
-                    new Color(shade, shade * 0.98f, shade * 0.93f), 31);
-                // 흰 종이 위에서도 보이게 그림자 조각을 함께 날린다.
-                var shadow = bits[bits.Count - 1];
-                Add(scrap, position + new Vector2(0.07f, -0.09f), shadow.Velocity, shadow.Size, shadow.Life,
-                    new Color(0.1f, 0.07f, 0.05f, 0.4f), 30);
-                bits[bits.Count - 1].Spin = shadow.Spin;
+                float size = Random.Range(0.12f, 0.34f), life = Random.Range(0.45f, 0.9f);
+                float angle = Random.Range(0f, 360f), spin = Random.Range(-500f, 500f);
+                // 흰 종이 위에서도 보이게 그림자 조각을 먼저 깐다.
+                Emit(scraps, position + new Vector2(0.07f, -0.09f), velocity, size, life,
+                    new Color(0.1f, 0.07f, 0.05f, 0.4f), angle, spin);
+                Emit(scraps, position, velocity, size, life, new Color(shade, shade * 0.98f, shade * 0.93f), angle, spin);
             }
         }
 
         public void Crumbs(Vector2 position, int count)
         {
-            if (!square) square = Shape(new Vector2[] { new(0f, 0.3f), new(0.3f, 0.7f), new(1f, 0.6f), new(0.7f, 0.3f) });
             for (int i = 0; i < count; i++)
-                Add(square, position + Random.insideUnitCircle * 0.5f, Random.insideUnitCircle * 2.5f,
-                    Random.Range(0.1f, 0.22f), Random.Range(0.35f, 0.7f), new Color(0.55f, 0.52f, 0.55f), 24);
+                Emit(crumbs, position + Random.insideUnitCircle * 0.5f, Random.insideUnitCircle * 2.5f,
+                    Random.Range(0.1f, 0.22f), Random.Range(0.35f, 0.7f), new Color(0.55f, 0.52f, 0.55f),
+                    Random.Range(0f, 360f), Random.Range(-500f, 500f));
         }
 
         public void Sparkles(Vector2 position, int count, float spread, Color color)
         {
-            if (!star) star = Shape(new Vector2[]
-            {
-                new(0.5f, 1f), new(0.6f, 0.6f), new(1f, 0.5f), new(0.6f, 0.4f),
-                new(0.5f, 0f), new(0.4f, 0.4f), new(0f, 0.5f), new(0.4f, 0.6f)
-            });
             for (int i = 0; i < count; i++)
-                Add(star, position + Random.insideUnitCircle * spread, Random.insideUnitCircle * 1.2f,
-                    Random.Range(0.25f, 0.6f), Random.Range(0.25f, 0.55f), color, 32);
+                Emit(sparkles, position + Random.insideUnitCircle * spread, Random.insideUnitCircle * 1.2f,
+                    Random.Range(0.25f, 0.6f), Random.Range(0.25f, 0.55f), color,
+                    Random.Range(0f, 360f), Random.Range(-300f, 300f));
         }
 
         /// <summary>바깥에서 한 점으로 모여드는 빛 (예고).</summary>
         public void Gather(Vector2 position, float seconds)
         {
-            Sparkles(position, 0, 0f, Color.white);
             for (int i = 0; i < 14; i++)
             {
                 var offset = Random.insideUnitCircle.normalized * Random.Range(1.2f, 2.2f);
-                Add(star, position + offset, -offset / seconds, Random.Range(0.2f, 0.45f), seconds,
-                    new Color(1f, 0.75f, 0.15f), 32);
+                Emit(gather, position + offset, -offset / seconds, Random.Range(0.2f, 0.45f), seconds,
+                    new Color(1f, 0.75f, 0.15f), Random.Range(0f, 360f), 300f);
             }
         }
 
-        public void Shockwave(Vector2 position, float radius, Color color) => StartCoroutine(Ring(position, radius, color));
+        public void Shockwave(Vector2 position, float radius, Color color) =>
+            Emit(shockwave, position, Vector2.zero, radius * 2f, 0.35f, color, 0f, 0f);
 
-        IEnumerator Ring(Vector2 position, float radius, Color color)
+        /// <summary>손바닥이 닿을 때 피어오르는 연기. 프리팹(팀원 작업)을 넣기 전에는 아무것도 안 나온다.</summary>
+        public void Smoke(Vector2 position, int count, float spread)
         {
-            var line = new GameObject("Shockwave").AddComponent<LineRenderer>();
-            line.transform.SetParent(transform, false);
-            line.sharedMaterial = material;
-            line.loop = true;
-            line.sortingOrder = 33;
-            line.positionCount = 40;
-            for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.35f)
+            for (int i = 0; i < count; i++)
             {
-                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
-                line.widthMultiplier = Mathf.Lerp(0.45f, 0.02f, t);
-                line.startColor = line.endColor = new Color(color.r, color.g, color.b, color.a * (1f - t));
-                for (int i = 0; i < 40; i++)
-                {
-                    float angle = i * Mathf.PI / 20f;
-                    line.SetPosition(i, position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (radius * eased));
-                }
-                yield return null;
+                var direction = Random.insideUnitCircle.normalized;
+                Emit(smoke, position + direction * (spread * Random.Range(0.4f, 1f)), direction * Random.Range(1f, 2.6f),
+                    Random.Range(0.7f, 1.4f), Random.Range(0.45f, 0.8f), new Color(0.62f, 0.6f, 0.58f, 0.7f),
+                    Random.Range(0f, 360f), Random.Range(-60f, 60f));
             }
-            Destroy(line.gameObject);
+        }
+
+        ParticleSystem Spawn(ParticleSystem prefab) => prefab ? Instantiate(prefab, transform) : null;
+
+        static void Emit(ParticleSystem system, Vector2 position, Vector2 velocity, float size, float life,
+            Color color, float rotation, float spin)
+        {
+            if (!system) return;
+            system.Emit(new ParticleSystem.EmitParams
+            {
+                position = position,
+                velocity = velocity,
+                startSize = size,
+                startLifetime = life,
+                startColor = color,
+                rotation = rotation,
+                angularVelocity = spin
+            }, 1);
         }
 
         void Update()
         {
             float dt = Time.deltaTime;
-            for (int i = bits.Count - 1; i >= 0; i--)
-            {
-                var bit = bits[i];
-                bit.Age += dt;
-                if (bit.Age >= bit.Life)
-                {
-                    Destroy(bit.View.gameObject);
-                    bits.RemoveAt(i);
-                    continue;
-                }
-                float k = bit.Age / bit.Life;
-                bit.Velocity *= Mathf.Exp(-3.5f * dt);
-                var t = bit.View.transform;
-                t.position += (Vector3)(bit.Velocity * dt);
-                t.Rotate(0f, 0f, bit.Spin * dt);
-                // 솟았다가 내려앉는 것처럼 커졌다 작아진다.
-                t.localScale = Vector3.one * (bit.Size * (1f + 0.7f * Mathf.Sin(k * Mathf.PI)) * (1f - k * k));
-            }
 
             var color = dim.color;
             color.a = Mathf.MoveTowards(color.a, dimTarget, dt * 1.5f);
@@ -174,7 +154,6 @@ namespace Chamshipjo.Boss
             float next = Mathf.MoveTowards(zoom, zoomTarget, dt * 0.35f);
             if (next == zoom) return;
             zoom = next;
-            CameraZoom = zoom;
             SetSize(baseSize * zoom);
         }
 
@@ -187,25 +166,8 @@ namespace Chamshipjo.Boss
 
         void OnDestroy()
         {
-            if (view && zoom != 1f)
-            {
-                CameraZoom = 1f;
-                SetSize(baseSize);
-            }
+            if (view && zoom != 1f) SetSize(baseSize);
             if (frozen) Time.timeScale = 1f;
-        }
-
-        void Add(Sprite sprite, Vector2 position, Vector2 velocity, float size, float life, Color color, int order)
-        {
-            var renderer = new GameObject("Bit").AddComponent<SpriteRenderer>();
-            renderer.transform.SetParent(transform, false);
-            renderer.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)));
-            renderer.transform.localScale = Vector3.one * size;
-            renderer.sprite = sprite;
-            renderer.sharedMaterial = material;
-            renderer.color = color;
-            renderer.sortingOrder = order;
-            bits.Add(new Bit { View = renderer, Velocity = velocity, Size = size, Life = life, Spin = Random.Range(-500f, 500f) });
         }
 
         SpriteRenderer Quad(string name, int order, Color color)

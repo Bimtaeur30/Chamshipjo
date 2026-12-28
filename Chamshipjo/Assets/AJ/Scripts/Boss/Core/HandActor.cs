@@ -34,6 +34,8 @@ namespace Chamshipjo.Boss
         float height;
 
         public Vector2 Position => transform.position;
+        /// <summary>그림만 떠는 정도. 책상 위 지점(판정)은 움직이지 않는다.</summary>
+        public Vector2 Jitter { get; set; }
         public Sprite Sprite => visual.sprite;
         public Vector2 HomePosition => homePosition + Offset;
         public Vector2 Offset { get; set; }
@@ -58,7 +60,7 @@ namespace Chamshipjo.Boss
         {
             transform.position = new Vector3(position.x, position.y, transform.position.z);
             height = newHeight;
-            visual.transform.localPosition = Vector3.up * (height * liftOffset);
+            visual.transform.localPosition = Vector3.up * (height * liftOffset) + (Vector3)Jitter;
             visual.transform.localScale = Vector3.one * (1f + height * liftScale);
             shadow.color = new Color(0f, 0f, 0f, Mathf.Lerp(0.4f, 0.2f, height));
             if (pencilShadow) pencilShadow.color = shadow.color;
@@ -79,6 +81,13 @@ namespace Chamshipjo.Boss
 
         public IEnumerator ReturnHome(float duration) => MoveTo(HomePosition, 0f, duration);
 
-        public void ResetToHome() => Place(HomePosition, 0f);
+        /// <summary>Jitter 를 바꾼 뒤 그림에 반영한다.</summary>
+        public void Refresh() => Place(Position, height);
+
+        public void ResetToHome()
+        {
+            Jitter = Vector2.zero;
+            Place(HomePosition, 0f);
+        }
     }
 }

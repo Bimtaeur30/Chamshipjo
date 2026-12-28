@@ -35,8 +35,6 @@ namespace Chamshipjo.Game
             weapons = player.GetComponent<KTJ.PlayerWeaponController>();
             boss.Player = player.transform;
             boss.ExternalJudge = true;
-            // 시험이 시작되기 전에 카메라부터 잇는다.
-            gameObject.AddComponent<ExamCameraBridge>().Setup(sheet.GetComponent<Exam.ExamCamera>());
         }
 
         void OnEnable()

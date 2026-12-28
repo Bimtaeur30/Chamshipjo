@@ -38,7 +38,7 @@ namespace Chamshipjo.Boss
         {
             paths.Clear();
             tear = PaperTear.Create(ctx.Arena, tearMaterial);
-            fx = DoodleFx.Create(effectMaterial);
+            fx = DoodleFx.Create(effectMaterial, ctx.Vfx ? ctx.Vfx.Particles : null);
             ctx.Track(tear.gameObject);
             ctx.Track(fx.gameObject);
             fx.Dim(0.3f);

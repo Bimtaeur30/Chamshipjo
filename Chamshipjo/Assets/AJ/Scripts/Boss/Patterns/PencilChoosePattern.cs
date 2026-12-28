@@ -28,7 +28,7 @@ namespace Chamshipjo.Boss
         [SerializeField, Range(0f, 1f), Tooltip("걸린 동안 학생이 끄는 힘")] float caughtControl = 0.15f;
 
         [Header("방해 (고르는 동안 왼손이 요정을 내려친다)")]
-        [SerializeField] bool harass = true;
+        [SerializeField] bool harass;
         [SerializeField, Tooltip("평소 간격(초)")] float harassInterval = 3f;
         [SerializeField, Tooltip("짜증이 가득 찼을 때 간격(초)")] float harassAngryInterval = 1.6f;
         [SerializeField] float harassWarnTime = 0.7f;
@@ -57,6 +57,14 @@ namespace Chamshipjo.Boss
         protected virtual float PushScale => 1f;
         protected virtual HandPose Pose => HandPose.Pencil;
         protected virtual bool CanConfirm => true;
+        protected float Duration => duration;
+        /// <summary>연필이 놓인 뒤 매 프레임.</summary>
+        protected virtual void OnTick(BossContext ctx, Vector2 tipPosition, float deltaTime) { }
+        protected void PrepareChoices()
+        {
+            choices = FindObjectsByType<AnswerChoice>();
+            foreach (var c in choices) c.ResetVisual();
+        }
         /// <summary>이 패턴 중에 답이 확정될 수 있는지.</summary>
         public bool Confirmable => CanConfirm;
 
@@ -69,8 +77,7 @@ namespace Chamshipjo.Boss
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
-            choices = FindObjectsByType<AnswerChoice>();
-            foreach (var c in choices) c.ResetVisual();
+            PrepareChoices();
 
             ctx.RightHand.SetPose(Pose);
             yield return ctx.RightHand.MoveTo(ctx.Arena.center, 0f, ctx.Scaled(0.6f));
@@ -94,7 +101,7 @@ namespace Chamshipjo.Boss
             float held = 0f;
             float stagger = 0f;
             float sliding = -99f;
-            float nextSlap = 1.2f;
+            float nextSlap = harassInterval;
             slapping = false;
             AnswerChoice caught = null, released = null;
             AnswerChoice holding = null;
@@ -145,6 +152,7 @@ namespace Chamshipjo.Boss
                     if (!Near(position, caught)) caught = null;
                 }
                 hand.Place(position, 0f);
+                OnTick(ctx, position, Time.deltaTime);
                 foreach (var c in choices) c.SetConvinced(c == Highlighted);
 
                 if (tip.ConsumePushed(out var push))

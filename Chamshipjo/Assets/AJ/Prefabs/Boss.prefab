@@ -245,17 +245,17 @@ MonoBehaviour:
   catchWindow: 0.8
   catchPull: 2.5
   caughtControl: 0.15
-  harass: 1
-  harassInterval: 4.5
-  harassAngryInterval: 2.8
+  harass: 0
+  harassInterval: 8
+  harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
   duration: 6
   maxOvertime: 4
   annoyancePerHit: 15
-  blinkCount: 3
-  blinkTime: 0.18
+  fetchTime: 0.35
+  fetchDepth: 7
   strictness: 0.5
   penaltyCooldown: 0.6
 --- !u!1 &1012636628821173586
@@ -319,9 +319,9 @@ MonoBehaviour:
   catchWindow: 0.8
   catchPull: 2.5
   caughtControl: 0.15
-  harass: 1
-  harassInterval: 4.5
-  harassAngryInterval: 2.8
+  harass: 0
+  harassInterval: 8
+  harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -470,7 +470,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.SlapPattern
   displayName: "\uC190\uBC14\uB2E5 \uC5F0\uD0C0"
   moods: 2
-  weight: 1
+  weight: 0.5
   minRound: 1
   damage: 1
   shake: 1
@@ -541,9 +541,9 @@ MonoBehaviour:
   catchWindow: 0.8
   catchPull: 2.5
   caughtControl: 0.15
-  harass: 1
-  harassInterval: 4.5
-  harassAngryInterval: 2.8
+  harass: 0
+  harassInterval: 8
+  harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -616,9 +616,9 @@ MonoBehaviour:
   catchWindow: 0.8
   catchPull: 2.5
   caughtControl: 0.15
-  harass: 1
-  harassInterval: 4.5
-  harassAngryInterval: 2.8
+  harass: 0
+  harassInterval: 8
+  harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -671,17 +671,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37321d91eccf85f439d1f18a93090d5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PencilStabPattern
-  displayName: "\uC5F0\uD544 \uCF55\uCF55"
+  displayName: "\uC5F0\uD544 \uCF55\uCF55 \u2192 \uBC15\uD798"
   moods: 3
   weight: 1
   minRound: 1
   damage: 1
   shake: 0.3
   aimAtPlayer: 1
-  count: 5
+  count: 2
   radius: 0.6
-  warnTime: 0.45
-  stabTime: 0.08
+  warnTime: 0.55
+  stabTime: 0.07
+  finalRadius: 1
+  finalWarnTime: 0.9
+  stuckTime: 4.5
+  knockbackScale: 2.2
+  catchScale: 1.25
+  confirmTime: 3
+  maxOvertime: 4
 --- !u!1 &3210100446522296818
 GameObject:
   m_ObjectHideFlags: 0
@@ -1080,7 +1087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.SlapPattern
   displayName: "\uC190\uBC14\uB2E5 \uB0B4\uB824\uCE58\uAE30"
   moods: 1
-  weight: 1
+  weight: 0.4
   minRound: 1
   damage: 1
   shake: 1
@@ -1360,7 +1367,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.LiftSwatPattern
   displayName: "\uC5F0\uD544 \uB4E4\uACE0 \uC67C\uC190 \uCE58\uAE30"
   moods: 2
-  weight: 1
+  weight: 0.6
   minRound: 1
   damage: 1
   shake: 0.8
@@ -1494,9 +1501,9 @@ MonoBehaviour:
   catchWindow: 0.8
   catchPull: 2.5
   caughtControl: 0.15
-  harass: 1
-  harassInterval: 4.5
-  harassAngryInterval: 2.8
+  harass: 0
+  harassInterval: 8
+  harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -1564,9 +1571,9 @@ MonoBehaviour:
   catchWindow: 0.8
   catchPull: 2.5
   caughtControl: 0.15
-  harass: 1
-  harassInterval: 4.5
-  harassAngryInterval: 2.8
+  harass: 0
+  harassInterval: 8
+  harassAngryInterval: 5
   harassWarnTime: 0.7
   harassRadius: 1.2
   confirmTime: 3
@@ -1735,6 +1742,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.BossVfx
   printMaterial: {fileID: 2100000, guid: 67e2049d58d6432448cfb81bcd347b8e, type: 2}
   effectMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  particles:
+    scraps: {fileID: 1851228542930943868, guid: d34e7cef3f5dab54694288558ac78214, type: 3}
+    crumbs: {fileID: 3570547265835379502, guid: d343c0e17a055464eab600448aa84cc6, type: 3}
+    sparkles: {fileID: 433144872783747240, guid: 45a08f9fe42c31d41ba59d72156be542, type: 3}
+    gather: {fileID: 7698034633586968393, guid: c15cbcee5884bda41b35fccd2b69d631, type: 3}
+    shockwave: {fileID: 5253072098429531527, guid: a43e155c00f5de94eb7cd6a148728def, type: 3}
+    smoke: {fileID: 0}
 --- !u!1 &8674830809461400479
 GameObject:
   m_ObjectHideFlags: 0
