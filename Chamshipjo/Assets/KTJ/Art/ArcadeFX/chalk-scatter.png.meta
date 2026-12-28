@@ -1,0 +1,1493 @@
+fileFormatVersion: 2
+guid: df9921de66c533e4fbb5065254842713
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1753294013824824641
+    second: chalk-scatter_0
+  - first:
+      213: 8444772359059561409
+    second: chalk-scatter_1
+  - first:
+      213: -8387967200816152818
+    second: chalk-scatter_2
+  - first:
+      213: -8982078652302261931
+    second: chalk-scatter_3
+  - first:
+      213: -993926273471509308
+    second: chalk-scatter_4
+  - first:
+      213: 8262360087596469787
+    second: chalk-scatter_5
+  - first:
+      213: -9064517252022130915
+    second: chalk-scatter_6
+  - first:
+      213: 5207189152855002549
+    second: chalk-scatter_7
+  - first:
+      213: -6451729410162130400
+    second: chalk-scatter_8
+  - first:
+      213: -6405434310572841594
+    second: chalk-scatter_9
+  - first:
+      213: -9122166095214171551
+    second: chalk-scatter_10
+  - first:
+      213: -4663359258187649067
+    second: chalk-scatter_11
+  - first:
+      213: -6272141630947141328
+    second: chalk-scatter_12
+  - first:
+      213: 5258206545533619574
+    second: chalk-scatter_13
+  - first:
+      213: -3115980302734508418
+    second: chalk-scatter_14
+  - first:
+      213: -6345262992346311176
+    second: chalk-scatter_15
+  - first:
+      213: 7122867472411245804
+    second: chalk-scatter_16
+  - first:
+      213: -6138824864195292069
+    second: chalk-scatter_17
+  - first:
+      213: -6799849849187382616
+    second: chalk-scatter_18
+  - first:
+      213: -8467613875181486573
+    second: chalk-scatter_19
+  - first:
+      213: -7196397733720758446
+    second: chalk-scatter_20
+  - first:
+      213: -3607042807337950620
+    second: chalk-scatter_21
+  - first:
+      213: 365237032596401074
+    second: chalk-scatter_22
+  - first:
+      213: 3655942905460579047
+    second: chalk-scatter_23
+  - first:
+      213: -3080521769686055649
+    second: chalk-scatter_24
+  - first:
+      213: 3086321798730413555
+    second: chalk-scatter_25
+  - first:
+      213: 4827410109894927155
+    second: chalk-scatter_26
+  - first:
+      213: 6396360517989728291
+    second: chalk-scatter_27
+  - first:
+      213: -7318694239596766688
+    second: chalk-scatter_28
+  - first:
+      213: -5371239804563800047
+    second: chalk-scatter_29
+  - first:
+      213: -5632128640169340937
+    second: chalk-scatter_30
+  - first:
+      213: 2048351388159169365
+    second: chalk-scatter_31
+  - first:
+      213: 9184210605121506648
+    second: chalk-scatter_32
+  - first:
+      213: -8017559912194729916
+    second: chalk-scatter_33
+  - first:
+      213: -3234042025336361341
+    second: chalk-scatter_34
+  - first:
+      213: -8330003471807686356
+    second: chalk-scatter_35
+  - first:
+      213: 8107789988343426414
+    second: chalk-scatter_36
+  - first:
+      213: 4893658594000677689
+    second: chalk-scatter_37
+  - first:
+      213: 8037493148218655486
+    second: chalk-scatter_38
+  - first:
+      213: 6657178032937699248
+    second: chalk-scatter_39
+  - first:
+      213: -8048310884336627604
+    second: chalk-scatter_40
+  - first:
+      213: -7875020399838952348
+    second: chalk-scatter_41
+  - first:
+      213: -8940745920936495
+    second: chalk-scatter_42
+  - first:
+      213: 3349230116880067370
+    second: chalk-scatter_43
+  - first:
+      213: 5806143978670196077
+    second: chalk-scatter_44
+  - first:
+      213: -6335064293678097832
+    second: chalk-scatter_45
+  - first:
+      213: -1791115619863026869
+    second: chalk-scatter_46
+  - first:
+      213: -8262292260074050409
+    second: chalk-scatter_47
+  - first:
+      213: -5027613690485711992
+    second: chalk-scatter_48
+  - first:
+      213: -8512726418190949727
+    second: chalk-scatter_49
+  - first:
+      213: 2295027173628767024
+    second: chalk-scatter_50
+  - first:
+      213: -6517927019166115385
+    second: chalk-scatter_51
+  - first:
+      213: -4165248410633636681
+    second: chalk-scatter_52
+  - first:
+      213: -833774469552535810
+    second: chalk-scatter_53
+  - first:
+      213: 5890694124378392017
+    second: chalk-scatter_54
+  - first:
+      213: 4390643940843113824
+    second: chalk-scatter_55
+  - first:
+      213: 4031479248080535698
+    second: chalk-scatter_56
+  - first:
+      213: -5246849379920269125
+    second: chalk-scatter_57
+  - first:
+      213: 2095792648086827903
+    second: chalk-scatter_58
+  - first:
+      213: 5121840729918811287
+    second: chalk-scatter_59
+  - first:
+      213: 876044268121917390
+    second: chalk-scatter_60
+  - first:
+      213: 159947223333345865
+    second: chalk-scatter_61
+  - first:
+      213: -3698792938930360856
+    second: chalk-scatter_62
+  - first:
+      213: 7899187258620408040
+    second: chalk-scatter_63
+  - first:
+      213: 6863754095542812519
+    second: chalk-scatter_64
+  - first:
+      213: 3056907843906512176
+    second: chalk-scatter_65
+  - first:
+      213: 2685873429244014926
+    second: chalk-scatter_66
+  - first:
+      213: 823457345609411383
+    second: chalk-scatter_67
+  - first:
+      213: -5249568550447220919
+    second: chalk-scatter_68
+  - first:
+      213: -2779552472170239592
+    second: chalk-scatter_69
+  - first:
+      213: 5072768379757853355
+    second: chalk-scatter_70
+  - first:
+      213: -3302505765428754681
+    second: chalk-scatter_71
+  - first:
+      213: -638850385294115233
+    second: chalk-scatter_72
+  - first:
+      213: 4073395063370163225
+    second: chalk-scatter_73
+  - first:
+      213: 305499980471099413
+    second: chalk-scatter_74
+  - first:
+      213: 5909869060853436626
+    second: chalk-scatter_75
+  - first:
+      213: 7535843791713645001
+    second: chalk-scatter_76
+  - first:
+      213: -3294790344136156267
+    second: chalk-scatter_77
+  - first:
+      213: -308383972975158294
+    second: chalk-scatter_78
+  - first:
+      213: -5341045424858861407
+    second: chalk-scatter_79
+  - first:
+      213: 4980109894805390074
+    second: chalk-scatter_80
+  - first:
+      213: 3206330854096479716
+    second: chalk-scatter_81
+  - first:
+      213: -3017649435861844572
+    second: chalk-scatter_82
+  - first:
+      213: -6680895248916825639
+    second: chalk-scatter_83
+  - first:
+      213: 3756496281735349820
+    second: chalk-scatter_84
+  - first:
+      213: 3586985512503204467
+    second: chalk-scatter_85
+  - first:
+      213: 8942488794294826027
+    second: chalk-scatter_86
+  - first:
+      213: -724981007745922251
+    second: chalk-scatter_87
+  - first:
+      213: 2689864999460878295
+    second: chalk-scatter_88
+  - first:
+      213: 3011697350439617107
+    second: chalk-scatter_89
+  - first:
+      213: 6622000841972993205
+    second: chalk-scatter_90
+  - first:
+      213: -1490502692095608084
+    second: chalk-scatter_91
+  - first:
+      213: -4446389477461644637
+    second: chalk-scatter_92
+  - first:
+      213: -6974684430675163635
+    second: chalk-scatter_93
+  - first:
+      213: -5797626978862591982
+    second: chalk-scatter_94
+  - first:
+      213: -5506100509507036916
+    second: chalk-scatter_95
+  - first:
+      213: 2339346041298164802
+    second: chalk-scatter_96
+  - first:
+      213: -1968259479796626593
+    second: chalk-scatter_97
+  - first:
+      213: 6364264728063368395
+    second: chalk-scatter_98
+  - first:
+      213: -3449508660344518422
+    second: chalk-scatter_99
+  - first:
+      213: 8928260114024013855
+    second: chalk-scatter_100
+  - first:
+      213: 5034928106394151835
+    second: chalk-scatter_101
+  - first:
+      213: -1851094778983855923
+    second: chalk-scatter_102
+  - first:
+      213: -4121968048434688692
+    second: chalk-scatter_103
+  - first:
+      213: -3983041700908633024
+    second: chalk-scatter_104
+  - first:
+      213: -3240750136367014460
+    second: chalk-scatter_105
+  - first:
+      213: -9215946444168777510
+    second: chalk-scatter_106
+  - first:
+      213: -718854101582877309
+    second: chalk-scatter_107
+  - first:
+      213: 6989921086868262148
+    second: chalk-scatter_108
+  - first:
+      213: -2810045809763703076
+    second: chalk-scatter_109
+  - first:
+      213: -4150946453910977119
+    second: chalk-scatter_110
+  - first:
+      213: -1161862646267257853
+    second: chalk-scatter_111
+  - first:
+      213: 1086744951942858556
+    second: chalk-scatter_112
+  - first:
+      213: -362968490624686233
+    second: chalk-scatter_113
+  - first:
+      213: 4122258354138141761
+    second: chalk-scatter_114
+  - first:
+      213: -10710743277635506
+    second: chalk-scatter_115
+  - first:
+      213: 7803464466358763118
+    second: chalk-scatter_116
+  - first:
+      213: -6058121485946551327
+    second: chalk-scatter_117
+  - first:
+      213: -6248751344943632061
+    second: chalk-scatter_118
+  - first:
+      213: -1599436126802223016
+    second: chalk-scatter_119
+  - first:
+      213: -3154435909496232672
+    second: chalk-scatter_120
+  - first:
+      213: -7887862062965821400
+    second: chalk-scatter_121
+  - first:
+      213: -8064226089036905420
+    second: chalk-scatter_122
+  - first:
+      213: -2773457806376303844
+    second: chalk-scatter_123
+  - first:
+      213: -7033524081751891456
+    second: chalk-scatter_124
+  - first:
+      213: -1201916531467730369
+    second: chalk-scatter_125
+  - first:
+      213: 6530778403852629757
+    second: chalk-scatter_126
+  - first:
+      213: 6423479926713989736
+    second: chalk-scatter_127
+  - first:
+      213: -6034854431420309432
+    second: chalk-scatter_128
+  - first:
+      213: 5697286282815571925
+    second: chalk-scatter_129
+  - first:
+      213: 1298414610288721876
+    second: chalk-scatter_130
+  - first:
+      213: 8834453007616479903
+    second: chalk-scatter_131
+  - first:
+      213: 8978267052135056439
+    second: chalk-scatter_132
+  - first:
+      213: -336656383488440122
+    second: chalk-scatter_133
+  - first:
+      213: -8135847403675993063
+    second: chalk-scatter_134
+  - first:
+      213: 2930729786298423426
+    second: chalk-scatter_135
+  - first:
+      213: -832431465006404009
+    second: chalk-scatter_136
+  - first:
+      213: -7665065484353317012
+    second: chalk-scatter_137
+  - first:
+      213: 3678160281722710638
+    second: chalk-scatter_138
+  - first:
+      213: -8923740577072140597
+    second: chalk-scatter_139
+  - first:
+      213: 1433942361880343955
+    second: chalk-scatter_140
+  - first:
+      213: -7836245055492555961
+    second: chalk-scatter_141
+  - first:
+      213: 2180847197959474703
+    second: chalk-scatter_142
+  - first:
+      213: -6778216629006345469
+    second: chalk-scatter_143
+  - first:
+      213: -9196546134646312213
+    second: chalk-scatter_144
+  - first:
+      213: 3241116653202060144
+    second: chalk-scatter_145
+  - first:
+      213: 3484790180298019914
+    second: chalk-scatter_146
+  - first:
+      213: -8674564015009593626
+    second: chalk-scatter_147
+  - first:
+      213: 7110984271983449819
+    second: chalk-scatter_148
+  - first:
+      213: 880830421653004056
+    second: chalk-scatter_149
+  - first:
+      213: 2547667352190317302
+    second: chalk-scatter_150
+  - first:
+      213: 9130476221323758314
+    second: chalk-scatter_151
+  - first:
+      213: -6863933938498918949
+    second: chalk-scatter_152
+  - first:
+      213: -5935776141460794272
+    second: chalk-scatter_153
+  - first:
+      213: 3428656276438373666
+    second: chalk-scatter_154
+  - first:
+      213: -5078974282472876512
+    second: chalk-scatter_155
+  - first:
+      213: 7064617701962734239
+    second: chalk-scatter_156
+  - first:
+      213: -1516913930183741777
+    second: chalk-scatter_157
+  - first:
+      213: -4150479865770029869
+    second: chalk-scatter_158
+  - first:
+      213: -4873701268012501812
+    second: chalk-scatter_159
+  - first:
+      213: -2373705123304360822
+    second: chalk-scatter_160
+  - first:
+      213: 5686000220194724607
+    second: chalk-scatter_161
+  - first:
+      213: -8916893120878083096
+    second: chalk-scatter_162
+  - first:
+      213: 8155548673189912696
+    second: chalk-scatter_163
+  - first:
+      213: 4233987659023757600
+    second: chalk-scatter_164
+  - first:
+      213: -4587279855151997336
+    second: chalk-scatter_165
+  - first:
+      213: 1179942849336461027
+    second: chalk-scatter_166
+  - first:
+      213: -1834225124495298640
+    second: chalk-scatter_167
+  - first:
+      213: 730902194962373100
+    second: chalk-scatter_168
+  - first:
+      213: 5663877060057308230
+    second: chalk-scatter_169
+  - first:
+      213: 6899417975822852255
+    second: chalk-scatter_170
+  - first:
+      213: -8867067942918631260
+    second: chalk-scatter_171
+  - first:
+      213: 7350586192484998569
+    second: chalk-scatter_172
+  - first:
+      213: 5115779411808719968
+    second: chalk-scatter_173
+  - first:
+      213: -3312308628278900122
+    second: chalk-scatter_174
+  - first:
+      213: -9191293671294873297
+    second: chalk-scatter_175
+  - first:
+      213: -2348053057087657994
+    second: chalk-scatter_176
+  - first:
+      213: 4310809627302597927
+    second: chalk-scatter_177
+  - first:
+      213: 1618599507920424231
+    second: chalk-scatter_178
+  - first:
+      213: 281943088204560426
+    second: chalk-scatter_179
+  - first:
+      213: 4571038108496693982
+    second: chalk-scatter_180
+  - first:
+      213: -1313319374877265923
+    second: chalk-scatter_181
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chalk-scatter_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd53b1ca44fa9694a97c390f97e8c838
+      internalID: -1181704188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_01
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab45a1c46c5c3f54a902a06061f8191c
+      internalID: -733137488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_02
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 801675b51c4ba7e48a7bbdb9326e2e3d
+      internalID: -2129298630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_03
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 606a564df08421441ab3138486a190d8
+      internalID: 113441044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_04
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a05dc2cfdf120240831608ce2d5ae08
+      internalID: -332564756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_05
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6abeeaa3357788844bb4b086cf669f72
+      internalID: 943155509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_06
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b147ca6be77e81f4b821f44b9f97ed4f
+      internalID: 148739607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_07
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe53bc7231111f43a4a2dc08266a626
+      internalID: 787621339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_08
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 432
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc98ebf8e66c0fa4c845a20f45e9c0ce
+      internalID: -34686182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9b31afb167a54041afaa48bcda7075c
+      internalID: 1170016409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_10
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e29d7177db4785d45ae46a9b7e3c019f
+      internalID: -9122166095214171551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86ccb3b8abf8b704b8607a451c2ea0d9
+      internalID: -4663359258187649067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ca7d402ac0b5a441b84733a80d6d76a
+      internalID: -6272141630947141328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_13
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ea8e5643d5312d4d884c16e9f28a386
+      internalID: 5258206545533619574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_14
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9480fc463c0297645912a05ba78e3883
+      internalID: -3115980302734508418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_15
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c15bf92d970df174892f83ae4540b497
+      internalID: -6345262992346311176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_16
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048da5f2c03dfb242b979ccdbdba1e80
+      internalID: 7122867472411245804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_17
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7176e777c5ad0844ea715674d7e63dc3
+      internalID: -6138824864195292069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a9efeb8b5a7ae8499815c65a525a8f3
+      internalID: -6799849849187382616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_19
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 052ab3e7ff43b9548b11234e4208ab70
+      internalID: -8467613875181486573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_20
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0f28208fac3c094183724d35783a993
+      internalID: -7196397733720758446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_21
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e381dfd8b25844543a8d3699722d0a17
+      internalID: -3607042807337950620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 262b7e278e5349146b78ac3ef771baa6
+      internalID: 365237032596401074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_23
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8629597427950e498886e9d7558d573
+      internalID: 3655942905460579047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_24
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 669ff169f924b7843892e37151e03251
+      internalID: -3080521769686055649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_25
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d993a91aa0046ec4c8b979f070df542b
+      internalID: 3086321798730413555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_26
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3c9e799ff227c44f95078af1683de92
+      internalID: 4827410109894927155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de8e3e96f96ede24f92a52982dbbb6f2
+      internalID: 6396360517989728291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_28
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c474390a37f26f042851e5f9659b220c
+      internalID: -7318694239596766688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_29
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa59955ce0964741bb0e45a96db4bd9
+      internalID: -5371239804563800047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_30
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c17328da92c99c4fa4a6b0246739223
+      internalID: -5632128640169340937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_31
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55c7d8d0169fc9c46b42486d86f00eff
+      internalID: 2048351388159169365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_32
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6ad75c0e7a89094393e630bb9d40317
+      internalID: 9184210605121506648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_33
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a27b693487d6d74baf198959baf78d5
+      internalID: -8017559912194729916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_34
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c73e94a07f89174b92531fd0d8dbf22
+      internalID: -3234042025336361341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chalk-scatter_35
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 150474a558fad664d96ee7476be23cea
+      internalID: -8330003471807686356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1c67c6c28fa10984d90ba01a26fca7f4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chalk-scatter_00: -1181704188
+      chalk-scatter_01: -733137488
+      chalk-scatter_02: -2129298630
+      chalk-scatter_03: 113441044
+      chalk-scatter_04: -332564756
+      chalk-scatter_05: 943155509
+      chalk-scatter_06: 148739607
+      chalk-scatter_07: 787621339
+      chalk-scatter_08: -34686182
+      chalk-scatter_09: 1170016409
+      chalk-scatter_10: -9122166095214171551
+      chalk-scatter_11: -4663359258187649067
+      chalk-scatter_12: -6272141630947141328
+      chalk-scatter_13: 5258206545533619574
+      chalk-scatter_14: -3115980302734508418
+      chalk-scatter_15: -6345262992346311176
+      chalk-scatter_16: 7122867472411245804
+      chalk-scatter_17: -6138824864195292069
+      chalk-scatter_18: -6799849849187382616
+      chalk-scatter_19: -8467613875181486573
+      chalk-scatter_20: -7196397733720758446
+      chalk-scatter_21: -3607042807337950620
+      chalk-scatter_22: 365237032596401074
+      chalk-scatter_23: 3655942905460579047
+      chalk-scatter_24: -3080521769686055649
+      chalk-scatter_25: 3086321798730413555
+      chalk-scatter_26: 4827410109894927155
+      chalk-scatter_27: 6396360517989728291
+      chalk-scatter_28: -7318694239596766688
+      chalk-scatter_29: -5371239804563800047
+      chalk-scatter_30: -5632128640169340937
+      chalk-scatter_31: 2048351388159169365
+      chalk-scatter_32: 9184210605121506648
+      chalk-scatter_33: -8017559912194729916
+      chalk-scatter_34: -3234042025336361341
+      chalk-scatter_35: -8330003471807686356
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

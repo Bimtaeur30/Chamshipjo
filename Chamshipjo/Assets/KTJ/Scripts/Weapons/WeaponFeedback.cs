@@ -1,3 +1,4 @@
+using Chamshipjo.Boss;
 using UnityEngine;
 
 namespace KTJ
@@ -21,16 +22,19 @@ namespace KTJ
         Quaternion rotation;
         Vector2 recoil;
         float kickedAt;
+        readonly ImpactRipple ripple = new();
+        readonly HandRecoil hand = new();
 
         void Awake()
         {
             var visual = GetComponent<PlayerVisual>();
-            circle = visual.Body.sprite;
+            circle = visual.EffectCircle;
             square = visual.Direction.sprite;
             body = visual.Body.transform;
             rest = body.localPosition;
             size = body.localScale;
             rotation = body.localRotation;
+            ripple.Init(transform, visual.Body.sharedMaterial);
         }
 
         public void Kick(Vector2 direction, float amount)
@@ -41,12 +45,33 @@ namespace KTJ
 
         public void Clear()
         {
+            hand.Reset();
+            ripple.Hide();
             recoil = Vector2.zero;
             body.localPosition = rest;
             body.localScale = size;
             body.localRotation = rotation;
             foreach (var stroke in strokes)
                 if (stroke.image) stroke.image.enabled = false;
+        }
+
+        public void Hit(PencilTip tip, Vector2 direction, Color tint, float strength, bool custom = false)
+        {
+            Kick(-direction, .135f * strength);
+            hand.Strike(tip, direction, strength);
+            if (custom) return;
+            Vector2 point = tip.TipPosition;
+            Burst(point, direction, tint, strength);
+            if (strength < .7f) return;
+            ripple.Play(point, tint, strength);
+            // Short, asymmetric ink strokes radiate in the direction of the hit.
+            for (int i = -2; i <= 2; i++)
+            {
+                Vector2 ray = Quaternion.Euler(0, 0, i * 24) * direction;
+                float length = (.64f - .12f * Mathf.Abs(i)) * strength;
+                Mark(point + ray * .18f, ray, new Vector2(length, .063f),
+                    new Color(.16f, .12f, .23f, .9f), .19f, length * 1.46f, false, 40);
+            }
         }
 
         public void Mark(Vector2 point, Vector2 direction, Vector2 dimensions, Color tint,
@@ -106,21 +131,25 @@ namespace KTJ
 
         void LateUpdate()
         {
+            hand.Tick();
+            ripple.Tick();
             for (int i = 0; i < strokes.Length; i++)
                 if (strokes[i].image && strokes[i].image.enabled) Draw(ref strokes[i]);
 
             if (recoil == Vector2.zero) return;
-            float t = Mathf.Clamp01((Time.time - kickedAt) / .17f);
-            float pulse = Mathf.Cos(t * 6.28f) * (1 - t) * (1 - t);
+            float t = Mathf.Clamp01((Time.time - kickedAt) / .21f);
+            float pulse = Mathf.Cos(t * 8.7f) * (1 - t) * (1 - t);
             float squash = recoil.magnitude * pulse * 1.35f;
             body.localPosition = rest + (Vector3)(recoil * pulse);
             body.localScale = Vector3.Scale(size, new Vector3(1 - squash, 1 + squash, 1));
-            body.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(recoil.y, recoil.x) * Mathf.Rad2Deg);
+            body.localRotation = rotation * Quaternion.Euler(0, 0, -recoil.x * pulse * 60f);
             if (t >= 1)
             {
                 recoil = Vector2.zero;
                 body.localRotation = rotation;
             }
         }
+
+        void OnDisable() => hand.Reset();
     }
 }

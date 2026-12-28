@@ -29,13 +29,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Burst: 0
     - _BurstSize: 0.35
-    - _Marked: 0
     - _Progress: 0
     - _Radius: 0.569
     - _Thickness: 0.1
     m_Colors:
-    - _Color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    - _MarkColor: {r: 0.09999997, g: 0.09999997, b: 0.09999997, a: 1}
+    - _EndColor: {r: 0.9411765, g: 0.34509805, b: 0.10980392, a: 1}
+    - _StartColor: {r: 1, g: 0.816, b: 0.17999998, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

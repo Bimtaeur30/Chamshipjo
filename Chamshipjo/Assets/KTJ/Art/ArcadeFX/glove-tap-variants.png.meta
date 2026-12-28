@@ -1,0 +1,1297 @@
+fileFormatVersion: 2
+guid: 7991dd8931827184790aec8ce249ca0d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6203457375812500408
+    second: glove-tap-variants_0
+  - first:
+      213: -6281094690000388772
+    second: glove-tap-variants_1
+  - first:
+      213: -2048944793367165805
+    second: glove-tap-variants_2
+  - first:
+      213: -4751288283955203628
+    second: glove-tap-variants_3
+  - first:
+      213: -3421979110037973404
+    second: glove-tap-variants_4
+  - first:
+      213: 7985751294620852847
+    second: glove-tap-variants_5
+  - first:
+      213: 7953370902277889941
+    second: glove-tap-variants_6
+  - first:
+      213: -7662317097148319246
+    second: glove-tap-variants_7
+  - first:
+      213: -4656963896238612531
+    second: glove-tap-variants_8
+  - first:
+      213: 7393037693416221564
+    second: glove-tap-variants_9
+  - first:
+      213: 1813963053648178727
+    second: glove-tap-variants_10
+  - first:
+      213: 88956964555759770
+    second: glove-tap-variants_11
+  - first:
+      213: -3500023467867836020
+    second: glove-tap-variants_12
+  - first:
+      213: -2455691084807234317
+    second: glove-tap-variants_13
+  - first:
+      213: -8505621691536647940
+    second: glove-tap-variants_14
+  - first:
+      213: 1379251544407007459
+    second: glove-tap-variants_15
+  - first:
+      213: 2020335601487764034
+    second: glove-tap-variants_16
+  - first:
+      213: 151382241029100576
+    second: glove-tap-variants_17
+  - first:
+      213: -6670725793520641775
+    second: glove-tap-variants_18
+  - first:
+      213: -732968957547653587
+    second: glove-tap-variants_19
+  - first:
+      213: 5753004100057832519
+    second: glove-tap-variants_20
+  - first:
+      213: -3473870334322780254
+    second: glove-tap-variants_21
+  - first:
+      213: -4943919336079137200
+    second: glove-tap-variants_22
+  - first:
+      213: 4916746865276675230
+    second: glove-tap-variants_23
+  - first:
+      213: 5098918707858083837
+    second: glove-tap-variants_24
+  - first:
+      213: 8564902092238124380
+    second: glove-tap-variants_25
+  - first:
+      213: -8041510176383226776
+    second: glove-tap-variants_26
+  - first:
+      213: 3890006934013328291
+    second: glove-tap-variants_27
+  - first:
+      213: 2484045027518776458
+    second: glove-tap-variants_28
+  - first:
+      213: 5738931821592204013
+    second: glove-tap-variants_29
+  - first:
+      213: -672303142154078866
+    second: glove-tap-variants_30
+  - first:
+      213: -1493288039081688100
+    second: glove-tap-variants_31
+  - first:
+      213: -6690737935862200962
+    second: glove-tap-variants_32
+  - first:
+      213: -2162137858970698581
+    second: glove-tap-variants_33
+  - first:
+      213: 3620507526610175839
+    second: glove-tap-variants_34
+  - first:
+      213: -1934720841683161022
+    second: glove-tap-variants_35
+  - first:
+      213: -4382168333045838725
+    second: glove-tap-variants_36
+  - first:
+      213: -1996803316017224491
+    second: glove-tap-variants_37
+  - first:
+      213: -615903645660804865
+    second: glove-tap-variants_38
+  - first:
+      213: -8799648139351606346
+    second: glove-tap-variants_39
+  - first:
+      213: -1594038866988347675
+    second: glove-tap-variants_40
+  - first:
+      213: -6792271395715202643
+    second: glove-tap-variants_41
+  - first:
+      213: 7828109845277997179
+    second: glove-tap-variants_42
+  - first:
+      213: 7424376356338804700
+    second: glove-tap-variants_43
+  - first:
+      213: 6068052474106136969
+    second: glove-tap-variants_44
+  - first:
+      213: -944643681537010006
+    second: glove-tap-variants_45
+  - first:
+      213: -3548279963357349248
+    second: glove-tap-variants_46
+  - first:
+      213: 3696307666525948934
+    second: glove-tap-variants_47
+  - first:
+      213: 6393255939843898318
+    second: glove-tap-variants_48
+  - first:
+      213: 8834279795115707848
+    second: glove-tap-variants_49
+  - first:
+      213: -7267044330782014715
+    second: glove-tap-variants_50
+  - first:
+      213: 3298474983820041005
+    second: glove-tap-variants_51
+  - first:
+      213: 6090278745457521724
+    second: glove-tap-variants_52
+  - first:
+      213: -8050597545871172406
+    second: glove-tap-variants_53
+  - first:
+      213: -1178004577576384880
+    second: glove-tap-variants_54
+  - first:
+      213: -4373772215957872284
+    second: glove-tap-variants_55
+  - first:
+      213: -3461977799006707616
+    second: glove-tap-variants_56
+  - first:
+      213: 7192499228840981964
+    second: glove-tap-variants_57
+  - first:
+      213: -4497916870308779269
+    second: glove-tap-variants_58
+  - first:
+      213: -6065497838131269014
+    second: glove-tap-variants_59
+  - first:
+      213: 978276326030194889
+    second: glove-tap-variants_60
+  - first:
+      213: 3381580614952846826
+    second: glove-tap-variants_61
+  - first:
+      213: -9147131436778081943
+    second: glove-tap-variants_62
+  - first:
+      213: -8173442113265376704
+    second: glove-tap-variants_63
+  - first:
+      213: 1024530000279223197
+    second: glove-tap-variants_64
+  - first:
+      213: 1119475854314927450
+    second: glove-tap-variants_65
+  - first:
+      213: 2232555491709803859
+    second: glove-tap-variants_66
+  - first:
+      213: -7083222526360707033
+    second: glove-tap-variants_67
+  - first:
+      213: -895620865461368271
+    second: glove-tap-variants_68
+  - first:
+      213: -7638703152237822841
+    second: glove-tap-variants_69
+  - first:
+      213: -106288361174196959
+    second: glove-tap-variants_70
+  - first:
+      213: -78646253828619156
+    second: glove-tap-variants_71
+  - first:
+      213: -5177937388217795832
+    second: glove-tap-variants_72
+  - first:
+      213: 2994612999311346158
+    second: glove-tap-variants_73
+  - first:
+      213: 3583567134926672674
+    second: glove-tap-variants_74
+  - first:
+      213: 1882871586767823816
+    second: glove-tap-variants_75
+  - first:
+      213: 1372733621521030666
+    second: glove-tap-variants_76
+  - first:
+      213: 8212013180305321640
+    second: glove-tap-variants_77
+  - first:
+      213: -1674060148935001226
+    second: glove-tap-variants_78
+  - first:
+      213: 3367341318901576103
+    second: glove-tap-variants_79
+  - first:
+      213: 242678971738249588
+    second: glove-tap-variants_80
+  - first:
+      213: -3850840847312507599
+    second: glove-tap-variants_81
+  - first:
+      213: -7526026404536877015
+    second: glove-tap-variants_82
+  - first:
+      213: -1080374556705418477
+    second: glove-tap-variants_83
+  - first:
+      213: -13887914504882020
+    second: glove-tap-variants_84
+  - first:
+      213: 6859162874847514458
+    second: glove-tap-variants_85
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: glove-tap-variants_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7d1a1178e4663b46a4ab6b6a222e3b6
+      internalID: 1394089871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_01
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 480
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13b901094e680004a96e2b22c05d4c52
+      internalID: -1311796641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_02
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 480
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a2285bdcf1dd334b8800abe51a2b380
+      internalID: -1540297490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 480
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e36e69a3cf56544ab2f0ec352ea8125
+      internalID: 779989745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 480
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e237eace029ea84f937d00677cf12e5
+      internalID: -76378300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_05
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 480
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b18197dde7feb6a42b693a6d7a020240
+      internalID: -1164692044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab26b7cd118a8724e9ea68aeebe9eb81
+      internalID: -1910451845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 400
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf56f09429a7d4e439fc6710ff10929a
+      internalID: -2066528978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 400
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a530f902dd14d44f9b0e7b1d0f37e33
+      internalID: -259753606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_09
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 400
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 165f6fe87644fbf4d809443722ed9a8d
+      internalID: 1207573345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 400
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab3e28cb46a72e440962b4cf207c6389
+      internalID: 1813963053648178727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 400
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b49131ad4b5e63845a8558234bfc8cb4
+      internalID: 88956964555759770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d6386e1f04892c4eb71b0d14780ca2c
+      internalID: -3500023467867836020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 320
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 637d70eaab0177649afbd2112527376a
+      internalID: -2455691084807234317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dca047de4b509f040bda405ca1acfdff
+      internalID: -8505621691536647940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_15
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 320
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74fbaaafb0609f64494983bbff2650db
+      internalID: 1379251544407007459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_16
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbc05d279e7b2b44094a265f0869a495
+      internalID: 2020335601487764034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_17
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 320
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a930d467c153542aba38777bb04fbc
+      internalID: 151382241029100576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a8be54f01110c849a687487504b4d89
+      internalID: -6670725793520641775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_19
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ba83c495dcb018478d35c52a072be5b
+      internalID: -732968957547653587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebf7a7bf633108e4dbfdd29ed182d247
+      internalID: 5753004100057832519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_21
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92aa7b8b3427b5947a0d11d4b444c699
+      internalID: -3473870334322780254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_22
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cd4eeea2aae5d0498c62b4982197525
+      internalID: -4943919336079137200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_23
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e077730f987407f4292b7806bcdf9a76
+      internalID: 4916746865276675230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47e0a31caade1d44d8bbfef675173d25
+      internalID: 5098918707858083837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_25
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adbb109b6d0daad46a402b11e928f23a
+      internalID: 8564902092238124380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_26
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71660cebb4230b142a7e8da2d5757f65
+      internalID: -8041510176383226776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_27
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 313a67365567ff04fb429e5b1e4db9ea
+      internalID: 3890006934013328291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_28
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2df9ae8d6b74ce2489dba82afea5fa81
+      internalID: 2484045027518776458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_29
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65a405b75f7c175418070f6008e6b11f
+      internalID: 5738931821592204013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec2362ee9325da6439b063ac9a8d5403
+      internalID: -672303142154078866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_31
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4aeff9735d388140827a8bb47697550
+      internalID: -1493288039081688100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_32
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c5e26ec354f674428166c6d10483120
+      internalID: -6690737935862200962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_33
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15c9da7b76a9335439d9583aabdd858f
+      internalID: -2162137858970698581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_34
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f36a71ae023e682478e920f5401e97bf
+      internalID: 3620507526610175839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_35
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e92eb69642be2184eb8f23a6dacdb778
+      internalID: -1934720841683161022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04efc1dd011daa34bbfb87c8b8504c48
+      internalID: -4382168333045838725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_37
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7765ab09ba8a64149a1cd06928d310cb
+      internalID: -1996803316017224491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_38
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3202967499d500459ec3d6f44469298
+      internalID: -615903645660804865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glove-tap-variants_39
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8d1a4c33ecd2314a932253d3047f930
+      internalID: -8799648139351606346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f9c4d6fe56c87d4428afda89813bd8f7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      glove-tap-variants_00: 1394089871
+      glove-tap-variants_01: -1311796641
+      glove-tap-variants_02: -1540297490
+      glove-tap-variants_03: 779989745
+      glove-tap-variants_04: -76378300
+      glove-tap-variants_05: -1164692044
+      glove-tap-variants_06: -1910451845
+      glove-tap-variants_07: -2066528978
+      glove-tap-variants_08: -259753606
+      glove-tap-variants_09: 1207573345
+      glove-tap-variants_10: 1813963053648178727
+      glove-tap-variants_11: 88956964555759770
+      glove-tap-variants_12: -3500023467867836020
+      glove-tap-variants_13: -2455691084807234317
+      glove-tap-variants_14: -8505621691536647940
+      glove-tap-variants_15: 1379251544407007459
+      glove-tap-variants_16: 2020335601487764034
+      glove-tap-variants_17: 151382241029100576
+      glove-tap-variants_18: -6670725793520641775
+      glove-tap-variants_19: -732968957547653587
+      glove-tap-variants_20: 5753004100057832519
+      glove-tap-variants_21: -3473870334322780254
+      glove-tap-variants_22: -4943919336079137200
+      glove-tap-variants_23: 4916746865276675230
+      glove-tap-variants_24: 5098918707858083837
+      glove-tap-variants_25: 8564902092238124380
+      glove-tap-variants_26: -8041510176383226776
+      glove-tap-variants_27: 3890006934013328291
+      glove-tap-variants_28: 2484045027518776458
+      glove-tap-variants_29: 5738931821592204013
+      glove-tap-variants_30: -672303142154078866
+      glove-tap-variants_31: -1493288039081688100
+      glove-tap-variants_32: -6690737935862200962
+      glove-tap-variants_33: -2162137858970698581
+      glove-tap-variants_34: 3620507526610175839
+      glove-tap-variants_35: -1934720841683161022
+      glove-tap-variants_36: -4382168333045838725
+      glove-tap-variants_37: -1996803316017224491
+      glove-tap-variants_38: -615903645660804865
+      glove-tap-variants_39: -8799648139351606346
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

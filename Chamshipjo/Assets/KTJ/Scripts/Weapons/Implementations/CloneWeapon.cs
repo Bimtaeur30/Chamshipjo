@@ -8,6 +8,7 @@ namespace KTJ
         [SerializeField] float stagger = .27f;
         [SerializeField] float retreat = .42f;
         const float Diameter = .64f;
+        readonly float[] nextPuff = new float[2];
         public override float Width => Diameter;
         protected override Color Accent => new Color(.03f, .73f, 1);
 
@@ -28,16 +29,11 @@ namespace KTJ
             var color = body.color;
             color.a = .53f;
             image.color = color;
-            if (!visual.Direction) return;
-            var marker = Instantiate(visual.Direction, clone, false);
-            marker.transform.localPosition /= Diameter;
-            marker.transform.localScale /= Diameter;
-            marker.sortingOrder = image.sortingOrder + 1;
-            marker.color = new Color(marker.color.r, marker.color.g, marker.color.b, .53f);
         }
 
         protected override void Rest()
         {
+            nextPuff[0] = nextPuff[1] = 0;
             shape.gameObject.SetActive(false);
             twin.gameObject.SetActive(false);
         }
@@ -66,9 +62,17 @@ namespace KTJ
             float x = Mathf.Lerp(-back - .15f * wind, Reach - Diameter * .5f, t * (1.55f - .55f * t));
             float y = side * .46f * back * (1 - Mathf.SmoothStep(0, 1, t * 4));
             clone.position = Origin + Forward * x + Side * y;
+            clone.rotation = Quaternion.identity;
+            clone.GetComponent<SpriteRenderer>().sprite = Visual.Body.sprite;
             float stretch = .52f * Mathf.Sin(t * Mathf.PI) - .25f * wind;
             clone.localScale = new Vector3(1 + stretch, 1 - .48f * stretch, 1) * (Diameter * (1 - fade));
-            if (t > 0 && fade == 0)
+            float flying = (time - launch) / SpeedMultiplier;
+            if (Arcade && t > 0 && fade == 0 && flying >= nextPuff[index])
+            {
+                Arcade.ClonePuff(clone.position, Forward);
+                nextPuff[index] += ArcadeWeaponFx.PuffInterval;
+            }
+            if (!Arcade && t > 0 && fade == 0)
                 Fx.Mark(clone.position, Forward, new Vector2(.74f,.42f), new Color(.07f,.7f,1,.25f), .12f, -.16f, true);
             if (time >= launch + duration && time - dt < launch + duration)
                 Fx.Burst(clone.position, Forward, Accent, .48f);

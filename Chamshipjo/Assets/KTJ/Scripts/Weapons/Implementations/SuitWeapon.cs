@@ -8,6 +8,8 @@ namespace KTJ
         [SerializeField, Min(.01f)] float interval = .15f;
         [SerializeField, Min(.01f)] float flightTime = .43f;
         readonly Transform[] plates = new Transform[5];
+        readonly float[] nextPuff = new float[5];
+        float nextJet;
         PencilTip candidate;
         bool assembled;
         int locked;
@@ -57,6 +59,8 @@ namespace KTJ
             candidate = null;
             assembled = false;
             locked = 0;
+            nextJet = 0;
+            System.Array.Clear(nextPuff, 0, nextPuff.Length);
             shape.gameObject.SetActive(false);
             shaft.gameObject.SetActive(false);
             foreach (var plate in plates) if (plate) plate.gameObject.SetActive(false);
@@ -85,6 +89,15 @@ namespace KTJ
 
         protected override void OnDrive(Vector2 position, Vector2 direction)
         {
+            if (Arcade)
+            {
+                if (AttachedTime / SpeedMultiplier >= nextJet)
+                {
+                    Arcade.Exhaust(position - direction * .46f, direction, 1.65f);
+                    nextJet += ArcadeWeaponFx.PuffInterval;
+                }
+                return;
+            }
             float flicker = Mathf.Sin(AttachedTime * 61);
             var jet = position - direction * .92f;
             Fx.Mark(jet, -direction, new Vector2(.86f + .26f * flicker, .18f),
@@ -123,7 +136,15 @@ namespace KTJ
                 if (t < 1)
                 {
                     Vector2 velocity = (end - start) * (2*t) + Side * (side * 2.04f * Mathf.Cos(t * Mathf.PI));
-                    Fx.Mark(part.position, -velocity.normalized, new Vector2(.27f,.055f),
+                    if (Arcade)
+                    {
+                        if (t * flightTime / SpeedMultiplier >= nextPuff[i])
+                        {
+                            Arcade.Exhaust(part.position, velocity.normalized, .87f);
+                            nextPuff[i] += ArcadeWeaponFx.PuffInterval;
+                        }
+                    }
+                    else Fx.Mark(part.position, -velocity.normalized, new Vector2(.27f,.055f),
                         new Color(1,.5f,.09f,.62f), .085f, .12f);
                 }
                 else if (i >= locked)
