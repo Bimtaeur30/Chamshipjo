@@ -1,0 +1,761 @@
+{
+  "frames": [
+    {
+      "filename": "suit-smoke-flight 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 1",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 2",
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 3",
+      "frame": {
+        "x": 576,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 4",
+      "frame": {
+        "x": 0,
+        "y": 80,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 5",
+      "frame": {
+        "x": 192,
+        "y": 80,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 6",
+      "frame": {
+        "x": 384,
+        "y": 80,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 7",
+      "frame": {
+        "x": 576,
+        "y": 80,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 8",
+      "frame": {
+        "x": 0,
+        "y": 160,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 9",
+      "frame": {
+        "x": 192,
+        "y": 160,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 10",
+      "frame": {
+        "x": 384,
+        "y": 160,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 11",
+      "frame": {
+        "x": 576,
+        "y": 160,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 12",
+      "frame": {
+        "x": 0,
+        "y": 240,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 13",
+      "frame": {
+        "x": 192,
+        "y": 240,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 14",
+      "frame": {
+        "x": 384,
+        "y": 240,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 15",
+      "frame": {
+        "x": 576,
+        "y": 240,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 16",
+      "frame": {
+        "x": 0,
+        "y": 320,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 17",
+      "frame": {
+        "x": 192,
+        "y": 320,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 18",
+      "frame": {
+        "x": 384,
+        "y": 320,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 19",
+      "frame": {
+        "x": 576,
+        "y": 320,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 20",
+      "frame": {
+        "x": 0,
+        "y": 400,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 21",
+      "frame": {
+        "x": 192,
+        "y": 400,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 22",
+      "frame": {
+        "x": 384,
+        "y": 400,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 23",
+      "frame": {
+        "x": 576,
+        "y": 400,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 24",
+      "frame": {
+        "x": 0,
+        "y": 480,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 25",
+      "frame": {
+        "x": 192,
+        "y": 480,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 26",
+      "frame": {
+        "x": 384,
+        "y": 480,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 27",
+      "frame": {
+        "x": 576,
+        "y": 480,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    },
+    {
+      "filename": "suit-smoke-flight 28",
+      "frame": {
+        "x": 0,
+        "y": 560,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 34
+    },
+    {
+      "filename": "suit-smoke-flight 29",
+      "frame": {
+        "x": 192,
+        "y": 560,
+        "w": 192,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 80
+      },
+      "duration": 33
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "suit-smoke-flight.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 768,
+      "h": 640
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "suit-smoke-flight",
+        "from": 0,
+        "to": 29,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "impacts/suit-smoke",
+      "name": "Suit smoke",
+      "fps": 30,
+      "loop": false,
+      "frames": 30,
+      "frameSize": [
+        192,
+        80
+      ],
+      "pivot": [
+        45,
+        49
+      ],
+      "columns": 4,
+      "events": [
+        {
+          "start": 0,
+          "seed": 17,
+          "x": 45,
+          "y": 49
+        },
+        {
+          "start": 2,
+          "seed": 19,
+          "x": 57,
+          "y": 47
+        },
+        {
+          "start": 4,
+          "seed": 21,
+          "x": 69,
+          "y": 45
+        },
+        {
+          "start": 6,
+          "seed": 23,
+          "x": 81,
+          "y": 43
+        },
+        {
+          "start": 8,
+          "seed": 25,
+          "x": 93,
+          "y": 41
+        },
+        {
+          "start": 10,
+          "seed": 27,
+          "x": 105,
+          "y": 39
+        },
+        {
+          "start": 12,
+          "seed": 29,
+          "x": 117,
+          "y": 37
+        },
+        {
+          "start": 14,
+          "seed": 31,
+          "x": 129,
+          "y": 35
+        },
+        {
+          "start": 16,
+          "seed": 33,
+          "x": 141,
+          "y": 33
+        },
+        {
+          "start": 18,
+          "seed": 35,
+          "x": 153,
+          "y": 31
+        }
+      ]
+    }
+  }
+}
