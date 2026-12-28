@@ -13,6 +13,8 @@ namespace KTJ
         public ArcadeWeaponFx Arcade { get; private set; }
         int index;
         public WeaponBase Current => weapons[index];
+        internal QuestionHookPickup HookPickup { get; set; }
+        internal DriveWeapon Grapple => Array.Find(weapons, w => w is DriveWeapon d && d.IsGrapple) as DriveWeapon;
         public event Action<Collider2D> Contact;
 
         void Awake()
@@ -41,15 +43,35 @@ namespace KTJ
             visual.ResetHands();
         }
 
+        void Equip(int slot)
+        {
+            Current.gameObject.SetActive(false);
+            visual.ResetHands();
+            index = slot;
+            Current.gameObject.SetActive(true);
+        }
+
+        internal void LockHook()
+        {
+            if (Current != HookPickup.Hook) return;
+            Current.Cancel();
+            Equip(Array.FindIndex(weapons, w => w != HookPickup.Hook));
+        }
+
+        internal void EquipHook()
+        {
+            Equip(Array.IndexOf(weapons, HookPickup.Hook));
+        }
+
         internal void Read(int change, bool attack)
         {
             if (Current.Busy) return;
             if (change != 0)
             {
-                Current.gameObject.SetActive(false);
-                visual.ResetHands();
-                index = (index + change + weapons.Length) % weapons.Length;
-                Current.gameObject.SetActive(true);
+                int next = (index + change + weapons.Length) % weapons.Length;
+                if (HookPickup && !HookPickup.Collected && weapons[next] == HookPickup.Hook)
+                    next = (next + change + weapons.Length) % weapons.Length;
+                Equip(next);
             }
             if (attack) Current.TryAttack();
         }

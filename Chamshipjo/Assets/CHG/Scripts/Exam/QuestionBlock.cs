@@ -14,6 +14,7 @@ namespace Exam
         [SerializeField] QuestionLayout layout;
 
         public IReadOnlyList<AnswerChoice> Choices => choices;
+        public TMP_Text Passage => passageText;
 
         public void Show(int number, QuestionData question, ChoiceLayout choiceLayout = ChoiceLayout.Row)
         {

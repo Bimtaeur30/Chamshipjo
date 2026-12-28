@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fae2928aae3679849a494369cc42c4d7, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -173,7 +173,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 21
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: caf92a6ef0ed25844a962700254ebd6b, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -413,7 +413,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 19
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fec79ee57dd11bf41af3986145c50084, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fd7a51945afe4992a0ba59ad1167c3bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -770,7 +770,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 20
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 20219fb9ac8ef3c4fb897411320032ac, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 03411c8675f74e64b0136749f9626f0c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -835,19 +835,19 @@ MonoBehaviour:
   shadow: {fileID: 2809840351917178945}
   poses:
   - pose: 2
-    sprite: {fileID: 21300000, guid: fec79ee57dd11bf41af3986145c50084, type: 3}
-    pencil: {fileID: 21300000, guid: fae2928aae3679849a494369cc42c4d7, type: 3}
-    over: {fileID: 21300000, guid: caf92a6ef0ed25844a962700254ebd6b, type: 3}
+    sprite: {fileID: 21300000, guid: fd7a51945afe4992a0ba59ad1167c3bb, type: 3}
+    pencil: {fileID: 0}
+    over: {fileID: 0}
   - pose: 3
-    sprite: {fileID: 21300000, guid: fec79ee57dd11bf41af3986145c50084, type: 3}
-    pencil: {fileID: 21300000, guid: 304acdd630ed6de4ba9dfa83cb123e8d, type: 3}
-    over: {fileID: 21300000, guid: caf92a6ef0ed25844a962700254ebd6b, type: 3}
+    sprite: {fileID: 21300000, guid: 7cbebd719268479996b81db4245506cc, type: 3}
+    pencil: {fileID: 0}
+    over: {fileID: 0}
   - pose: 4
-    sprite: {fileID: 21300000, guid: 57652ca9b92cbe84d898a7243b135888, type: 3}
+    sprite: {fileID: 21300000, guid: 41f1df6708d74ca5b2a4308808d022f9, type: 3}
     pencil: {fileID: 0}
     over: {fileID: 0}
   - pose: 5
-    sprite: {fileID: 21300000, guid: fec79ee57dd11bf41af3986145c50084, type: 3}
+    sprite: {fileID: 21300000, guid: bacc5261c2ab4142ba52166023295339, type: 3}
     pencil: {fileID: 0}
     over: {fileID: 0}
   pencil: {fileID: 2986563251773144947}
@@ -1030,7 +1030,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 20219fb9ac8ef3c4fb897411320032ac, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 03411c8675f74e64b0136749f9626f0c, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 0.4}
   m_FlipX: 0
   m_FlipY: 0
@@ -1147,11 +1147,11 @@ MonoBehaviour:
   shadow: {fileID: 2722398693474949806}
   poses:
   - pose: 0
-    sprite: {fileID: 21300000, guid: 20219fb9ac8ef3c4fb897411320032ac, type: 3}
+    sprite: {fileID: 21300000, guid: 03411c8675f74e64b0136749f9626f0c, type: 3}
     pencil: {fileID: 0}
     over: {fileID: 0}
   - pose: 1
-    sprite: {fileID: 21300000, guid: 29413695bc4badf41807eaf25103daaf, type: 3}
+    sprite: {fileID: 21300000, guid: ade25a301af440ddb5a50178c65968d5, type: 3}
     pencil: {fileID: 0}
     over: {fileID: 0}
   pencil: {fileID: 0}
@@ -1310,7 +1310,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fec79ee57dd11bf41af3986145c50084, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fd7a51945afe4992a0ba59ad1167c3bb, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 0.4}
   m_FlipX: 0
   m_FlipY: 0
@@ -1830,7 +1830,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fae2928aae3679849a494369cc42c4d7, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0.4}
   m_FlipX: 0
   m_FlipY: 0
