@@ -1,0 +1,446 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Chamshipjo.Boss
+{
+    /// <summary>
+    /// 공격이 시험지에 남기는 자국과 타격 연출. 자국은 장식이라 판정이 없다.
+    /// 손바닥 자국, 연필 획, 덧댄 종이는 시험이 끝날 때까지 남는다.
+    /// Boss 오브젝트에 붙인다.
+    /// </summary>
+    public class BossVfx : MonoBehaviour
+    {
+        // 남는 자국은 글자(1)·선택지(2) 위, 채점 표시(4) 아래. 덧댄 종이는 덮은 곳을 가린다.
+        public const int MarkOrder = 3;
+        int layers;
+
+        /// <summary>자국끼리는 나중에 생긴 것이 위에 오도록 깊이를 조금씩 당긴다.</summary>
+        public float NextDepth() => -0.01f - 0.001f * ++layers;
+        static readonly int Fade = Shader.PropertyToID("_Fade");
+        static readonly Color Graphite = new(0.2f, 0.2f, 0.24f, 0.8f);
+        static readonly Color RedPencil = new(0.9f, 0.1f, 0.12f, 0.95f);
+
+        [SerializeField] Material printMaterial;
+        [SerializeField] Material effectMaterial;
+        [SerializeField] FxPrefabs particles = new();
+
+        readonly List<GameObject> spawned = new();
+        readonly List<GameObject> marks = new();
+        // 빨간 색연필이 남긴 것 (선, 빗금). 지우개로 한 번에 지운다.
+        readonly List<LineRenderer> red = new();
+        LineRenderer redLine;
+        Vector2 redLast;
+        Material crayon;
+        Sprite dentSprite;
+        LineRenderer scratch;
+        Vector2 scratchLast;
+        DoodleFx fx;
+
+        DoodleFx Fx => fx ? fx : fx = DoodleFx.Create(effectMaterial, particles);
+
+        public bool HasRed => red.Count > 0;
+        public FxPrefabs Particles => particles;
+
+        /// <summary>손바닥으로 내려친 자리: 손 모양 자국, 충격파, 종잇조각.</summary>
+        public void Slap(Sprite hand, Vector2 position, float power, bool stop)
+        {
+            if (hand && printMaterial)
+            {
+                var print = new GameObject("Handprint").AddComponent<SpriteRenderer>();
+                marks.Add(print.gameObject);
+                print.transform.position = new Vector3(position.x, position.y, NextDepth());
+                print.sprite = hand;
+                print.sharedMaterial = printMaterial;
+                print.sortingOrder = MarkOrder;
+                StartCoroutine(SettlePrint(print));
+            }
+            Fx.Shockwave(position, 3f * power, new Color(0.35f, 0.3f, 0.3f, 0.8f));
+            Fx.Scraps(position, Vector2.up, Mathf.RoundToInt(12 * power), 1.2f * power);
+            Fx.Crumbs(position, Mathf.RoundToInt(8 * power));
+            Fx.Smoke(position, Mathf.RoundToInt(12 * power), 1.6f * power);
+            if (stop) Fx.HitStop(0.07f);
+        }
+
+        /// <summary>종이가 찢기는 순간 튀는 조각.</summary>
+        public void Rip(Vector2 position, Vector2 direction)
+        {
+            Fx.Scraps(position, direction, 3, 1.1f);
+            Fx.Crumbs(position, 1);
+        }
+
+        /// <summary>종이나 테이프를 탁 누르는 순간.</summary>
+        public void Thud(Vector2 position, float power)
+        {
+            Fx.Shockwave(position, 2.6f * power, new Color(0.45f, 0.4f, 0.35f, 0.7f));
+            Fx.Crumbs(position, Mathf.RoundToInt(10 * power));
+        }
+
+        /// <summary>페이즈가 끝나도 지우지 않고 시험지에 남긴다.</summary>
+        public void Keep(GameObject mark)
+        {
+            spawned.Remove(mark);
+            marks.Add(mark);
+        }
+
+        /// <summary>시험을 처음부터 다시 할 때 남은 자국을 모두 치운다.</summary>
+        public void ClearMarks()
+        {
+            foreach (var go in marks)
+                if (go) Destroy(go);
+            marks.Clear();
+            layers = 0;
+        }
+
+        /// <summary>휩쓸기 자국. 돌려받은 선의 끝을 손을 따라 늘린다.</summary>
+        public LineRenderer BeginSmear(Vector2 start, float width)
+        {
+            var line = Line("Smear", new Color(0.3f, 0.28f, 0.34f, 0.22f), width, MarkOrder);
+            line.positionCount = 2;
+            line.SetPosition(0, start);
+            line.SetPosition(1, start);
+            return line;
+        }
+
+        /// <summary>손이 지나가며 일으키는 바람 선과 먼지.</summary>
+        public void Wind(Vector2 position, Vector2 direction, float spread)
+        {
+            var from = position + new Vector2(Random.Range(-1f, 0.5f), Random.Range(-spread, spread));
+            var line = Line("Wind", new Color(0.45f, 0.5f, 0.6f, 0.75f), 0.07f, 26);
+            line.positionCount = 2;
+            line.SetPosition(0, from);
+            line.SetPosition(1, from + direction * Random.Range(1f, 2.2f));
+            StartCoroutine(FadeLine(line, 0f, 0.22f));
+            Fx.Crumbs(from, 1);
+        }
+
+        public void FadeSmear(LineRenderer line) => StartCoroutine(FadeLine(line, 1f, 1f));
+
+        /// <summary>연필로 세게 찍은 자리가 움푹 파이고 가장자리가 일그러진다. 남는다.</summary>
+        public void Dent(Vector2 position, float size)
+        {
+            if (!printMaterial) return;
+            if (!dentSprite) dentSprite = MakeDisk();
+            var view = new GameObject("Dent").AddComponent<SpriteRenderer>();
+            marks.Add(view.gameObject);
+            view.transform.position = new Vector3(position.x, position.y, NextDepth());
+            view.transform.localScale = Vector3.one * size;
+            view.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(-25f, 25f));
+            view.sprite = dentSprite;
+            view.sharedMaterial = printMaterial;
+            view.sortingOrder = MarkOrder;
+            var block = new MaterialPropertyBlock();
+            block.SetFloat(Fade, 0.45f);
+            // 손바닥의 붉은 그늘·거친 뜯김은 구멍처럼 보여서, 옅은 회색의 완만한 눌림으로.
+            block.SetColor("_Ink", new Color(0.3f, 0.28f, 0.28f, 1f));
+            block.SetFloat("_Jag", 7f);
+            // 손바닥용 팔 자르기를 끈다.
+            block.SetFloat("_CutY", -1f);
+            view.SetPropertyBlock(block);
+        }
+
+        /// <summary>종이가 우지직하며 조각이 튄다.</summary>
+        public void Crunch(Vector2 position)
+        {
+            Fx.Scraps(position, Vector2.up, 14, 1.2f);
+            Fx.Crumbs(position, 8);
+            Fx.Shockwave(position, 2.2f, new Color(0.3f, 0.26f, 0.26f, 0.8f));
+            Fx.HitStop(0.05f);
+        }
+
+        /// <summary>박힌 연필이 끌려가며 긁은 흑연 자국. 남는다.</summary>
+        public void Scratch(Vector2 point)
+        {
+            if (!scratch || Vector2.Distance(point, scratchLast) > 1f)
+            {
+                scratch = Crayon("Scratch", Graphite, 0.16f, MarkOrder);
+                scratch.positionCount = 1;
+                scratch.SetPosition(0, new Vector3(point.x, point.y, NextDepth()));
+                Keep(scratch.gameObject);
+                scratchLast = point;
+                return;
+            }
+            if (Vector2.Distance(point, scratchLast) < 0.12f) return;
+            var last = new Vector3(point.x, point.y, scratch.GetPosition(0).z);
+            scratch.positionCount++;
+            scratch.SetPosition(scratch.positionCount - 1, last);
+            scratchLast = point;
+            Fx.Crumbs(point, 1);
+        }
+
+        // 가운데가 꽉 찬 둥근 모양. 가장자리 일그러짐이 잘리지 않게 여백을 둔다.
+        static Sprite MakeDisk()
+        {
+            const int size = 256;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), Vector2.one * (size / 2f));
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01((size * 0.32f - d) / 6f)));
+                }
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * 0.5f, size * 0.64f, 0, SpriteMeshType.FullRect);
+        }
+
+        /// <summary>연필심이 부러지며 흑연 획이 남는다.</summary>
+        public void LeadBreak(Vector2 position)
+        {
+            var angle = Random.Range(20f, 70f) * Mathf.Deg2Rad;
+            var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            var line = Line("Lead", Graphite, 0.22f, MarkOrder);
+            line.widthCurve = new AnimationCurve(new Keyframe(0f, 0.3f), new Keyframe(0.3f, 1f), new Keyframe(1f, 0.05f));
+            line.positionCount = 2;
+            Vector3 depth = Vector3.forward * NextDepth();
+            line.SetPosition(0, (Vector3)(position - direction * 0.35f) + depth);
+            line.SetPosition(1, (Vector3)(position + direction * 0.55f) + depth);
+            Keep(line.gameObject);
+            Fx.Scraps(position, direction, 3, 0.7f);
+            Fx.Sparkles(position, 2, 0.2f, new Color(0.35f, 0.35f, 0.4f));
+        }
+
+        /// <summary>빨간 색연필 채점 빗금. 종이가 살짝 패고 가루가 터진다.</summary>
+        public void Slash(Vector2 position) => StartCoroutine(DrawSlash(position));
+
+        IEnumerator DrawSlash(Vector2 position)
+        {
+            Vector2 from = position + new Vector2(1.1f, 1.2f), to = position - new Vector2(1.1f, 1.2f);
+            // 눌린 자리: 그늘(위)과 밝은 턱(아래)을 살짝 어긋나게 깐다.
+            var shade = Crayon("SlashShade", new Color(0.25f, 0.05f, 0.05f, 0.35f), 0.42f, 9);
+            var light = Crayon("SlashLight", new Color(1f, 0.98f, 0.94f, 0.9f), 0.36f, 9);
+            var line = Crayon("Slash", RedPencil, 0.34f, 9);
+            red.Add(shade);
+            red.Add(light);
+            red.Add(line);
+            var offset = new Vector2(-0.07f, 0.08f);
+            for (float t = 0f; t < 1f; t += Time.deltaTime / 0.11f)
+            {
+                var tip = Vector2.Lerp(from, to, t);
+                Bend(shade, from + offset, tip + offset);
+                Bend(light, from - offset, tip - offset);
+                Bend(line, from, tip);
+                yield return null;
+            }
+            Bend(shade, from + offset, to + offset);
+            Bend(light, from - offset, to - offset);
+            Bend(line, from, to);
+            RedBurst(to);
+            RedBurst(position);
+            Fx.Scraps(to, (to - from).normalized, 6, 0.9f);
+            Fx.Flash(0.2f);
+        }
+
+        // 손으로 그은 듯 살짝 휘고 떨리는 선
+        static void Bend(LineRenderer line, Vector2 from, Vector2 to)
+        {
+            var side = Vector2.Perpendicular((to - from).normalized);
+            line.positionCount = 9;
+            for (int i = 0; i < 9; i++)
+            {
+                float k = i / 8f;
+                float wobble = Mathf.Sin(k * Mathf.PI) * 0.16f + (i % 2 == 0 ? 0.03f : -0.03f);
+                line.SetPosition(i, Vector2.Lerp(from, to, k) + side * wobble);
+            }
+        }
+
+        /// <summary>색연필 끝이 지나간 자리를 잇는다. 지우기 쉽게 짧은 토막으로 나눈다.</summary>
+        public void RedLine(Vector2 point)
+        {
+            if (!redLine || Vector2.Distance(point, redLast) > 1.5f)
+            {
+                redLine = NewRedPiece(point);
+                return;
+            }
+            if (Vector2.Distance(point, redLast) < 0.08f) return;
+            redLine.positionCount++;
+            redLine.SetPosition(redLine.positionCount - 1, point);
+            redLast = point;
+            if (redLine.positionCount < 9) return;
+            redLine = NewRedPiece(point);
+            if (Random.value < 0.6f) Fx.Crumbs(point, 1);
+        }
+
+        LineRenderer NewRedPiece(Vector2 point)
+        {
+            var line = Crayon("RedLine", new Color(RedPencil.r, RedPencil.g, RedPencil.b, 0.85f), 0.2f, MarkOrder);
+            line.positionCount = 1;
+            line.SetPosition(0, new Vector3(point.x, point.y, NextDepth()));
+            red.Add(line);
+            redLast = point;
+            return line;
+        }
+
+        /// <summary>색연필 가루가 터진다.</summary>
+        public void RedBurst(Vector2 position)
+        {
+            Fx.Sparkles(position, 9, 0.5f, RedPencil);
+            Fx.Shockwave(position, 1.2f, new Color(0.9f, 0.1f, 0.12f, 0.5f));
+        }
+
+        /// <summary>지우개로 빨간 선과 빗금을 가까운 것부터 따라가며 지운다.</summary>
+        public IEnumerator EraseRed(BossContext ctx)
+        {
+            var hand = ctx.RightHand;
+            float nextCrumb = 0f;
+            while (true)
+            {
+                red.RemoveAll(line => !line);
+                if (red.Count == 0) break;
+
+                Vector2 from = hand.Position, to = Middle(red[0]);
+                foreach (var line in red)
+                    if (Vector2.Distance(from, Middle(line)) < Vector2.Distance(from, to))
+                        to = Middle(line);
+
+                var side = Vector2.Perpendicular((to - from).normalized);
+                float duration = ctx.Scaled(Mathf.Clamp(Vector2.Distance(from, to) / 25f, 0.08f, 0.25f));
+                for (float t = 0f; t < duration; t += Time.deltaTime)
+                {
+                    float k = t / duration;
+                    var point = Vector2.Lerp(from, to, k) + side * (Mathf.Sin(k * Mathf.PI * 4f) * 0.35f);
+                    hand.Place(point, 0f);
+                    Rub(point, 1.4f);
+                    if ((nextCrumb -= Time.deltaTime) <= 0f)
+                    {
+                        nextCrumb = 0.05f;
+                        Fx.Crumbs(point, 3);
+                        Fx.Sparkles(point, 1, 0.4f, new Color(0.35f, 0.75f, 1f));
+                    }
+                    yield return null;
+                }
+                hand.Place(to, 0f);
+                Rub(to, 1.4f);
+                ctx.Shake(0.12f);
+                yield return null;
+            }
+            ClearRed();
+        }
+
+        static Vector2 Middle(LineRenderer line) => line.GetPosition(line.positionCount / 2);
+
+        // 지우개 근처의 빨간 토막을 지운다.
+        void Rub(Vector2 point, float radius)
+        {
+            for (int i = red.Count - 1; i >= 0; i--)
+            {
+                var line = red[i];
+                if (line && line.positionCount > 0 &&
+                    Vector2.Distance(point, line.GetPosition(line.positionCount / 2)) > radius) continue;
+                if (line) Destroy(line.gameObject);
+                red.RemoveAt(i);
+            }
+        }
+
+        void ClearRed()
+        {
+            foreach (var line in red)
+                if (line) Destroy(line.gameObject);
+            red.Clear();
+            redLine = null;
+        }
+
+        // 색연필처럼 알갱이가 빠진 선
+        LineRenderer Crayon(string name, Color color, float width, int order)
+        {
+            var line = Line(name, color, width, order);
+            if (!crayon) crayon = MakeCrayon();
+            line.sharedMaterial = crayon;
+            line.textureMode = LineTextureMode.Tile;
+            line.textureScale = new Vector2(0.8f, 1f);
+            line.numCapVertices = 2;
+            return line;
+        }
+
+        Material MakeCrayon()
+        {
+            const int size = 64;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat };
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float edge = 1f - Mathf.Abs((y + 0.5f) / size * 2f - 1f);
+                    float grain = Mathf.PerlinNoise(x * 0.31f, y * 0.47f) * 0.6f + Random.value * 0.4f;
+                    float alpha = Mathf.Clamp01((grain - 0.2f) * 2.4f) * Mathf.Clamp01(edge * 3.5f - grain * 0.6f);
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                }
+            texture.Apply();
+            return new Material(effectMaterial) { mainTexture = texture };
+        }
+
+        /// <summary>페이즈가 중간에 끝나면 남은 자국을 모두 지운다.</summary>
+        public void Clear()
+        {
+            StopAllCoroutines();
+            foreach (var go in spawned)
+                if (go) Destroy(go);
+            spawned.Clear();
+            red.Clear();
+            redLine = null;
+        }
+
+        GameObject Track(GameObject go)
+        {
+            spawned.RemoveAll(x => !x);
+            spawned.Add(go);
+            return go;
+        }
+
+        LineRenderer Line(string name, Color color, float width, int order)
+        {
+            var line = Track(new GameObject(name)).AddComponent<LineRenderer>();
+            line.sharedMaterial = effectMaterial;
+            line.startColor = line.endColor = color;
+            line.widthMultiplier = width;
+            line.numCapVertices = 4;
+            line.sortingOrder = order;
+            return line;
+        }
+
+        IEnumerator SettlePrint(SpriteRenderer print)
+        {
+            var block = new MaterialPropertyBlock();
+            // 찍힌 직후에는 진하고, 살짝 가라앉은 뒤 그대로 남는다.
+            for (float t = 0f; print && t < 0.35f; t += Time.deltaTime)
+            {
+                print.GetPropertyBlock(block);
+                block.SetFloat(Fade, Mathf.Lerp(1f, 0.7f, t / 0.35f));
+                print.SetPropertyBlock(block);
+                yield return null;
+            }
+            if (!print) yield break;
+            print.GetPropertyBlock(block);
+            block.SetFloat(Fade, 0.7f);
+            print.SetPropertyBlock(block);
+        }
+
+        IEnumerator FadeLine(LineRenderer line, float hold, float fade)
+        {
+            yield return new WaitForSeconds(hold);
+            var color = line.startColor;
+            float alpha = color.a;
+            for (float t = 0f; t < fade; t += Time.deltaTime)
+            {
+                color.a = alpha * (1f - t / fade);
+                line.startColor = line.endColor = color;
+                yield return null;
+            }
+            Destroy(line.gameObject);
+        }
+
+        // 가운데는 투명하고 가장자리로 갈수록 진해지는 막
+        static Sprite MakeVignette()
+        {
+            const int size = 128;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = Mathf.Abs((x + 0.5f) / size * 2f - 1f), dy = Mathf.Abs((y + 0.5f) / size * 2f - 1f);
+                    float edge = Mathf.Pow(Mathf.Pow(dx, 4f) + Mathf.Pow(dy, 4f), 0.25f);
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, (edge - 0.65f) / 0.4f)));
+                }
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * 0.5f, size);
+        }
+    }
+}

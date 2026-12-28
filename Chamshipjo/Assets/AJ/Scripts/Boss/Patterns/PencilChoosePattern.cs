@@ -16,12 +16,60 @@ namespace Chamshipjo.Boss
         [SerializeField] float glanceTime = 0.25f;
         [SerializeField, Tooltip("확신하는 답에서 멈춰 있는 시간")] float convincedTime = 1.5f;
 
+        [Header("맞았을 때")]
+        [SerializeField, Min(0f), Tooltip("밀리는 거리 배율. 클수록 넉백이 크다")] float knockbackScale = 2.2f;
+        [SerializeField, Min(0f), Tooltip("맞은 뒤 학생이 주춤하는 시간(초)")] float staggerTime = 0.45f;
+        [SerializeField, Range(0f, 1f), Tooltip("주춤하는 동안 학생이 끄는 힘. 0이면 전혀 안 끈다")] float staggerControl = 0.1f;
+
+        [Header("원에 걸리기 (친 연필이 정답에 잘 멈추게)")]
+        [SerializeField, Min(0f), Tooltip("원 반지름의 몇 배 안에 들어오면 걸리는지")] float catchScale = 1.25f;
+        [SerializeField, Min(0f), Tooltip("친 뒤 이 시간 안에 지나가는 원에만 걸린다")] float catchWindow = 0.8f;
+        [SerializeField, Min(0f), Tooltip("원 중심으로 끌려 들어가는 속도")] float catchPull = 2.5f;
+        [SerializeField, Range(0f, 1f), Tooltip("걸린 동안 학생이 끄는 힘")] float caughtControl = 0.15f;
+
+        [Header("방해 (고르는 동안 왼손이 요정을 내려친다)")]
+        [SerializeField] bool harass;
+        [SerializeField, Tooltip("평소 간격(초)")] float harassInterval = 3f;
+        [SerializeField, Tooltip("짜증이 가득 찼을 때 간격(초)")] float harassAngryInterval = 1.6f;
+        [SerializeField] float harassWarnTime = 0.7f;
+        [SerializeField] float harassRadius = 1.2f;
+
         [Header("진행")]
         [SerializeField] float confirmTime = 3f;
-        [SerializeField] float duration = 15f;
+        [SerializeField] float duration = 10f;
+        [SerializeField, Tooltip("요정이 밀어 넣은 답을 지키는 중이면 이만큼까지 종료를 미룬다")] float maxOvertime = 4f;
         [SerializeField] float annoyancePerHit = 15f;
 
         AnswerChoice[] choices;
+        bool slapping;
+
+        AnswerChoice target;
+        int glances;
+        float waited;
+
+        protected AnswerChoice[] Choices => choices;
+        /// <summary>학생이 정답이라고 믿는 오답.</summary>
+        protected AnswerChoice Favorite { get; private set; }
+        /// <summary>"이게 정답이다!" 표시를 켤 선택지. Think 에서 정한다.</summary>
+        protected AnswerChoice Highlighted { get; set; }
+        protected float ConvincedTime => convincedTime;
+        /// <summary>요정의 힘이 먹히는 정도. 작을수록 학생이 버틴다.</summary>
+        protected virtual float PushScale => 1f;
+        protected virtual HandPose Pose => HandPose.Pencil;
+        protected virtual bool CanConfirm => true;
+        protected float Duration => duration;
+        /// <summary>연필이 놓인 뒤 매 프레임.</summary>
+        protected virtual void OnTick(BossContext ctx, Vector2 tipPosition, float deltaTime) { }
+        protected void PrepareChoices()
+        {
+            choices = FindObjectsByType<AnswerChoice>();
+            foreach (var c in choices) c.ResetVisual();
+        }
+        /// <summary>이 패턴 중에 답이 확정될 수 있는지.</summary>
+        public bool Confirmable => CanConfirm;
+
+        /// <summary>요정이 연필을 밀거나 끌었을 때.</summary>
+        protected virtual void OnFairyPush(BossContext ctx, Vector2 push, Vector2 tipPosition) { }
 
         public override bool CanRun(BossContext ctx) =>
             ctx.RightHand.TryGetComponent<PencilTip>(out _) &&
@@ -29,10 +77,9 @@ namespace Chamshipjo.Boss
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
-            choices = FindObjectsByType<AnswerChoice>();
-            foreach (var c in choices) c.ResetVisual();
+            PrepareChoices();
 
-            ctx.RightHand.SetPose(HandPose.Pencil);
+            ctx.RightHand.SetPose(Pose);
             yield return ctx.RightHand.MoveTo(ctx.Arena.center, 0f, ctx.Scaled(0.6f));
         }
 
@@ -44,34 +91,79 @@ namespace Chamshipjo.Boss
 
             // 학생은 오답 하나를 정답이라고 믿는다.
             var wrong = choices.Where(c => !c.Correct).ToArray();
-            var favorite = wrong[Random.Range(0, wrong.Length)];
+            Favorite = wrong.FirstOrDefault(c => c.StudentPick);
+            if (!Favorite) Favorite = wrong[Random.Range(0, wrong.Length)];
+            Highlighted = null;
+            Begin(ctx);
 
-            var target = NextGlance(favorite, null);
-            int glances = 0;
-            float waited = 0f, held = 0f;
+            if (CanConfirm) ctx.SetAnswering(true);
+
+            float held = 0f;
+            float stagger = 0f;
+            float sliding = -99f;
+            float nextSlap = harassInterval;
+            slapping = false;
+            AnswerChoice caught = null, released = null;
             AnswerChoice holding = null;
 
-            for (float time = 0f; time < duration; time += Time.deltaTime)
+            // 요정이 밀어 넣은 원 안에 연필이 있으면, 확정될 기회를 주려고 시간이 다 돼도 잠깐 더 이어간다.
+            bool Defending(float time) =>
+                CanConfirm && caught && holding == caught && time < duration + maxOvertime;
+
+            for (float time = 0f; time < duration || Defending(time); time += Time.deltaTime)
             {
-                bool convinced = target == favorite;
-                var position = Vector2.MoveTowards(hand.Position, target.Position,
-                    moveSpeed * ctx.Speed * Time.deltaTime);
-                position = ctx.ClampToArena(position + tip.Step(Time.deltaTime));
-                hand.Place(position, 0f);
+                // 맞은 직후에는 학생이 손에 힘을 못 줘서 밀린 만큼 그대로 간다.
+                stagger -= Time.deltaTime;
+                Vector2 current = hand.Position;
+                var position = Think(ctx, current, Time.deltaTime);
+                if (stagger > 0f) position = Vector2.Lerp(current, position, staggerControl);
+                else if (caught) position = Vector2.Lerp(current, position, caughtControl);
+                position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * (PushScale * knockbackScale));
 
-                if (tip.ConsumePushed()) ctx.AddAnnoyance(annoyancePerHit);
+                // 방금 친 연필이 원 근처를 지나가면 걸려서 멈춘다. 친 자리의 원에는 다시 안 걸린다.
+                sliding -= Time.deltaTime;
 
-                // 목표에 도착해 있는 시간만 센다. 밀려나면 다시 끌고 온다.
-                bool arrived = Vector2.Distance(position, target.Position) < target.Radius * 0.3f;
-                if (arrived) waited += Time.deltaTime;
-                favorite.SetConvinced(convinced && arrived);
-
-                if (waited >= (convinced ? convincedTime : glanceTime))
+                nextSlap -= Time.deltaTime;
+                if (harass && !slapping && nextSlap <= 0f)
                 {
-                    waited = 0f;
-                    favorite.SetConvinced(false);
-                    glances = convinced ? 0 : glances + 1;
-                    target = glances >= glancesBeforeConvinced ? favorite : NextGlance(favorite, target);
+                    nextSlap = Mathf.Lerp(harassInterval, harassAngryInterval, ctx.Annoyance);
+                    ctx.Run(Slap(ctx));
+                }
+                if (released && !Near(position, released)) released = null;
+                if (sliding > 0f && !caught)
+                {
+                    var near = choices.FirstOrDefault(c => c != released && Near(position, c));
+                    if (near)
+                    {
+                        caught = near;
+                        tip.Brake();
+                        sliding = 0f;
+                    }
+                }
+                // 요정이 밀어 넣은 정답 원은 힘이 다한 뒤에도 붙잡아 준다. 학생이 지나가는 것은 잡지 않는다.
+                if (!caught && sliding <= 0f && sliding > -0.5f && CanConfirm)
+                {
+                    var correct = choices.FirstOrDefault(c => c.Correct && c.Contains(position));
+                    if (correct) caught = correct;
+                }
+                if (caught)
+                {
+                    position = Vector2.MoveTowards(position, caught.Position, catchPull * Time.deltaTime);
+                    if (!Near(position, caught)) caught = null;
+                }
+                hand.Place(position, 0f);
+                OnTick(ctx, position, Time.deltaTime);
+                foreach (var c in choices) c.SetConvinced(c == Highlighted);
+
+                if (tip.ConsumePushed(out var push))
+                {
+                    ctx.AddAnnoyance(annoyancePerHit);
+                    OnFairyPush(ctx, push, position);
+                    stagger = staggerTime;
+                    sliding = catchWindow;
+                    // 치면 걸린 것이 풀린다.
+                    released = caught ? caught : choices.FirstOrDefault(c => Near(position, c));
+                    caught = null;
                 }
 
                 var inside = choices.FirstOrDefault(c => c.Contains(position));
@@ -82,13 +174,13 @@ namespace Chamshipjo.Boss
                     held = 0f;
                 }
 
-                if (holding)
+                if (holding && CanConfirm && !ctx.ExternalJudge)
                 {
-                    // 학생이 스스로 멈춘 시간은 convincedTime 이 confirmTime 보다 짧아 확정되지 않는다.
                     held += Time.deltaTime;
                     holding.SetProgress(held / confirmTime);
                     if (held >= confirmTime)
                     {
+                        ctx.Shake(shake);
                         ctx.Confirm(holding);
                         break;
                     }
@@ -97,7 +189,9 @@ namespace Chamshipjo.Boss
                 yield return null;
             }
 
+            ctx.SetAnswering(false);
             tip.SetMovable(false);
+            while (slapping) yield return null;
             foreach (var c in choices) c.ResetVisual();
         }
 
@@ -106,10 +200,65 @@ namespace Chamshipjo.Boss
             yield return ctx.RightHand.ReturnHome(ctx.Scaled(0.5f));
         }
 
-        AnswerChoice NextGlance(AnswerChoice favorite, AnswerChoice current)
+        IEnumerator Slap(BossContext ctx)
         {
-            var others = choices.Where(c => c != favorite && c != current).ToArray();
-            return others.Length > 0 ? others[Random.Range(0, others.Length)] : favorite;
+            slapping = true;
+            var hand = ctx.LeftHand;
+            hand.SetPose(HandPose.Back);
+            var target = ctx.ClampToArena(ctx.PlayerPosition);
+            ctx.ShowCircle(target, harassRadius, harassWarnTime + 0.1f);
+            yield return hand.MoveTo(target, 1f, ctx.Scaled(harassWarnTime));
+            yield return hand.MoveTo(target, 0f, ctx.Scaled(0.1f));
+            ctx.HitCircle(target, harassRadius, damage, this);
+            ctx.Shake(0.6f);
+            ctx.SlapEffect(target, 0.65f, false);
+            yield return ctx.Wait(0.2f);
+            yield return hand.ReturnHome(ctx.Scaled(0.25f));
+            slapping = false;
+        }
+
+        bool Near(Vector2 position, AnswerChoice choice) =>
+            Vector2.Distance(position, choice.Position) <= choice.Radius * catchScale;
+
+        /// <summary>고르기를 시작할 때 상태를 초기화한다.</summary>
+        protected virtual void Begin(BossContext ctx)
+        {
+            glances = 0;
+            waited = 0f;
+            target = NextGlance(null);
+        }
+
+        /// <summary>학생이 이번 프레임에 연필을 옮기려는 위치. 요정의 힘은 이 뒤에 더해진다.</summary>
+        protected virtual Vector2 Think(BossContext ctx, Vector2 position, float deltaTime)
+        {
+            bool convinced = target == Favorite;
+            var next = Toward(ctx, position, target.Position, 1f, deltaTime);
+
+            // 목표에 도착해 있는 시간만 센다. 밀려나면 다시 끌고 온다.
+            bool arrived = Arrived(next, target);
+            if (arrived) waited += deltaTime;
+            Highlighted = convinced && arrived ? Favorite : null;
+
+            if (waited >= (convinced ? convincedTime : glanceTime))
+            {
+                waited = 0f;
+                glances = convinced ? 0 : glances + 1;
+                target = glances >= glancesBeforeConvinced ? Favorite : NextGlance(target);
+            }
+            return next;
+        }
+
+        protected Vector2 Toward(BossContext ctx, Vector2 from, Vector2 to, float speedScale, float deltaTime) =>
+            Vector2.MoveTowards(from, to, moveSpeed * speedScale * ctx.Speed * deltaTime);
+
+        protected static bool Arrived(Vector2 position, AnswerChoice choice) =>
+            Vector2.Distance(position, choice.Position) < choice.Radius * 0.3f;
+
+        AnswerChoice NextGlance(AnswerChoice current)
+        {
+            // 학생은 정답을 절대 고르지 않는다. 기웃거리는 것도 오답뿐.
+            var others = choices.Where(c => !c.Correct && c != Favorite && c != current).ToArray();
+            return others.Length > 0 ? others[Random.Range(0, others.Length)] : Favorite;
         }
     }
 }

@@ -15,11 +15,18 @@ namespace Chamshipjo.Boss
         {
             public HandPose pose;
             public Sprite sprite;
+            [Tooltip("손에 든 연필. 없으면 비운다")] public Sprite pencil;
+            [Tooltip("연필을 덮는 부분(손등). 없으면 비운다")] public Sprite over;
         }
 
         [SerializeField] SpriteRenderer visual;
         [SerializeField] SpriteRenderer shadow;
         [SerializeField] PoseSprite[] poses;
+        [Tooltip("손 아래에 그리는 연필 (오른손만)")]
+        [SerializeField] SpriteRenderer pencil;
+        [SerializeField] SpriteRenderer pencilShadow;
+        [Tooltip("연필 위에 겹치는 손등")]
+        [SerializeField] SpriteRenderer overlay;
         [SerializeField] Vector2 homePosition;
         [SerializeField] float liftOffset = 1.2f;
         [SerializeField] float liftScale = 0.25f;
@@ -27,7 +34,11 @@ namespace Chamshipjo.Boss
         float height;
 
         public Vector2 Position => transform.position;
-        public Vector2 HomePosition => homePosition;
+        /// <summary>그림만 떠는 정도. 책상 위 지점(판정)은 움직이지 않는다.</summary>
+        public Vector2 Jitter { get; set; }
+        public Sprite Sprite => visual.sprite;
+        public Vector2 HomePosition => homePosition + Offset;
+        public Vector2 Offset { get; set; }
 
         void Awake() => ResetToHome();
 
@@ -37,6 +48,9 @@ namespace Chamshipjo.Boss
             {
                 if (p.pose != pose) continue;
                 visual.sprite = shadow.sprite = p.sprite;
+                if (pencil) pencil.sprite = p.pencil;
+                if (pencilShadow) pencilShadow.sprite = p.pencil;
+                if (overlay) overlay.sprite = p.over;
                 return;
             }
             Debug.LogWarning($"{name}: {pose} 포즈 스프라이트가 없습니다.", this);
@@ -46,9 +60,10 @@ namespace Chamshipjo.Boss
         {
             transform.position = new Vector3(position.x, position.y, transform.position.z);
             height = newHeight;
-            visual.transform.localPosition = Vector3.up * (height * liftOffset);
+            visual.transform.localPosition = Vector3.up * (height * liftOffset) + (Vector3)Jitter;
             visual.transform.localScale = Vector3.one * (1f + height * liftScale);
             shadow.color = new Color(0f, 0f, 0f, Mathf.Lerp(0.4f, 0.2f, height));
+            if (pencilShadow) pencilShadow.color = shadow.color;
         }
 
         public IEnumerator MoveTo(Vector2 target, float targetHeight, float duration)
@@ -64,8 +79,15 @@ namespace Chamshipjo.Boss
             Place(target, targetHeight);
         }
 
-        public IEnumerator ReturnHome(float duration) => MoveTo(homePosition, 0f, duration);
+        public IEnumerator ReturnHome(float duration) => MoveTo(HomePosition, 0f, duration);
 
-        public void ResetToHome() => Place(homePosition, 0f);
+        /// <summary>Jitter 를 바꾼 뒤 그림에 반영한다.</summary>
+        public void Refresh() => Place(Position, height);
+
+        public void ResetToHome()
+        {
+            Jitter = Vector2.zero;
+            Place(HomePosition, 0f);
+        }
     }
 }
