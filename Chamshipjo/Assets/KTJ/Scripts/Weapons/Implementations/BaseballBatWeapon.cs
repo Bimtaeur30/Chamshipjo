@@ -68,7 +68,11 @@ namespace KTJ
                 return;
             }
 
-            if (Elapsed - dt < Windup) Fx.Kick(Forward, .14f);
+            if (Elapsed - dt < Windup)
+            {
+                Fx.Kick(Forward, .14f);
+                if (Sounds) Sounds.BatSwing();
+            }
             float duration = .72f * Reach * Arc * Mathf.Deg2Rad / Data.attackSpeed;
             float swing = Mathf.Clamp01((Elapsed - Windup) / duration);
             float goal = Mathf.Lerp(swing, Mathf.SmoothStep(0, 1, swing), .45f);

@@ -46,6 +46,12 @@ namespace KTJ
             Follow(Origin + Forward * 1.06f);
         }
 
+        protected override void OnPencil(Chamshipjo.Boss.PencilTip tip)
+        {
+            base.OnPencil(tip);
+            if (!gear && Sounds) Sounds.PlungerAttach();
+        }
+
         protected override void Rest()
         {
             base.Rest();

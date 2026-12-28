@@ -47,7 +47,9 @@ namespace KTJ
             float time = Elapsed - index * stagger;
             float t = Mathf.Clamp01((time - launch) / duration);
             float fade = Mathf.Clamp01((time - launch - duration) / .12f);
-            clone.gameObject.SetActive(time >= 0 && fade < 1);
+            bool visible = time >= 0 && fade < 1;
+            if (visible && !clone.gameObject.activeSelf && Sounds) Sounds.CloneAppear();
+            clone.gameObject.SetActive(visible);
             if (!clone.gameObject.activeSelf) return;
             float u = Mathf.Clamp01(time / retreat) - 1;
             float back = 1 + 2.6f * u * u * u + 1.6f * u * u;

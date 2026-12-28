@@ -484,7 +484,7 @@ MonoBehaviour:
   choiceRadius: 0.85
   highlightSprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   highlightMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  pushPower: 10
+  hitStopTime: 0.06
 --- !u!4 &736096806
 Transform:
   m_ObjectHideFlags: 0
@@ -736,15 +736,39 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 119275277928928316, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280361249
+      objectReference: {fileID: 0}
+    - target: {fileID: 119275277928928316, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 1561264995410151114, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
       propertyPath: m_Name
       value: ExamSheet
       objectReference: {fileID: 0}
     - target: {fileID: 2123357326707104434, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4278190080
+      value: 4280361249
       objectReference: {fileID: 0}
     - target: {fileID: 2123357326707104434, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437761187921959935, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280361249
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437761187921959935, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 3494436942556929876, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280361249
+      objectReference: {fileID: 0}
+    - target: {fileID: 3494436942556929876, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -793,6 +817,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7485773903573153043, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4214467955527537842, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8821293218257457851, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 143950599367386617, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: fc4a80575e44345459c72d39073f72fd, type: 3}

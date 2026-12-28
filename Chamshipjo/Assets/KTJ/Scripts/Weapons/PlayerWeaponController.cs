@@ -11,6 +11,7 @@ namespace KTJ
         PlayerVisual visual;
         public WeaponFeedback Feedback { get; private set; }
         public ArcadeWeaponFx Arcade { get; private set; }
+        public WeaponSounds Sounds { get; private set; }
         int index;
         public WeaponBase Current => weapons[index];
         public event Action<Collider2D> Contact;
@@ -19,6 +20,7 @@ namespace KTJ
         {
             visual = GetComponent<PlayerVisual>();
             Arcade = GetComponent<ArcadeWeaponFx>();
+            Sounds = GetComponent<WeaponSounds>();
             Feedback = gameObject.AddComponent<WeaponFeedback>();
             foreach (var weapon in weapons) weapon.Contact += ForwardContact;
             ResetWeapons();
