@@ -1,0 +1,82 @@
+using TMPro;
+using UnityEngine;
+
+namespace Exam
+{
+    /// <summary>
+    /// 시험지 연출: 채점 표시와 마지막 점수.
+    /// ExamSheet의 이벤트만 듣기 때문에 이 컴포넌트를 꺼도 시험 진행은 그대로 동작한다.
+    /// </summary>
+    public class ExamEffects : MonoBehaviour
+    {
+        [SerializeField] ExamSheet sheet;
+
+        [Header("점수")]
+        [SerializeField] TMP_Text scoreText;
+        [SerializeField] PenStroke[] scoreUnderlines;
+        [SerializeField, Min(0.01f)] float scorePopDuration = 0.25f;
+        [SerializeField, Min(0.01f)] float underlineDuration = 0.25f;
+
+        float scoreTime;
+        bool subscribed;
+
+        void OnEnable() => Subscribe();
+        void OnDisable() => Unsubscribe();
+        void Update() => Tick(Time.deltaTime);
+
+        public void Subscribe()
+        {
+            if (subscribed) return;
+            subscribed = true;
+            sheet.ExamStarted += OnExamStarted;
+            sheet.AnswerConfirmed += OnAnswerConfirmed;
+            sheet.ExamFinished += OnExamFinished;
+            HideScore();
+        }
+
+        void Unsubscribe()
+        {
+            if (!subscribed) return;
+            subscribed = false;
+            sheet.ExamStarted -= OnExamStarted;
+            sheet.AnswerConfirmed -= OnAnswerConfirmed;
+            sheet.ExamFinished -= OnExamFinished;
+        }
+
+        /// <summary>한 프레임 진행. 평소에는 Update가 부른다.</summary>
+        public void Tick(float deltaTime)
+        {
+            if (!scoreText.gameObject.activeSelf) return;
+
+            scoreTime += deltaTime;
+            // 크게 나타났다가 제 크기로 찍힌다.
+            scoreText.transform.localScale = Vector3.one * Mathf.Lerp(2f, 1f, EaseOut(scoreTime / scorePopDuration));
+            for (int i = 0; i < scoreUnderlines.Length; i++)
+                scoreUnderlines[i].Draw((scoreTime - scorePopDuration - i * underlineDuration) / underlineDuration);
+        }
+
+        void OnAnswerConfirmed(AnswerResult result) => sheet.CurrentBlock.Grade(result.IsCorrect);
+
+        void OnExamStarted() => HideScore();
+
+        void OnExamFinished(int score)
+        {
+            scoreTime = 0f;
+            scoreText.text = score.ToString();
+            scoreText.transform.localScale = Vector3.one * 2f;
+            scoreText.gameObject.SetActive(true);
+        }
+
+        void HideScore()
+        {
+            scoreText.gameObject.SetActive(false);
+            foreach (PenStroke underline in scoreUnderlines) underline.Draw(0f);
+        }
+
+        static float EaseOut(float t)
+        {
+            t = 1f - Mathf.Clamp01(t);
+            return 1f - t * t * t;
+        }
+    }
+}

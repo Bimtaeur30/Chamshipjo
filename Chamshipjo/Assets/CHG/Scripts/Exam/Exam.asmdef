@@ -1,0 +1,6 @@
+{
+    "name": "Exam",
+    "rootNamespace": "Exam",
+    "references": ["Unity.TextMeshPro", "Unity.InputSystem"],
+    "autoReferenced": true
+}
