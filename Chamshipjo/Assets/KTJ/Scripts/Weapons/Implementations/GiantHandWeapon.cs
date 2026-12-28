@@ -12,6 +12,7 @@ namespace KTJ
         float returnStart;
         protected override float Impact => 1.1f;
         protected override Color Accent => new Color(.6f, .28f, .96f);
+        internal override Sprite PrizeSprite => palm;
         public override float Width => 1.65f;
 
         protected override void Begin()
