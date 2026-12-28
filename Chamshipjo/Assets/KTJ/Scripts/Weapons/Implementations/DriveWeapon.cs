@@ -4,11 +4,28 @@ namespace KTJ
 {
     public sealed class DriveWeapon : TransportWeapon
     {
+        [SerializeField] bool gear;
+        internal bool IsGrapple => gear;
+        bool symbol;
+
+        internal Transform SymbolAnchor => shape;
+        // The typeface points up while AimPivot fires along its local +X.
+        internal static float SymbolAngle(Vector2 direction) =>
+            Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+
+        internal void SetSymbol(bool enabled)
+        {
+            symbol = enabled;
+            shape.GetComponent<SpriteRenderer>().enabled = !enabled;
+            if (!Busy) shape.localRotation = Quaternion.Euler(0, 0, enabled ? -90f : 0f);
+        }
+        protected override bool PlayImpact(Vector2 point) => Arcade.Attach(Target.transform, Forward, gear);
         protected override bool Pull => true;
         public override float Width => .48f;
         protected override Color Accent => tint;
         float travelled;
         Vector3 restSize;
+        float handleLength;
         float lineWidth;
         Color tint;
         LineRenderer cable;
@@ -18,26 +35,29 @@ namespace KTJ
         {
             base.Awake();
             restSize = shape.localScale;
+            var projectile = shape.GetComponent<SpriteRenderer>().sprite;
+            handleLength = projectile.pivot.x / projectile.pixelsPerUnit;
             lineWidth = shaft.localScale.y;
-            tint = shape.GetComponent<SpriteRenderer>().color;
             var link = shaft.GetComponent<SpriteRenderer>();
+            tint = link.color;
+            shaft.gameObject.SetActive(false);
             cable = gameObject.AddComponent<LineRenderer>();
             cable.sharedMaterial = link.sharedMaterial;
             cable.sortingOrder = link.sortingOrder;
             cable.useWorldSpace = true;
             cable.positionCount = Sections + 1;
-            cable.startColor = cable.endColor = tint;
+            cable.startColor = cable.endColor = new Color32(41, 41, 41, 255);
             cable.enabled = false;
+            Rest();
         }
 
         protected override void Begin()
         {
             travelled = 0;
-            shaft.gameObject.SetActive(false);
             cable.enabled = true;
             Fx.Kick(-Forward, .13f);
             Fx.Burst(Origin + Forward * .48f, Forward, tint, .48f);
-            Follow(Origin);
+            Follow(Origin + Forward * 1.06f);
         }
 
         protected override void Rest()
@@ -46,9 +66,8 @@ namespace KTJ
             // ResetWeapons also visits inactive prefabs before their first Awake.
             if (restSize.y == 0) return;
             cable.enabled = false;
-            shaft.gameObject.SetActive(true);
             shape.localScale = restSize;
-            Follow(transform.TransformPoint(Vector3.right * .52f));
+            Follow(transform.TransformPoint(Vector3.right * 1.06f));
         }
 
         protected override void Approach(float dt)
@@ -79,21 +98,37 @@ namespace KTJ
         {
             Vector2 start = transform.position;
             Vector2 delta = end - start;
+            float distance = delta.magnitude;
             float tension = Connected ? Mathf.Exp(-AttachedTime * 5) * Mathf.Cos(AttachedTime * 26) : 0;
             if (Connected)
                 shape.localScale = Vector3.Scale(restSize, new Vector3(.85f - .38f * tension, 1.16f + .55f * tension, 1));
-            shape.position = end;
-            shape.rotation = shaft.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-            if (!Busy)
+            if (symbol)
             {
-                shaft.position = (start + end) * .5f;
-                shaft.localScale = new Vector3(delta.magnitude, lineWidth, 1);
-                return;
+                shape.localScale = restSize;
+                if (!Busy) shape.localRotation = Quaternion.Euler(0, 0, -90f);
+                else if (delta.sqrMagnitude > .0001f)
+                    shape.rotation = Quaternion.Euler(0, 0, SymbolAngle(delta));
+                shape.position = Busy ? end : start + delta.normalized * .68f;
             }
+            else
+            {
+                // The original projectile pivots at its tip.
+                if (Busy)
+                {
+                    var size = shape.localScale;
+                    size.x = Mathf.Min(size.x, distance / handleLength);
+                    shape.localScale = size;
+                }
+                shape.position = end;
+                shape.rotation = delta.sqrMagnitude > .0001f
+                    ? Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg)
+                    : transform.rotation;
+            }
+            if (!Busy) return;
 
             // A slack cable bows on release. The contact wave dies out as the cable tightens.
             float amplitude = Connected ? .19f * Mathf.Exp(-AttachedTime * 6) : .12f;
-            Vector2 normal = Vector2.Perpendicular(delta.normalized) * Mathf.Min(amplitude, delta.magnitude * .08f);
+            Vector2 normal = Vector2.Perpendicular(delta.normalized) * Mathf.Min(amplitude, distance * .08f);
             cable.widthMultiplier = lineWidth * (1 + .65f * tension);
             for (int i = 0; i <= Sections; i++)
             {

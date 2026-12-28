@@ -15,11 +15,12 @@ namespace Chamshipjo.Boss
     [RequireComponent(typeof(Collider2D))]
     public class PencilTip : MonoBehaviour, IPencilMovable
     {
-        [SerializeField, Min(0f)] float drag = 5f;
+        [SerializeField, Min(0f)] float drag = 3.8f;
         [SerializeField, Min(0f)] float maxSpeed = 10f;
 
         Vector2 velocity;
-        bool pushed;
+        Vector2 pushed;
+        PencilHint hint;
 
         public Vector2 TipPosition => transform.position;
 
@@ -30,15 +31,30 @@ namespace Chamshipjo.Boss
         {
             Movable = value;
             velocity = Vector2.zero;
-            pushed = false;
+            pushed = Vector2.zero;
+            ShowHint(value);
+        }
+
+        // 연필심을 감싸는 링. 실제로 맞는 원(콜라이더)과 같은 자리, 같은 크기로.
+        void ShowHint(bool show)
+        {
+            if (show && !hint && TryGetComponent(out CircleCollider2D hit))
+                hint = PencilHint.Create(transform, hit.offset, hit.radius);
+            if (hint) hint.Show(show);
         }
 
         public void Push(Vector2 push)
         {
+            // 안 밀릴 때는 반응하지 않는다. 반응이 있으면 밀린 줄 알게 된다.
             if (!Movable) return;
+            if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
+            if (hint) hint.Bump();
             velocity = Vector2.ClampMagnitude(velocity + push, maxSpeed);
-            pushed = true;
+            pushed += push;
         }
+
+        /// <summary>선택지에 걸렸을 때 남은 힘을 없앤다.</summary>
+        public void Brake() => velocity = Vector2.zero;
 
         /// <summary>이번 프레임에 요정 때문에 움직일 거리.</summary>
         public Vector2 Step(float deltaTime)
@@ -48,12 +64,15 @@ namespace Chamshipjo.Boss
             return move;
         }
 
-        /// <summary>마지막 확인 뒤로 맞은 적이 있는지.</summary>
-        public bool ConsumePushed()
+        /// <summary>마지막 확인 뒤로 맞은 적이 있는지. 팀원 코드도 쓰므로 모양을 바꾸지 말 것.</summary>
+        public bool ConsumePushed() => ConsumePushed(out _);
+
+        /// <summary>마지막 확인 뒤로 맞은 적이 있는지. push 는 그동안 받은 힘의 합.</summary>
+        public bool ConsumePushed(out Vector2 push)
         {
-            bool result = pushed;
-            pushed = false;
-            return result;
+            push = pushed;
+            pushed = Vector2.zero;
+            return push != Vector2.zero;
         }
     }
 }

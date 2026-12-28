@@ -15,11 +15,18 @@ namespace Exam
         [Tooltip("실제 정답 번호 (1부터)")]
         [Min(1)] public int correctNumber = 1;
 
-        [Tooltip("학생이 정답이라고 착각하는 오답 번호 (1부터)")]
-        [Min(1)] public int studentNumber = 2;
+        [Tooltip("학생이 정답이라고 착각하는 오답 번호 (1부터). 0이면 시험마다 오답 중 하나를 무작위로 고른다.")]
+        [Min(0)] public int studentNumber;
 
         public int CorrectIndex => correctNumber - 1;
-        public int StudentIndex => studentNumber - 1;
+
+        /// <summary>학생이 이번 시험에서 고르려는 오답을 정한다. 무작위인 문제는 부를 때마다 달라진다.</summary>
+        public int PickStudentIndex()
+        {
+            if (studentNumber > 0) return studentNumber - 1;
+            int index = Random.Range(0, choices.Length - 1);
+            return index < CorrectIndex ? index : index + 1; // 정답은 건너뛴다.
+        }
 
         public bool IsValid(out string error)
         {
@@ -32,7 +39,7 @@ namespace Exam
                 error = "비어 있는 선택지가 있습니다.";
             else if (correctNumber < 1 || correctNumber > count)
                 error = $"정답 번호 {correctNumber}번이 선택지 범위를 벗어났습니다.";
-            else if (studentNumber < 1 || studentNumber > count)
+            else if (studentNumber < 0 || studentNumber > count)
                 error = $"학생의 오답 번호 {studentNumber}번이 선택지 범위를 벗어났습니다.";
             else if (correctNumber == studentNumber)
                 error = "정답과 학생의 오답이 같습니다.";

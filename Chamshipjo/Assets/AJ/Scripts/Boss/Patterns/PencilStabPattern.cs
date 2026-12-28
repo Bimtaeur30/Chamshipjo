@@ -1,18 +1,32 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 namespace Chamshipjo.Boss
 {
     /// <summary>
-    /// 연필 찍기. aimAtPlayer 를 끄면 문제 풀며 톡톡(평소), 켜면 콕콕 쫓아오기(화남).
+    /// 연필 콕콕 → 박힘. 요정을 노려 찌르다가 마지막에 콰직 박힌다.
+    /// 박혀 있는 동안 요정이 연필을 때려 밀 수 있고, 선택지 원에 3초 있으면 그 답이 확정된다.
     /// </summary>
     public class PencilStabPattern : BossPattern
     {
-        [SerializeField] bool aimAtPlayer;
-        [SerializeField, Min(1)] int count = 4;
+        [Header("찌르기")]
+        [SerializeField] bool aimAtPlayer = true;
+        [SerializeField, Min(0), Tooltip("박히기 전에 가볍게 찌르는 횟수")] int count = 2;
         [SerializeField] float radius = 0.6f;
-        [SerializeField] float warnTime = 0.55f;
-        [SerializeField] float stabTime = 0.08f;
+        [SerializeField, Tooltip("치켜들고 떠는 시간")] float warnTime = 0.55f;
+        [SerializeField] float stabTime = 0.07f;
+        [SerializeField, Tooltip("마지막 한 방의 판정")] float finalRadius = 1f;
+        [SerializeField] float finalWarnTime = 0.9f;
+
+        [Header("박힘 (요정의 기회)")]
+        [SerializeField] float stuckTime = 4.5f;
+        [SerializeField, Min(0f), Tooltip("밀리는 거리 배율")] float knockbackScale = 2.2f;
+        [SerializeField, Tooltip("원 반지름의 몇 배 안에 들어오면 걸리는지")] float catchScale = 1.25f;
+        [SerializeField] float confirmTime = 3f;
+        [SerializeField, Tooltip("원에 걸려 있으면 이만큼까지 더 기다린다")] float maxOvertime = 4f;
+
+        public override bool CanRun(BossContext ctx) => ctx.RightHand.TryGetComponent<PencilTip>(out _);
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
@@ -25,18 +39,137 @@ namespace Chamshipjo.Boss
             var hand = ctx.RightHand;
             for (int i = 0; i < count; i++)
             {
-                var target = aimAtPlayer ? ctx.ClampToArena(ctx.PlayerPosition) : ctx.RandomPoint();
-                ctx.ShowCircle(target, radius, warnTime + stabTime);
-                yield return hand.MoveTo(target, 0.6f, ctx.Scaled(warnTime));
-                yield return hand.MoveTo(target, 0f, ctx.Scaled(stabTime));
-                ctx.HitCircle(target, radius, damage, this);
-                yield return ctx.Wait(0.15f);
+                yield return Stab(ctx, radius, warnTime, 1f);
+                if (ctx.Vfx) ctx.Vfx.Dent(hand.Position, 0.45f);
+                ctx.Shake(shake);
+                yield return ctx.Wait(0.18f);
             }
+
+            // 마지막 한 방: 더 높이, 더 오래 뜸 들였다가 콰직
+            yield return ctx.Wait(0.25f);
+            yield return Stab(ctx, finalRadius, finalWarnTime, 1.5f);
+            ctx.Shake(1.4f);
+            if (ctx.Vfx)
+            {
+                ctx.Vfx.Dent(hand.Position, 0.9f);
+                ctx.Vfx.LeadBreak(hand.Position);
+                ctx.Vfx.Crunch(hand.Position);
+            }
+            yield return Stuck(ctx);
         }
 
         protected override IEnumerator Recover(BossContext ctx)
         {
-            yield return ctx.RightHand.ReturnHome(ctx.Scaled(0.4f));
+            var hand = ctx.RightHand;
+            // 낑낑 흔들다가 뿅 뽑는다.
+            for (float t = 0f; t < ctx.Scaled(0.45f); t += Time.deltaTime)
+            {
+                Struggle(hand, 0.16f);
+                yield return null;
+            }
+            hand.Jitter = Vector2.zero;
+            if (ctx.Vfx) ctx.Vfx.Crunch(hand.Position);
+            ctx.Shake(0.6f);
+            yield return hand.MoveTo(hand.Position + Vector2.up * 0.4f, 1.2f, ctx.Scaled(0.1f));
+            yield return hand.ReturnHome(ctx.Scaled(0.4f));
+        }
+
+        IEnumerator Stab(BossContext ctx, float hitRadius, float warn, float height)
+        {
+            var hand = ctx.RightHand;
+            var target = aimAtPlayer ? ctx.ClampToArena(ctx.PlayerPosition) : ctx.RandomPoint();
+            ctx.ShowCircle(target, hitRadius, warn + stabTime);
+            yield return hand.MoveTo(target, height, ctx.Scaled(warn * 0.55f));
+
+            // 치켜든 채 부르르
+            for (float t = 0f; t < ctx.Scaled(warn * 0.45f); t += Time.deltaTime)
+            {
+                Struggle(hand, 0.07f);
+                yield return null;
+            }
+            hand.Jitter = Vector2.zero;
+            yield return hand.MoveTo(target, 0f, ctx.Scaled(stabTime));
+            ctx.HitCircle(target, hitRadius, damage, this);
+        }
+
+        /// <summary>연필이 박혀 학생이 못 움직이는 동안. 요정이 때리면 그쪽으로 긁으며 끌려간다.</summary>
+        IEnumerator Stuck(BossContext ctx)
+        {
+            var hand = ctx.RightHand;
+            var tip = hand.GetComponent<PencilTip>();
+            var choices = FindObjectsByType<AnswerChoice>();
+            foreach (var c in choices) c.ResetVisual();
+            tip.SetMovable(true);
+            ctx.SetAnswering(true);
+
+            AnswerChoice caught = null, released = null, holding = null;
+            float sliding = 0f, held = 0f;
+            bool Near(Vector2 p, AnswerChoice c) => Vector2.Distance(p, c.Position) <= c.Radius * catchScale;
+
+            float duration = ctx.Scaled(stuckTime);
+            for (float time = 0f; time < duration || (caught && time < duration + maxOvertime); time += Time.deltaTime)
+            {
+                var before = hand.Position;
+                var position = ctx.ClampToArena(before + tip.Step(Time.deltaTime) * knockbackScale);
+
+                sliding -= Time.deltaTime;
+                if (released && !Near(position, released)) released = null;
+                if (sliding > 0f && !caught)
+                {
+                    var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
+                    if (near)
+                    {
+                        caught = near;
+                        tip.Brake();
+                        sliding = 0f;
+                    }
+                }
+                if (caught) position = Vector2.MoveTowards(position, caught.Position, 2.5f * Time.deltaTime);
+
+                Struggle(hand, caught ? 0.03f : 0.06f);
+                hand.Place(position, 0f);
+                // 끌려간 자리에는 긁힌 자국이 남는다.
+                if (ctx.Vfx && (position - before).sqrMagnitude > 0.0001f) ctx.Vfx.Scratch(position);
+
+                if (tip.ConsumePushed(out _))
+                {
+                    ctx.AddAnnoyance(15f);
+                    ctx.Shake(0.3f);
+                    released = caught ? caught : choices.FirstOrDefault(c => Near(position, c));
+                    caught = null;
+                    sliding = 0.8f;
+                }
+
+                var inside = choices.FirstOrDefault(c => c.Contains(position));
+                if (inside != holding)
+                {
+                    if (holding) holding.SetProgress(0f);
+                    holding = inside;
+                    held = 0f;
+                }
+                // 시험지가 판정하지 않는 테스트 씬에서는 직접 확정한다.
+                if (holding && !ctx.ExternalJudge)
+                {
+                    held += Time.deltaTime;
+                    holding.SetProgress(held / confirmTime);
+                    if (held >= confirmTime)
+                    {
+                        ctx.Confirm(holding);
+                        break;
+                    }
+                }
+                yield return null;
+            }
+
+            ctx.SetAnswering(false);
+            tip.SetMovable(false);
+            foreach (var c in choices) c.ResetVisual();
+        }
+
+        static void Struggle(HandActor hand, float amount)
+        {
+            hand.Jitter = Random.insideUnitCircle * amount;
+            hand.Refresh();
         }
     }
 }

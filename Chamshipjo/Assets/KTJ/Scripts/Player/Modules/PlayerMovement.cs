@@ -18,11 +18,14 @@ namespace KTJ
 
         public void SetBounds(Rect bounds) => area = bounds;
 
-        public void Step(Vector2 offset)
+        public Vector2 Step(Vector2 offset)
         {
             Vector2 target = body.position + offset;
             Vector2 margin = hitBox.bounds.extents;
-            body.MovePosition(Vector2.Max(area.min + margin, Vector2.Min(area.max - margin, target)));
+            target = Vector2.Max(area.min + margin, Vector2.Min(area.max - margin, target));
+            Vector2 displacement = target - body.position;
+            body.MovePosition(target);
+            return displacement;
         }
     }
 }

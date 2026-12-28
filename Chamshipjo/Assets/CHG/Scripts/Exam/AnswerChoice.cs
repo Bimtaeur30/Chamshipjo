@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Exam
 {
-    /// <summary>선택지 하나: 판정 원 + 번호 + 내용 + 테두리 게이지.</summary>
+    /// <summary>선택지 하나: 판정 원 + 번호 + 내용 + 테두리 게이지 + 고른 표시.</summary>
     public class AnswerChoice : MonoBehaviour
     {
         [Tooltip("판정 원의 반지름 (로컬 단위)")]
@@ -11,11 +11,13 @@ namespace Exam
         [SerializeField] TMP_Text label;
         [Tooltip("연필이 올라가 있는 동안 테두리를 따라 도는 게이지")]
         [SerializeField] RingGauge gauge;
-        [Tooltip("확정된 순간 원 안이 검게 마킹되는 시간(초)")]
-        [SerializeField, Min(0.01f)] float markDuration = 0.35f;
+        [Tooltip("답으로 확정되면 그어지는 체크")]
+        [SerializeField] MarkAnimation check;
+        [Tooltip("확정된 순간 테두리가 퍼지며 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] float burstDuration = 0.35f;
 
         readonly HoldTimer timer = new();
-        float markTime;
+        float burstTime;
 
         public Vector2 Center => transform.position;
         public float HeldTime => timer.Elapsed;
@@ -29,6 +31,7 @@ namespace Exam
             gameObject.SetActive(true);
             label.text = text;
             IsMarked = false;
+            check.Clear();
             ResetHold();
         }
 
@@ -54,21 +57,22 @@ namespace Exam
             gauge.Draw(0f);
         }
 
-        /// <summary>답으로 확정한다. 원 안이 검게 마킹되어 시험지에 남는다.</summary>
+        /// <summary>답으로 확정한다. 체크가 그어져 시험지에 남는다.</summary>
         public void Mark()
         {
             IsMarked = true;
-            markTime = 0f;
+            burstTime = 0f;
+            check.Play();
             Tick(0f);
         }
 
-        /// <summary>확정 연출을 한 프레임 그린다. 평소에는 Update가 부른다.</summary>
+        /// <summary>테두리가 퍼지는 연출을 한 프레임 그린다. 평소에는 Update가 부른다.</summary>
         public void Tick(float deltaTime)
         {
-            if (!IsMarked || markTime >= markDuration) return;
+            if (!IsMarked || burstTime >= burstDuration) return;
 
-            markTime += deltaTime;
-            gauge.Draw(1f, Mathf.Clamp01(markTime / markDuration));
+            burstTime += deltaTime;
+            gauge.Draw(1f, Mathf.Clamp01(burstTime / burstDuration));
         }
 
         void OnDrawGizmosSelected()

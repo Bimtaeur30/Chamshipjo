@@ -231,6 +231,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.GiantHandWeapon
   data: {fileID: 11400000, guid: 1e2941eff233fc94e978ffd61d0a54f6, type: 2}
+  palm: {fileID: -223163529, guid: afce8e03f15b62744b2f165b20bd90dc, type: 3}
   shape: {fileID: 4476626876963387878}
   targets:
     serializedVersion: 2

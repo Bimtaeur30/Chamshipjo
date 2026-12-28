@@ -4,8 +4,8 @@ namespace KTJ
 {
     public sealed class GiantHandWeapon : TransportWeapon
     {
+        [SerializeField] Sprite palm;
         [SerializeField, Min(.01f)] float growthTime = .44f;
-        Transform second;
         float travelled;
         bool returning;
         Vector2 returnFrom;
@@ -14,25 +14,18 @@ namespace KTJ
         protected override Color Accent => new Color(.6f, .28f, .96f);
         public override float Width => 1.65f;
 
+        protected override void Begin()
+        {
+            Visual.EquipHands(palm);
+            Hands(transform.position, 0);
+            if (Arcade) Arcade.Grow(Visual.LeftHand, Visual.RightHand, Forward);
+        }
+
         protected override void Awake()
         {
             base.Awake();
             shaft.gameObject.SetActive(false);
-            // Palm, thumb and four fingertips, all made from the existing circle.
-            for (int i = 0; i < 5; i++)
-            {
-                var finger = new GameObject("Finger").AddComponent<SpriteRenderer>();
-                finger.transform.SetParent(shape, false);
-                var palm = shape.GetComponent<SpriteRenderer>();
-                finger.sprite = palm.sprite;
-                finger.sortingOrder = palm.sortingOrder;
-                finger.color = palm.color;
-                finger.transform.localPosition = i == 4 ? new Vector3(.04f,-.42f)
-                    : new Vector3(i == 1 || i == 2 ? .48f : .38f, (i - 1.5f) * .23f);
-                finger.transform.localScale = i == 4 ? new Vector3(.53f,.32f,1) : new Vector3(.52f,.205f,1);
-            }
-            second = Instantiate(shape, transform);
-            Hands(transform.position, 0);
+            shape.gameObject.SetActive(false);
         }
 
         protected override void Rest()
@@ -41,7 +34,7 @@ namespace KTJ
             travelled = 0;
             returning = false;
             shaft.gameObject.SetActive(false);
-            if (second) Hands(transform.position, 0);
+            if (Visual && isActiveAndEnabled) Visual.ResetHands();
         }
 
         protected override void Approach(float dt)
@@ -92,17 +85,16 @@ namespace KTJ
 
         void Hands(Vector2 center, float growth)
         {
-            Vector2 right = transform.right;
-            Vector2 up = transform.up;
-            float size = Mathf.LerpUnclamped(.18f, .73f, growth);
-            float gap = Mathf.LerpUnclamped(.26f, .44f, growth);
-            shape.position = center + right * .32f + up * gap;
-            second.position = center + right * .32f - up * gap;
-            shape.localScale = new Vector3(size, size, 1);
-            second.localScale = new Vector3(size, -size, 1);
-            float fan = 22 * (1 - growth);
-            shape.localRotation = Quaternion.Euler(0, 0, fan);
-            second.localRotation = Quaternion.Euler(0, 0, -fan);
+            float size = Mathf.LerpUnclamped(.24f, .64f, growth);
+            Place(Visual.LeftHand, Visual.LeftRest, .44f);
+            Place(Visual.RightHand, Visual.RightRest, -.44f);
+
+            void Place(Transform hand, Vector3 rest, float gap)
+            {
+                Vector3 offset = Vector3.LerpUnclamped(rest, new Vector3(.46f, gap), growth);
+                hand.position = (Vector3)center + transform.rotation * offset;
+                hand.localScale = new Vector3(size, size, 1);
+            }
         }
     }
 }

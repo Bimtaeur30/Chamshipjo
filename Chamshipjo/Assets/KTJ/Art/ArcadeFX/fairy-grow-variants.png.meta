@@ -1,0 +1,2359 @@
+fileFormatVersion: 2
+guid: 192fbe1a0830f9c48bcd8e43e8d965bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5804486301181786583
+    second: fairy-grow-variants_0
+  - first:
+      213: 1027350390772615047
+    second: fairy-grow-variants_1
+  - first:
+      213: 7967566187661072333
+    second: fairy-grow-variants_2
+  - first:
+      213: -8843211833492878017
+    second: fairy-grow-variants_3
+  - first:
+      213: -3706758589736880375
+    second: fairy-grow-variants_4
+  - first:
+      213: 5816217796215961185
+    second: fairy-grow-variants_5
+  - first:
+      213: 7053119284299964007
+    second: fairy-grow-variants_6
+  - first:
+      213: -6277300368143494252
+    second: fairy-grow-variants_7
+  - first:
+      213: -6327084995381642158
+    second: fairy-grow-variants_8
+  - first:
+      213: 9096453649100259008
+    second: fairy-grow-variants_9
+  - first:
+      213: 5031675424536497577
+    second: fairy-grow-variants_10
+  - first:
+      213: -6406227298956984665
+    second: fairy-grow-variants_11
+  - first:
+      213: -574033530154918465
+    second: fairy-grow-variants_12
+  - first:
+      213: 3588612416566511569
+    second: fairy-grow-variants_13
+  - first:
+      213: 5749283203649993192
+    second: fairy-grow-variants_14
+  - first:
+      213: 6035579957615512325
+    second: fairy-grow-variants_15
+  - first:
+      213: 9182045102268507464
+    second: fairy-grow-variants_16
+  - first:
+      213: 7660769056818609937
+    second: fairy-grow-variants_17
+  - first:
+      213: -5445836282917365759
+    second: fairy-grow-variants_18
+  - first:
+      213: 5958972373870323012
+    second: fairy-grow-variants_19
+  - first:
+      213: -791090392196047322
+    second: fairy-grow-variants_20
+  - first:
+      213: -7848340663490456741
+    second: fairy-grow-variants_21
+  - first:
+      213: 2498756700545644010
+    second: fairy-grow-variants_22
+  - first:
+      213: 5765218555723618743
+    second: fairy-grow-variants_23
+  - first:
+      213: -2455875038113329080
+    second: fairy-grow-variants_24
+  - first:
+      213: -5330424757749530751
+    second: fairy-grow-variants_25
+  - first:
+      213: 5167303370074137538
+    second: fairy-grow-variants_26
+  - first:
+      213: 5234722488392904969
+    second: fairy-grow-variants_27
+  - first:
+      213: -2706191292598731513
+    second: fairy-grow-variants_28
+  - first:
+      213: -4295820335547548833
+    second: fairy-grow-variants_29
+  - first:
+      213: 651779809782193365
+    second: fairy-grow-variants_30
+  - first:
+      213: 5403256715210942491
+    second: fairy-grow-variants_31
+  - first:
+      213: 2579739777173176327
+    second: fairy-grow-variants_32
+  - first:
+      213: 3398987122595041847
+    second: fairy-grow-variants_33
+  - first:
+      213: -6674338903227433749
+    second: fairy-grow-variants_34
+  - first:
+      213: -6965349479989679496
+    second: fairy-grow-variants_35
+  - first:
+      213: -5848944873763551913
+    second: fairy-grow-variants_36
+  - first:
+      213: -6747887927646539957
+    second: fairy-grow-variants_37
+  - first:
+      213: 319591347465290278
+    second: fairy-grow-variants_38
+  - first:
+      213: 6291033824566383619
+    second: fairy-grow-variants_39
+  - first:
+      213: 3019497897252449889
+    second: fairy-grow-variants_40
+  - first:
+      213: 3415013655296310314
+    second: fairy-grow-variants_41
+  - first:
+      213: 1635319617595177856
+    second: fairy-grow-variants_42
+  - first:
+      213: -1935259416164540153
+    second: fairy-grow-variants_43
+  - first:
+      213: 4049972563805606436
+    second: fairy-grow-variants_44
+  - first:
+      213: -3487522614663805021
+    second: fairy-grow-variants_45
+  - first:
+      213: -4208370342480115090
+    second: fairy-grow-variants_46
+  - first:
+      213: 1064771759301191309
+    second: fairy-grow-variants_47
+  - first:
+      213: 2913921484070897253
+    second: fairy-grow-variants_48
+  - first:
+      213: -5007121106636379746
+    second: fairy-grow-variants_49
+  - first:
+      213: 5469916472986878714
+    second: fairy-grow-variants_50
+  - first:
+      213: 6809463121985629340
+    second: fairy-grow-variants_51
+  - first:
+      213: -3684353059997342638
+    second: fairy-grow-variants_52
+  - first:
+      213: -8535998986002250347
+    second: fairy-grow-variants_53
+  - first:
+      213: -2078969893557728438
+    second: fairy-grow-variants_54
+  - first:
+      213: 5527000128077692227
+    second: fairy-grow-variants_55
+  - first:
+      213: 8356011335824241727
+    second: fairy-grow-variants_56
+  - first:
+      213: -3581522502086579911
+    second: fairy-grow-variants_57
+  - first:
+      213: 418716235690002019
+    second: fairy-grow-variants_58
+  - first:
+      213: 2800001404834239954
+    second: fairy-grow-variants_59
+  - first:
+      213: -7223005252424592078
+    second: fairy-grow-variants_60
+  - first:
+      213: 4275109584520963838
+    second: fairy-grow-variants_61
+  - first:
+      213: -505821884637210291
+    second: fairy-grow-variants_62
+  - first:
+      213: 4570859791069127154
+    second: fairy-grow-variants_63
+  - first:
+      213: 1761901473823811008
+    second: fairy-grow-variants_64
+  - first:
+      213: -2036905058839658467
+    second: fairy-grow-variants_65
+  - first:
+      213: 7094782549723312219
+    second: fairy-grow-variants_66
+  - first:
+      213: -4990670004147741334
+    second: fairy-grow-variants_67
+  - first:
+      213: 5813326757244671488
+    second: fairy-grow-variants_68
+  - first:
+      213: 195082640925163459
+    second: fairy-grow-variants_69
+  - first:
+      213: 5511285261056682225
+    second: fairy-grow-variants_70
+  - first:
+      213: 3032761437050896412
+    second: fairy-grow-variants_71
+  - first:
+      213: 3785810341257694432
+    second: fairy-grow-variants_72
+  - first:
+      213: 8423415508904783790
+    second: fairy-grow-variants_73
+  - first:
+      213: -917691010560208405
+    second: fairy-grow-variants_74
+  - first:
+      213: 8806769928857744984
+    second: fairy-grow-variants_75
+  - first:
+      213: -4147308317319252711
+    second: fairy-grow-variants_76
+  - first:
+      213: 8622974859754209714
+    second: fairy-grow-variants_77
+  - first:
+      213: -3408113962921812591
+    second: fairy-grow-variants_78
+  - first:
+      213: -2630453586078665801
+    second: fairy-grow-variants_79
+  - first:
+      213: -5051312098268545829
+    second: fairy-grow-variants_80
+  - first:
+      213: 6215416614418231319
+    second: fairy-grow-variants_81
+  - first:
+      213: -5740672023416642478
+    second: fairy-grow-variants_82
+  - first:
+      213: 7906018401731406322
+    second: fairy-grow-variants_83
+  - first:
+      213: 4709926956884277795
+    second: fairy-grow-variants_84
+  - first:
+      213: 6904479533850587827
+    second: fairy-grow-variants_85
+  - first:
+      213: 4092211782261051703
+    second: fairy-grow-variants_86
+  - first:
+      213: 3352619755286443309
+    second: fairy-grow-variants_87
+  - first:
+      213: -8035186493597323412
+    second: fairy-grow-variants_88
+  - first:
+      213: 3741220053536490221
+    second: fairy-grow-variants_89
+  - first:
+      213: 1434422741190104735
+    second: fairy-grow-variants_90
+  - first:
+      213: -3637147790742334613
+    second: fairy-grow-variants_91
+  - first:
+      213: -8733794661610621220
+    second: fairy-grow-variants_92
+  - first:
+      213: 7753704473590947282
+    second: fairy-grow-variants_93
+  - first:
+      213: 6456446471231556439
+    second: fairy-grow-variants_94
+  - first:
+      213: -8152259904849053559
+    second: fairy-grow-variants_95
+  - first:
+      213: 5369701326213324932
+    second: fairy-grow-variants_96
+  - first:
+      213: 6939658073894790005
+    second: fairy-grow-variants_97
+  - first:
+      213: -8031467936094446142
+    second: fairy-grow-variants_98
+  - first:
+      213: -1735803792297836032
+    second: fairy-grow-variants_99
+  - first:
+      213: 7143135623029326601
+    second: fairy-grow-variants_100
+  - first:
+      213: -2712757847043918374
+    second: fairy-grow-variants_101
+  - first:
+      213: 2797024560446391602
+    second: fairy-grow-variants_102
+  - first:
+      213: 5430370908819708919
+    second: fairy-grow-variants_103
+  - first:
+      213: -3144735174312436536
+    second: fairy-grow-variants_104
+  - first:
+      213: -4355395491154026948
+    second: fairy-grow-variants_105
+  - first:
+      213: -3166641950326400881
+    second: fairy-grow-variants_106
+  - first:
+      213: 7470047313861958802
+    second: fairy-grow-variants_107
+  - first:
+      213: 131560455539823613
+    second: fairy-grow-variants_108
+  - first:
+      213: 4216715991370632413
+    second: fairy-grow-variants_109
+  - first:
+      213: 1275805109872008595
+    second: fairy-grow-variants_110
+  - first:
+      213: -3890529729812953126
+    second: fairy-grow-variants_111
+  - first:
+      213: -9070239958234875011
+    second: fairy-grow-variants_112
+  - first:
+      213: 7323689305716001442
+    second: fairy-grow-variants_113
+  - first:
+      213: 5322995079202622720
+    second: fairy-grow-variants_114
+  - first:
+      213: 1721361587099981986
+    second: fairy-grow-variants_115
+  - first:
+      213: 7846701542474776939
+    second: fairy-grow-variants_116
+  - first:
+      213: -4992361739326222105
+    second: fairy-grow-variants_117
+  - first:
+      213: 586868693311483400
+    second: fairy-grow-variants_118
+  - first:
+      213: 1639164787775346150
+    second: fairy-grow-variants_119
+  - first:
+      213: -2348732817251159700
+    second: fairy-grow-variants_120
+  - first:
+      213: 4768173247733174541
+    second: fairy-grow-variants_121
+  - first:
+      213: 5980484542399311543
+    second: fairy-grow-variants_122
+  - first:
+      213: 3698739142266632706
+    second: fairy-grow-variants_123
+  - first:
+      213: 7410365658347626823
+    second: fairy-grow-variants_124
+  - first:
+      213: 3906324925014293867
+    second: fairy-grow-variants_125
+  - first:
+      213: 4822223329535243158
+    second: fairy-grow-variants_126
+  - first:
+      213: -5256083552019754569
+    second: fairy-grow-variants_127
+  - first:
+      213: 3530098988653372772
+    second: fairy-grow-variants_128
+  - first:
+      213: 1211940683249368073
+    second: fairy-grow-variants_129
+  - first:
+      213: -2177756553663345436
+    second: fairy-grow-variants_130
+  - first:
+      213: 7263692964246124280
+    second: fairy-grow-variants_131
+  - first:
+      213: 33514000676548274
+    second: fairy-grow-variants_132
+  - first:
+      213: 1477819346358523636
+    second: fairy-grow-variants_133
+  - first:
+      213: -6532648004307630145
+    second: fairy-grow-variants_134
+  - first:
+      213: 8373283537985568793
+    second: fairy-grow-variants_135
+  - first:
+      213: 5309910457927188275
+    second: fairy-grow-variants_136
+  - first:
+      213: -8188074797722611069
+    second: fairy-grow-variants_137
+  - first:
+      213: 3380698580098680535
+    second: fairy-grow-variants_138
+  - first:
+      213: -4273267438477219669
+    second: fairy-grow-variants_139
+  - first:
+      213: 2545850837978170330
+    second: fairy-grow-variants_140
+  - first:
+      213: -6702151815671425098
+    second: fairy-grow-variants_141
+  - first:
+      213: 1197811743940882110
+    second: fairy-grow-variants_142
+  - first:
+      213: -510393151232614057
+    second: fairy-grow-variants_143
+  - first:
+      213: -851850310151080192
+    second: fairy-grow-variants_144
+  - first:
+      213: -2526873344670186841
+    second: fairy-grow-variants_145
+  - first:
+      213: -884411405548635478
+    second: fairy-grow-variants_146
+  - first:
+      213: 242668265672891612
+    second: fairy-grow-variants_147
+  - first:
+      213: 4246228965650548134
+    second: fairy-grow-variants_148
+  - first:
+      213: 8849001390518426995
+    second: fairy-grow-variants_149
+  - first:
+      213: 2383141715601803703
+    second: fairy-grow-variants_150
+  - first:
+      213: 7103796213189684335
+    second: fairy-grow-variants_151
+  - first:
+      213: -6254384725724406952
+    second: fairy-grow-variants_152
+  - first:
+      213: -5639377997246923214
+    second: fairy-grow-variants_153
+  - first:
+      213: -7459580572923432635
+    second: fairy-grow-variants_154
+  - first:
+      213: -1832503559560581969
+    second: fairy-grow-variants_155
+  - first:
+      213: 2577596595973207644
+    second: fairy-grow-variants_156
+  - first:
+      213: 6560164338484010380
+    second: fairy-grow-variants_157
+  - first:
+      213: -1994424228145465918
+    second: fairy-grow-variants_158
+  - first:
+      213: -5369451713292901050
+    second: fairy-grow-variants_159
+  - first:
+      213: -4823235234582489169
+    second: fairy-grow-variants_160
+  - first:
+      213: -2699917431963905341
+    second: fairy-grow-variants_161
+  - first:
+      213: -1528886613348486806
+    second: fairy-grow-variants_162
+  - first:
+      213: 3061606155645631506
+    second: fairy-grow-variants_163
+  - first:
+      213: 5448143045212110147
+    second: fairy-grow-variants_164
+  - first:
+      213: 6340357264142603397
+    second: fairy-grow-variants_165
+  - first:
+      213: -6696070823097964176
+    second: fairy-grow-variants_166
+  - first:
+      213: 6168228417445053369
+    second: fairy-grow-variants_167
+  - first:
+      213: 2657467405724022509
+    second: fairy-grow-variants_168
+  - first:
+      213: -6385364010579270910
+    second: fairy-grow-variants_169
+  - first:
+      213: 5572094232538476899
+    second: fairy-grow-variants_170
+  - first:
+      213: -2285034028081671532
+    second: fairy-grow-variants_171
+  - first:
+      213: -4642675405747848707
+    second: fairy-grow-variants_172
+  - first:
+      213: 6314983880505904502
+    second: fairy-grow-variants_173
+  - first:
+      213: -3532706047611227472
+    second: fairy-grow-variants_174
+  - first:
+      213: 1337320508867538464
+    second: fairy-grow-variants_175
+  - first:
+      213: 3920828996657284122
+    second: fairy-grow-variants_176
+  - first:
+      213: -6700765788848330537
+    second: fairy-grow-variants_177
+  - first:
+      213: 302945043556779334
+    second: fairy-grow-variants_178
+  - first:
+      213: 1426643059260471777
+    second: fairy-grow-variants_179
+  - first:
+      213: -4630243215705187057
+    second: fairy-grow-variants_180
+  - first:
+      213: 7725521265044820596
+    second: fairy-grow-variants_181
+  - first:
+      213: -7629075769616171819
+    second: fairy-grow-variants_182
+  - first:
+      213: -889898374817700091
+    second: fairy-grow-variants_183
+  - first:
+      213: 7279259206808788377
+    second: fairy-grow-variants_184
+  - first:
+      213: 850488202374130431
+    second: fairy-grow-variants_185
+  - first:
+      213: -3142647860864105598
+    second: fairy-grow-variants_186
+  - first:
+      213: -4057554135365496482
+    second: fairy-grow-variants_187
+  - first:
+      213: -4562753600154421802
+    second: fairy-grow-variants_188
+  - first:
+      213: -3380595381101118140
+    second: fairy-grow-variants_189
+  - first:
+      213: -1862231249261188302
+    second: fairy-grow-variants_190
+  - first:
+      213: 3178859669787639052
+    second: fairy-grow-variants_191
+  - first:
+      213: -1307371567876109615
+    second: fairy-grow-variants_192
+  - first:
+      213: 9075042199491958480
+    second: fairy-grow-variants_193
+  - first:
+      213: 4920722617986211716
+    second: fairy-grow-variants_194
+  - first:
+      213: -8119909988213022979
+    second: fairy-grow-variants_195
+  - first:
+      213: -1517813632007825015
+    second: fairy-grow-variants_196
+  - first:
+      213: -1499377827689034928
+    second: fairy-grow-variants_197
+  - first:
+      213: -6124103820365359545
+    second: fairy-grow-variants_198
+  - first:
+      213: 8690477777123548486
+    second: fairy-grow-variants_199
+  - first:
+      213: -1593513965207879070
+    second: fairy-grow-variants_200
+  - first:
+      213: 1114418683047157271
+    second: fairy-grow-variants_201
+  - first:
+      213: 1242084562140248552
+    second: fairy-grow-variants_202
+  - first:
+      213: 8743478490928821980
+    second: fairy-grow-variants_203
+  - first:
+      213: 5535407112679266916
+    second: fairy-grow-variants_204
+  - first:
+      213: 366730567388222418
+    second: fairy-grow-variants_205
+  - first:
+      213: -2826151371672544338
+    second: fairy-grow-variants_206
+  - first:
+      213: 2684680913307024678
+    second: fairy-grow-variants_207
+  - first:
+      213: -3822082680779509827
+    second: fairy-grow-variants_208
+  - first:
+      213: -8496093007785630504
+    second: fairy-grow-variants_209
+  - first:
+      213: -4906542126099808260
+    second: fairy-grow-variants_210
+  - first:
+      213: -1314096699368922946
+    second: fairy-grow-variants_211
+  - first:
+      213: 6280837177826075642
+    second: fairy-grow-variants_212
+  - first:
+      213: 7586876814496084784
+    second: fairy-grow-variants_213
+  - first:
+      213: 9209044294042321626
+    second: fairy-grow-variants_214
+  - first:
+      213: -4989014850523342194
+    second: fairy-grow-variants_215
+  - first:
+      213: 9028325346044716333
+    second: fairy-grow-variants_216
+  - first:
+      213: 2359148959269903778
+    second: fairy-grow-variants_217
+  - first:
+      213: -7269823105237758698
+    second: fairy-grow-variants_218
+  - first:
+      213: -6793318870165612969
+    second: fairy-grow-variants_219
+  - first:
+      213: 3668306033362611811
+    second: fairy-grow-variants_220
+  - first:
+      213: -6473204325147715322
+    second: fairy-grow-variants_221
+  - first:
+      213: -7394182238901203724
+    second: fairy-grow-variants_222
+  - first:
+      213: 2097385398932919762
+    second: fairy-grow-variants_223
+  - first:
+      213: 5160668352576539911
+    second: fairy-grow-variants_224
+  - first:
+      213: 3580863640815132254
+    second: fairy-grow-variants_225
+  - first:
+      213: -838585211117808564
+    second: fairy-grow-variants_226
+  - first:
+      213: 4676344752427378985
+    second: fairy-grow-variants_227
+  - first:
+      213: -3359328798378286324
+    second: fairy-grow-variants_228
+  - first:
+      213: 1764464239302087693
+    second: fairy-grow-variants_229
+  - first:
+      213: -6161050030682001739
+    second: fairy-grow-variants_230
+  - first:
+      213: -2098785968597841158
+    second: fairy-grow-variants_231
+  - first:
+      213: -6459023599617135523
+    second: fairy-grow-variants_232
+  - first:
+      213: -5975916252727866290
+    second: fairy-grow-variants_233
+  - first:
+      213: 792276164562029740
+    second: fairy-grow-variants_234
+  - first:
+      213: -3909326797945884136
+    second: fairy-grow-variants_235
+  - first:
+      213: -4867228654112817823
+    second: fairy-grow-variants_236
+  - first:
+      213: 6331879218087538808
+    second: fairy-grow-variants_237
+  - first:
+      213: -2982143061004684215
+    second: fairy-grow-variants_238
+  - first:
+      213: 6456828781499721758
+    second: fairy-grow-variants_239
+  - first:
+      213: -1182887334172242641
+    second: fairy-grow-variants_240
+  - first:
+      213: 7074137312765665528
+    second: fairy-grow-variants_241
+  - first:
+      213: 2311358165624592658
+    second: fairy-grow-variants_242
+  - first:
+      213: 1620281663717891289
+    second: fairy-grow-variants_243
+  - first:
+      213: -5821236594568521010
+    second: fairy-grow-variants_244
+  - first:
+      213: -680986133498863550
+    second: fairy-grow-variants_245
+  - first:
+      213: 5485995863563327587
+    second: fairy-grow-variants_246
+  - first:
+      213: -1156840781049428797
+    second: fairy-grow-variants_247
+  - first:
+      213: -1850827497492533648
+    second: fairy-grow-variants_248
+  - first:
+      213: -1956996165070106459
+    second: fairy-grow-variants_249
+  - first:
+      213: 9097967868741985498
+    second: fairy-grow-variants_250
+  - first:
+      213: -5702696151220539934
+    second: fairy-grow-variants_251
+  - first:
+      213: -6750077243929964318
+    second: fairy-grow-variants_252
+  - first:
+      213: -6200695598513845491
+    second: fairy-grow-variants_253
+  - first:
+      213: -6008843523956328920
+    second: fairy-grow-variants_254
+  - first:
+      213: 4818151183531150312
+    second: fairy-grow-variants_255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fairy-grow-variants_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95fc64bce8fb8374293588b6f52ed538
+      internalID: -1774758746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_01
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e38bfa66785a314492e1de6591fc457
+      internalID: 422516608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_02
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b06f7f813881ce46bf55a9f912ed485
+      internalID: 162534182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_03
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53fa769d76e02164691e7897323f6244
+      internalID: -1909447669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_04
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 778a71a540e4be54fa05e97be1be99e4
+      internalID: 264758626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_05
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14bf1c4748726434a94cca1838630a42
+      internalID: -787035424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_06
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79cc575e80330a44192bb8fc43a46b57
+      internalID: 1077384938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_07
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 784
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f09bce35250224b832d0e117550816
+      internalID: -602799890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 336f37cda4ac7ac45a9adeaeff7dbe3b
+      internalID: 1981488147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_09
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab1e2a566fa236444ab7dbb9a88f7198
+      internalID: -2118263718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_10
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 562d82520b158c2479181d3d8b9528bb
+      internalID: 5031675424536497577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_11
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8e219de9b595cf43be986d218fef6da
+      internalID: -6406227298956984665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_12
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1796bcbddfbaca44cae214da932f2af1
+      internalID: -574033530154918465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_13
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfa89aa418a6acc4f86927ab2ad9d94d
+      internalID: 3588612416566511569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_14
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b8ba5b505ce8bf4da04e3ad1725adba
+      internalID: 5749283203649993192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_15
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 672
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b31b8ead0e8ce0d4db36b0e1ba3970d9
+      internalID: 6035579957615512325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e49f252885431e440a518cf9836193c1
+      internalID: 9182045102268507464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_17
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 814f05d6b3568004ab085692a20fc8b1
+      internalID: 7660769056818609937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_18
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3519aa689d9b61943a5327c8abf1ef7e
+      internalID: -5445836282917365759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_19
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c527faa4c5b52fc45b0ac2f5820b3ec3
+      internalID: 5958972373870323012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_20
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e21c9b08ae23284c8f6cf98baac7c38
+      internalID: -791090392196047322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_21
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf52bd3a33db7442b598dbd853c0578
+      internalID: -7848340663490456741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_22
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bc2ba286b0040241ae3ea2935079016
+      internalID: 2498756700545644010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_23
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 560
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb0349075b8cc84fa1e2ddd7ea99291
+      internalID: 5765218555723618743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a712b9bf96f34ba4180811eabdb2812b
+      internalID: -2455875038113329080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_25
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 264043f67b51e2444ac2f37d115af7e4
+      internalID: -5330424757749530751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_26
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efd42a5a61feeb948b420f151bb09fc5
+      internalID: 5167303370074137538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_27
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58ccbef6fcf622643bd3ea9b4ce7f0f8
+      internalID: 5234722488392904969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_28
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d5bb330ddc3fe5408e57cd89ebd6f9e
+      internalID: -2706191292598731513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_29
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 396f9f9a5ccbc764b892afe8c2db0427
+      internalID: -4295820335547548833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_30
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22c1dd2eb20e9b24580a83b82ae443a7
+      internalID: 651779809782193365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_31
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 448
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 421f08943a78aff44b6dcf9bc8a75ab9
+      internalID: 5403256715210942491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ffdc482a6fc57f4ea08d02e6731d1f1
+      internalID: 2579739777173176327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_33
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ca0851ecf8174c46b05ff719b6ec1a2
+      internalID: 3398987122595041847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_34
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b43c2d230ee35be4985132c15fd7e5b0
+      internalID: -6674338903227433749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_35
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2fb061b1617efc4caa81dbd038edf26
+      internalID: -6965349479989679496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_36
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55eed8b26ca24b24495ea69835335eb4
+      internalID: -5848944873763551913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_37
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 966ac961e685dd74790e5bd5a1f34a49
+      internalID: -6747887927646539957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_38
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 453ba9db4fa332643b4101d18cec21f0
+      internalID: 319591347465290278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_39
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 336
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e73df23b7962da4a949c8eacf133523
+      internalID: 6291033824566383619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9cd4afc1dc7ae146b76c14ba77d7183
+      internalID: 3019497897252449889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_41
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 028f0ac4adceab449a40eb489e45fe6a
+      internalID: 3415013655296310314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_42
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d2a1c9907961a4786be6f22e64322d
+      internalID: 1635319617595177856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_43
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d3fc93286487184593f1c6e65cebf26
+      internalID: -1935259416164540153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_44
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4be1dc94d63b534bb6d022ebb0a2a7b
+      internalID: 4049972563805606436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_45
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f1b8b35f89d4d47b6c903d70c2f196
+      internalID: -3487522614663805021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_46
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a653c18ef0764f4bb0d40819b1ef78e
+      internalID: -4208370342480115090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_47
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 224
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd65da2f1e22b6c48ae744ca50d0c5d0
+      internalID: 1064771759301191309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd8ed522a52785547ab4e26e2114e887
+      internalID: 2913921484070897253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_49
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8645ce5cbafa68244a086fb6c1db0479
+      internalID: -5007121106636379746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_50
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7772ca2621ae118419413861b7824435
+      internalID: 5469916472986878714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_51
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0835408dfad1de64ca23f0c85ae55afc
+      internalID: 6809463121985629340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_52
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8663f109fb9bfed4a8b938d0dc28800d
+      internalID: -3684353059997342638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_53
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51bf09276f558a847a991a50eca2ac9d
+      internalID: -8535998986002250347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_54
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8428c371339014b45b233a0d9c974e36
+      internalID: -2078969893557728438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_55
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 112
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 965de4dd2931d9145a1ac0f5636aef08
+      internalID: 5527000128077692227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a63d8608c6c4bb4ea0792b9062de0d1
+      internalID: 8356011335824241727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_57
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ec6256e1fdf4f546aee9ab717830211
+      internalID: -3581522502086579911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_58
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed6c68e15f6ae5244a26a9a9bee3d81d
+      internalID: 418716235690002019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_59
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39e66e1d56cae804f94eab62795b6482
+      internalID: 2800001404834239954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_60
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f254e91c4f8bab4d89f48e4e13da7b1
+      internalID: -7223005252424592078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_61
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27a06597121111043b965506e85ddde4
+      internalID: 4275109584520963838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_62
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c24137f603197641bc733e925fb875b
+      internalID: -505821884637210291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fairy-grow-variants_63
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 112
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56469531b07f5c2438e79e630529695a
+      internalID: 4570859791069127154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 50d4cdb6754539b45828d88d9da4ac99
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fairy-grow-variants_00: -1774758746
+      fairy-grow-variants_01: 422516608
+      fairy-grow-variants_02: 162534182
+      fairy-grow-variants_03: -1909447669
+      fairy-grow-variants_04: 264758626
+      fairy-grow-variants_05: -787035424
+      fairy-grow-variants_06: 1077384938
+      fairy-grow-variants_07: -602799890
+      fairy-grow-variants_08: 1981488147
+      fairy-grow-variants_09: -2118263718
+      fairy-grow-variants_10: 5031675424536497577
+      fairy-grow-variants_11: -6406227298956984665
+      fairy-grow-variants_12: -574033530154918465
+      fairy-grow-variants_13: 3588612416566511569
+      fairy-grow-variants_14: 5749283203649993192
+      fairy-grow-variants_15: 6035579957615512325
+      fairy-grow-variants_16: 9182045102268507464
+      fairy-grow-variants_17: 7660769056818609937
+      fairy-grow-variants_18: -5445836282917365759
+      fairy-grow-variants_19: 5958972373870323012
+      fairy-grow-variants_20: -791090392196047322
+      fairy-grow-variants_21: -7848340663490456741
+      fairy-grow-variants_22: 2498756700545644010
+      fairy-grow-variants_23: 5765218555723618743
+      fairy-grow-variants_24: -2455875038113329080
+      fairy-grow-variants_25: -5330424757749530751
+      fairy-grow-variants_26: 5167303370074137538
+      fairy-grow-variants_27: 5234722488392904969
+      fairy-grow-variants_28: -2706191292598731513
+      fairy-grow-variants_29: -4295820335547548833
+      fairy-grow-variants_30: 651779809782193365
+      fairy-grow-variants_31: 5403256715210942491
+      fairy-grow-variants_32: 2579739777173176327
+      fairy-grow-variants_33: 3398987122595041847
+      fairy-grow-variants_34: -6674338903227433749
+      fairy-grow-variants_35: -6965349479989679496
+      fairy-grow-variants_36: -5848944873763551913
+      fairy-grow-variants_37: -6747887927646539957
+      fairy-grow-variants_38: 319591347465290278
+      fairy-grow-variants_39: 6291033824566383619
+      fairy-grow-variants_40: 3019497897252449889
+      fairy-grow-variants_41: 3415013655296310314
+      fairy-grow-variants_42: 1635319617595177856
+      fairy-grow-variants_43: -1935259416164540153
+      fairy-grow-variants_44: 4049972563805606436
+      fairy-grow-variants_45: -3487522614663805021
+      fairy-grow-variants_46: -4208370342480115090
+      fairy-grow-variants_47: 1064771759301191309
+      fairy-grow-variants_48: 2913921484070897253
+      fairy-grow-variants_49: -5007121106636379746
+      fairy-grow-variants_50: 5469916472986878714
+      fairy-grow-variants_51: 6809463121985629340
+      fairy-grow-variants_52: -3684353059997342638
+      fairy-grow-variants_53: -8535998986002250347
+      fairy-grow-variants_54: -2078969893557728438
+      fairy-grow-variants_55: 5527000128077692227
+      fairy-grow-variants_56: 8356011335824241727
+      fairy-grow-variants_57: -3581522502086579911
+      fairy-grow-variants_58: 418716235690002019
+      fairy-grow-variants_59: 2800001404834239954
+      fairy-grow-variants_60: -7223005252424592078
+      fairy-grow-variants_61: 4275109584520963838
+      fairy-grow-variants_62: -505821884637210291
+      fairy-grow-variants_63: 4570859791069127154
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -8,6 +8,7 @@ namespace Exam
     /// 연필·페이즈 파트가 나오기 전까지 시험지를 혼자 테스트하는 용도.
     /// 마우스가 연필 끝이 되고, 보스 패턴 없이 곧바로 답안 페이즈가 이어진다. R: 다시 시작
     /// </summary>
+    [DefaultExecutionOrder(200)] // 시네머신(100)이 카메라를 옮긴 다음에 안내 글자를 맞춘다.
     public class ExamTestDriver : MonoBehaviour
     {
         [SerializeField] ExamSheet sheet;
@@ -50,11 +51,7 @@ namespace Exam
             statusText.transform.localScale = statusScale * widening;
         }
 
-        void Restart()
-        {
-            sheet.StartExam();
-            if (sheet.Font != null) statusText.font = sheet.Font;
-        }
+        void Restart() => sheet.StartExam();
 
         void OnExamStarted() => statusText.text = "시험 시작!";
 

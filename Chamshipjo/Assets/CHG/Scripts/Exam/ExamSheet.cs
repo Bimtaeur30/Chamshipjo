@@ -1,27 +1,31 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
+using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Exam
 {
     /// <summary>
     /// 시험 진행. 전체 시험지를 보여준 뒤 한 문제씩 확대해 연필 끝으로 답을 확정하고,
-    /// 다 풀면 전체 시험지로 돌아와 한 문제씩 채점한다.
+    /// 다 풀면 1번부터 다시 한 문제씩 확대해 채점하고 맨 위로 올라가 점수를 보여준다.
     ///
     /// 연결 방법
     ///  - 연필: PencilTip에 연필 끝 Transform을 넣는다. 학생이 노리는 위치는 StudentTargetPosition.
     ///  - 페이즈: StartExam()으로 시작한다. QuestionShown(문제가 화면에 도착함)이 올 때마다
     ///           보스 패턴을 진행하고, 끝나면 BeginAnswerPhase()를 부른다.
     ///           답이 확정되면 AnswerConfirmed가 오고 답안 페이즈는 자동으로 끝난다.
-    ///  - 채점: 마지막 문제까지 풀면 QuestionGraded가 한 문제씩 오고, 끝나면 ExamFinished가 온다.
+    ///  - 채점: 마지막 문제까지 풀면 QuestionGraded가 한 문제씩 오고, 끝나면 시험지 맨 위로 올라간 뒤 ExamFinished가 온다.
     /// </summary>
     public class ExamSheet : MonoBehaviour
     {
-        enum Step { Idle, Intro, MovingToQuestion, Question, Answered, MovingToResult, Grading }
+        enum Step { Idle, Intro, MovingToQuestion, Question, Answered, MovingToGrade, Grading, MovingToResult }
 
         [Header("문제")]
+        [Tooltip("낼 수 있는 모든 문제. 시험마다 여기서 겹치지 않게 뽑는다.")]
         [SerializeField] List<QuestionData> questions = new();
+        [Tooltip("한 시험에 나오는 문제 수")]
+        [SerializeField, Min(1)] int questionsPerExam = 10;
 
         [Header("판정")]
         [Tooltip("연필 끝 Transform")]
@@ -36,22 +40,18 @@ namespace Exam
         [SerializeField, Min(0f)] float introDuration = 1f;
         [Tooltip("확정 후 마킹을 보여주고 아래로 내려가기까지의 시간(초)")]
         [SerializeField, Min(0f)] float nextQuestionDelay = 0.6f;
-        [Tooltip("다 푼 뒤 한 문제씩 채점하는 간격(초)")]
-        [SerializeField, Min(0f)] float gradeInterval = 0.8f;
+        [Tooltip("채점할 때 한 문제에 머무르는 시간(초). 표시를 긋는 시간(약 0.4초)도 들어간다.")]
+        [SerializeField, Min(0f)] float gradeDuration = 0.9f;
 
         [Header("표시")]
         [SerializeField] ExamPage page;
         [SerializeField] ExamCamera view;
-        [Tooltip("비워 두면 PC에 설치된 바탕체(없으면 맑은 고딕)를 쓴다. 빌드 전에 배포 가능한 한글 폰트를 넣을 것.")]
-        [SerializeField] TMP_FontAsset font;
-        [Tooltip("큰 제목 글꼴. 비워 두면 PC에 설치된 맑은 고딕 굵은 글꼴을 쓴다.")]
-        [SerializeField] TMP_FontAsset titleFont;
-        [SerializeField] TMP_Text titleText;
 
         readonly List<QuestionData> activeQuestions = new();
+        readonly List<int> studentIndices = new();
         Step step;
         float waitTimer;
-        int gradedCount;
+        int gradingIndex;
 
         /// <summary>시험이 시작됨. 아직 전체 시험지가 보이는 상태.</summary>
         public event Action ExamStarted;
@@ -59,9 +59,9 @@ namespace Exam
         public event Action<int> QuestionShown;
         /// <summary>답이 확정됨. 정답 여부(IsCorrect)는 채점 전까지 플레이어에게 보여주지 않는다.</summary>
         public event Action<AnswerResult> AnswerConfirmed;
-        /// <summary>다 푼 뒤 전체 시험지에서 한 문제를 채점함. 1번부터 차례로 온다.</summary>
+        /// <summary>다 푼 뒤 확대해서 보여주는 문제를 채점함. 1번부터 차례로 온다.</summary>
         public event Action<AnswerResult> QuestionGraded;
-        /// <summary>마지막 문제까지 채점이 끝남 (총점)</summary>
+        /// <summary>마지막 문제까지 채점하고 시험지 맨 위에 도착함 (총점)</summary>
         public event Action<int> ExamFinished;
 
         public Transform PencilTip { get => pencilTip; set => pencilTip = value; }
@@ -74,7 +74,6 @@ namespace Exam
         public int QuestionIndex { get; private set; }
         public int QuestionCount => activeQuestions.Count;
         public ExamScore Score { get; private set; }
-        public TMP_FontAsset Font => font;
 
         public QuestionData CurrentQuestion => IsRunning ? activeQuestions[QuestionIndex] : null;
         /// <summary>시험지 위의 문제 칸. 순서는 문제 인덱스와 같다.</summary>
@@ -87,14 +86,16 @@ namespace Exam
         /// </summary>
         public Rect QuestionArea => view.QuestionArea(CurrentBlock.transform.position);
         /// <summary>학생이 연필을 옮기려는 오답 원의 중심. QuestionShown 이후 답이 확정될 때까지 고정된다.</summary>
-        public Vector2 StudentTargetPosition => CurrentBlock.Choices[CurrentQuestion.StudentIndex].Center;
+        public Vector2 StudentTargetPosition => CurrentBlock.Choices[studentIndices[QuestionIndex]].Center;
         /// <summary>실제 정답 원의 중심. QuestionShown 이후 답이 확정될 때까지 고정된다.</summary>
         public Vector2 CorrectPosition => CurrentBlock.Choices[CurrentQuestion.CorrectIndex].Center;
 
         void Update() => Tick(Time.deltaTime);
 
-        public void StartExam() => StartExam(questions);
+        /// <summary>문제 목록에서 무작위로 뽑아 시작한다. 부를 때마다 문제와 순서가 달라진다.</summary>
+        public void StartExam() => StartExam(questions.OrderBy(_ => Random.value).Take(questionsPerExam));
 
+        /// <summary>정해진 문제를 순서대로 낸다.</summary>
         public void StartExam(IEnumerable<QuestionData> examQuestions)
         {
             step = Step.Idle;
@@ -102,6 +103,7 @@ namespace Exam
 
             // 잘못된 문제 하나 때문에 시험이 멈추지 않도록 건너뛴다.
             activeQuestions.Clear();
+            studentIndices.Clear();
             foreach (QuestionData question in examQuestions)
             {
                 if (question == null)
@@ -109,7 +111,10 @@ namespace Exam
                 else if (!question.IsValid(out string error))
                     Debug.LogError($"[시험지] {question.name}을(를) 건너뜁니다: {error}", question);
                 else
+                {
                     activeQuestions.Add(question);
+                    studentIndices.Add(question.PickStudentIndex());
+                }
             }
 
             if (activeQuestions.Count == 0)
@@ -127,7 +132,6 @@ namespace Exam
             Score = new ExamScore(activeQuestions.Count);
             QuestionIndex = 0;
             page.Build(activeQuestions);
-            ApplyFont();
             view.SnapToWhole(page.Area);
             waitTimer = introDuration;
             step = Step.Intro;
@@ -178,34 +182,36 @@ namespace Exam
                     }
                     else
                     {
-                        view.MoveToWhole(page.Area);
+                        GoToGrade(0);
+                    }
+                    break;
+
+                case Step.MovingToGrade:
+                    if (!view.Tick(deltaTime)) break;
+                    waitTimer = gradeDuration;
+                    step = Step.Grading;
+                    QuestionGraded?.Invoke(Score.Results[gradingIndex]);
+                    break;
+
+                case Step.Grading:
+                    waitTimer -= deltaTime;
+                    if (waitTimer > 0f) break;
+                    if (gradingIndex + 1 < Score.Results.Count)
+                    {
+                        GoToGrade(gradingIndex + 1);
+                    }
+                    else
+                    {
+                        view.MoveToHeader(page.Header);
                         step = Step.MovingToResult;
                     }
                     break;
 
                 case Step.MovingToResult:
                     if (!view.Tick(deltaTime)) break;
-                    gradedCount = 0;
-                    waitTimer = gradeInterval;
-                    step = Step.Grading;
-                    break;
-
-                case Step.Grading:
-                    waitTimer -= deltaTime;
-                    if (waitTimer > 0f) break;
-                    if (gradedCount < Score.Results.Count)
-                    {
-                        waitTimer = gradeInterval;
-                        AnswerResult result = Score.Results[gradedCount];
-                        gradedCount++; // ?.Invoke 안에 넣으면 듣는 쪽이 없을 때 늘어나지 않는다.
-                        QuestionGraded?.Invoke(result);
-                    }
-                    else
-                    {
-                        step = Step.Idle;
-                        IsAnswerPhase = false;
-                        ExamFinished?.Invoke(Score.Score);
-                    }
+                    step = Step.Idle;
+                    IsAnswerPhase = false;
+                    ExamFinished?.Invoke(Score.Score);
                     break;
             }
         }
@@ -215,6 +221,13 @@ namespace Exam
             QuestionIndex = index;
             view.MoveToQuestion(Blocks[index].transform.position);
             step = Step.MovingToQuestion;
+        }
+
+        void GoToGrade(int index)
+        {
+            gradingIndex = index;
+            view.MoveToGrade(Blocks[index].transform.position);
+            step = Step.MovingToGrade;
         }
 
         void Judge(float deltaTime)
@@ -245,31 +258,6 @@ namespace Exam
             var result = new AnswerResult(QuestionIndex, chosenIndex, CurrentQuestion.CorrectIndex);
             Score.Add(result);
             AnswerConfirmed?.Invoke(result);
-        }
-
-        void ApplyFont()
-        {
-            if (font == null) font = LoadInstalledFont();
-            if (font == null)
-            {
-                Debug.LogWarning("[시험지] 바탕체와 맑은 고딕이 모두 없습니다. ExamSheet의 Font에 한글 폰트를 넣어 주세요.", this);
-                return;
-            }
-
-            foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>(true)) text.font = font;
-
-            if (titleFont == null) titleFont = TMP_FontAsset.CreateFontAsset("Malgun Gothic", "Bold");
-            if (titleFont != null) titleText.font = titleFont;
-        }
-
-        static TMP_FontAsset LoadInstalledFont()
-        {
-            TMP_FontAsset gothic = TMP_FontAsset.CreateFontAsset("Malgun Gothic", "Regular");
-            TMP_FontAsset serif = TMP_FontAsset.CreateFontAsset("Batang", "Regular");
-            if (serif == null) return gothic;
-            // 바탕체에 없는 글자는 맑은 고딕으로 보여준다.
-            if (gothic != null) serif.fallbackFontAssetTable = new List<TMP_FontAsset> { gothic };
-            return serif;
         }
     }
 }
