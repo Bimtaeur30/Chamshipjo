@@ -2,11 +2,10 @@ using System;
 
 namespace KSY.InGame
 {
-    public sealed class Health : IHealth
+    public sealed class Health : HudSource, IHealth
     {
         public int Current { get; private set; }
         public int Max { get; }
-        public event Action Changed;
 
         public Health(int max)
         {
@@ -23,7 +22,7 @@ namespace KSY.InGame
             value = Math.Clamp(value, 0, Max);
             if (value == Current) return;
             Current = value;
-            Changed?.Invoke();
+            NotifyChanged();
         }
     }
 }

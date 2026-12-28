@@ -2,13 +2,12 @@ using System;
 
 namespace KSY.InGame
 {
-    public sealed class ItemBelt : IItemSlots, IItemUser
+    public sealed class ItemBelt : HudSource, IItemSlots, IItemUser
     {
         readonly IUsableItem[] slots;
 
         public int Count => slots.Length;
         public int SelectedIndex { get; private set; }
-        public event Action Changed;
 
         public ItemBelt(int slotCount) => slots = new IUsableItem[slotCount];
 
@@ -18,7 +17,7 @@ namespace KSY.InGame
             int empty = Array.IndexOf(slots, null);
             if (empty < 0) return false;
             slots[empty] = item;
-            Changed?.Invoke();
+            NotifyChanged();
             return true;
         }
 
@@ -35,7 +34,7 @@ namespace KSY.InGame
             SelectedIndex = slot;
             bool used = slots[slot] != null && slots[slot].TryUse();
             if (used) slots[slot] = null;
-            Changed?.Invoke();
+            NotifyChanged();
             return used;
         }
 
@@ -43,7 +42,7 @@ namespace KSY.InGame
         {
             Array.Clear(slots, 0, slots.Length);
             SelectedIndex = 0;
-            Changed?.Invoke();
+            NotifyChanged();
         }
     }
 }

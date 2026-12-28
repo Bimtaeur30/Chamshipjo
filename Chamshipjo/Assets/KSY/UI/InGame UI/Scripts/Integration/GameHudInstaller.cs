@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Chamshipjo.Boss;
 using Exam;
 using UnityEngine;
@@ -23,10 +25,8 @@ namespace KSY.InGame
         [SerializeField] BossController boss;
 
         readonly Notice notice = new();
-        PlayerHealthSource health;
-        ExamSheetSource progress;
-        PlayerWeaponSource weapons;
-        PlayerItemSource items;
+        readonly List<IDisposable> connections = new();
+        PolledSource[] polledSources = Array.Empty<PolledSource>();
         ExamItemSupplier supplier;
 
         public bool AutoLoad => autoLoad;
@@ -44,49 +44,53 @@ namespace KSY.InGame
             }
 
             var weaponController = player.GetComponent<KTJ.PlayerWeaponController>();
-            if (boss != null) SupplyItems(weaponController);
+            var bag = new PlayerBag(player.GetComponent<KTJ.PlayerItemController>());
 
-            health = new PlayerHealthSource(player.Health);
-            progress = new ExamSheetSource(sheet);
-            weapons = new PlayerWeaponSource(weaponController, WeaponCatalog);
-            items = new PlayerItemSource(player, ItemCatalog, shownItemSlots);
+            // KTJ의 ExamItems가 붙어 있으면 그쪽이 가방을 채운다.
+            if (boss != null && player.GetComponent<KTJ.ExamItems>() == null)
+            {
+                pencil.Bind(boss.RightHand, weaponController);
+                supplier = Connect(new ExamItemSupplier(sheet, bag, pencil, notice, CreateItemEffects()));
+            }
+
+            var health = Connect(new PlayerHealthSource(player.Health));
+            var progress = Connect(new ExamSheetSource(sheet));
+            var weapons = new PlayerWeaponSource(weaponController, WeaponCatalog);
+            var items = new PlayerItemSource(player, bag, ItemCatalog, shownItemSlots);
+            polledSources = new PolledSource[] { weapons, items };
 
             InGameHud hud = Install(progress, health, weapons, items, notice);
             GetComponent<PlayfieldCameraFit>().Bind(hud);
         }
 
-        /// <summary>쓴 아이템을 다시 채운다.</summary>
-        public void RefillItems() => supplier?.Refill();
-
-        void SupplyItems(KTJ.PlayerWeaponController weaponController)
-        {
-            // KTJ의 ExamItems가 붙어 있으면 그쪽이 가방을 채운다.
-            if (player.GetComponent<KTJ.ExamItems>() != null) return;
-
-            pencil.Bind(boss.RightHand, weaponController);
-            supplier = new ExamItemSupplier(sheet, player.GetComponent<KTJ.PlayerItemController>(), pencil, notice,
-                new IItemEffect[]
-                {
-                    // 순서는 Items 표와 같다.
-                    new RevealAnswerEffect(sheet),
-                    new BlockPencilEffect(pencil),
-                    new SlowPencilEffect(pencil),
-                    new FreezePencilEffect(pencil),
-                });
-        }
-
         // 플레이어가 이번 프레임의 입력을 처리한 뒤에 확인한다.
         void LateUpdate()
         {
-            weapons?.Poll();
-            items?.Poll();
+            foreach (PolledSource source in polledSources) source.Poll();
         }
 
         void OnDestroy()
         {
-            supplier?.Dispose();
-            health?.Dispose();
-            progress?.Dispose();
+            foreach (IDisposable connection in connections) connection.Dispose();
+        }
+
+        /// <summary>쓴 아이템을 다시 채운다.</summary>
+        public void RefillItems() => supplier?.Refill();
+
+        // 순서는 Items 표와 같다.
+        IItemEffect[] CreateItemEffects() => new IItemEffect[]
+        {
+            new RevealAnswerEffect(sheet),
+            new PencilItemEffect(pencil.Block, "여기는 못 지나가!"),
+            new PencilItemEffect(_ => pencil.Slow(), "연필이 느려졌어!"),
+            new PencilItemEffect(_ => pencil.Freeze(), "연필이 멈췄어!"),
+        };
+
+        // 이 화면이 사라질 때 함께 끊을 연결로 기억해 둔다.
+        T Connect<T>(T connection) where T : IDisposable
+        {
+            connections.Add(connection);
+            return connection;
         }
     }
 }
