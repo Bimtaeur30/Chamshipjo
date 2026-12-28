@@ -18,10 +18,28 @@ namespace Chamshipjo.Boss
 
         [Header("진행")]
         [SerializeField] float confirmTime = 3f;
-        [SerializeField] float duration = 15f;
+        [SerializeField] float duration = 10f;
         [SerializeField] float annoyancePerHit = 15f;
 
         AnswerChoice[] choices;
+
+        AnswerChoice target;
+        int glances;
+        float waited;
+
+        protected AnswerChoice[] Choices => choices;
+        /// <summary>학생이 정답이라고 믿는 오답.</summary>
+        protected AnswerChoice Favorite { get; private set; }
+        /// <summary>"이게 정답이다!" 표시를 켤 선택지. Think 에서 정한다.</summary>
+        protected AnswerChoice Highlighted { get; set; }
+        protected float ConvincedTime => convincedTime;
+        /// <summary>요정의 힘이 먹히는 정도. 작을수록 학생이 버틴다.</summary>
+        protected virtual float PushScale => 1f;
+        protected virtual HandPose Pose => HandPose.Pencil;
+        protected virtual bool CanConfirm => true;
+
+        /// <summary>요정이 연필을 밀거나 끌었을 때.</summary>
+        protected virtual void OnFairyPush(BossContext ctx, Vector2 push, Vector2 tipPosition) { }
 
         public override bool CanRun(BossContext ctx) =>
             ctx.RightHand.TryGetComponent<PencilTip>(out _) &&
@@ -32,7 +50,7 @@ namespace Chamshipjo.Boss
             choices = FindObjectsByType<AnswerChoice>();
             foreach (var c in choices) c.ResetVisual();
 
-            ctx.RightHand.SetPose(HandPose.Pencil);
+            ctx.RightHand.SetPose(Pose);
             yield return ctx.RightHand.MoveTo(ctx.Arena.center, 0f, ctx.Scaled(0.6f));
         }
 
@@ -44,34 +62,24 @@ namespace Chamshipjo.Boss
 
             // 학생은 오답 하나를 정답이라고 믿는다.
             var wrong = choices.Where(c => !c.Correct).ToArray();
-            var favorite = wrong[Random.Range(0, wrong.Length)];
+            Favorite = wrong[Random.Range(0, wrong.Length)];
+            Highlighted = null;
+            Begin(ctx);
 
-            var target = NextGlance(favorite, null);
-            int glances = 0;
-            float waited = 0f, held = 0f;
+            float held = 0f;
             AnswerChoice holding = null;
 
             for (float time = 0f; time < duration; time += Time.deltaTime)
             {
-                bool convinced = target == favorite;
-                var position = Vector2.MoveTowards(hand.Position, target.Position,
-                    moveSpeed * ctx.Speed * Time.deltaTime);
-                position = ctx.ClampToArena(position + tip.Step(Time.deltaTime));
+                var position = Think(ctx, hand.Position, Time.deltaTime);
+                position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * PushScale);
                 hand.Place(position, 0f);
+                foreach (var c in choices) c.SetConvinced(c == Highlighted);
 
-                if (tip.ConsumePushed()) ctx.AddAnnoyance(annoyancePerHit);
-
-                // 목표에 도착해 있는 시간만 센다. 밀려나면 다시 끌고 온다.
-                bool arrived = Vector2.Distance(position, target.Position) < target.Radius * 0.3f;
-                if (arrived) waited += Time.deltaTime;
-                favorite.SetConvinced(convinced && arrived);
-
-                if (waited >= (convinced ? convincedTime : glanceTime))
+                if (tip.ConsumePushed(out var push))
                 {
-                    waited = 0f;
-                    favorite.SetConvinced(false);
-                    glances = convinced ? 0 : glances + 1;
-                    target = glances >= glancesBeforeConvinced ? favorite : NextGlance(favorite, target);
+                    ctx.AddAnnoyance(annoyancePerHit);
+                    OnFairyPush(ctx, push, position);
                 }
 
                 var inside = choices.FirstOrDefault(c => c.Contains(position));
@@ -82,9 +90,8 @@ namespace Chamshipjo.Boss
                     held = 0f;
                 }
 
-                if (holding)
+                if (holding && CanConfirm)
                 {
-                    // 학생이 스스로 멈춘 시간은 convincedTime 이 confirmTime 보다 짧아 확정되지 않는다.
                     held += Time.deltaTime;
                     holding.SetProgress(held / confirmTime);
                     if (held >= confirmTime)
@@ -106,10 +113,44 @@ namespace Chamshipjo.Boss
             yield return ctx.RightHand.ReturnHome(ctx.Scaled(0.5f));
         }
 
-        AnswerChoice NextGlance(AnswerChoice favorite, AnswerChoice current)
+        /// <summary>고르기를 시작할 때 상태를 초기화한다.</summary>
+        protected virtual void Begin(BossContext ctx)
         {
-            var others = choices.Where(c => c != favorite && c != current).ToArray();
-            return others.Length > 0 ? others[Random.Range(0, others.Length)] : favorite;
+            glances = 0;
+            waited = 0f;
+            target = NextGlance(null);
+        }
+
+        /// <summary>학생이 이번 프레임에 연필을 옮기려는 위치. 요정의 힘은 이 뒤에 더해진다.</summary>
+        protected virtual Vector2 Think(BossContext ctx, Vector2 position, float deltaTime)
+        {
+            bool convinced = target == Favorite;
+            var next = Toward(ctx, position, target.Position, 1f, deltaTime);
+
+            // 목표에 도착해 있는 시간만 센다. 밀려나면 다시 끌고 온다.
+            bool arrived = Arrived(next, target);
+            if (arrived) waited += deltaTime;
+            Highlighted = convinced && arrived ? Favorite : null;
+
+            if (waited >= (convinced ? convincedTime : glanceTime))
+            {
+                waited = 0f;
+                glances = convinced ? 0 : glances + 1;
+                target = glances >= glancesBeforeConvinced ? Favorite : NextGlance(target);
+            }
+            return next;
+        }
+
+        protected Vector2 Toward(BossContext ctx, Vector2 from, Vector2 to, float speedScale, float deltaTime) =>
+            Vector2.MoveTowards(from, to, moveSpeed * speedScale * ctx.Speed * deltaTime);
+
+        protected static bool Arrived(Vector2 position, AnswerChoice choice) =>
+            Vector2.Distance(position, choice.Position) < choice.Radius * 0.3f;
+
+        AnswerChoice NextGlance(AnswerChoice current)
+        {
+            var others = choices.Where(c => c != Favorite && c != current).ToArray();
+            return others.Length > 0 ? others[Random.Range(0, others.Length)] : Favorite;
         }
     }
 }

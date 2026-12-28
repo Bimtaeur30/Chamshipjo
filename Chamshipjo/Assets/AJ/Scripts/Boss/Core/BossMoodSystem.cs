@@ -9,7 +9,7 @@ namespace Chamshipjo.Boss
     [Serializable]
     public class BossMoodSystem
     {
-        [SerializeField, Min(0)] int calmBeforeAnnoyed = 2;
+        [SerializeField, Min(0)] int calmBeforeAnnoyed = 3;
         [SerializeField, Min(1f)] float threshold = 100f;
 
         int calmStreak;

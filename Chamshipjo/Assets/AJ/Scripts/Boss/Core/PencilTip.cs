@@ -19,7 +19,7 @@ namespace Chamshipjo.Boss
         [SerializeField, Min(0f)] float maxSpeed = 10f;
 
         Vector2 velocity;
-        bool pushed;
+        Vector2 pushed;
 
         public Vector2 TipPosition => transform.position;
 
@@ -30,14 +30,14 @@ namespace Chamshipjo.Boss
         {
             Movable = value;
             velocity = Vector2.zero;
-            pushed = false;
+            pushed = Vector2.zero;
         }
 
         public void Push(Vector2 push)
         {
             if (!Movable) return;
             velocity = Vector2.ClampMagnitude(velocity + push, maxSpeed);
-            pushed = true;
+            pushed += push;
         }
 
         /// <summary>이번 프레임에 요정 때문에 움직일 거리.</summary>
@@ -48,12 +48,12 @@ namespace Chamshipjo.Boss
             return move;
         }
 
-        /// <summary>마지막 확인 뒤로 맞은 적이 있는지.</summary>
-        public bool ConsumePushed()
+        /// <summary>마지막 확인 뒤로 맞은 적이 있는지. push 는 그동안 받은 힘의 합.</summary>
+        public bool ConsumePushed(out Vector2 push)
         {
-            bool result = pushed;
-            pushed = false;
-            return result;
+            push = pushed;
+            pushed = Vector2.zero;
+            return push != Vector2.zero;
         }
     }
 }

@@ -22,7 +22,7 @@ namespace Chamshipjo.Boss
 
         [Header("진행")]
         [SerializeField, Min(1)] int patternsPerPhase = 6;
-        [SerializeField, Min(0f)] float gapBetweenPatterns = 0.6f;
+        [SerializeField, Min(0f), Tooltip("패턴이 끝나고 다음 패턴까지 쉬는 시간(초)")] float gapBetweenPatterns = 1.5f;
         [SerializeField, Min(0f)] float speedUpPerRound = 0.1f;
         [SerializeField] bool playOnStart;
         [SerializeField] BossMoodSystem mood = new();
@@ -81,6 +81,7 @@ namespace Chamshipjo.Boss
             context.ClearTelegraphs();
             leftHand.ResetToHome();
             rightHand.ResetToHome();
+            rightHand.SetPose(HandPose.Pencil);
             if (rightHand.TryGetComponent(out PencilTip tip)) tip.SetMovable(false);
             foreach (var choice in FindObjectsByType<AnswerChoice>()) choice.ResetVisual();
         }

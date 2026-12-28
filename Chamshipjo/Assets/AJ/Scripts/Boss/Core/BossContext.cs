@@ -69,11 +69,19 @@ namespace Chamshipjo.Boss
             Apply(Physics2D.OverlapCircleAll(center, radius), center, damage, source, alreadyHit);
 
         public void HitBox(Vector2 center, Vector2 size, float damage, BossPattern source,
-            HashSet<IBossHittable> alreadyHit = null) =>
-            Apply(Physics2D.OverlapBoxAll(center, size, 0f), center, damage, source, alreadyHit);
+            HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>
+            Apply(Physics2D.OverlapBoxAll(center, size, 0f), center, damage, source, alreadyHit, knockback);
+
+        /// <summary>범위와 상관없이 요정에게 바로 벌을 준다.</summary>
+        public void HitPlayer(float damage, BossPattern source)
+        {
+            if (!controller.Player) return;
+            var target = controller.Player.GetComponentInParent<IBossHittable>();
+            target?.OnBossHit(new BossHit(PlayerPosition, damage, source));
+        }
 
         void Apply(Collider2D[] colliders, Vector2 origin, float damage, BossPattern source,
-            HashSet<IBossHittable> alreadyHit)
+            HashSet<IBossHittable> alreadyHit, Vector2 knockback = default)
         {
             if (alreadyHit == null)
             {
@@ -85,7 +93,7 @@ namespace Chamshipjo.Boss
             {
                 var target = col.GetComponentInParent<IBossHittable>();
                 if (target != null && alreadyHit.Add(target))
-                    target.OnBossHit(new BossHit(origin, damage, source));
+                    target.OnBossHit(new BossHit(origin, damage, source, knockback));
             }
         }
     }

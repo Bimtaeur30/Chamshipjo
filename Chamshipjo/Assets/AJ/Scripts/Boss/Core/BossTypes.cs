@@ -7,19 +7,22 @@ namespace Chamshipjo.Boss
     [Flags]
     public enum BossMood { Calm = 1, Annoyed = 2 }
 
-    public enum HandPose { Back, Sweep, Pencil }
+    public enum HandPose { Back, Sweep, Pencil, RedPencil, Eraser }
 
     public readonly struct BossHit
     {
         public readonly Vector2 Origin;
         public readonly float Damage;
         public readonly BossPattern Source;
+        /// <summary>밀려나는 속도. 대부분의 공격은 0.</summary>
+        public readonly Vector2 Knockback;
 
-        public BossHit(Vector2 origin, float damage, BossPattern source)
+        public BossHit(Vector2 origin, float damage, BossPattern source, Vector2 knockback = default)
         {
             Origin = origin;
             Damage = damage;
             Source = source;
+            Knockback = knockback;
         }
     }
 
