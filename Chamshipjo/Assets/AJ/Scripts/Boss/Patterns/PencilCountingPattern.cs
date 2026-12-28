@@ -19,7 +19,7 @@ namespace Chamshipjo.Boss
 
         protected override void Begin(BossContext ctx)
         {
-            order = Choices.Where(c => !c.Correct).OrderBy(c => c.Position.x).ToArray();
+            order = Choices.Where(c => c.OpenWrong).OrderBy(c => c.Position.x).ToArray();
             index = 0;
             StartCounting();
         }

@@ -22,6 +22,9 @@ namespace Chamshipjo.Game
         [SerializeField] Sprite highlightSprite;
         [SerializeField] Material highlightMaterial;
 
+        [Header("화면")]
+        [SerializeField, Range(0f, 25f), Tooltip("카메라를 눕히는 각도. 클수록 원근이 강하다. 0이면 정면")] float tiltAngle = 10f;
+
         [Header("타격감")]
         [SerializeField, Min(0f), Tooltip("연필을 친 순간 멈칫하는 시간(초)")] float hitStopTime = 0.06f;
 
@@ -35,6 +38,7 @@ namespace Chamshipjo.Game
             weapons = player.GetComponent<KTJ.PlayerWeaponController>();
             boss.Player = player.transform;
             boss.ExternalJudge = true;
+            gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
         }
 
         void OnEnable()
@@ -79,6 +83,15 @@ namespace Chamshipjo.Game
             foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
             gameOver = false;
             sheet.StartExam();
+        }
+
+        /// <summary>X 친 선택지는 시험지에서도 차오르지 않게 한다. ExamSheet 는 건드리지 않고 진행도만 되돌린다.</summary>
+        void LateUpdate()
+        {
+            if (!sheet.IsRunning) return;
+            var choices = sheet.CurrentBlock.Choices;
+            for (int i = 0; i < proxies.Count && i < choices.Count; i++)
+                if (proxies[i].gameObject.activeSelf && proxies[i].Crossed) choices[i].ResetHold();
         }
 
         void Update()
@@ -175,15 +188,18 @@ namespace Chamshipjo.Game
             var go = new GameObject("BossChoice");
             go.transform.SetParent(transform, false);
 
+            var frames = boss.Vfx ? boss.Vfx.ConfidenceFrames : null;
+            var shape = frames != null && frames.Length > 0 ? frames[0] : highlightSprite;
+
             var ring = new GameObject("Highlight").AddComponent<SpriteRenderer>();
             ring.transform.SetParent(go.transform, false);
-            ring.transform.localScale = Vector3.one * (choiceRadius * 2f / highlightSprite.bounds.size.x);
-            ring.sprite = highlightSprite;
+            ring.transform.localScale = Vector3.one * (choiceRadius * 2f / shape.bounds.size.x);
+            ring.sprite = shape;
             ring.sharedMaterial = highlightMaterial;
             ring.sortingOrder = 2;
 
             var proxy = go.AddComponent<AnswerChoice>();
-            proxy.UseHighlightOnly(ring);
+            proxy.UseHighlightOnly(ring, frames);
             return proxy;
         }
     }

@@ -34,14 +34,14 @@ namespace Chamshipjo.Boss
                 {
                     turn = turnTime;
                     // 휘젓더라도 향하는 곳은 오답 근처
-                    var wrong = Choices.Where(c => !c.Correct).ToArray();
+                    var wrong = Choices.Where(c => c.OpenWrong).ToArray();
                     point = wrong[Random.Range(0, wrong.Length)].Position
                         + new Vector2(Random.Range(-0.8f, 0.8f), Random.Range(-wanderHeight, wanderHeight));
                 }
 
                 if (elapsed >= wanderTime)
                 {
-                    drop = Choices.Where(c => !c.Correct)
+                    drop = Choices.Where(c => c.OpenWrong)
                         .OrderBy(c => Vector2.Distance(c.Position, position)).First();
                     elapsed = 0f;
                 }

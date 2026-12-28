@@ -34,6 +34,10 @@ namespace Chamshipjo.Boss
         [SerializeField] float harassWarnTime = 0.7f;
         [SerializeField] float harassRadius = 1.2f;
 
+        [Header("마음 바꾸기")]
+        [SerializeField, Min(1), Tooltip("정한 답에서 이만큼 밀려나면 다른 답을 고른다")] int doubtAfter = 2;
+        [SerializeField, Min(0f), Tooltip("\"이게 아닌가?\" 하고 멈칫하는 시간(초)")] float doubtTime = 0.7f;
+
         [Header("진행")]
         [SerializeField] float confirmTime = 3f;
         [SerializeField] float duration = 10f;
@@ -73,7 +77,7 @@ namespace Chamshipjo.Boss
 
         public override bool CanRun(BossContext ctx) =>
             ctx.RightHand.TryGetComponent<PencilTip>(out _) &&
-            FindObjectsByType<AnswerChoice>().Any(c => !c.Correct);
+            FindObjectsByType<AnswerChoice>().Any(c => c.OpenWrong);
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
@@ -90,7 +94,7 @@ namespace Chamshipjo.Boss
             tip.SetMovable(true);
 
             // 학생은 오답 하나를 정답이라고 믿는다.
-            var wrong = choices.Where(c => !c.Correct).ToArray();
+            var wrong = choices.Where(c => c.OpenWrong).ToArray();
             Favorite = wrong.FirstOrDefault(c => c.StudentPick);
             if (!Favorite) Favorite = wrong[Random.Range(0, wrong.Length)];
             Highlighted = null;
@@ -105,17 +109,44 @@ namespace Chamshipjo.Boss
             slapping = false;
             AnswerChoice caught = null, released = null;
             AnswerChoice holding = null;
+            // "이거다" 하고 정한 선택지. 정하고 나면 확정될 때까지 그만두지 않는다.
+            AnswerChoice decided = null;
+            AnswerChoice leaving = null;      // 방금 쳐서 벗어나는 중인 정한 답
+            int pushedAway = 0;
+            float doubting = 0f;
+            bool changedMind = false;
 
             // 요정이 밀어 넣은 원 안에 연필이 있으면, 확정될 기회를 주려고 시간이 다 돼도 잠깐 더 이어간다.
             bool Defending(float time) =>
                 CanConfirm && caught && holding == caught && time < duration + maxOvertime;
 
-            for (float time = 0f; time < duration || Defending(time); time += Time.deltaTime)
+            for (float time = 0f; time < duration || Defending(time) || (CanConfirm && decided); time += Time.deltaTime)
             {
                 // 맞은 직후에는 학생이 손에 힘을 못 줘서 밀린 만큼 그대로 간다.
                 stagger -= Time.deltaTime;
                 Vector2 current = hand.Position;
-                var position = Think(ctx, current, Time.deltaTime);
+                Vector2 position;
+                doubting -= Time.deltaTime;
+                if (doubting > 0f)
+                {
+                    // "이게 아닌가?" 멈춰 서서 손을 떤다.
+                    Highlighted = null;
+                    position = current;
+                    hand.Jitter = Random.insideUnitCircle * 0.09f;
+                }
+                else if (CanConfirm && decided && (changedMind || time >= duration))
+                {
+                    hand.Jitter = Vector2.zero;
+                    // 시간이 지나도, 마음을 바꾼 뒤에도 밀려나면 다시 돌아와서 찍는다.
+                    Highlighted = decided;
+                    position = Toward(ctx, current, decided.Position, 1f, Time.deltaTime);
+                }
+                else
+                {
+                    hand.Jitter = Vector2.zero;
+                    position = Think(ctx, current, Time.deltaTime);
+                    if (Highlighted) decided = Highlighted;
+                }
                 if (stagger > 0f) position = Vector2.Lerp(current, position, staggerControl);
                 else if (caught) position = Vector2.Lerp(current, position, caughtControl);
                 position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * (PushScale * knockbackScale));
@@ -132,7 +163,7 @@ namespace Chamshipjo.Boss
                 if (released && !Near(position, released)) released = null;
                 if (sliding > 0f && !caught)
                 {
-                    var near = choices.FirstOrDefault(c => c != released && Near(position, c));
+                    var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
                     if (near)
                     {
                         caught = near;
@@ -153,17 +184,36 @@ namespace Chamshipjo.Boss
                 }
                 hand.Place(position, 0f);
                 OnTick(ctx, position, Time.deltaTime);
-                foreach (var c in choices) c.SetConvinced(c == Highlighted);
+                // 연필이 다른 원에 올라가 있는 동안에는 "이거다" 표시를 숨긴다.
+                foreach (var c in choices) c.SetConvinced(c == Highlighted && (!holding || holding == c));
 
                 if (tip.ConsumePushed(out var push))
                 {
                     ctx.AddAnnoyance(annoyancePerHit);
                     OnFairyPush(ctx, push, position);
+                    // 정한 답 근처에 있던 연필을 친 것만 "밀어냈다"로 친다.
+                    if (CanConfirm && decided && Near(position, decided)) leaving = decided;
                     stagger = staggerTime;
                     sliding = catchWindow;
                     // 치면 걸린 것이 풀린다.
                     released = caught ? caught : choices.FirstOrDefault(c => Near(position, c));
                     caught = null;
+                }
+
+                if (leaving && !Near(position, leaving))
+                {
+                    leaving = null;
+                    if (++pushedAway >= doubtAfter)
+                    {
+                        var others = choices.Where(c => c.OpenWrong && c != decided).ToArray();
+                        if (others.Length > 0)
+                        {
+                            decided = Favorite = others[Random.Range(0, others.Length)];
+                            changedMind = true;
+                            doubting = doubtTime;
+                        }
+                        pushedAway = 0;
+                    }
                 }
 
                 var inside = choices.FirstOrDefault(c => c.Contains(position));
@@ -189,6 +239,7 @@ namespace Chamshipjo.Boss
                 yield return null;
             }
 
+            hand.Jitter = Vector2.zero;
             ctx.SetAnswering(false);
             tip.SetMovable(false);
             while (slapping) yield return null;
@@ -257,7 +308,7 @@ namespace Chamshipjo.Boss
         AnswerChoice NextGlance(AnswerChoice current)
         {
             // 학생은 정답을 절대 고르지 않는다. 기웃거리는 것도 오답뿐.
-            var others = choices.Where(c => !c.Correct && c != Favorite && c != current).ToArray();
+            var others = choices.Where(c => c.OpenWrong && c != Favorite && c != current).ToArray();
             return others.Length > 0 ? others[Random.Range(0, others.Length)] : Favorite;
         }
     }

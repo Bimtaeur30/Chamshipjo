@@ -9,6 +9,7 @@ Shader "Chamshipjo/Print"
         _Depth ("Depth (texels)", Float) = 42
         _Jag ("Jagged Edge (texels)", Float) = 20
         _Fade ("Fade", Range(0,1)) = 1
+        _PixelsPerUnit ("Pixels Per Unit (0 = smooth)", Float) = 18
         _CutY ("Arm Cut (uv.y)", Range(0,1)) = 0.5
 
         [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
@@ -36,7 +37,7 @@ Shader "Chamshipjo/Print"
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_TexelSize;
                 half4 _Ink, _Color;
-                float _Fade, _CutY, _Depth, _Jag;
+                float _Fade, _CutY, _Depth, _Jag, _PixelsPerUnit;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
@@ -104,6 +105,16 @@ Shader "Chamshipjo/Print"
             {
                 const float2 light = float2(-0.6, 0.8); // 빛은 왼쪽 위에서
                 float2 texel = _MainTex_TexelSize.xy;
+                // 월드 좌표를 픽셀 격자에 맞춰 끊고, 그만큼 uv 도 옮긴다 (돌려 찍은 자국·원근에도 맞게 미분으로).
+                if (_PixelsPerUnit > 0)
+                {
+                    float2 snapped = (floor(i.world * _PixelsPerUnit) + 0.5) / _PixelsPerUnit;
+                    float2 wx = ddx(i.world), wy = ddy(i.world), offset = snapped - i.world;
+                    float det = wx.x * wy.y - wx.y * wy.x;
+                    float2 screen = float2(offset.x * wy.y - offset.y * wy.x, offset.y * wx.x - offset.x * wx.y) / det;
+                    i.uv += ddx(i.uv) * screen.x + ddy(i.uv) * screen.y;
+                    i.world = snapped;
+                }
                 i.uv += Warp(i.world) * _MainTex_TexelSize.xy * _Jag;
                 float inside = Height(i.uv, _Depth * 0.35);
                 float soft = Height(i.uv, _Depth);
@@ -146,6 +157,12 @@ Shader "Chamshipjo/Print"
                 shine = saturate(shine);
                 float alpha = saturate(shadow + shine * 0.9) * saturate(_Fade * 1.35);
                 half3 color = lerp(_Ink.rgb, half3(1, 0.99, 0.95), saturate(shine / max(shadow + shine, 1e-4)));
+                // 농도와 색을 몇 단계로 끊어 도트 그림처럼
+                if (_PixelsPerUnit > 0)
+                {
+                    alpha = floor(alpha * 5 + 0.5) / 5;
+                    color = floor(color * 8 + 0.5) / 8;
+                }
                 return half4(color, alpha);
             }
             ENDHLSL
