@@ -563,7 +563,7 @@ namespace Exam.Tests
         }
 
         [Test]
-        public void StartsAndEndsWithWholeSheetVisible()
+        public void StartsWithWholeSheetVisible_EvenWithManyQuestions()
         {
             void AssertWholeSheetVisible()
             {
@@ -582,14 +582,42 @@ namespace Exam.Tests
             AssertWholeSheetVisible();
             Assert.AreEqual(8, sheet.GetComponentsInChildren<QuestionBlock>().Length);
 
-            int graded = 0;
-            sheet.QuestionGraded += _ => graded++;
-            sheet.ExamFinished += _ => AssertWholeSheetVisible();
-            Run(2.2f);
-            for (int i = 0; i < 8; i++) Answer(true);
-            RunUntil(() => !sheet.IsRunning);
-            Assert.AreEqual(8, graded);
-            AssertWholeSheetVisible();
+        }
+
+        [Test]
+        public void Score_AppearsOnlyAtTheTopOfTheSheet()
+        {
+            ExamEffects effects = Effects();
+            var exam = new List<QuestionData>();
+            for (int i = 0; i < 10; i++) exam.Add(Question());
+            exam[0].passage = "사탕 3개를 먹고 2개가 남았어요. 처음 사탕은 몇 개였을까요?"; // 두 줄이라 맨 위 화면에 가장 가깝다.
+            Transform page = sheet.transform.Find("Page"), score = page.Find("Score");
+            bool finished = false;
+            sheet.ExamFinished += _ => finished = true;
+            Begin(exam);
+            for (int i = 0; i < 10; i++) Answer(true);
+            RunUntil(() => { effects.Tick(Step); Assert.AreEqual(finished, score.gameObject.activeSelf, "도착하기 전에 점수가 보인다"); return finished; });
+            effects.Tick(1f);
+
+            Assert.AreEqual(5f, Eye.orthographicSize, 1e-3f, "풀 때와 같은 크기여야 한다");
+            Rect Seen(string path)
+            {
+                Bounds b = page.Find(path).GetComponent<Renderer>().bounds;
+                if (page.Find(path).TryGetComponent(out TMPro.TMP_Text text)) { text.ForceMeshUpdate(); b = text.textBounds; b = new Bounds(text.transform.TransformPoint(b.center), Vector3.Scale(b.size, text.transform.lossyScale)); }
+                Vector2 min = eye.WorldToViewportPoint(b.min), max = eye.WorldToViewportPoint(b.max);
+                return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            }
+            foreach (string part in new[] { "Title", "Score", "ScoreUnderline1", "ScoreUnderline2" })
+            {
+                Rect r = Seen(part);
+                Assert.IsTrue(r.xMin > 0f && r.yMin > 0f && r.xMax < 1f && r.yMax < 1f, $"{part}이(가) 화면 밖으로 나간다: {r}");
+            }
+            foreach (var text in Blocks[0].GetComponentsInChildren<TMPro.TMP_Text>())
+            {
+                text.ForceMeshUpdate();
+                Assert.Less(eye.WorldToViewportPoint(text.transform.TransformPoint(text.textBounds.max)).y, 0f, "1번 문제가 걸쳐 보인다");
+            }
+            Assert.AreEqual(0f, Blocks[0].transform.Find("CorrectMark").GetComponent<SpriteRenderer>().color.a, "1번 채점 표시가 걸쳐 보인다");
         }
 
         [Test]
@@ -818,12 +846,12 @@ namespace Exam.Tests
             Assert.IsTrue(finished);
             Assert.AreEqual(4, graded);
             Assert.Greater(drawing, 0.4f);
-            Assert.AreEqual(0f, Vector2.Distance(sheet.GetComponentInChildren<ExamPage>().Area.center, Eye.transform.position), 1e-3f);
+            Assert.AreEqual(0f, Vector2.Distance(sheet.GetComponentInChildren<ExamPage>().Header.center, Eye.transform.position), 1e-3f);
             Assert.AreEqual("OXOXO", Grades());
         }
 
         [Test]
-        public void Grading_HidesNeighbourMarks_ThenShowsAllOnTheWholeSheet()
+        public void Grading_HidesNeighbourMarks_ButKeepsThem()
         {
             ExamEffects effects = Effects();
             var exam = new List<QuestionData>();
@@ -844,12 +872,7 @@ namespace Exam.Tests
             tip.position = sheet.CorrectPosition;
             RunUntil(() => { effects.Tick(Step); return graded == 9; });
             RunUntil(() => { effects.Tick(Step); return finished; });
-            effects.Tick(Step);
-            for (int i = 0; i < 10; i++)
-            {
-                Assert.IsTrue(MarkVisible(Blocks[i], "CorrectMark"));
-                Assert.AreEqual(1f, Alpha(i), 1e-3f, "전체를 볼 때는 모든 표시가 보여야 한다");
-            }
+            for (int i = 0; i < 10; i++) Assert.IsTrue(MarkVisible(Blocks[i], "CorrectMark"));
         }
 
         [Test]

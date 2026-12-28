@@ -40,6 +40,8 @@ namespace Exam
         public IReadOnlyList<QuestionBlock> Blocks => blocks;
         /// <summary>종이가 놓인 영역 (월드 좌표)</summary>
         public Rect Area => new(paper.bounds.min, paper.bounds.size);
+        /// <summary>종이 맨 위의 제목과 점수가 들어가는 영역 (월드 좌표)</summary>
+        public Rect Header => new(Area.xMin, Area.yMax - headerHeight, Area.width, headerHeight);
 
         public void Build(IReadOnlyList<QuestionData> questions)
         {

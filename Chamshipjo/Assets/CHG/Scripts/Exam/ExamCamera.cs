@@ -44,9 +44,9 @@ namespace Exam
         /// <summary>문제를 풀 때보다 몇 배 넓게 보고 있는지</summary>
         public float Widening => rig.Lens.OrthographicSize / questionSize;
 
-        /// <summary>확대해서 볼 때 이 문제를 보고 있는 정도. 보는 중이면 1이고 다른 문제로 옮겨 가면 0이 된다. 전체를 볼 때는 모두 1.</summary>
+        /// <summary>확대해서 볼 때 이 문제를 보고 있는 정도. 보는 중이면 1이고 다른 곳으로 옮겨 가면 0이 된다.</summary>
         public float Focus(Vector2 center) =>
-            Mathf.Clamp01(Mathf.Max(2f - 2f * Vector2.Distance(center, rig.transform.position) / questionSize, Widening - 1f));
+            Mathf.Clamp01(2f - 2f * Vector2.Distance(center, rig.transform.position) / questionSize);
 
         /// <summary>이 문제를 풀 때 화면에 보이는 영역 (월드 좌표)</summary>
         public Rect QuestionArea(Vector2 center)
@@ -60,13 +60,13 @@ namespace Exam
         /// <summary>채점할 문제를 풀 때와 같은 크기로 비춘다.</summary>
         public void MoveToGrade(Vector2 center) => MoveTo(center, questionSize, gradeMoveDuration);
 
-        public void MoveToWhole(Rect area) =>
-            MoveTo(area.center, Mathf.Max(area.height, area.width / Target.aspect) / 2f / overviewFill, moveDuration);
+        /// <summary>제목과 점수가 있는 시험지 맨 위를 문제를 풀 때와 같은 크기로 비춘다.</summary>
+        public void MoveToHeader(Rect header) => MoveTo(header.center, questionSize, moveDuration);
 
         public void SnapToWhole(Rect area)
         {
             TakeOver();
-            MoveToWhole(area);
+            MoveTo(area.center, Mathf.Max(area.height, area.width / Target.aspect) / 2f / overviewFill, moveDuration);
             Tick(duration);
         }
 
