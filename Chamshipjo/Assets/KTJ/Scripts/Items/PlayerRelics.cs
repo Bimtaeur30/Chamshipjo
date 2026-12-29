@@ -21,6 +21,12 @@ namespace KTJ
         public Relic this[int index] => owned[index];
         public event System.Action Changed;
         public event System.Action<int, Vector2> PickedUp;
+        internal event System.Action<int, Relic> Activated;
+        internal void Signal(Relic id)
+        {
+            int slot = owned.IndexOf(id);
+            if (slot >= 0) Activated?.Invoke(slot, id);
+        }
         readonly PlayerHealth health;
         float boostedUntil;
         public int Count => owned.Count;
@@ -55,8 +61,12 @@ namespace KTJ
 
         internal void AfterDash()
         {
-            if (Has(Relic.Notebook)) boostedUntil = Time.time + 1f;
+            if (!Has(Relic.Notebook)) return;
+            boostedUntil = Time.time + 1f;
+            Signal(Relic.Notebook);
         }
+
+        internal float BoostRemaining => Mathf.Clamp01(boostedUntil - Time.time);
 
         public void Answer(bool correct)
         {
@@ -68,7 +78,7 @@ namespace KTJ
         public float DashCooldown => Has(Relic.Watch) ? .8f : 1;
         public float Reach => Has(Relic.Ruler) ? 1.2f : 1;
         public float Power => (Has(Relic.Bag) ? 2 : 1) * (1 + .1f * Streak)
-            * (Time.time < boostedUntil ? 1.5f : 1);
+            * (BoostRemaining > 0 ? 1.5f : 1);
         public float WeaponCooldown => Has(Relic.Calculator) ? .5f : 1;
         public float Duration(bool correct, float normal) =>
             Has(Relic.Marker) ? 1.5f : !correct && Has(Relic.Tape) ? normal / .7f : normal;

@@ -113,6 +113,8 @@ namespace KTJ
         {
             bool attacking = Current.Busy;
             Current.Step(dt);
+            if (Relics.BoostRemaining > 0 && owner.State != PlayerState.Dead)
+                Feedback.BoostGlint(visual.RightHand.position);
             if (Relics.Has(Relic.Fairy)) Echo.Step();
             if (Current.Broken)
             {
@@ -127,7 +129,11 @@ namespace KTJ
                 if (i == index || !CanEquip(weapons[i])) continue;
                 if (UnityEngine.Random.Range(0, ++count) == 0) pick = i;
             }
-            if (pick != index) Equip(pick);
+            if (pick != index)
+            {
+                Equip(pick);
+                Relics.Signal(Relic.Calculator);
+            }
         }
         internal void ShowRange(bool allowed) => rangeView.Show(Current, showRange && allowed);
         internal void Cancel()

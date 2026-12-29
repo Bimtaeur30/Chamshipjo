@@ -31,7 +31,11 @@ namespace KTJ
         internal static (string name, string effect, string grade) Describe(Relic relic)
         {
             int id = (int)relic;
-            string grade = id==0 ? "회복" : id<=4 ? "일반" : id<=9 ? "희귀" : id<=11 ? "전설" : "저주";
+            string grade = RelicStyle.Tier(relic) switch
+            {
+                RelicTier.Heart => "회복", RelicTier.Rare => "희귀", RelicTier.Legendary => "전설",
+                RelicTier.Cursed => "저주", _ => "일반"
+            };
             return (Info[id].name, Info[id].effect, grade);
         }
 
@@ -40,6 +44,8 @@ namespace KTJ
         int offerCount;
         readonly Relic[] offers = new Relic[3];
         readonly SpriteRenderer[] drawings = new SpriteRenderer[3];
+        readonly SpriteRenderer[] crests = new SpriteRenderer[3];
+        readonly SpriteRenderer[,] glints = new SpriteRenderer[3,4];
         readonly Material[] inks = new Material[3];
         readonly TextMeshPro[] labels = new TextMeshPro[3];
         readonly TextMeshPro[] descriptions = new TextMeshPro[3];
@@ -247,9 +253,11 @@ namespace KTJ
                     yield return null;
                 }
                 icon.maskInteraction = SpriteMaskInteraction.None;
+                var tier = RelicStyle.Tier(offers[i]);
+                Decorate(i, tier);
                 var label = labels[i] = Caption(points[i]+Vector3.down*1.24f, 3.9f);
                 var info = Describe(offers[i]);
-                label.text = $"[{info.grade}] {info.name}";
+                label.text = $"<color=#{ColorUtility.ToHtmlStringRGB(RelicStyle.Ink(tier))}>[{info.grade}]</color> {info.name}";
                 var effect = descriptions[i] = Caption(points[i]+Vector3.down*1.57f, 3.15f);
                 effect.alignment = TextAlignmentOptions.Top;
                 effect.rectTransform.pivot = new Vector2(.5f,1);
@@ -262,11 +270,46 @@ namespace KTJ
             Choose();
         }
 
+        void Decorate(int i, RelicTier tier)
+        {
+            var sprite = RelicStyle.Crest(tier);
+            if (!sprite) return;
+            var crest = crests[i] = new GameObject("Relic crest").AddComponent<SpriteRenderer>();
+            crest.transform.SetParent(board.transform,false);
+            crest.transform.position = points[i]+Vector3.up*1.03f;
+            crest.sprite = sprite;
+            crest.sortingOrder = 10;
+            int count = tier == RelicTier.Legendary ? 4 : 2;
+            for (int j=0; j<count; j++)
+            {
+                var star = glints[i,j] = new GameObject("Glint").AddComponent<SpriteRenderer>();
+                star.transform.SetParent(crest.transform,false);
+                star.sprite = square;
+                star.color = RelicStyle.Accent(tier);
+                star.sortingOrder = 10;
+                star.transform.localRotation = Quaternion.Euler(0,0,45);
+                star.transform.localScale = Vector3.zero;
+            }
+        }
+
+        void Sparkle(int i, bool close)
+        {
+            float t = Time.time*2.8f+i;
+            crests[i].transform.position = points[i]+Vector3.up*(1.03f+.04f*Mathf.Sin(t));
+            for (int j=0; j<4 && glints[i,j]; j++)
+            {
+                float phase = Mathf.Repeat(t*.38f+j*.37f,1);
+                var star = glints[i,j].transform;
+                star.position = points[i]+new Vector3(j%2==0 ? -.89f : .89f, (j<2 ? .26f : -.68f)+.47f*phase);
+                star.localScale = Vector3.one * ((close ? .17f : .11f)*Mathf.Sin(phase*Mathf.PI));
+            }
+        }
+
         void ResetDrawing(int i)
         {
             var icon = drawings[i];
             icon.transform.SetPositionAndRotation(points[i], Quaternion.identity);
-            icon.color = offers[i] == Heart ? new Color32(255,125,148,255) : new Color32(45,60,90,255);
+            icon.color = RelicStyle.Ink(RelicStyle.Tier(offers[i]));
             icon.transform.localScale = Vector3.one * (1.55f / Mathf.Max(icon.sprite.bounds.size.x, icon.sprite.bounds.size.y));
             icon.sortingOrder = 6+i;
         }
@@ -282,6 +325,7 @@ namespace KTJ
             for (int i=0; i<offerCount; i++)
             {
                 ResetDrawing(i);
+                if (crests[i]) crests[i].gameObject.SetActive(true);
                 descriptions[i].enabled = labels[i].enabled = drawings[i].enabled = true;
             }
         }
@@ -294,6 +338,7 @@ namespace KTJ
             for (int i=0; i<offerCount; i++)
             {
                 bool close = Vector2.Distance(player.transform.position, points[i]) <= 1.35f;
+                if (crests[i]) Sparkle(i, close);
                 descriptions[i].fontStyle = labels[i].fontStyle = close ? FontStyles.Bold : FontStyles.Normal;
                 // 아래에서 접근하더라도 요정이 이름을 가리지 않게 한다.
                 float offset = close ? Mathf.Max(1.24f, points[i].y-player.transform.position.y+.72f) : 1.24f;
@@ -312,6 +357,7 @@ namespace KTJ
             for (int i=0; i<offerCount; i++)
             {
                 descriptions[i].enabled = labels[i].enabled = false;
+                if (crests[i]) crests[i].gameObject.SetActive(false);
                 drawings[i].enabled = i == selected;
             }
             hook.PullRelic(drawings[selected], FinishPull);
@@ -355,6 +401,14 @@ namespace KTJ
             choosing = false;
             EndAside();
             if (hook) hook.CancelRelic();
+            foreach (var crest in crests)
+            {
+                if (!crest) continue;
+                Destroy(crest.sprite.texture);
+                Destroy(crest.sprite);
+            }
+            System.Array.Clear(crests,0,crests.Length);
+            System.Array.Clear(glints,0,glints.Length);
             if (board) Destroy(board);
             foreach (var ink in inks)
                 if (ink) Destroy(ink);

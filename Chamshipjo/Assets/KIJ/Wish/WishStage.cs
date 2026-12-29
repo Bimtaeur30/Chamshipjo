@@ -24,12 +24,12 @@ public partial class WishStage : MonoBehaviour {
     [System.NonSerialized] float currentTime, currentDuration;
     internal bool Drives(WishPixelLayer layer) => layer == mother || layer == son || layer == dialoguePanel;
     internal void RefreshPose(){
-        if(isActiveAndEnabled && screen && home && currentDuration > 0)
+        if(isActiveAndEnabled && screen && (home || HasApartment) && currentDuration > 0)
             Show(currentPose,currentSpeaker,currentLine,currentTime,currentDuration,currentShot,previousCue,nextCue);
     }
 
     void OnEnable(){
-        if(!screen || !home) return;
+        if(!screen || (!home && !HasApartment)) return;
 #if UNITY_EDITOR
         // Show the opening line in Game view without starting playback.
         if(!Application.isPlaying && TryGetComponent(out UnityEngine.Playables.PlayableDirector director)
@@ -74,7 +74,7 @@ public partial class WishStage : MonoBehaviour {
         screen.texture=frame;
         ResetFairy();
         pixels=new Color32[W*H];
-        // Home.png uses Dai420 Living Room tiles (https://dai420.itch.io/living-room).
+        // Fallback Home.png uses Dai420 Living Room tiles (https://dai420.itch.io/living-room).
         PrepareRooms();
         lens=screen.GetComponent<WishLens>();
         clockSource=GetComponent<UnityEngine.Playables.PlayableDirector>();

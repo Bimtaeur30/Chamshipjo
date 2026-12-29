@@ -74,7 +74,7 @@ namespace Chamshipjo.Boss
                 else if (!hit && Vector2.Distance(ctx.PlayerPosition, hand.Position) < fistRadius)
                 {
                     hit = true;
-                    ctx.HitPlayer(damage, this);
+                    ctx.HitPlayer(damage, this, hand.Position);
                     ctx.Shake(shake);
                 }
                 yield return null;

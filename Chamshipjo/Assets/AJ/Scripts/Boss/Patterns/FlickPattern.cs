@@ -195,7 +195,7 @@ namespace Chamshipjo.Boss
             if (!chip) chip = MakeChip();
             var view = new GameObject("EraserChip").AddComponent<SpriteRenderer>();
             view.sprite = chip;
-            view.sortingOrder = 24;
+            view.sortingOrder = 44;
             view.transform.position = from;
             ctx.Track(view.gameObject);
 

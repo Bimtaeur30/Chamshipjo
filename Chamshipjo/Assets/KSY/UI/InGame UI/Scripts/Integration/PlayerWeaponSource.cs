@@ -30,7 +30,8 @@ namespace KSY.InGame
         {
             KTJ.WeaponBase weapon = usable[index];
             var entry = catalog.Find(weapon.name);
-            return new HudEntry(weapon.Label, entry.Icon, entry.Tint, entry.IconScale);
+            float wear = weapon.MaxDurability > 0 ? 1f - (float)weapon.Durability / weapon.MaxDurability : 0;
+            return new HudEntry(weapon.Label, entry.Icon, entry.Tint, entry.IconScale, wear);
         }
 
         protected override bool Read()

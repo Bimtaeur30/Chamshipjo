@@ -141,7 +141,7 @@ namespace Chamshipjo.Boss
                 if (!hit && Mathf.Abs(Vector2.Distance(ctx.PlayerPosition, center) - r) < 0.18f)
                 {
                     hit = true;
-                    ctx.HitPlayer(damage, this);
+                    ctx.HitPlayer(damage, this, center);
                 }
                 yield return null;
             }

@@ -36,12 +36,17 @@ namespace KTJ
         }
 
         void LateUpdate() => vignette.Tick(Time.unscaledTime);
-        void OnDisable() => vignette?.Hide();
+        void OnDisable()
+        {
+            vignette?.Hide();
+            if (visual) visual.ShowDash(1);
+        }
         void OnDestroy() => vignette?.Dispose();
 
         void Update()
         {
             var pickup = weapons.HookPickup;
+            visual.ShowDash(canMove && State != PlayerState.Dead && !(pickup && pickup.Active) ? fsm.DashFill : 1);
             if (pickup && (pickup.Active || (fsm.CanAct && canMove && canAttack &&
                 !weapons.Current.Busy && input.Pull && pickup.TryStart())))
             {
@@ -55,6 +60,7 @@ namespace KTJ
                     fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
                 {
                     if (weapons.Sounds) weapons.Sounds.Dash();
+                    visual.ShowDash(fsm.DashFill);
                     weapons.Cancel();
                 }
                 else if (canAttack) weapons.Read(input.Switch, input.Attack);
