@@ -23,6 +23,16 @@ namespace KTJ
         public int Current { get; private set; }
         public bool Invulnerable => immunity > 0;
         public event Action<int> Changed;
+        internal event Action<Vector3> HeartPickedUp;
+
+        internal bool RecoverHeart(Vector3 origin)
+        {
+            if (Current <= 0 || Current >= Max) return false;
+            Current++;
+            Changed?.Invoke(Current);
+            HeartPickedUp?.Invoke(origin);
+            return true;
+        }
 
         public PlayerHealth(PlayerDataSO data)
         {

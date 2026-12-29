@@ -26,7 +26,7 @@ namespace KSY.Tutorial
         [SerializeField] Vector2 pencilSpot = new Vector2(1.5f, -0.6f);
         [SerializeField, Min(0f)] float bringTime = 0.8f;
         [SerializeField, Min(0f)] float returnDelay = 3f;
-        [Tooltip("틀린 답을 고르려는 한결이의 혼잣말.")]
+        [Tooltip("틀린 답을 고르려는 태준이의 혼잣말.")]
         [SerializeField] string wrongMurmur = "'크다'의 반대는… 높다?";
         [SerializeField, TextArea] string stand = "'크다'의 반대말은 [작다]!\n노란 표시 위에 서자.";
         [SerializeField, TextArea] string shoot = "연필을 겨누고 [쏘자]!\n내 쪽으로 끌려올 거야.";
@@ -53,7 +53,6 @@ namespace KSY.Tutorial
             View.ShowKeys(TutorialKey.Pull);
             Vector2 letter = Stage.Weapons.LetterPosition(TutorialWeapons.Grapple);
             yield return Explain(() => TutorialSpot.At(letter, 0.95f), pull, timing);
-            Stage.Arrow.Point(letter);
 
             bool pulling = false, celebrated = false;
             while (!Stage.Weapons.Has(TutorialWeapons.Grapple))
@@ -61,7 +60,6 @@ namespace KSY.Tutorial
                 bool now = Stage.Weapons.Pulling;
                 if (now && !pulling)
                 {
-                    Stage.Arrow.Hide();
                     Say(timing);
                 }
                 else if (!now && pulling)
@@ -101,7 +99,6 @@ namespace KSY.Tutorial
             Stage.Pencil.Free(returnDelay, Stage.Choices.Correct);
             yield return Explain(() => Stage.Pencil.Spot, shoot);
             Stage.BeginAnswer();
-            Stage.Arrow.Follow(() => Stage.Pencil.Position);
             yield return UntilConfirmed();
         }
 
@@ -109,13 +106,7 @@ namespace KSY.Tutorial
         {
             base.OnSpotChanged(from, to);
             if (to != TutorialChoices.Spot.Correct) return;
-            Stage.Arrow.Hide();
             Stage.Marker.Hide();
-        }
-
-        protected override void PointHelp()
-        {
-            if (Done == 0) Stage.Arrow.Point(Stage.Weapons.LetterPosition(TutorialWeapons.Grapple));
         }
     }
 }

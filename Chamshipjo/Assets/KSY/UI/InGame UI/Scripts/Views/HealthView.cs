@@ -13,6 +13,12 @@ namespace KSY.InGame
         int previous;
         HeartBurst burst;
 
+        internal void FlyHeart(Vector3 origin)
+        {
+            if (previous > 0 && previous <= hearts.Length && hearts[previous-1].isActiveAndEnabled)
+                hearts[previous-1].FlyFrom(origin);
+        }
+
         protected override void Show(IHealth health, bool instant)
         {
             if (hearts.Length < health.Max) System.Array.Resize(ref hearts, health.Max);

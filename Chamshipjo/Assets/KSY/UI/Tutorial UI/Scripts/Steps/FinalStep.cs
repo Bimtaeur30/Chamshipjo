@@ -14,7 +14,7 @@ namespace KSY.Tutorial
         [SerializeField, TextArea] string intro = "이것만 맞히면 [100점]!\n이번엔 힌트 없이 해 보자.";
         [SerializeField, TextArea] string fallen = "괜찮아, 아직 연습이야.\n[R]을 눌러 다시 하자!";
 
-        [Tooltip("첫 공격을 할 때 한결이의 혼잣말.")]
+        [Tooltip("첫 공격을 할 때 태준이의 혼잣말.")]
         [SerializeField] string attackMurmur = "아, 모기 또 왔네!";
 
         bool Over => Stage.Confirmed || Stage.Controls.Dead;
@@ -24,7 +24,6 @@ namespace KSY.Tutorial
         protected override IEnumerator Run()
         {
             yield return Explain(() => TutorialSpot.None, intro);
-            View.ShowNote(false);
 
             Stage.Controls.Protected = false;
             Murmur(attackMurmur);
@@ -53,15 +52,14 @@ namespace KSY.Tutorial
         IEnumerator Fall()
         {
             Stage.Attacks.Stop();
-            View.ShowNote(true);
             View.ShowKeys(TutorialKey.Retry);
             SayRetry(fallen);
             while (Keyboard.current == null || !Keyboard.current.rKey.wasPressedThisFrame) yield return null;
 
             Stage.Attacks.ClearMarks();
-            Stage.Choices.ClearCrosses();
+            Stage.Choices.OpenAll();
             Stage.Controls.Revive();
-            View.ShowNote(false);
+            View.ShowKeys(TutorialKey.None);
             yield return Wait(rest);
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace KSY.Tutorial
 {
-    /// <summary>머리띠 오른쪽의 목표 수. 오르면 성적표의 기록처럼 숫자가 또로록 굴러 탁 멈춘다.</summary>
+    /// <summary>목표 카드의 목표 수. 오르면 성적표의 기록처럼 숫자가 또로록 굴러 탁 멈춘다.</summary>
     public sealed class TutorialGoal : MonoBehaviour
     {
         [Tooltip("목표가 없으면 숨기는 부분.")]

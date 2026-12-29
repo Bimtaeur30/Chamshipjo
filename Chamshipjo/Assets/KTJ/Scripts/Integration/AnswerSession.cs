@@ -71,7 +71,6 @@ namespace KTJ
 
         void EndChoice()
         {
-            player.Grip.SetTarget(null);
             tip.SetMovable(false);
             Effects.Clear();
             player.SetAttackEnabled(false);
@@ -100,7 +99,6 @@ namespace KTJ
                 yield return boss.RightHand.MoveTo(boss.Arena.center, 0, .55f);
                 Phase = "답안 선택";
                 tip.SetMovable(true);
-                player.Grip.SetTarget(tip.GetComponent<CircleCollider2D>());
                 player.SetAttackEnabled(true);
                 yield return Choose();
                 EndChoice();
@@ -126,12 +124,9 @@ namespace KTJ
                 for (int i = 0; i < WeaponBase.SpeedMultiplier; i++)
                     impact += tip.Step(motionDt);
                 var next = Effects.Resolve(from, student, impact);
-                // Keep draining residual motion while pinned. The answer timer still runs.
-                if (player.Grip.Holding) next = from;
                 var arena = boss.Arena;
                 next = Vector2.Max(arena.min, Vector2.Min(arena.max, next));
                 boss.RightHand.Place(next, 0);
-                player.Grip.CheckRelease();
                 if (tip.ConsumePushed()) boss.AddAnnoyance(15);
                 int inside = 0;
                 foreach (var c in choices)
@@ -168,7 +163,6 @@ namespace KTJ
             // Clear the previous weapon's momentum before relocating the pencil.
             tip.SetMovable(true);
             boss.RightHand.Place(choices[Correct - 1].Position, 0);
-            player.Grip.CheckRelease();
         }
     }
 }

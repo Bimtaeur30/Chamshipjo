@@ -24,6 +24,7 @@ namespace KSY.InGame
         readonly List<IDisposable> connections = new();
         PlayerWeaponSource weapons;
         WeaponView weaponView;
+        HealthView healthView;
         KTJ.PlayerWeaponController weaponController;
         InGameHud hud;
         PlayerStartMarker startMarker;
@@ -48,7 +49,9 @@ namespace KSY.InGame
             hud = Install(progress, health, weapons, notice);
             weaponView = hud.GetComponentInChildren<WeaponView>(true);
             weaponController.WeaponBroken += OnWeaponBroken;
-            hud.GetComponentInChildren<HealthView>(true).DamageTarget = player.transform;
+            healthView = hud.GetComponentInChildren<HealthView>(true);
+            healthView.DamageTarget = player.transform;
+            player.Health.HeartPickedUp += healthView.FlyHeart;
             sheet.QuestionShown += ShowStartMarker;
             if (sheet.IsQuestionReady) ShowStartMarker(sheet.QuestionIndex);
             var grip = hud.GetComponentInChildren<PanelGrip>(true);
@@ -97,6 +100,8 @@ namespace KSY.InGame
 
         void OnDestroy()
         {
+            if (player && player.Health != null && healthView)
+                player.Health.HeartPickedUp -= healthView.FlyHeart;
             if (sheet) sheet.QuestionShown -= ShowStartMarker;
             if (weaponController) weaponController.WeaponBroken -= OnWeaponBroken;
             if (weaponController) weaponController.RewardEquipped -= OnRewardEquipped;

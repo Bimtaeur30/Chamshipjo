@@ -5,14 +5,16 @@ namespace KTJ
 {
     public enum Relic
     {
-        Slippers = 1, Watch, Pass, Ruler, Thimble,
-        Notebook, Carbon, Tape, Badge, Static, Fairy,
+        Slippers = 1, Watch, Pass, Ruler,
+        // Keep serialized relic IDs and existing sprite indices stable.
+        Notebook = 6, Carbon, Tape, Badge, Static, Fairy,
         Bag, Oil, Calculator, Marker
     }
 
     // One inventory per run. Never mutate shared PlayerDataSO or WeaponDataSO.
     public sealed class PlayerRelics
     {
+        internal static readonly Relic[] Available = (Relic[])System.Enum.GetValues(typeof(Relic));
         public const int Capacity = 6;
         readonly List<Relic> owned = new(Capacity);
         public bool Full => owned.Count >= Capacity;
@@ -36,7 +38,7 @@ namespace KTJ
 
         public bool Acquire(Relic id)
         {
-            if (Full || (int)id < 1 || (int)id > (int)Relic.Marker || Has(id)) return false;
+            if (Full || System.Array.IndexOf(Available, id) < 0 || Has(id)) return false;
             owned.Add(id);
             if (id == Relic.Pass) health.AddHeart();
             Changed?.Invoke();
@@ -65,7 +67,6 @@ namespace KTJ
         public float Speed => (Has(Relic.Slippers) ? 1.15f : 1) * (Has(Relic.Bag) ? .75f : 1);
         public float DashCooldown => Has(Relic.Watch) ? .8f : 1;
         public float Reach => Has(Relic.Ruler) ? 1.2f : 1;
-        public float TapRate => Has(Relic.Thimble) ? .7f : 1;
         public float Power => (Has(Relic.Bag) ? 2 : 1) * (1 + .1f * Streak)
             * (Time.time < boostedUntil ? 1.5f : 1);
         public float WeaponCooldown => Has(Relic.Calculator) ? .5f : 1;

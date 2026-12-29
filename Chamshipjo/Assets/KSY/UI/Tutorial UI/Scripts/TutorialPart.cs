@@ -18,7 +18,7 @@ namespace KSY.Tutorial
         /// <summary>끝났거나 건너뛰었을 때. 걸어 둔 연결이 있으면 여기서 푼다.</summary>
         public virtual void Stop() { }
 
-        /// <summary>한결이의 혼잣말. 비워 두면 말하지 않는다.</summary>
+        /// <summary>태준이의 혼잣말. 비워 두면 말하지 않는다.</summary>
         protected void Murmur(string text) => View.Murmur(text);
 
         protected static IEnumerator Wait(float seconds)

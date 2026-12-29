@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KSY.Tutorial
 {
-    /// <summary>4단계. 한결이가 움직이는 연필을 쳐서 정답 원에 3초 동안 둔다.</summary>
+    /// <summary>4단계. 태준이가 움직이는 연필을 쳐서 정답 원에 3초 동안 둔다.</summary>
     public sealed class AnswerStep : AnsweringStep
     {
         [Header("진행")]
@@ -17,11 +17,6 @@ namespace KSY.Tutorial
             yield return Explain(() => Stage.CorrectSpot, intro, rule);
             yield return UntilConfirmed(ChooseAttack, speed);
             Advance();
-        }
-
-        protected override void PointHelp()
-        {
-            if (!Stage.Confirmed) Stage.Arrow.Point(Stage.Choices.Correct.Position);
         }
     }
 }

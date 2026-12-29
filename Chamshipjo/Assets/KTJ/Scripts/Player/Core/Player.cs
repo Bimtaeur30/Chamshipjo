@@ -12,13 +12,13 @@ namespace KTJ
         PlayerMovement movement;
         PlayerAim aim;
         PlayerVisual visual;
+        DamageVignette vignette;
         PlayerWeaponController weapons;
         bool canMove = true, canAttack = true, canDamage = true;
 
         [SerializeField] Relic[] startingRelics = System.Array.Empty<Relic>();
         public PlayerRelics Relics { get; private set; }
         public PlayerHealth Health { get; private set; }
-        public PencilGrip Grip { get; private set; }
         public PlayerState State => fsm.State;
 
         void Awake()
@@ -29,40 +29,37 @@ namespace KTJ
             visual = GetComponent<PlayerVisual>();
             weapons = GetComponent<PlayerWeaponController>();
             Health = new PlayerHealth(data);
+            vignette = new DamageVignette(Health);
             Relics = new PlayerRelics(Health);
             foreach (var id in startingRelics) Relics.Acquire(id);
-            Grip = new PencilGrip(data, GetComponent<CircleCollider2D>(), Relics);
             fsm = new PlayerStateMachine(data, Relics);
         }
+
+        void LateUpdate() => vignette.Tick(Time.unscaledTime);
+        void OnDisable() => vignette?.Hide();
+        void OnDestroy() => vignette?.Dispose();
 
         void Update()
         {
             var pickup = weapons.HookPickup;
             if (pickup && (pickup.Active || (fsm.CanAct && canMove && canAttack &&
-                !Grip.Holding && !weapons.Current.Busy && input.Grab && pickup.TryStart())))
+                !weapons.Current.Busy && input.Pull && pickup.TryStart())))
             {
-                Grip.Cancel();
                 weapons.ShowRange(false);
                 return;
             }
             if (fsm.CanAct)
             {
                 if (!weapons.Current.Busy) aim.TrackPointer();
-                if (canMove) Grip.ReadGrab(input.Grab);
-                if (canMove && !Grip.Holding && input.Dash &&
+                if (canMove && input.Dash &&
                     fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
                 {
                     if (weapons.Sounds) weapons.Sounds.Dash();
-                    Grip.Cancel();
                     weapons.Cancel();
                 }
-                else
-                {
-                    if (Grip.Holding && weapons.Current.Busy) weapons.Cancel();
-                    if (canAttack && !Grip.Holding) weapons.Read(input.Switch, input.Attack);
-                }
+                else if (canAttack) weapons.Read(input.Switch, input.Attack);
             }
-            weapons.ShowRange(fsm.CanAct && canAttack && !Grip.Holding);
+            weapons.ShowRange(fsm.CanAct && canAttack);
             visual.Show(State, Health.Invulnerable);
         }
 
@@ -83,7 +80,6 @@ namespace KTJ
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
             if (weapons.Sounds) weapons.Sounds.Hurt(Health.Current == 0);
             fsm.Hit(Health.Current == 0);
-            Grip.Cancel();
             weapons.Cancel();
             return true;
         }
@@ -91,11 +87,7 @@ namespace KTJ
         public void SetMovementEnabled(bool value)
         {
             canMove = value;
-            if (!value)
-            {
-                fsm.StopMoving();
-                Grip.Cancel();
-            }
+            if (!value) fsm.StopMoving();
         }
 
         public void SetAttackEnabled(bool value)
@@ -111,7 +103,6 @@ namespace KTJ
         {
             fsm.Reset();
             visual.ResetWalk();
-            Grip.Cancel();
             Relics.Reset();
             Health.Reset();
             foreach (var id in startingRelics) Relics.Acquire(id);

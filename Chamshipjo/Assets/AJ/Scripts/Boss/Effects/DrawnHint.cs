@@ -58,6 +58,11 @@ namespace Chamshipjo.Boss
         {
             if (praiseLeft >= 0f) return;
             learned.Add(key);
+            if (string.IsNullOrEmpty(message()))      // 글씨 없이 화살표만 쓰면 칭찬도 적지 않는다
+            {
+                Dismiss();
+                return;
+            }
             praiseLeft = PraiseTime;
             Restore();
             shade.enabled = false;
