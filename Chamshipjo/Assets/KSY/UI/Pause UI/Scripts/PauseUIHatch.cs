@@ -31,6 +31,7 @@ namespace KSY.Pause
             Vector2 screen = hatch.rectTransform.rect.size;
             // 화면 틀은 화면의 가운데에 있고, 빗금은 화면의 왼쪽 아래에서 잰다.
             Vector2 fromCenter = new Vector2(middle.x * pixelSize - stage.rect.width * 0.5f, stage.rect.height * 0.5f - middle.y * pixelSize);
+            fromCenter = Vector2.Scale(fromCenter, stage.localScale);
             float radius = screen.magnitude * FarRadius * open;
             hatch.Open((screen * 0.5f + fromCenter) / hatchPixelSize, Vector2.one * (radius / hatchPixelSize));
         }

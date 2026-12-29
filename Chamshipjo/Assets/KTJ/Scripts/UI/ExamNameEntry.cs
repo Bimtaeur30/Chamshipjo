@@ -6,24 +6,63 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace KTJ
 {
+    internal struct TitleBounce
+    {
+        const float Duration = .36f;
+        float end;
+
+        public void Play() => end = Time.unscaledTime + Duration;
+
+        public Vector3 Scale()
+        {
+            float remaining = end - Time.unscaledTime;
+            if (remaining <= 0) return Vector3.one;
+            float age = Duration - remaining;
+            // Squash, stretch, then settle. Restart from a fixed amplitude on rapid input.
+            float pulse = Mathf.Sin(39f * age - .45f) * Mathf.Exp(-10f * age) * (remaining / Duration);
+            return new Vector3(1 - .15f * pulse, 1 + .4f * pulse, 1);
+        }
+    }
+
     internal sealed class ExamNameEntry
     {
         const int Limit = 3;
         const string Overflow = "3글자보다 많이 하려고?";
+        const string Praise = "멋진 이름이네!";
         readonly TextMeshPro label, value;
         readonly SpriteRenderer line;
         readonly Camera camera;
         readonly Vector3 labelHome, lineHome, valueHome;
         readonly Color ink, lineInk;
-        readonly Vector3 lineScale;
+        readonly Vector3 lineScale, textScale;
+        TitleBounce bounce;
+        string lastText = "";
+        bool wasHovered;
         readonly Rect area;
         readonly WishBubble bubble;
         readonly RectTransform panel;
         Keyboard keyboard;
         readonly System.Collections.Generic.Stack<string> strokes = new();
         bool korean = true;
+        bool languageKeyHeld;
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+        // Windows can deliver the Korean layout key as VK_HANGUL instead of RightAlt.
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        static extern short GetKeyState(int virtualKey);
+#endif
+
+        static bool LanguageKeyDown(Keyboard keys)
+        {
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            if (GetKeyState(0x15) < 0) return true;
+#endif
+            return keys.rightAltKey.isPressed || keys.tabKey.isPressed;
+        }
         string committed = "", composing = "";
         float speechEnd, impactEnd;
+        float praiseAt = float.PositiveInfinity;
+        bool praised, showingPraise;
+        int overflowFrame = -1;
         int imeFrame = -1;
 
         public bool Focused => keyboard != null;
@@ -32,7 +71,7 @@ namespace KTJ
             new Vector3(area.xMin - .5f, labelHome.y, labelHome.z));
 
         public ExamNameEntry(TextMeshPro label, SpriteRenderer line, WishBubble prefab,
-                             Transform stage, Camera camera)
+                             TMP_FontAsset speechFont, Transform stage, Camera camera)
         {
             this.label = label;
             this.line = line;
@@ -42,6 +81,7 @@ namespace KTJ
             ink = label.color;
             lineInk = line.color;
             lineScale = line.transform.localScale;
+            textScale = label.transform.localScale;
             label.ForceMeshUpdate();
             float right = line.transform.parent.InverseTransformPoint(line.bounds.max).x;
             area = Rect.MinMaxRect(labelHome.x + label.textBounds.min.x - .3f,
@@ -62,6 +102,7 @@ namespace KTJ
             // Wish uses a 384 x 216 stage with three UI units per pixel.
             panel.sizeDelta = new Vector2(WishStage.W, WishStage.H) * 3;
             bubble = Object.Instantiate(prefab, panel, false);
+            if (speechFont) bubble.font = speechFont;
             bubble.paper = Color.white;
             bubble.thickFrame = true;
             bubble.raycastTarget = false;
@@ -76,6 +117,8 @@ namespace KTJ
         {
             if (Focused || Keyboard.current == null) return;
             keyboard = Keyboard.current;
+            if (committed.Length == 0) korean = true;
+            languageKeyHeld = LanguageKeyDown(keyboard);
             keyboard.onTextInput += OnText;
             keyboard.onIMECompositionChange += Compose;
             keyboard.SetIMEEnabled(korean);
@@ -89,7 +132,12 @@ namespace KTJ
             keyboard.onIMECompositionChange -= Compose;
             keyboard.SetIMEEnabled(false);
             keyboard = null;
-            // Clicking Start can precede the IME's final commit event.
+            CommitComposition();
+        }
+
+        // Clicking Start or switching languages can precede the IME's final commit.
+        void CommitComposition()
+        {
             foreach (char c in composing) Type(c);
             composing = "";
             strokes.Clear();
@@ -123,6 +171,7 @@ namespace KTJ
 
         void Compose(IMECompositionString composition)
         {
+            if (!korean) return;
             imeFrame = Time.frameCount;
             composing = "";
             foreach (char c in composition.ToString())
@@ -133,14 +182,23 @@ namespace KTJ
             }
         }
 
+        void SwitchLanguage()
+        {
+            CommitComposition();
+            korean = !korean;
+            keyboard.SetIMEEnabled(korean);
+            if (korean) keyboard.SetIMECursorPosition(camera.WorldToScreenPoint(value.transform.position));
+        }
+
         public bool HandleKeys(Keyboard keys)
         {
             if (keys == null) return false;
-            if (keys.tabKey.wasPressedThisFrame)
+            bool down = LanguageKeyDown(keys);
+            bool toggle = !languageKeyHeld && (down || keys.rightAltKey.wasPressedThisFrame || keys.tabKey.wasPressedThisFrame);
+            languageKeyHeld = down;
+            if (toggle)
             {
-                Blur();
-                korean = !korean;
-                Focus();
+                SwitchLanguage();
             }
             else if (keys.escapeKey.wasPressedThisFrame) { composing = ""; Blur(); }
             else if (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)
@@ -179,6 +237,12 @@ namespace KTJ
 
         void Say(string text)
         {
+            showingPraise = text == Praise;
+            if (text == Overflow)
+            {
+                overflowFrame = Time.frameCount;
+                praiseAt = float.PositiveInfinity;
+            }
             speechEnd = Time.unscaledTime + 2.4f;
             bubble.Say(text, new Vector2(WishStage.W / 2f, WishStage.H / 2f),
                 1, 2, 2, true, false, 0, panel);
@@ -186,17 +250,44 @@ namespace KTJ
 
         public void ClearFeedback()
         {
+            praiseAt = float.PositiveInfinity;
+            showingPraise = false;
             speechEnd = impactEnd = 0;
+            bounce = default;
+            wasHovered = false;
             bubble.Hide();
             Paint(0, false);
         }
 
         public void Tick(Vector3 speaker, bool hovered)
         {
+            // Compare the visible syllables before adding the blinking caret.
+            string text = committed + composing;
+            if (text.Length < Limit)
+            {
+                praised = false;
+                praiseAt = float.PositiveInfinity;
+                if (showingPraise) speechEnd = 0;
+            }
+            else if (!praised)
+            {
+                // The third syllable can still gain a vowel or a final consonant.
+                if (text != lastText && overflowFrame != Time.frameCount)
+                    praiseAt = text[^1] is >= 'ㄱ' and <= 'ㅣ' ? float.PositiveInfinity : Time.unscaledTime + .35f;
+                if (Time.unscaledTime >= praiseAt || (!Focused && !float.IsInfinity(praiseAt)))
+                {
+                    praised = true;
+                    Say(Praise);
+                }
+            }
+            if ((hovered && !wasHovered) || (Focused && text.Length > 0 && text != lastText))
+                bounce.Play();
+            lastText = text;
+            wasHovered = hovered;
             if (Focused)
             {
-                bool cursor = committed.Length + composing.Length < Limit && Time.unscaledTime % 1 < .55f;
-                value.text = committed + composing + (cursor ? "|" : "");
+                bool cursor = text.Length < Limit && Time.unscaledTime % 1 < .55f;
+                value.text = cursor ? text + "|" : text;
             }
             Paint(Mathf.Clamp01((impactEnd - Time.unscaledTime) / .48f), hovered);
             if (!Speaking) { bubble.Hide(); return; }
@@ -206,6 +297,7 @@ namespace KTJ
 
         void Paint(float impact, bool hovered)
         {
+            label.transform.localScale = value.transform.localScale = Vector3.Scale(textScale, bounce.Scale());
             var offset = Vector3.right * (.21f * impact * Mathf.Sin(impact * Mathf.PI * 10));
             label.transform.localPosition = labelHome + offset;
             value.transform.localPosition = valueHome + offset;

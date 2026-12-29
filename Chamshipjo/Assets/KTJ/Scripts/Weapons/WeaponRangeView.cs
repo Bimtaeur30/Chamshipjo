@@ -49,7 +49,19 @@ namespace KTJ
             return line;
         }
 
-        void LateUpdate() => arrow.Show(suit, movement.Area);
+        void LateUpdate()
+        {
+            if (!outline) return;
+
+            // A script reload can keep the renderers but drop the managed arrow helper.
+            arrow ??= new SuitPushArrow(outline.transform.parent, outline.sharedMaterial);
+            if (!movement && !TryGetComponent(out movement))
+            {
+                arrow.Show(null, default);
+                return;
+            }
+            arrow.Show(suit, movement.Area);
+        }
 
         void OnDestroy()
         {
