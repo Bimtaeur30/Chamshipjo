@@ -107,6 +107,7 @@ namespace KSY.Pause
             // 게임으로 돌아가지 않으면 빗금은 그대로 두고 메뉴만 치운다.
             covered = Chosen != PauseUIChoice.Continue;
             stage.gameObject.SetActive(false);
+            hatch.Exclude(null);
             if (covered) gatheringHatch.Open(plate.center, 0f);
             else Hide();
         }
@@ -174,6 +175,7 @@ namespace KSY.Pause
             Vector2 center = plate.center;
             panel.SetVisible(true);
             panel.Place(center.x - half, center.y - height * 0.5f, center.x + half, center.y + height * 0.5f);
+            hatch.Exclude((RectTransform)panel.transform);
 
             gatheringHatch.Open(center, covered ? 0f : 1f - PixelUIEase.Out(time / GatherTime));
             for (int i = 0; i < items.Length; i++) items[i].Rise((time - WordsAt - WordDelay * i) / RiseTime);
@@ -188,6 +190,7 @@ namespace KSY.Pause
             folded *= folded * folded;
             panel.SetVisible(folded < 1f);
             panel.Place(plate.xMin, Mathf.Lerp(plate.yMin, row.center.y, folded), plate.xMax, Mathf.Lerp(plate.yMax, row.center.y, folded));
+            hatch.Exclude(folded < 1f ? (RectTransform)panel.transform : null);
 
             float cleared = Mathf.Clamp01((time - ClearAt) / ClearTime);
             if (Chosen == PauseUIChoice.Continue && cleared > 0f)

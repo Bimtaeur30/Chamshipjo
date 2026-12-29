@@ -21,6 +21,7 @@ namespace KIJ.ExamTitle
         [SerializeField] TextMeshPro nameLabel;
         [SerializeField] SpriteRenderer nameLine;
         [SerializeField] KIJ.Wish.WishBubble speechBubble;
+        [SerializeField] TMP_FontAsset speechFont;
         ExamNameEntry entry;
         const int NameChoice = 3;
         [SerializeField, InspectorName("설정하기")] TextMeshPro settingsButton;
@@ -49,6 +50,7 @@ namespace KIJ.ExamTitle
         readonly Color[] ink = new Color[3];
         readonly Transform[] drops = new Transform[64];
         readonly Vector3[] baseScale = new Vector3[3];
+        readonly TitleBounce[] bounces = new TitleBounce[3];
         readonly Matrix4x4[] hitSpace = new Matrix4x4[3];
         readonly float[] expansion = new float[3], speed = new float[3];
         readonly Sprite[] orbFrames = new Sprite[4];
@@ -70,7 +72,8 @@ namespace KIJ.ExamTitle
             view.orthographic = false;
             FrameDesk();
             stage = new GameObject("Title performance").transform;
-            entry = new ExamNameEntry(nameLabel, nameLine, speechBubble, stage, view);
+            sheet.Find("Paper").gameObject.AddComponent<TitlePaperCurl>().Build(paperShadow.GetComponent<SpriteRenderer>());
+            entry = new ExamNameEntry(nameLabel, nameLine, speechBubble, speechFont, stage, view);
             actor = Instantiate(actorPrefab, stage);
             restScale = actor.Body.transform.localScale;
             actor.Direction.enabled = false;
@@ -284,6 +287,8 @@ namespace KIJ.ExamTitle
 
         void Highlight(int index)
         {
+            if (index >= 0 && index < choices.Length && index != selected)
+                bounces[index].Play();
             selected = index;
             if (index >= 0) previous = index;
         }
@@ -305,7 +310,7 @@ namespace KIJ.ExamTitle
                     expansion[i]=goal;
                     speed[i]=0;
                 }
-                choices[i].transform.localScale = baseScale[i]*(1+expansion[i]);
+                choices[i].transform.localScale = Vector3.Scale(baseScale[i], bounces[i].Scale()) * (1+expansion[i]);
             }
         }
 
@@ -387,6 +392,7 @@ namespace KIJ.ExamTitle
             for (int i=0; i<choices.Length; i++)
             {
                 choices[i].transform.localScale = baseScale[i];
+                bounces[i] = default;
                 speed[i] = expansion[i] = 0;
             }
             var lifted = home + new Vector3(.46f,.68f);

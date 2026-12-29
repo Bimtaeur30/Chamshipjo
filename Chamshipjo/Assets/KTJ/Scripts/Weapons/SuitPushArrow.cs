@@ -14,11 +14,18 @@ namespace KTJ
         public SuitPushArrow(Transform parent, Material material)
         {
             var contrast = new Color(0, 0, 0, .43f);
-            pathShadow = WeaponRangeView.Line(parent, "Push shadow", material, .12f, 35, contrast, true);
-            path = WeaponRangeView.Line(parent, "Push path", material, .066f, 36, Color.white, true);
-            travelled = WeaponRangeView.Line(parent, "Pushed", material, .1f, 37, Color.white, true);
-            headShadow = WeaponRangeView.Line(parent, "Arrow shadow", material, .16f, 35, contrast, true);
-            head = WeaponRangeView.Line(parent, "Push arrow", material, .1f, 38, Color.white, true);
+            LineRenderer Bind(string label, float width, int order, Color color)
+            {
+                var child = parent.Find(label);
+                if (child && child.TryGetComponent<LineRenderer>(out var line)) return line;
+                return WeaponRangeView.Line(parent, label, material, width, order, color, true);
+            }
+
+            pathShadow = Bind("Push shadow", .12f, 35, contrast);
+            path = Bind("Push path", .066f, 36, Color.white);
+            travelled = Bind("Pushed", .1f, 37, Color.white);
+            headShadow = Bind("Arrow shadow", .16f, 35, contrast);
+            head = Bind("Push arrow", .1f, 38, Color.white);
             head.positionCount = headShadow.positionCount = 3;
         }
 
