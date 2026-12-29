@@ -528,7 +528,7 @@ MonoBehaviour:
   player: {fileID: 40755721}
   gameOverScene: Game Over UI Scene
   delay: 1.2
-  clearScene: Homecoming
+  clearScene: Game Clear UI Scene
   clearDelay: 0.8
 --- !u!4 &425505033
 Transform:

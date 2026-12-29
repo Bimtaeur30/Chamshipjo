@@ -95,6 +95,7 @@ namespace KSY.Tutorial
             // 넘길 때마다 종이를 꾹 눌렀다 뗀 듯 출렁인다.
             box.Kick(squash: opening ? 0f : 0.022f);
 
+            text = KTJ.ExamStudent.Dialogue(text);
             Resize(text);
             if (opening) photo.Pose(hop: 5f, squash: -0.12f);
             photo.Kick(hop: opening ? 0f : -0.9f);

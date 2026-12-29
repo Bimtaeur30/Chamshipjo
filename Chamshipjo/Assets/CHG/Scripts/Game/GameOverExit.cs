@@ -15,7 +15,7 @@ public class GameOverExit : MonoBehaviour
     [SerializeField] string gameOverScene = "Game Over UI Scene";
     [Tooltip("쓰러진 뒤 화면을 넘기기까지의 시간(초). 맞은 순간을 보여 준다.")]
     [SerializeField, Min(0f)] float delay = 1.2f;
-    [SerializeField] string clearScene = "Homecoming";
+    [SerializeField] string clearScene = "Game Clear UI Scene";
     [Tooltip("마지막 문제까지 채점한 뒤 화면을 넘기기까지의 시간(초). 마지막 동그라미를 보여 준다.")]
     [SerializeField, Min(0f)] float clearDelay = 0.8f;
 

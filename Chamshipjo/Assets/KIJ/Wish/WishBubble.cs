@@ -14,6 +14,7 @@ namespace KIJ.Wish
         [Tooltip("프리팹 단독 미리보기용 문구입니다. 씬 대사는 Wish 타임라인의 각 클립에서 수정하세요.")]
         [TextArea] public string previewText = "이 시험지, 왜 가방 맨 밑에 숨겨 놨어?";
         public Color32 paper = new Color32(255, 245, 219, 255);
+        [System.NonSerialized] internal bool thickFrame;
         public Color32 border = new Color32(66, 47, 52, 255);
         public Color32 letter = new Color32(48, 38, 48, 255);
         public Color32 emphasis = new Color32(183, 53, 42, 255);
@@ -133,15 +134,16 @@ namespace KIJ.Wish
             int height = PanelHeight;
             Panel(0, 2, width, height, border);
             Panel(0, 0, width, height, border);
-            Panel(1, 1, width - 2, height - 3, paper);
-            Fill(4, height - 2, width - 8, 1, 0xe6caa5);
+            int edge = thickFrame ? 2 : 1;
+            Panel(edge, edge, width - 2 * edge, height - 2 * edge - 1, paper);
+            if (!thickFrame) Fill(4, height - 2, width - 8, 1, 0xe6caa5);
             // The short, slanted tail points toward the speaker even while the sprite bobs.
             for (int i = 0; i < 12; i++)
             {
                 int span = 12 - i;
                 int x = direction > 0 ? tip - 2 : tip + 2 - span;
                 Fill(x, height - 2 + i, span, 1, border);
-                if (span > 2) Fill(x + 1, height - 2 + i, span - 2, 1, paper);
+                if (span > 2 * edge) Fill(x + edge, height - 1 - edge + i, span - 2 * edge, 1, paper);
             }
 
             float ticks = time * Max(lettersPerSecond, cues[cues.Length - 1] / Max(.1f, duration * .67f));

@@ -499,6 +499,9 @@ MonoBehaviour:
   paperShadow: {fileID: 1238930958976726250}
   paperLand: {fileID: 8300000, guid: f982f12c93a3be7b46ac8a53444e6630, type: 3}
   startButton: {fileID: 1892209085}
+  nameLabel: {fileID: 3494436942556929876}
+  nameLine: {fileID: 7218911784795382714}
+  speechBubble: {fileID: 7513549346914215793, guid: 9edbaab1be7547649a889383b38eafc9, type: 3}
   settingsButton: {fileID: 1971850331}
   quitButton: {fileID: 1572262269}
   inkOrb: {fileID: 2800000, guid: 0adf7e64a21d4832bffd480883be6096, type: 3}

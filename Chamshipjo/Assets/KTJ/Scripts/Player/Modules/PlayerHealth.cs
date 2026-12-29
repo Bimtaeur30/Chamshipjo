@@ -49,11 +49,13 @@ namespace KTJ
 
         internal void Tick(float dt) => immunity = Mathf.Max(0, immunity - dt);
 
-        internal bool TryDamage(int amount)
+        internal bool TryDamage(int amount, PlayerRelics relics)
         {
             if (amount <= 0 || Current == 0 || Invulnerable) return false;
-            Current = Mathf.Max(0, Current - amount);
             immunity = data.invulnerability;
+            // 완전히 막아도 같은 공격이 다음 프레임에 다시 판정되지 않도록 한다.
+            if (relics.TryEraseDamage() && --amount == 0) return false;
+            Current = Mathf.Max(0, Current - amount);
             Changed?.Invoke(Current);
             return true;
         }

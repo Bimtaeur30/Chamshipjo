@@ -32,6 +32,43 @@ namespace KTJ
             _ => new(255,255,255,255)
         };
 
+        static Sprite eraser;
+        internal static Sprite Icon(Relic relic, Sprite[] sprites)
+        {
+            if (relic != Relic.Eraser) return sprites[(int)relic - 1];
+            if (eraser) return eraser;
+
+            // The paper drawing and HUD share the same pixel art for the empty fifth slot.
+            string[] rows =
+            {
+                "........###..",
+                ".......#***#.",
+                "......#*****#",
+                ".....###***##",
+                "....#+++#*#+#",
+                "...#++*++#++#",
+                "..#++***++##.",
+                ".###++*++##..",
+                "#***#+++##...",
+                "#****#++#....",
+                ".#****##.....",
+                "..#**##......",
+                "...###......."
+            };
+            var texture = new Texture2D(13,13,TextureFormat.RGBA32,false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < 13; y++)
+            for (int x = 0; x < 13; x++)
+                texture.SetPixel(x,12-y,rows[y][x] switch
+                {
+                    '#' => new Color32(71,45,59,255), '+' => new Color32(255,139,155,255),
+                    '*' => Color.white, _ => Color.clear
+                });
+            texture.Apply(false,true);
+            eraser = Sprite.Create(texture,new Rect(0,0,13,13),Vector2.one*.5f,25,0,SpriteMeshType.FullRect);
+            return eraser;
+        }
+
         // A small enamel crest shared by the paper drawings and the inventory.
         internal static Sprite Crest(RelicTier tier)
         {

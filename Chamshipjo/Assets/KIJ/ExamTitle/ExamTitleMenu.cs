@@ -18,6 +18,11 @@ namespace KIJ.ExamTitle
         [SerializeField] Transform paperShadow;
         [SerializeField] AudioClip paperLand;
         [SerializeField, InspectorName("시작하기")] TextMeshPro startButton;
+        [SerializeField] TextMeshPro nameLabel;
+        [SerializeField] SpriteRenderer nameLine;
+        [SerializeField] KIJ.Wish.WishBubble speechBubble;
+        ExamNameEntry entry;
+        const int NameChoice = 3;
         [SerializeField, InspectorName("설정하기")] TextMeshPro settingsButton;
         [SerializeField, InspectorName("종료하기")] TextMeshPro quitButton;
         [SerializeField] Texture2D inkOrb;
@@ -65,6 +70,7 @@ namespace KIJ.ExamTitle
             view.orthographic = false;
             FrameDesk();
             stage = new GameObject("Title performance").transform;
+            entry = new ExamNameEntry(nameLabel, nameLine, speechBubble, stage, view);
             actor = Instantiate(actorPrefab, stage);
             restScale = actor.Body.transform.localScale;
             actor.Direction.enabled = false;
@@ -219,7 +225,7 @@ namespace KIJ.ExamTitle
                     if (hit[i].Contains(p)) return i;
                 }
             }
-            return -1;
+            return entry.Contains(ray) ? NameChoice : -1;
         }
 
         void Update()
@@ -244,18 +250,36 @@ namespace KIJ.ExamTitle
                 pointerSeen = true;
                 next = Pick(mouse.position.ReadValue());
             }
-            if (keys != null)
+            if (entry.Focused)
             {
-                if (keys.downArrowKey.wasPressedThisFrame) next = (next+1)%3;
-                if (keys.upArrowKey.wasPressedThisFrame) next = next < 0 ? 2 : (next+2)%3;
+                if (click && next != NameChoice) entry.Blur();
+                else if (entry.HandleKeys(keys)) next = 0;
+            }
+            else if (keys != null)
+            {
+                if (keys.downArrowKey.wasPressedThisFrame) next = (next+1)%4;
+                if (keys.upArrowKey.wasPressedThisFrame) next = next < 0 ? NameChoice : (next+3)%4;
                 click |= keys.enterKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame;
             }
             if (next != selected) Highlight(next);
             AnimateHover();
-            if (selected < 0) { Idle(); return; }
-            if (click) StartCoroutine(Extract(selected));
-            else RunTo(Stand(selected));
+            if (click && selected >= 0)
+            {
+                if (selected == NameChoice) entry.Focus();
+                else if (selected != 0 || entry.ValidateStart())
+                {
+                    entry.ClearFeedback();
+                    StartCoroutine(Extract(selected));
+                    return;
+                }
+            }
+            if (selected == NameChoice || entry.Speaking || (entry.Focused && selected < 0))
+                RunTo(entry.Stand);
+            else if (selected >= 0) RunTo(Stand(selected));
+            else Idle();
+            entry.Tick(actor.transform.position, selected == NameChoice);
         }
+        void OnDisable() => entry?.Blur();
         bool pointerSeen, held;
 
         void Highlight(int index)
