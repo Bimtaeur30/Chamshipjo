@@ -87,7 +87,9 @@ namespace Chamshipjo.Boss
         void Land(BossContext ctx, Vector2 at)
         {
             var tip = Pushable(ctx, "Gum", at, 0.75f);
-            var view = tip.gameObject.AddComponent<SpriteRenderer>();
+            // 그림은 따로 둔다. 같이 두면 껌이 말랑거릴 때 흰 표시와 맞는 범위까지 찌그러진다.
+            var view = new GameObject("View").AddComponent<SpriteRenderer>();
+            view.transform.SetParent(tip.transform, false);
             view.sprite = ball;
             view.sortingOrder = 18;
             gums.Add(new Gum { tip = tip, view = view });

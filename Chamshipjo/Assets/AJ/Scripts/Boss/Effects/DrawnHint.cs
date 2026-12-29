@@ -195,7 +195,7 @@ namespace Chamshipjo.Boss
                 for (int x = 0; x < width; x++)
                 {
                     char c = rows[y][x];
-                    texture.SetPixel(x, y, c == 'k' ? new Color32(25, 20, 22, 255) : c == 'c' ? new Color32(255, 214, 90, 255) : default(Color32));
+                    texture.SetPixel(x, y, c == 'k' ? new Color32(25, 20, 22, 255) : c == 'c' ? new Color32(255, 255, 255, 255) : default(Color32));
                 }
             texture.Apply(false);
             return Sprite.Create(texture, new Rect(0, 0, width, height), Vector2.one * 0.5f, PixelsPerUnit);
