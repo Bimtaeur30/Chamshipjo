@@ -37,6 +37,7 @@ namespace KTJ
         WeaponBase reward;
         SpriteRenderer relic;
         Vector3 relicScale;
+        Color relicTint;
         System.Action<bool> finishRelic;
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
@@ -140,10 +141,10 @@ namespace KTJ
             return true;
         }
 
-        internal void FocusRelic(Vector3 point, float elapsed)
+        internal void FocusRelic(Vector3 point, float elapsed, bool isHeart)
         {
             fx ??= new HookPresentation(transform, sheet.CurrentBlock.Passage.font, cartoon, glyphShader);
-            fx.FocusRelic(player.transform.position, point, elapsed);
+            fx.FocusRelic(player.transform.position, point, elapsed, isHeart);
         }
 
         internal void ClearRelicFocus() => fx?.ClearFocus();
@@ -153,6 +154,7 @@ namespace KTJ
             ClearRelicFocus();
             relic = drawing;
             relicScale = drawing.transform.localScale;
+            relicTint = drawing.color;
             mark = drawing.transform.position;
             finishRelic = finish;
             StartPull();
@@ -222,7 +224,7 @@ namespace KTJ
             }
             int beat = FloorToInt(age/Beat);
             float cursor = PingPong(age/Beat,1)*2-1;
-            if (Time.frameCount != startFrame && input.Grab && lastBeat != beat)
+            if (Time.frameCount != startFrame && input.Pull && lastBeat != beat)
             {
                 bool success = Abs(cursor) <= HitRadius;
                 fx.Press(age,cursor,success);
@@ -371,7 +373,7 @@ namespace KTJ
                 prize += new Vector3(-.48f*windup+1.22f*toss,.23f*lift-.43f*windup+.37f*toss);
                 relic.transform.SetPositionAndRotation(prize,Quaternion.Euler(0,0,tilt-side*14*crouch));
                 relic.transform.localScale = relicScale*scale;
-                relic.color = Color.Lerp(new Color32(45,60,90,255),Color.white,Clamp01(lift*2-exit*1.2f));
+                relic.color = Color.Lerp(relicTint,Color.white,Clamp01(lift*2-exit*1.2f));
                 Vector3 grip = prize-Vector3.up*(.69f*scale);
                 Vector3 spread = Vector3.right*(.15f+.13f*lift);
                 Pose(pos,tilt,1-.23f*crouch+.65f*pop+.1f*spring-.18f*windup+.32f*toss,grip-spread,grip+spread);

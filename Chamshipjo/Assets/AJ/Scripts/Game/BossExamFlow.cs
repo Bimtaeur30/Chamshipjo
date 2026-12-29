@@ -16,6 +16,7 @@ namespace Chamshipjo.Game
         [SerializeField] BossController boss;
         [SerializeField] KTJ.Player player;
         [SerializeField] Sprite[] relicIcons;
+        [SerializeField] Sprite heartIcon;
 
         [Header("선택지")]
         [Tooltip("시험지 선택지 원의 반지름 (월드 단위)")]
@@ -160,7 +161,7 @@ namespace Chamshipjo.Game
             boss.StopPhase();
             foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
             if (!gameOver && (sheet.QuestionIndex + 1) % 2 == 0)
-                relicPickup.Begin(sheet, boss, player, relicIcons);
+                relicPickup.Begin(sheet, boss, player, relicIcons, heartIcon);
         }
 
         void OnWeaponContact(Collider2D hit)

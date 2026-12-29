@@ -7,11 +7,11 @@ namespace KTJ
     {
         [SerializeField] InputActionAsset actions;
         InputActionMap map;
-        InputAction move, dash, grab, attack, previous, next;
+        InputAction move, dash, pull, attack, previous, next;
 
         public Vector2 Move => Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1);
         public bool Dash => dash.WasPressedThisFrame();
-        public bool Grab => grab.WasPressedThisFrame();
+        public bool Pull => pull.WasPressedThisFrame();
         int consumedFrame = -1;
         public void ConsumePointerAttack() => consumedFrame = Time.frameCount;
         public bool Attack => attack.WasPressedThisFrame() &&
@@ -25,7 +25,7 @@ namespace KTJ
             move = map["Move"];
             dash = map["Sprint"];
             dash.AddBinding("<Keyboard>/rightShift");
-            grab = map["Jump"];
+            pull = map["Jump"];
             attack = map["Attack"];
             previous = map["Previous"];
             next = map["Next"];

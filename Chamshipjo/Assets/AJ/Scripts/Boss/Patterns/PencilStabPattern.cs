@@ -126,7 +126,6 @@ namespace Chamshipjo.Boss
                 }
                 if (caught) position = Vector2.MoveTowards(position, caught.Position, 2.5f * Time.deltaTime);
 
-                if (tip.Pinned) position = before;
                 Struggle(hand, caught ? 0.03f : 0.06f);
                 hand.Place(position, 0f);
                 // 끌려간 자리에는 긁힌 자국이 남는다.

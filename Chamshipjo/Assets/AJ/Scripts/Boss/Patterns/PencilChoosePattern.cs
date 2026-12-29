@@ -183,7 +183,6 @@ namespace Chamshipjo.Boss
                     position = Vector2.MoveTowards(position, caught.Position, catchPull * Time.deltaTime);
                     if (!Near(position, caught)) caught = null;
                 }
-                if (tip.Pinned) position = current;
                 hand.Place(position, 0f);
                 OnTick(ctx, position, Time.deltaTime);
                 // 연필이 다른 원에 올라가 있는 동안에는 "이거다" 표시를 숨긴다.
