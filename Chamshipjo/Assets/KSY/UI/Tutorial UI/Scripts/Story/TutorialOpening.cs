@@ -5,7 +5,7 @@ using UnityEngine;
 namespace KSY.Tutorial
 {
     /// <summary>
-    /// 컷 씬에서 이어지는 첫 장면. 소원을 빈 한결이가 밤늦게 문제집을 풀고 있고,
+    /// 컷 씬에서 이어지는 첫 장면. 소원을 빈 태준이가 밤늦게 문제집을 풀고 있고,
     /// 요정이 날아와 내일 시험을 위해 몰래 연습하기로 한다.
     /// </summary>
     public sealed class TutorialOpening : TutorialPart
@@ -14,7 +14,7 @@ namespace KSY.Tutorial
         [SerializeField] QuestionData[] exam = new QuestionData[0];
 
         [Header("책상")]
-        [SerializeField] string place = "그날 밤, 한결이의 책상.";
+        [SerializeField] string place = "그날 밤, 태준이의 책상.";
         [SerializeField, Min(0f)] float placeTime = 1.4f;
         [SerializeField] string murmur = "한 문제만 더 풀고 자자…";
 
@@ -25,7 +25,7 @@ namespace KSY.Tutorial
         [Tooltip("[ ] 로 감싼 말은 빨갛게 나온다.")]
         [SerializeField, TextArea] string[] lines =
         {
-            "소원, 잘 들었어 한결아!",
+            "소원, 잘 들었어 태준아!",
             "엄마한테 보여 줄 [100점],\n내가 꼭 맞게 도와줄게.",
             "그런데 졸면서 풀고 있네?\n자꾸 [틀린 답]으로 가잖아!",
             "시험은 내일이니까…\n오늘 밤에 [몰래] 연습해 두자!",
@@ -35,18 +35,12 @@ namespace KSY.Tutorial
         public IEnumerator Play(bool brief)
         {
             Stage.Controls.Freeze(true);
-            View.Night.Set(TutorialLight.Dark);
-            if (!brief) View.Caption.Show(place);
+            View.Night.Set(TutorialLight.Lamp);
+            View.CloseCurtain(brief ? "" : place);
             yield return Stage.StartExam(exam, false, false);
             Stage.PutPlayer(enterFrom);
-            if (!brief)
-            {
-                yield return Wait(placeTime);
-                View.Caption.Hide();
-            }
-
-            View.ClickLamp();
-            yield return View.Night.SwitchOn(TutorialLight.Lamp);
+            if (!brief) yield return Wait(placeTime);
+            yield return View.LiftCurtain();
             if (!brief) yield return View.Listen(murmur);
 
             View.Trail(Stage.PlayerBody);

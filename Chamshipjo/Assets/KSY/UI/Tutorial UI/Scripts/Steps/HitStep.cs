@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KSY.Tutorial
 {
-    /// <summary>3단계. 한결이가 조는 사이에 연필을 때려 밀어 본다.</summary>
+    /// <summary>3단계. 태준이가 조는 사이에 연필을 때려 밀어 본다.</summary>
     public sealed class HitStep : TutorialStep
     {
         [SerializeField] Vector2 pencilSpot = Vector2.zero;
@@ -17,7 +17,7 @@ namespace KSY.Tutorial
         [SerializeField, TextArea] string again = "[때린 방향]으로 밀려나네!\n다른 쪽에서도 쳐 보자.";
         [SerializeField, TextArea] string missed = "내 주먹은 짧으니까\n연필에 [더 붙어서] 치자.";
 
-        [Tooltip("마지막으로 맞고 깼을 때 한결이의 혼잣말.")]
+        [Tooltip("마지막으로 맞고 깼을 때 태준이의 혼잣말.")]
         [SerializeField] string wakeMurmur = "헉! 깜빡 졸았다.";
 
         int misses;

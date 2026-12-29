@@ -32,10 +32,6 @@ namespace KSY.Tutorial
         [SerializeField] float jumpHeight = 11f;
         [SerializeField] float pixelSize = 4f;
 
-        // 체크는 왼쪽 위에서 꼭짓점까지 내려왔다가 위로 꺾여 올라간다.
-        const float Corner = 10f / 24f;
-        const float DownTime = 0.1f, HoldTime = 0.04f, UpTime = 0.13f;
-
         readonly PixelUITimeline timeline = new PixelUITimeline(() => 1f);
 
         Vector2[] spots;
@@ -84,13 +80,7 @@ namespace KSY.Tutorial
         {
             current.gameObject.SetActive(false);
             numbers[done].enabled = false;
-            sound.CheckDown();
-            yield return timeline.Animate(DownTime, t => checks[done].Show(Corner * PixelUIEase.InOut(t)));
-            yield return timeline.Wait(HoldTime);
-            sound.CheckUp();
-            yield return timeline.Animate(UpTime, t => checks[done].Show(Mathf.Lerp(Corner, 1f, PixelUIEase.Out(t))));
-
-            sound.CheckPop();
+            yield return TutorialCheckStroke.Draw(checks[done], timeline, sound);
             ink.Burst(spots[done] / pixelSize, 10, 90f, 75f, 95f, 0.42f, 3, inkColor, 230f);
             cells[done].Kick(hop: 3f, zoom: 0.35f);
             // 옆 칸으로 물결처럼 퍼져 나간다.

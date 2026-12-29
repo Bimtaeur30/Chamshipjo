@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KSY.Tutorial
 {
-    /// <summary>종이의 안내 글. 한 줄에 Text 하나씩 써서 줄 간격이 언제나 도트 칸에 맞는다.</summary>
+    /// <summary>대화 상자의 글. 한 줄에 Text 하나씩 써서 줄 간격이 언제나 도트 칸에 맞는다.</summary>
     public sealed class TutorialMessage : MonoBehaviour
     {
         [Tooltip("위에서부터 한 줄씩.")]

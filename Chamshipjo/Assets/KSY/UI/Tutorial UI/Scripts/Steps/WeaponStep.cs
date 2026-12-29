@@ -26,7 +26,7 @@ namespace KSY.Tutorial
         [SerializeField] Vector2 pencilSpot = new Vector2(1.5f, -0.6f);
         [SerializeField, Min(0f)] float bringTime = 0.8f;
         [SerializeField, Min(0f)] float returnDelay = 3f;
-        [Tooltip("틀린 답을 고르려는 한결이의 혼잣말.")]
+        [Tooltip("틀린 답을 고르려는 태준이의 혼잣말.")]
         [SerializeField] string wrongMurmur = "'크다'의 반대는… 높다?";
         [SerializeField, TextArea] string stand = "'크다'의 반대말은 [작다]!\n노란 표시 위에 서자.";
         [SerializeField, TextArea] string shoot = "연필을 겨누고 [쏘자]!\n내 쪽으로 끌려올 거야.";
