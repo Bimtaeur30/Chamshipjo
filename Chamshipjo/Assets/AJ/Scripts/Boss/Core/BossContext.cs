@@ -21,19 +21,54 @@ namespace Chamshipjo.Boss
         public int Round { get; set; } = 1;
 
         /// <summary>라운드가 오를수록 빨라지는 배율.</summary>
-        public float Speed => 1f + (Round - 1) * controller.SpeedUpPerRound;
+        public float Speed => (1f + (Round - 1) * controller.SpeedUpPerRound) * SpeedScale;
+
+        /// <summary>2페이즈 단계별 배율.</summary>
+        public float SpeedScale { get; set; } = 1f;
+
+        /// <summary>손바닥과 연필이 공중에서 겨누지 않고 바로 내려온다 (킬러문항).</summary>
+        public bool DirectPalm { get; set; }
 
         public Vector2 PlayerPosition =>
             controller.Player ? (Vector2)controller.Player.position : Arena.center;
 
         public bool ExternalJudge => controller.ExternalJudge;
+        public Transform PlayerTransform => controller.Player;
 
         public void SetAnswering(bool value) => controller.SetAnswering(value);
+        public void SetBrowsing(bool value) => controller.Browsing = value;
+        public void GiveUpQuestion() => controller.GiveUpQuestion();
+        public void DamageStudent(float amount) => controller.TakeDamage(amount);
+
+        /// <summary>반격 성공. 2페이즈에서는 이것이 쌓이면 맞은 손이 쓰러진다.</summary>
+        public void Counter(HandActor hand) => controller.NotifyCounter(hand);
 
         /// <summary>짜증 게이지 0~1.</summary>
         public float Annoyance => controller.Mood.Normalized;
 
         public BossVfx Vfx => controller.Vfx;
+
+        public void Play(BossSound sound)
+        {
+            if (controller.Sounds) controller.Sounds.Play(sound);
+        }
+
+        /// <summary>seconds 뒤에 끝나도록 소리를 낸다. 그 전에 페이즈가 끝나면 나지 않는다.</summary>
+        public void PlayBefore(BossSound sound, float seconds)
+        {
+            if (controller.Sounds) Run(controller.Sounds.PlayBefore(sound, seconds));
+        }
+
+        /// <summary>StopSustained 를 부르거나 페이즈가 끝날 때까지 이어지는 소리.</summary>
+        public void Sustain(BossSound sound)
+        {
+            if (controller.Sounds) controller.Sounds.Sustain(sound);
+        }
+
+        public void StopSustained()
+        {
+            if (controller.Sounds) controller.Sounds.StopSustained();
+        }
 
         /// <summary>손바닥이 닿은 자리의 자국과 터지는 연출.</summary>
         public void SlapEffect(Vector2 position, float power, bool hitStop)
@@ -48,6 +83,9 @@ namespace Chamshipjo.Boss
         public void Confirm(AnswerChoice choice) => controller.NotifyAnswerConfirmed(choice);
 
         public float Scaled(float seconds) => seconds / Speed;
+
+        /// <summary>답 위에 머물러야 하는 시간. 유물 효과가 들어간다.</summary>
+        public float HoldTime(bool correct, float seconds) => controller.AdjustHold?.Invoke(correct, seconds) ?? seconds;
 
         public WaitForSeconds Wait(float seconds) => new(Scaled(seconds));
 
@@ -65,8 +103,8 @@ namespace Chamshipjo.Boss
         public Telegraph ShowCircle(Vector2 center, float radius, float duration) =>
             Track(Telegraph.Circle(center, radius, Scaled(duration)));
 
-        public Telegraph ShowBox(Vector2 center, Vector2 size, float duration) =>
-            Track(Telegraph.Box(center, size, Scaled(duration)));
+        public Telegraph ShowBox(Vector2 center, Vector2 size, float duration, bool fromRight = false) =>
+            Track(Telegraph.Box(center, size, Scaled(duration), fromRight));
 
         Telegraph Track(Telegraph t)
         {

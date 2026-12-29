@@ -226,6 +226,9 @@ namespace Chamshipjo.Boss
                     held = 0f;
                 }
 
+                // 훑고 지나가며 잠깐 멈추는 답에는 숫자를 띄우지 않는다. 학생이 정했거나 요정이 걸어 둔 답만.
+                ctx.SetBrowsing(holding && holding != Highlighted && holding != caught);
+
                 if (holding && CanConfirm && !ctx.ExternalJudge)
                 {
                     held += Time.deltaTime;

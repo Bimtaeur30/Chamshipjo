@@ -8,12 +8,15 @@ namespace Exam
     /// 직접 옮기는 것은 시네머신 카메라(rig)이고, 메인 카메라는 CinemachineBrain이 rig를 따라가게 한다.
     /// StartExam을 부르기 전에는 rig가 꺼져 있어 메인 카메라를 건드리지 않는다.
     /// </summary>
+    [DefaultExecutionOrder(1150)] // DeskPerspective(1000)와 PlayfieldCameraFit(1100) 이후
     public class ExamCamera : MonoBehaviour
     {
         [Tooltip("비워 두면 메인 카메라를 쓴다.")]
         [SerializeField] Camera target;
         [Tooltip("시험지를 비추는 시네머신 카메라. 시험을 시작할 때 켜진다.")]
         [SerializeField] CinemachineCamera rig;
+        [SerializeField] Sprite deskSprite;
+        SpriteRenderer desk;
         [Tooltip("문제를 풀 때의 카메라 크기 (Orthographic Size)")]
         [SerializeField, Min(0.1f)] float questionSize = 5f;
         [Tooltip("전체를 보여줄 때 시험지가 화면에서 차지하는 비율")]
@@ -89,6 +92,13 @@ namespace Exam
         // 메인 카메라가 시네머신 카메라를 따라가게 한다.
         void TakeOver()
         {
+            if (!desk && deskSprite)
+            {
+                desk = new GameObject("Desk").AddComponent<SpriteRenderer>();
+                desk.transform.SetParent(transform, false);
+                desk.sprite = deskSprite;
+                desk.sortingOrder = -10;
+            }
             if (rig.gameObject.activeSelf) return;
 
             if (!Target.TryGetComponent(out CinemachineBrain _))
@@ -98,6 +108,27 @@ namespace Exam
             }
             rig.Lens = LensSettings.FromCamera(Target);
             rig.gameObject.SetActive(true);
+        }
+
+        void LateUpdate()
+        {
+            if (!desk || !rig.gameObject.activeInHierarchy || !Target) return;
+            var plane = new Plane(Vector3.forward, transform.position);
+            Vector3 Corner(float x, float y)
+            {
+                Ray ray = target.ViewportPointToRay(new Vector3(x,y));
+                plane.Raycast(ray, out float distance);
+                return ray.GetPoint(distance);
+            }
+            var view = new Bounds(Corner(0,0), Vector3.zero);
+            view.Encapsulate(Corner(1,0));
+            view.Encapsulate(Corner(0,1));
+            view.Encapsulate(Corner(1,1));
+
+            // 원본 440×270에서 테두리와 바닥을 제외한 상판 중앙 316×210 픽셀.
+            float scale = Mathf.Max(view.size.x / 316f, view.size.y / 210f) * deskSprite.pixelsPerUnit;
+            desk.transform.position = view.center + Vector3.up * (25f * scale / deskSprite.pixelsPerUnit);
+            desk.transform.localScale = Vector3.one * scale;
         }
 
         void MoveTo(Vector2 center, float size, float seconds)

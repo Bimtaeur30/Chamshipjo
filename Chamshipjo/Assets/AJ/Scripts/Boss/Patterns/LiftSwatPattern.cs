@@ -16,16 +16,26 @@ namespace Chamshipjo.Boss
         {
             ctx.RightHand.SetPose(HandPose.Pencil);
             ctx.LeftHand.SetPose(HandPose.Back);
+            ctx.Play(BossSound.PencilLift);
             yield return ctx.RightHand.MoveTo(liftedPosition + ctx.Offset, 1f, ctx.Scaled(liftTime));
         }
 
         protected override IEnumerator Strike(BossContext ctx)
         {
             var target = ctx.ClampToArena(ctx.PlayerPosition);
+            if (ctx.DirectPalm)
+            {
+                // 원이 더 크고 손이 미리 보이지 않으니 피할 시간을 조금 더 준다.
+                yield return Palm.Slam(ctx, this, target, warnTime + 0.3f, damage, shake);
+                yield break;
+            }
             ctx.ShowCircle(target, radius, warnTime + slamTime);
+            Palm.WarnArm(ctx, target, warnTime + slamTime);
             yield return ctx.LeftHand.MoveTo(target, 1f, ctx.Scaled(warnTime));
             yield return ctx.LeftHand.MoveTo(target, 0f, ctx.Scaled(slamTime));
             ctx.HitCircle(target, radius, damage, this);
+            Palm.StrikeArm(ctx, this, target, damage);
+            ctx.Play(BossSound.HandSmack);
             ctx.Shake(shake);
             ctx.SlapEffect(target, 0.85f, true);
             yield return ctx.Wait(0.35f);

@@ -106,6 +106,7 @@ namespace KSY.InGame
         {
             if (!isActiveAndEnabled) return;
             CancelPickup();
+            if (rotating) Finish();   // 카드가 돌던 중이면 원래 크기로 맞춘 뒤 시작한다
             pickup = PickupFlight.Launch(current.Icon, current.transform, origin, .32f, .16f);
         }
 

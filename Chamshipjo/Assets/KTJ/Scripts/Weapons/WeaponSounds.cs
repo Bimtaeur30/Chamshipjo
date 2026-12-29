@@ -8,22 +8,34 @@ namespace KTJ
     public sealed class WeaponSounds : MonoBehaviour
     {
         [SerializeField] AudioClip jab, finisher, cloneAppear, plungerAttach, batSwing;
-        [SerializeField] AudioClip grappleFire, suitPart, hurt;
+        [SerializeField] AudioClip grappleFire, suitPart, handPush;
+        [SerializeField] AudioClip timing, miss, reward, hit, hurt, death, dash, doodle;
+        const float Normal = .5f, Loud = 1;
         AudioSource source;
 
         void Awake() => source = GetComponent<AudioSource>();
 
         public void Punch(bool heavy) => Play(heavy ? finisher : jab);
-        public void CloneAppear() => Play(cloneAppear);
-        public void PlungerAttach() => Play(plungerAttach);
+        public void CloneAppear() => Play(cloneAppear, Loud);
+        public void PlungerAttach() => Play(plungerAttach, Loud);
         public void BatSwing() => Play(batSwing);
         public void GrappleFire() => Play(grappleFire);
-        public void SuitPart(bool last) => Play(suitPart, last ? 1 : .7f);
-        public void Hurt() => Play(hurt);
+        public void SuitPart(bool last) => Play(suitPart, last ? Normal : Normal * .7f);
+        public void HandPush() => Play(handPush, Loud);
+        // Each of the three timed presses sounds a step higher.
+        public void Timing(int hits) => Play(timing, pitch: hits == 1 ? 1 : hits == 2 ? 1.26f : 1.5f);
+        public void Miss() => Play(miss);
+        public void Reward() => Play(reward);
+        public void Hit() => Play(hit);
+        public void Hurt(bool dead) => Play(dead ? death : hurt);
+        public void Dash() => Play(dash);
+        public void Doodle() => Play(doodle);
 
-        void Play(AudioClip clip, float volume = 1)
+        void Play(AudioClip clip, float volume = Normal, float pitch = 1)
         {
-            if (clip) source.PlayOneShot(clip, volume);
+            if (!clip) return;
+            source.pitch = pitch;
+            source.PlayOneShot(clip, volume);
         }
     }
 }
