@@ -20,6 +20,7 @@ namespace Chamshipjo.Boss
         [SerializeField] float finalWarnTime = 0.9f;
 
         [Header("박힘 (요정의 기회)")]
+        [SerializeField, Tooltip("박힌 연필을 답으로 옮기는 부분을 뺀다 (시험지가 없는 2페이즈용)")] bool noAnswer;
         [SerializeField] float stuckTime = 4.5f;
         [SerializeField, Min(0f), Tooltip("밀리는 거리 배율")] float knockbackScale = 2.2f;
         [SerializeField, Tooltip("원 반지름의 몇 배 안에 들어오면 걸리는지")] float catchScale = 1.25f;
@@ -55,7 +56,8 @@ namespace Chamshipjo.Boss
                 ctx.Vfx.LeadBreak(hand.Position);
                 ctx.Vfx.Crunch(hand.Position);
             }
-            yield return Stuck(ctx);
+            if (noAnswer) yield return ctx.Wait(0.35f);
+            else yield return Stuck(ctx);
         }
 
         protected override IEnumerator Recover(BossContext ctx)

@@ -61,7 +61,20 @@ namespace Chamshipjo.Game
 
         public void Play()
         {
-            if (!Playing && boss && shader) StartCoroutine(Run());
+            if (Playing || !boss || !shader) return;
+            HideFairy(true);
+            StartCoroutine(Run());
+        }
+
+        // 연출 동안 요정을 감춘다. enabled 는 플레이어 코드가 다시 켤 수 있어서 forceRenderingOff 를 쓴다.
+        readonly List<Renderer> fairy = new();
+
+        void HideFairy(bool hide)
+        {
+            if (hide && player) player.GetComponentsInChildren(true, fairy);
+            foreach (var renderer in fairy)
+                if (renderer) renderer.forceRenderingOff = hide;
+            if (!hide) fairy.Clear();
         }
 
         IEnumerator Run()
@@ -744,6 +757,7 @@ namespace Chamshipjo.Game
             foreach (var renderer in hiddenHands)
                 if (renderer) renderer.enabled = true;
             hiddenHands.Clear();
+            HideFairy(false);
             if (desk)
             {
                 desk.Zoom = 1f;

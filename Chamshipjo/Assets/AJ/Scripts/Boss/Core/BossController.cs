@@ -103,6 +103,49 @@ namespace Chamshipjo.Boss
             AnsweringChanged?.Invoke(value);
         }
 
+        /// <summary>2페이즈: 러시 패턴을 처음에 하나씩 보여준 뒤 섞어서 계속한다. 학생 체력이 다 떨어지면 끝.</summary>
+        public void StartRush()
+        {
+            StopPhase();
+            context.Round = 1;
+            phase = StartCoroutine(RushRoutine());
+        }
+
+        IEnumerator RushRoutine()
+        {
+            var pool = patterns.Where(p => p.isActiveAndEnabled && p.InRush).ToList();
+            var intro = new Queue<BossPattern>(pool.Where(p => p.RushIntro > 0).OrderBy(p => p.RushIntro));
+            var justShown = new Queue<BossPattern>();
+
+            while (!Defeated)
+            {
+                BossPattern pattern = null;
+                if (intro.Count > 0) pattern = intro.Dequeue();
+                else
+                {
+                    var usable = pool.Where(p => !justShown.Contains(p) && p.CanRun(context)).ToList();
+                    if (usable.Count > 0) pattern = usable[Random.Range(0, usable.Count)];
+                    else justShown.Clear();
+                }
+
+                if (!pattern || !pattern.CanRun(context))
+                {
+                    yield return null;
+                    continue;
+                }
+
+                last = pattern;
+                justShown.Enqueue(pattern);
+                while (justShown.Count > 4) justShown.Dequeue();
+                if (logPatterns) Debug.Log($"[보스] 러시 | {pattern.DisplayName} ({pattern.name})", pattern);
+                PatternStarted?.Invoke(pattern, mood.Current);
+                yield return pattern.Run(context);
+                yield return context.Wait(gapBetweenPatterns);
+            }
+
+            phase = null;
+        }
+
         /// <summary>답이 확정될 때까지 찍기 패턴만 반복한다. 끝내려면 StopPhase.</summary>
         public void StartAnswerPhase(int round)
         {

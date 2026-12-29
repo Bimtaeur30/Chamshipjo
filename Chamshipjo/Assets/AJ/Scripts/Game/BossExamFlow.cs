@@ -21,7 +21,7 @@ namespace Chamshipjo.Game
         [SerializeField, Min(0.1f)] float choiceRadius = 0.85f;
 
         [Header("폭발")]
-        [SerializeField, Min(0), Tooltip("이 번호의 답이 확정되면 시험지를 찢는다. 0이면 안 함")] int ripAfterQuestion = 5;
+        [SerializeField, Min(0), Tooltip("이 번호의 답이 확정되면 시험지를 찢는다. 0이면 안 함")] int ripAfterQuestion = 7;
         PaperRip rip;
 
         [Header("화면")]
@@ -43,6 +43,7 @@ namespace Chamshipjo.Game
         KTJ.RelicPickup relicPickup;
         PencilTip pencil;
         bool gameOver, hitStopping;
+        bool rushing;      // 시험지를 치운 뒤의 2페이즈
         Vector3 playerStart;
 
         void Awake()
@@ -100,6 +101,11 @@ namespace Chamshipjo.Game
             if (!gameOver) return;
             if (opening != null) StopCoroutine(opening);
             if (stopping != null) StopCoroutine(stopping);
+            if (rushing)
+            {
+                RetryRush();
+                return;
+            }
             boss.StopPhase();
             boss.Mood.Reset();
             boss.ResetHealth();
@@ -204,6 +210,31 @@ namespace Chamshipjo.Game
             if (boss.Vfx) boss.Vfx.BareDesk = true;
             // CHG 의 시험 진행을 멈춰 다음 문제로 넘어가지 않게 한다. 보스 러시가 여기서 이어받는다.
             sheet.enabled = false;
+            rushing = true;
+            opening = StartCoroutine(StartRushLater());
+        }
+
+        /// <summary>빈 책상을 잠깐 보여준 뒤 2페이즈를 시작한다.</summary>
+        System.Collections.IEnumerator StartRushLater()
+        {
+            yield return new WaitForSeconds(1.5f);
+            opening = null;
+            if (!gameOver) boss.StartRush();
+        }
+
+        /// <summary>2페이즈에서 죽으면 시험 처음이 아니라 2페이즈부터 다시.</summary>
+        void RetryRush()
+        {
+            boss.StopPhase();
+            boss.Mood.Reset();
+            boss.ResetHealth();
+            if (boss.Vfx) boss.Vfx.ClearMarks();
+            player.ResetPlayer();
+            var body = player.GetComponent<Rigidbody2D>();
+            body.position = boss.Arena.center;
+            player.transform.position = boss.Arena.center;
+            gameOver = false;
+            opening = StartCoroutine(StartRushLater());
         }
 
         void OnBossPhaseFinished()

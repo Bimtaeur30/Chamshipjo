@@ -20,6 +20,10 @@ namespace Chamshipjo.Boss
         [SerializeField, Min(0f)] float weight = 1f;
         [SerializeField, Min(1)] int minRound = 1;
 
+        [Header("2페이즈(보스 러시)")]
+        [SerializeField, Tooltip("시험지를 찢은 뒤 나오는 패턴")] bool inRush;
+        [SerializeField, Min(0), Tooltip("러시 처음에 한 번씩 보여주는 순서. 0이면 처음에는 안 나온다")] int rushIntro;
+
         [Header("판정")]
         [SerializeField, Min(0f)] protected float damage = 1f;
         [SerializeField, Min(0f), Tooltip("타격 때 카메라 흔들림. 0이면 안 흔들림")] protected float shake = 0.5f;
@@ -28,6 +32,8 @@ namespace Chamshipjo.Boss
         public BossMood Moods => moods;
         public float Weight => weight;
         public int MinRound => minRound;
+        public bool InRush => inRush;
+        public int RushIntro => rushIntro;
 
         public virtual bool CanRun(BossContext ctx) => true;
 
