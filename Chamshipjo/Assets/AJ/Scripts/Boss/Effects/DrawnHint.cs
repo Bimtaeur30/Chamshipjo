@@ -175,7 +175,7 @@ namespace Chamshipjo.Boss
         }
 
         // 오른쪽을 보는 도트 꺾쇠. 손 그림처럼 검은 테두리를 두른다.
-        internal static Sprite MakeArrow()
+        static Sprite MakeArrow()
         {
             string[] rows =
             {

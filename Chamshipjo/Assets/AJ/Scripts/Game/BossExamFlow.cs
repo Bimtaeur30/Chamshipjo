@@ -28,9 +28,6 @@ namespace Chamshipjo.Game
         PaperRip rip;
         bool confirmingKiller;       // 킬러문항을 풀어서 시험지가 바로 확정해도 되는지
 
-        [Header("줄다리기")]
-        [SerializeField, Tooltip("요정이 밀어 넣은 답에서 학생이 한 번 버티는 문제 번호. 킬러문항에서는 하지 않는다")] int[] tugQuestions = { 2, 3, 4, 5, 6, 7 };
-
         [Header("화면")]
         [SerializeField, Range(0f, 25f), Tooltip("카메라를 눕히는 각도. 클수록 원근이 강하다. 0이면 정면")] float tiltAngle = 10f;
 
@@ -76,7 +73,6 @@ namespace Chamshipjo.Game
             rip.TearLines = ripLines;
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
             gameObject.AddComponent<PlayerScreenBounds>().Setup(sheet, boss, player);
-            gameObject.AddComponent<PencilTug>().Setup(sheet, boss, tugQuestions);
         }
 
         void OnEnable()
