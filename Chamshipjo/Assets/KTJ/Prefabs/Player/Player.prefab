@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 2826578456340454046}
   - component: {fileID: 1532445634511579617}
   - component: {fileID: 2756346831056055329}
+  - component: {fileID: 5905175204638260902}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -29,6 +30,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5905175204638260902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2554448760707678826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7355d59b646747db893e7952c74c2ea0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::KTJ.PlayerSilhouette
+  parts:
+  - {fileID: 5949331321537862878}
+  - {fileID: 8696933957558100552}
+  - {fileID: 4763884024076451245}
+  direction: {fileID: 4287978303515511234}
+  enableSilhouette: 1
+  silhouetteColor: {r: 0, g: 0, b: 0, a: 1}
+  silhouetteOpacity: 0.7
+  alphaThreshold: 0.1
 --- !u!4 &2528208896498954
 Transform:
   m_ObjectHideFlags: 0

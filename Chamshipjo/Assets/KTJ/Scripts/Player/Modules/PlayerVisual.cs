@@ -86,6 +86,7 @@ namespace KTJ
             image.color = color;
             image.sortingLayerID = body.sortingLayerID;
             image.sortingOrder = body.sortingOrder + 12 + layer;
+            if (TryGetComponent<PlayerSilhouette>(out var silhouette)) silhouette.Ignore(image);
             return image;
         }
 
