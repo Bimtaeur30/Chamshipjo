@@ -1083,8 +1083,10 @@ MonoBehaviour:
   closeUpSize: 3.3
   closeUpCenter: {x: -2.3, y: -4.2}
   nameCorner: {x: -5.6, y: -5.2}
-  killerFont: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
+  killerLabel: "\uD0AC\uB7EC\uBB38\uD56D"
+  killerCorner: {x: -4, y: -6.2}
   killerImpact: 0.8
+  startLine: "\uC774\uC81C \uC2DC\uC791\uD560\uAE4C?"
   approachTime: 0.6
   writeTime: 2.2
   admireTime: 0.2

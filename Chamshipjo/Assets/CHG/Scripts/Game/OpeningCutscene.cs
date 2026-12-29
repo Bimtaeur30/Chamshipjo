@@ -4,13 +4,12 @@ using Chamshipjo.Game;
 using Exam;
 using KSY.Tutorial;
 using KTJ;
-using TMPro;
 using UnityEngine;
 
 /// <summary>
 /// 게임을 시작할 때마다 나오는 약 10초짜리 컷신.
-/// 시험지 맨 위를 가까이 본 채로 이름을 쓰고, 천천히 내려가며 문제를 모두 보여 준다.
-/// 마지막 문제에 "킬러문항" 도장이 찍히면 1번 문제로 다시 올라와 시험을 시작한다.
+/// 시험지 맨 위를 가까이 본 채로 이름을 쓰고 한마디 하면서, 천천히 내려가며 문제를 모두 보여 준다.
+/// 마지막 문제까지 보여 주면 1번 문제로 다시 올라와 시험을 시작한다.
 /// 그동안 미뉴에트가 게임 배경음으로 바뀐다. 튜토리얼처럼 C키를 꾹 눌러 건너뛴다.
 /// </summary>
 public class OpeningCutscene : MonoBehaviour
@@ -26,8 +25,8 @@ public class OpeningCutscene : MonoBehaviour
     [SerializeField] Vector2 closeUpCenter = new(-2.3f, -4.2f);
     [Tooltip("글씨를 쓸 칸의 왼쪽 아래. 시험지 위쪽 끝의 가운데가 (0, 0)이다.")]
     [SerializeField] Vector2 nameCorner = new(-5.6f, -5.2f);
-    [SerializeField] TMP_FontAsset killerFont;
-    [SerializeField, Min(0f)] float killerImpact = 0.8f;
+    [Tooltip("이름을 다 쓰고 내려가기 시작할 때 학생이 하는 말")]
+    [SerializeField] string startLine = "이제 시작할까?";
 
     [Header("시간(초)")]
     [Tooltip("손이 이름 칸으로 오는 시간")]
@@ -37,8 +36,8 @@ public class OpeningCutscene : MonoBehaviour
     [SerializeField, Min(0f)] float admireTime = 0.2f;
     [Tooltip("마지막 문제까지 내려가는 시간")]
     [SerializeField, Min(0.1f)] float tourTime = 5f;
-    [Tooltip("킬러문항 도장을 보여 주는 시간")]
-    [SerializeField, Min(0.1f)] float killerTime = 1.3f;
+    [Tooltip("마지막 문제를 보여 주는 시간")]
+    [SerializeField, Min(0.1f)] float lastTime = 0.5f;
     [Tooltip("1번 문제로 다시 올라오는 시간")]
     [SerializeField, Min(0.1f)] float returnTime = 1.2f;
 
@@ -61,9 +60,7 @@ public class OpeningCutscene : MonoBehaviour
     PlayerInputReader input;
     BossSounds sounds;
     NameWriting writing;
-    KillerStamp stamp;
     ExamCamera view;
-    DeskPerspective perspective;
     Coroutine scene;
     TutorialSkip skip;
     TutorialHelp skipHelp;
@@ -114,7 +111,6 @@ public class OpeningCutscene : MonoBehaviour
         StopAllCoroutines();
         writing.Write(1f);
         sounds.StopSustained();
-        if (stamp) Destroy(stamp.gameObject);
         StartCoroutine(boss.RightHand.ReturnHome(0.4f));
         StartCoroutine(Fade(skipFadeTime));
         End();
@@ -149,7 +145,7 @@ public class OpeningCutscene : MonoBehaviour
         clock = 0f;
         ShowSkip();
         float writeAt = approachTime, leaveAt = writeAt + writeTime + admireTime;
-        float killerAt = leaveAt + tourTime, returnAt = killerAt + killerTime, startAt = returnAt + returnTime;
+        float lastAt = leaveAt + tourTime, returnAt = lastAt + lastTime, startAt = returnAt + returnTime;
         StartCoroutine(ChangeMusic(startAt));
 
         Vector2 from = hand.Position;
@@ -172,11 +168,12 @@ public class OpeningCutscene : MonoBehaviour
         sounds.StopSustained();
         while (clock < leaveAt) yield return null;
 
-        // 천천히 내려가며 어떤 문제가 있는지 보여 준다.
+        // 한마디 하면서 천천히 내려가며 어떤 문제가 있는지 보여 준다.
+        boss.Say(startLine);
         StartCoroutine(hand.ReturnHome(0.8f));
         Vector2 top = PaperTop + closeUpCenter, first = sheet.Blocks[0].transform.position, last = sheet.Blocks[^1].transform.position;
         float questionSize = view.QuestionArea(first).height / 2f;
-        while (clock < killerAt)
+        while (clock < lastAt)
         {
             float t = (clock - leaveAt) / tourTime, widen = Mathf.SmoothStep(0f, 1f, t * 5f);
             Look(new Vector2(Mathf.Lerp(top.x, last.x, widen), Mathf.Lerp(top.y, last.y, Glide(t))), Mathf.Lerp(closeUpSize, questionSize, widen));
@@ -184,22 +181,7 @@ public class OpeningCutscene : MonoBehaviour
         }
         Look(last, questionSize);
 
-        // 마지막 문제는 킬러문항이다.
-        perspective = FindAnyObjectByType<DeskPerspective>();
-        stamp = KillerStamp.Show(killerFont, killerTime - KillerStamp.SlamTime - 0.2f);
-        bool slammed = false;
-        while (clock < returnAt)
-        {
-            if (stamp && stamp.Slammed && !slammed)
-            {
-                slammed = true;
-                boss.NotifyImpact(killerImpact);
-                sounds.Play(BossSound.HandSlam);
-            }
-            if (perspective) perspective.Punch = stamp ? stamp.Punch : 0f;
-            yield return null;
-        }
-        if (perspective) perspective.Punch = 0f;
+        while (clock < returnAt) yield return null;
 
         while (clock < startAt)
         {
@@ -261,7 +243,6 @@ public class OpeningCutscene : MonoBehaviour
     {
         scene = null;
         HideSkip();
-        if (perspective) perspective.Punch = 0f;
         input.enabled = true;
         // 1번 문제에 닿기 전에 건너뛰면 그 자리에서 1번 문제로 간다.
         sheet.EndIntro(atQuestion);
