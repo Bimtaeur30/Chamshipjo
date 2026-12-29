@@ -58,16 +58,20 @@ namespace KIJ.Wish
         }
         readonly Portrait momFace = new Portrait(), sonFace = new Portrait();
         float weight, alpha;
+        internal bool LineComplete { get; private set; }
 
         protected override void Preview() => Show(previewSpeaker, previewText, Beat.Paper, 3, 4, 0, false, false);
 
         // Time is always relative to the current Timeline clip, even after seeking backwards.
         internal void Show(string speaker, string line, Beat pose, float t, float end,
-                           float delay, bool continuing, bool leadsIntoNext)
+                           float delay, bool continuing, bool leadsIntoNext,
+                           bool revealAll=false, float heldSeconds=0, Color32[] fairyFace=null)
         {
+            LineComplete=false;
+            float textTime=t+heldSeconds;
             if (!font || string.IsNullOrWhiteSpace(line) || t >= end ||
-                (!continuing && t < delay)) { Hide(); return; }
-            float edge = Min(continuing ? fadeSeconds : t-delay, leadsIntoNext ? fadeSeconds : end-t);
+                (!continuing && !revealAll && textTime < delay)) { Hide(); return; }
+            float edge = Min(continuing || revealAll ? fadeSeconds : textTime-delay, leadsIntoNext ? fadeSeconds : end-t);
             alpha = fadeSeconds > 0 ? SmoothStep(0, 1, edge/fadeSeconds) : 1;
             if (alpha <= 0) { Hide(); return; }
 
@@ -76,13 +80,16 @@ namespace KIJ.Wish
             // Long lines speed up so the complete thought stays on screen for a reading pause.
             float available = Max(.01f, end-delay);
             float speed = Max(charactersPerSecond, weight / (.58f * available));
-            float read = t < delay ? -1 : charactersPerSecond == 0 ? weight : (t-delay)*speed;
+            float read = revealAll ? weight : textTime < delay ? -1 :
+                charactersPerSecond == 0 ? weight : (textTime-delay)*speed;
+            LineComplete=read>=weight;
             bool mom = speaker == "엄마";
             Begin(AtlasWidth,PanelHeight);
             int background = (paper.r<<16) | (paper.g<<8) | paper.b;
             // Finish the line, then use the last few frames for the press. The next
             // clip starts at the same compression, even after a direct Timeline seek.
-            float completed = t-delay-(charactersPerSecond==0 || weight==0 ? 0 : weight/speed);
+            float completed = textTime-delay-(charactersPerSecond==0 || weight==0 ? 0 : weight/speed);
+            if (revealAll) completed=Max(.22f,completed);
             float until = end-t;
             float press = SmoothStep(0,1,InverseLerp(.135f,.014f,until)) * SmoothStep(0,1,completed/.065f);
             float strength = WishClip.InBedroom(pose) ? .42f : 1;
@@ -91,7 +98,7 @@ namespace KIJ.Wish
             float portrait = push + (continuing ? strength*Release(t-.018f) : 0);
 
             DrawFrame(background,panel);
-            DrawPortrait(mom,pose,background,RoundToInt(18*portrait));
+            DrawPortrait(mom,pose,background,RoundToInt(18*portrait),fairyFace);
             DrawName(speaker,RoundToInt(11*panel));
 
             // Slide the outgoing line into the paper. Newly typed glyphs stay fixed.
@@ -104,7 +111,7 @@ namespace KIJ.Wish
                 if (dot.start > read) break;
                 Fill(dot.x,dot.y-rise,bodyStroke,bodyStroke,textColor);
             }
-            if (read >= weight) DrawArrow(mom,completed,press,strength);
+            if (LineComplete) DrawArrow(mom,completed,press,strength);
             Present(0,Vector2.zero);
         }
 
@@ -264,7 +271,7 @@ namespace KIJ.Wish
             return FrameInset+(row<CornerTrim.Length ? CornerTrim[row] : 0);
         }
 
-        void DrawPortrait(bool mom,Beat pose,int background,int offsetY)
+        void DrawPortrait(bool mom,Beat pose,int background,int offsetY,Color32[] fairyFace)
         {
             int top=(HeaderY-32)*Scale+offsetY;
             if (photoTop!=top)
@@ -273,12 +280,14 @@ namespace KIJ.Wish
                 SetVerticesDirty();
             }
             Texture2D sheet=mom?motherSheet:sonSheet;
-            if (!sheet || !sheet.isReadable) return;
+            bool fairy = fairyFace != null;
+            if (!fairy && (!sheet || !sheet.isReadable)) return;
             if (alpha<1) ClearPaperUnderPhoto();
-            var source=(mom ? momFace : sonFace).Get(sheet);
-            int frame=mom?0:pose==Beat.Sorry?7:pose==Beat.Pray?5:pose==Beat.Explain?6:0;
+            var source=fairyFace ?? (mom ? momFace : sonFace).Get(sheet);
+            int width=fairy?32:sheet.width, height=fairy?32:sheet.height;
+            int frame=mom||fairy?0:pose==Beat.Sorry?7:pose==Beat.Pray?5:pose==Beat.Explain?6:0;
             int x0=frame%8*32+(mom?3:6);
-            int y0=frame/8*32+(mom?1:5);
+            int y0=frame/8*32+(mom?1:fairy?4:5);
             for (int y=FrameInset;y<Side-FrameInset;y++)
             {
                 int inset=FrameStart(y);
@@ -293,9 +302,9 @@ namespace KIJ.Wish
 
                 // Exactly two tile texels per original sprite pixel on each axis.
                 int sx=x0+((x-8)>>1), sy=y0+((y-7)>>1);
-                if ((uint)sx<sheet.width && (uint)sy<sheet.height)
+                if ((uint)sx<width && (uint)sy<height)
                 {
-                    var pixel=source[(sheet.height-sy-1)*sheet.width+sx];
+                    var pixel=source[(height-sy-1)*width+sx];
                     if (pixel.a!=0)
                     {
                         pixel.a=(byte)RoundToInt(pixel.a*alpha);
