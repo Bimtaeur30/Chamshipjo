@@ -44,8 +44,6 @@ namespace KTJ
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
-        /// <summary>글자를 뽑으려고 타이밍을 맞추는 동안에는 맞을 수 있다. 유물을 뽑거나 보상을 보여 주는 동안에는 맞지 않는다.</summary>
-        internal bool Vulnerable => phase == Phase.Pull && !relic;
         bool InReach => sheet.IsQuestionReady && Vector2.Distance(player.transform.position,mark) <= 1.35f;
 
         void Awake()
@@ -286,7 +284,7 @@ namespace KTJ
             Vector3 pose = Vector3.Lerp(stance,grip+lean,SmoothStep(0,1,age/.14f));
             if (!relic)
             {
-                // 맞을 수 있으므로 몸도 보이는 자리에 둔다.
+                // 몸도 보이는 자리에 둔다.
                 body.position = pose;
                 player.transform.position = new Vector3(pose.x,pose.y,stance.z);
             }
