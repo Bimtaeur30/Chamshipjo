@@ -278,7 +278,7 @@ MonoBehaviour:
   showTime: 1
   fetchLine: "\uD2C0\uB9B0 \uAC74 X \uCCD0\uC57C\uACA0\uB2E4!"
   approachSpeed: 5
-  drawTime: 1.7
+  drawTime: 2.83
   maxMarks: 4
   giveUpScale: 1.5
   pushScale: 2
