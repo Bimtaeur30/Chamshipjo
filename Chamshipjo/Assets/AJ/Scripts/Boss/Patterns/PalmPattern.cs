@@ -27,6 +27,6 @@ namespace Chamshipjo.Boss
             }
         }
 
-        protected override IEnumerator Recover(BossContext ctx) => Palm.Hide(ctx, this, damage);
+        protected override IEnumerator Recover(BossContext ctx) => Palm.Hide(ctx);
     }
 }

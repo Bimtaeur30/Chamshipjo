@@ -105,9 +105,12 @@ namespace Chamshipjo.Game
             playerStart = player.transform.position;
         }
 
+        /// <summary>쓰러진 뒤 R 키로 다시 할 수 있는지. 게임 오버 씬으로 넘어가면 끈다.</summary>
+        public bool CanRetry { get; set; } = true;
+
         void Retry()
         {
-            if (!gameOver || rip.Playing) return;
+            if (!CanRetry || !gameOver || rip.Playing) return;
             rip.ClearTable();
             if (opening != null) StopCoroutine(opening);
             if (stopping != null) StopCoroutine(stopping);
@@ -188,7 +191,7 @@ namespace Chamshipjo.Game
             // 바로 멈추면 손이 제자리로 순간이동해서, 닿기도 전에 죽은 것처럼 보인다.
             sheet.EndAnswerPhase();
             stopping = StartCoroutine(StopBossLater());
-            Debug.Log("게임 오버: 요정이 쓰러졌습니다. R 키로 다시 시작");
+            Debug.Log("게임 오버: 요정이 쓰러졌습니다." + (CanRetry ? " R 키로 다시 시작" : ""));
         }
 
         System.Collections.IEnumerator StopBossLater()
