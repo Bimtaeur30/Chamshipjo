@@ -29,8 +29,8 @@ namespace KTJ
         float lastPull, age, releaseDelay, savedTimeScale, savedSize;
         Vector3 mark, stance, landing, cameraOrigin, bodyScale;
         float side;
-        bool directionVisible, revealed, ownLetter;
-        // 문제에 필요한 글자를 뽑은 자리에 남기는 옅은 자국.
+        bool directionVisible, revealed;
+        // 성공하면 글자 자국을 남기고, 실패하면 자리만 유지한다.
         const string Trace = "#00000080", Erased = "#00000000";
         const float Beat = .53f;
         internal const float HitRadius = 11f/36f;
@@ -90,7 +90,7 @@ namespace KTJ
             Restore();
             reward = null;
             string letter = sheet.CurrentQuestion.weaponLetter;
-            ownLetter = !string.IsNullOrEmpty(letter);
+            bool ownLetter = !string.IsNullOrEmpty(letter);
             if (ownLetter)
             {
                 // 문제에 정해진 무기만 나온다. 이미 가지고 있으면 뽑을 글자가 없다.
@@ -218,14 +218,6 @@ namespace KTJ
             }
         }
 
-        /// <summary>뽑던 글자를 놓친다. 글자는 그대로 남아 처음부터 다시 뽑을 수 있다.</summary>
-        internal void Drop()
-        {
-            Restore();
-            if (glyphIndex < 0) passage.enabled = true;
-            Enter(Phase.Ready);
-        }
-
         void Pull()
         {
             if (hits < 3 && age >= 5f)
@@ -311,7 +303,11 @@ namespace KTJ
         void Release(Vector3 pose)
         {
             fx.BreakInk();
-            ConsumeSymbol(ownLetter ? Trace : Erased);
+            if (!relic && glyphIndex >= 0)
+            {
+                ConsumeSymbol(Trace);
+                passage.ForceMeshUpdate();
+            }
             releaseDelay = age - lastPull;
             revealed = false;
             stance = pose;
@@ -385,7 +381,10 @@ namespace KTJ
             float zoom = SmoothStep(0,1,age/.31f)*(1-exit);
             float punch = Exp(-Abs(strike-.13f)*14);
             Vector3 target = new Vector3(landing.x,landing.y+.44f,cameraOrigin.z);
-            rig.transform.position = Vector3.Lerp(cameraOrigin,target,zoom)+Vector3.up*(.035f*rebound);
+            // 보상 섬광에 맞춰 흔들고, 보상 포즈가 잠시 멈춰도 진동은 계속 감쇠한다.
+            float shake = elapsed < 0 ? 0 : .085f*Pow(1-Clamp01(elapsed/.22f),2);
+            rig.transform.position = Vector3.Lerp(cameraOrigin,target,zoom)
+                + Vector3.up*(.035f*rebound) + Jolt(elapsed,shake);
             rig.Lens.OrthographicSize = Lerp(savedSize,1.75f,zoom)-.09f*punch+.04f*brace-.12f*rebound;
             float lift = 1-Pow(1-up,3);
             Vector3 pos = landing + Vector3.up*(.1f*pop-.11f*crouch+.12f*Sin(PI*Clamp01(strike/.37f)));
