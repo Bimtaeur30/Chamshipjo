@@ -8,7 +8,6 @@ namespace KSY.Tutorial
     {
         [SerializeField] Vector2 pencilSpot = Vector2.zero;
         [SerializeField, Min(0f)] float bringTime = 0.8f;
-        [SerializeField, Min(0f)] float introTime = 2.5f;
         [Tooltip("안 맞은 지 이만큼 지나면 연필이 제자리로 돌아온다.")]
         [SerializeField, Min(0f)] float returnDelay = 1.5f;
         [Tooltip("이만큼 헛치면 도움말을 바로 보여 준다.")]
@@ -29,14 +28,12 @@ namespace KSY.Tutorial
             misses = 0;
             attacking = counted = false;
             View.ShowKeys(TutorialKey.Attack);
-            Say(intro);
             yield return Stage.Pencil.Bring(Stage.At(pencilSpot), bringTime);
             Stage.Doze.Sleep(() => Stage.Pencil.Position);
             Stage.Pencil.Pushed += OnPushed;
             Stage.Pencil.Free(returnDelay);
+            yield return Explain(() => Stage.Pencil.Spot, intro, hit);
             Stage.Arrow.Follow(() => Stage.Pencil.Position);
-            yield return Wait(introTime);
-            if (Done == 0 && !Reading) Say(hit);
 
             while (Done < Goal) yield return null;
             // 마지막으로 때린 연필이 밀려나는 모습까지 보여 준다.

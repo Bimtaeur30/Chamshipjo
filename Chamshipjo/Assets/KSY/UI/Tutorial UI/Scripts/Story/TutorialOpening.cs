@@ -17,7 +17,6 @@ namespace KSY.Tutorial
         [SerializeField] string place = "그날 밤, 한결이의 책상.";
         [SerializeField, Min(0f)] float placeTime = 1.4f;
         [SerializeField] string murmur = "한 문제만 더 풀고 자자…";
-        [SerializeField, Min(0f)] float murmurTime = 1.5f;
 
         [Header("요정")]
         [Tooltip("요정이 날아 들어오는 곳. 문제 칸의 가운데가 (0, 0)이다.")]
@@ -38,7 +37,7 @@ namespace KSY.Tutorial
             Stage.Controls.Freeze(true);
             View.Night.Set(TutorialLight.Dark);
             if (!brief) View.Caption.Show(place);
-            yield return Stage.StartExam(exam, false);
+            yield return Stage.StartExam(exam, false, false);
             Stage.PutPlayer(enterFrom);
             if (!brief)
             {
@@ -48,11 +47,7 @@ namespace KSY.Tutorial
 
             View.ClickLamp();
             yield return View.Night.SwitchOn(TutorialLight.Lamp);
-            if (!brief)
-            {
-                Murmur(murmur);
-                yield return Wait(murmurTime);
-            }
+            if (!brief) yield return View.Listen(murmur);
 
             View.Trail(Stage.PlayerBody);
             yield return Stage.FlyIn(enterFrom, flyTime);

@@ -37,7 +37,7 @@ namespace KSY.Tutorial
         public void Show(Vector2 position)
         {
             transform.position = spot = position;
-            shownAt = Time.time;
+            shownAt = Time.unscaledTime;
             reached = false;
             view.enabled = true;
             Draw();
@@ -66,10 +66,11 @@ namespace KSY.Tutorial
             if (view.enabled && !reached) Draw();
         }
 
+        // 설명하느라 게임이 멈춰 있는 동안에도 돈다.
         void Draw()
         {
-            int first = (int)((Time.time - shownAt) / appearFrameTime);
-            view.sprite = first < appear.Length ? appear[first] : ring[(int)(Time.time / frameTime) % ring.Length];
+            int first = (int)((Time.unscaledTime - shownAt) / appearFrameTime);
+            view.sprite = first < appear.Length ? appear[first] : ring[(int)(Time.unscaledTime / frameTime) % ring.Length];
         }
     }
 }

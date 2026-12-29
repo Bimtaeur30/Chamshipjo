@@ -10,6 +10,8 @@ namespace KSY.Tutorial
         [SerializeField, Range(0.3f, 1f)] float slowSpeed = 0.7f;
         [Tooltip("이만큼 피한 뒤부터는 원래 속도로 내려친다.")]
         [SerializeField, Min(0)] int slowCount = 2;
+        [Tooltip("첫 공격의 표시가 차오르기 시작하고 이만큼 지나면 멈추고 설명한다.")]
+        [SerializeField, Min(0f)] float warnDelay = 0.3f;
         [SerializeField, Min(0f)] float rest = 1f;
         [SerializeField, TextArea] string first = "앗, 나를 [모기]로 아나 봐!\n표시가 다 차기 전에 피하자.";
         [SerializeField, TextArea] string tryDash = "휴, 살았다!\n이번엔 [Shift]로 대시!";
@@ -25,32 +27,45 @@ namespace KSY.Tutorial
         protected override IEnumerator Run()
         {
             dashed = false;
+            bool warned = false;
             View.ShowKeys(TutorialKey.Move);
-            Say(first);
-            yield return Wait(rest);
 
             while (Done < Goal || !dashed)
             {
                 Stage.Controls.TakeHurt();
                 Stage.Attacks.Begin(attack, Done < slowCount ? slowSpeed : 1f);
+                if (!warned)
+                {
+                    warned = true;
+                    yield return Wait(warnDelay);
+                    yield return Explain(() => Stage.Attacks.Warning, first);
+                }
                 while (Stage.Attacks.Playing) yield return null;
 
                 if (Stage.Controls.TakeHurt()) SayRetry(gotHit);
-                else Dodged();
+                else yield return Dodged();
+                // 다 읽기 전에는 다음 손바닥이 오지 않는다.
+                yield return Read();
                 yield return Wait(rest);
             }
         }
 
-        void Dodged()
+        IEnumerator Dodged()
         {
             if (Done < Goal) Advance();
-            if (Done == 1) Murmur(missMurmur);
             View.ShowKeys(TutorialKey.Dash);
             if (Done >= Goal)
             {
                 if (!dashed) Say(stillDash);
             }
-            else Say(Done == Goal - 1 && dashed ? lastOne : tryDash);
+            else if (Done == 1)
+            {
+                Murmur(missMurmur);
+                yield return View.WaitMurmur();
+                yield return Explain(() => Stage.PlayerSpot, tryDash);
+            }
+            else if (Done == Goal - 1 && dashed) yield return Explain(() => Stage.PlayerSpot, lastOne);
+            else Say(tryDash);
         }
 
         protected override void Tick()

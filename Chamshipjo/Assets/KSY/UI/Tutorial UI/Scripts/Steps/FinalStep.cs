@@ -10,7 +10,6 @@ namespace KSY.Tutorial
         [SerializeField] int question = 3;
         [Tooltip("차례로 나오는 공격. 끝나면 답이 정해질 때까지 고르기가 이어진다.")]
         [SerializeField] string[] attacks = { "Slap_Annoyed", "PencilPoke_Annoyed", "Sweep_Annoyed" };
-        [SerializeField, Min(0f)] float introTime = 3f;
         [SerializeField, Min(0f)] float rest = 1f;
         [SerializeField, TextArea] string intro = "이것만 맞히면 [100점]!\n이번엔 힌트 없이 해 보자.";
         [SerializeField, TextArea] string fallen = "괜찮아, 아직 연습이야.\n[R]을 눌러 다시 하자!";
@@ -24,8 +23,7 @@ namespace KSY.Tutorial
 
         protected override IEnumerator Run()
         {
-            Say(intro);
-            yield return Wait(introTime);
+            yield return Explain(() => TutorialSpot.None, intro);
             View.ShowNote(false);
 
             Stage.Controls.Protected = false;

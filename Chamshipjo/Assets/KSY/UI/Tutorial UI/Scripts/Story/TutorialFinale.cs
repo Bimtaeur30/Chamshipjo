@@ -10,7 +10,6 @@ namespace KSY.Tutorial
         [Tooltip("점수가 나온 뒤 한결이가 말하기까지의 시간.")]
         [SerializeField, Min(0f)] float scoreTime = 1f;
         [SerializeField] string cheer = "100점…! 내일도 이렇게만 하자.";
-        [SerializeField, Min(0f)] float cheerTime = 2f;
         [Tooltip("[ ] 로 감싼 말은 빨갛게 나온다.")]
         [SerializeField, TextArea] string[] lines =
         {
@@ -21,26 +20,23 @@ namespace KSY.Tutorial
 
         [Header("잠든 밤")]
         [SerializeField] string sleepTalk = "엄마… 나 100점이야…";
-        [SerializeField, Min(0f)] float sleepTime = 2f;
 
         [Header("아침")]
         [SerializeField] string morning = "그리고, 시험 날 아침.";
-        [SerializeField, Min(0f)] float morningTime = 2f;
+        [SerializeField, Min(0f)] float morningTime = 2.8f;
         [SerializeField, Min(0.1f)] float sunriseTime = 1.4f;
 
         public IEnumerator Play()
         {
             yield return Stage.WaitFinished();
             yield return Wait(scoreTime);
-            Murmur(cheer);
-            yield return Wait(cheerTime);
+            yield return View.Listen(cheer);
             yield return View.Tell(lines);
             View.ShowNote(false);
 
             View.ClickLamp();
             yield return View.Night.Change(TutorialLight.Dim, 0.12f);
-            Murmur(sleepTalk);
-            yield return Wait(sleepTime);
+            yield return View.Listen(sleepTalk);
             yield return View.Night.Change(TutorialLight.Dark, 0.5f);
 
             View.Caption.Show(morning);

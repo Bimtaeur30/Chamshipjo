@@ -20,9 +20,12 @@ namespace KSY.Tutorial
         [SerializeField] TutorialCaption caption;
         [SerializeField] TutorialBubble bubble;
         [SerializeField] TutorialSparkle sparkle;
+        [SerializeField] TutorialSpotlight spotlight;
         [SerializeField] string fairyName = "요정";
-        [Tooltip("아무것도 누르지 않아도 다음 말로 넘어가기까지, 글이 다 나온 뒤의 시간.")]
-        [SerializeField, Min(0.5f)] float readTime = 2.6f;
+
+        // 게임을 하느라 누르던 것 때문에 설명이 바로 넘어가지 않게, 글이 바뀐 뒤 이만큼은 받지 않는다.
+        const float ClickGuard = 0.9f;
+        const float SpaceGuard = 0.2f;
 
         public TutorialNight Night => night;
         public TutorialCaption Caption => caption;
@@ -36,7 +39,16 @@ namespace KSY.Tutorial
             remove => skip.Skipped -= value;
         }
 
-        void Awake() => ending.Setup(sound);
+        /// <summary>안내 글을 아직 읽는 중인지.</summary>
+        public bool Reading => note.Reading;
+        /// <summary>안내 글이 다 나오고 훑어볼 시간이 지났는지.</summary>
+        public bool Glanced => note.Glanced;
+
+        void Awake()
+        {
+            ending.Setup(sound);
+            bubble.Popped += sound.Bubble;
+        }
 
         /// <summary>처음 모습으로 되돌린다.</summary>
         public void ResetScreen()
@@ -51,6 +63,7 @@ namespace KSY.Tutorial
             caption.Hide();
             bubble.Hide();
             sparkle.Clear();
+            spotlight.Clear();
         }
 
         void Update()
@@ -71,47 +84,66 @@ namespace KSY.Tutorial
             note.Open(step, title, goalCount);
         }
 
-        /// <summary>요정의 말을 차례로 들려준다. Space나 마우스로 넘길 수 있다.</summary>
+        /// <summary>요정의 말을 차례로 들려준다. Space나 마우스를 눌러야 넘어간다.</summary>
         public IEnumerator Tell(string[] lines)
         {
             note.OpenStory(fairyName);
+            yield return Explain(TutorialSpot.None, lines);
+        }
+
+        /// <summary>봐야 할 곳을 짚으며 차례로 설명한다. Space나 마우스를 눌러야 넘어간다.</summary>
+        public IEnumerator Explain(TutorialSpot spot, params string[] lines)
+        {
+            while (!note.Ready) yield return null;
+            if (!spot.Empty)
+            {
+                spotlight.Show(spot);
+                sound.Circle();
+            }
             foreach (string line in lines)
             {
-                note.Say(line);
-                note.ShowKeys(TutorialKey.Next);
-                yield return null;
-                yield return WaitRead();
+                note.Explain(line);
+                yield return WaitNext(() => note.Finished, note.FinishText);
+                note.MarkRead();
             }
+            spotlight.Hide();
         }
 
-        IEnumerator WaitRead()
+        // 저절로 넘어가지 않는다. 글이 나오는 중에 누르면 먼저 글을 다 보여 주고, 다 나온 뒤에 누르면 넘어간다.
+        IEnumerator WaitNext(Func<bool> finished, Action finish)
         {
-            for (float time = 0f; time < readTime; time += note.Finished ? Time.unscaledDeltaTime : 0f)
+            for (float time = 0f; ; time += Time.unscaledDeltaTime)
             {
-                // 글이 나오는 중에 누르면 먼저 글을 다 보여 주고, 다 나온 뒤에 누르면 넘어간다.
-                if (NextPressed)
-                {
-                    if (note.Finished)
-                    {
-                        sound.Press();
-                        yield break;
-                    }
-                    note.FinishText();
-                }
                 yield return null;
+                if (!NextPressed(time)) continue;
+                if (finished()) break;
+                finish();
             }
+            sound.Press();
         }
 
-        static bool NextPressed =>
-            (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
-            (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+        static bool NextPressed(float time) =>
+            (time >= SpaceGuard && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
+            (time >= ClickGuard && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
 
-        /// <summary>한결이의 혼잣말을 말풍선으로 띄운다.</summary>
-        public void Murmur(string text)
+        /// <summary>게임을 하는 동안 한결이의 혼잣말을 말풍선으로 띄운다. 다 읽을 만큼 떠 있다가 저절로 들어간다.</summary>
+        public void Murmur(string text) => bubble.Say(text);
+
+        /// <summary>한결이의 말을 들려준다. Space나 마우스를 눌러야 넘어간다.</summary>
+        public IEnumerator Listen(string text)
         {
-            if (string.IsNullOrEmpty(text)) return;
-            bubble.Say(text);
-            sound.Bubble();
+            if (string.IsNullOrEmpty(text)) yield break;
+            yield return WaitMurmur();
+            bubble.Hold(text);
+            yield return WaitNext(() => bubble.Finished, bubble.Finish);
+            bubble.Release();
+            yield return WaitMurmur();
+        }
+
+        /// <summary>게임 중에 띄운 혼잣말이 들어갈 때까지 기다린다.</summary>
+        public IEnumerator WaitMurmur()
+        {
+            while (bubble.Busy) yield return null;
         }
 
         /// <summary>스탠드 스위치 소리.</summary>
@@ -133,7 +165,7 @@ namespace KSY.Tutorial
 
         public void ShowNote(bool show) => note.Show(show);
 
-        /// <summary>안내 글을 바꾼다. [ ] 로 감싼 말은 빨갛게 나온다.</summary>
+        /// <summary>안내 글을 바꾼다. 앞의 글을 읽을 시간이 지난 뒤에 바뀐다. [ ] 로 감싼 말은 빨갛게 나온다.</summary>
         public void Say(string text) => note.Say(text);
 
         /// <summary>다시 해 보라는 글.</summary>
@@ -169,6 +201,7 @@ namespace KSY.Tutorial
             caption.Hide();
             bubble.Hide();
             sparkle.Clear();
+            spotlight.Clear();
             night.Set(TutorialLight.Day);
             ending.Show();
         }

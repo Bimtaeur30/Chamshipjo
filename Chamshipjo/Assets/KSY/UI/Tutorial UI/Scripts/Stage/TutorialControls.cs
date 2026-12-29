@@ -20,7 +20,8 @@ namespace KSY.Tutorial
         PlayerBag bag;
         int fullHealth, lastHealth;
         float healAt;
-        bool hurt;
+        bool hurt, frozen;
+        TutorialAbility allowed;
 
         /// <summary>켜 두면 맞아도 하트가 다시 찬다.</summary>
         public bool Protected { get; set; } = true;
@@ -62,14 +63,25 @@ namespace KSY.Tutorial
 
         public void Allow(TutorialAbility abilities)
         {
-            bool items = (abilities & TutorialAbility.Items) != 0;
-            player.SetAttackEnabled((abilities & TutorialAbility.Attack) != 0);
+            allowed = abilities;
+            Apply();
+        }
+
+        /// <summary>이야기를 듣거나 설명을 읽는 동안 요정을 잡아 둔다. 풀면 열어 둔 조작이 그대로 돌아온다.</summary>
+        public void Freeze(bool freeze)
+        {
+            frozen = freeze;
+            Apply();
+        }
+
+        void Apply()
+        {
+            bool items = !frozen && (allowed & TutorialAbility.Items) != 0;
+            player.SetMovementEnabled(!frozen);
+            player.SetAttackEnabled(!frozen && (allowed & TutorialAbility.Attack) != 0);
             player.SetItemEnabled(items);
             itemKeys.enabled = items;
         }
-
-        /// <summary>이야기 장면에서 요정이 멋대로 움직이지 않게 잡아 둔다.</summary>
-        public void Freeze(bool freeze) => player.SetMovementEnabled(!freeze);
 
         /// <summary>마지막 확인 뒤로 맞은 적이 있는지.</summary>
         public bool TakeHurt()

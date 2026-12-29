@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -25,11 +26,8 @@ namespace KSY.Tutorial
         [Tooltip("단계가 끝날 때. 비우면 말하지 않는다.")]
         [SerializeField] string lastMurmur;
 
-        // 다시 해 보라는 글은 적어도 이만큼 보여 준다.
-        const float RetryReadTime = 1.6f;
-
-        float quietTime, readUntil;
-        bool running, helped;
+        float quietTime;
+        bool running, helped, listening;
 
         protected int Done { get; private set; }
 
@@ -43,12 +41,12 @@ namespace KSY.Tutorial
         public IEnumerator Play()
         {
             Done = 0;
-            quietTime = readUntil = 0f;
-            helped = false;
+            listening = false;
             Stage.Controls.TakeHurt();
             Stage.Controls.Allow(abilities);
+            // 한결이가 다 말한 뒤에 요정이 설명한다. 둘이 한꺼번에 말하면 읽을 수 없다.
+            yield return Listen(firstMurmur);
             running = true;
-            Murmur(firstMurmur);
             yield return Run();
             Murmur(lastMurmur);
             Stop();
@@ -65,27 +63,56 @@ namespace KSY.Tutorial
         /// <summary>도움말이 나올 때 화살표로 가리킬 것이 있으면 여기서 가리킨다.</summary>
         protected virtual void PointHelp() { }
 
-        /// <summary>방금 띄운 글을 아직 읽는 중인지. 급하지 않은 글은 이때 띄우지 않는다.</summary>
-        protected bool Reading => Time.time < readUntil;
-
-        /// <param name="readTime">적어도 이만큼은 다른 안내에 밀리지 않게 한다.</param>
-        protected void Say(string text, float readTime = 0f)
+        /// <summary>게임을 이어 가면서 띄우는 짧은 글. 앞의 글을 읽을 시간이 지난 뒤에 바뀐다.</summary>
+        protected void Say(string text)
         {
-            Spoken(readTime);
+            Touch();
             View.Say(text);
         }
 
         protected void SayRetry(string text)
         {
-            Spoken(RetryReadTime);
+            Touch();
             View.SayRetry(text);
         }
 
-        void Spoken(float readTime)
+        /// <summary>게임을 멈추고, 봐야 할 곳을 노란 동그라미로 짚으며 설명한다. 눌러야 넘어간다.</summary>
+        /// <param name="spot">게임이 멈춘 순간에 짚을 곳. 움직이는 것을 짚을 수 있게 그때 물어본다.</param>
+        protected IEnumerator Explain(Func<TutorialSpot> spot, params string[] lines)
+        {
+            yield return Read();
+            yield return ExplainNow(spot, lines);
+        }
+
+        /// <summary>앞의 글을 읽을 시간을 기다리지 않고 바로 설명한다. 때를 놓치면 안 될 때만 쓴다.</summary>
+        protected IEnumerator ExplainNow(Func<TutorialSpot> spot, params string[] lines)
+        {
+            yield return Stage.Pause();
+            yield return View.Explain(spot(), lines);
+            Stage.Resume();
+            Touch();
+        }
+
+        /// <summary>한결이의 말을 듣는다. 눌러야 넘어가고, 그동안 도움말은 나오지 않는다.</summary>
+        protected IEnumerator Listen(string text)
+        {
+            listening = true;
+            yield return View.Listen(text);
+            listening = false;
+            Touch();
+        }
+
+        /// <summary>지금 떠 있는 글을 읽을 시간을 준다.</summary>
+        protected IEnumerator Read()
+        {
+            while (View.Reading) yield return null;
+        }
+
+        // 방금 무언가를 알려 주었으니 도움말은 처음부터 다시 기다린다.
+        void Touch()
         {
             quietTime = 0f;
             helped = false;
-            readUntil = Time.time + readTime;
         }
 
         /// <summary>목표를 하나 이뤘다.</summary>
@@ -100,6 +127,7 @@ namespace KSY.Tutorial
         {
             if (!running) return;
             Tick();
+            if (listening) return;
 
             quietTime += Time.deltaTime;
             if (helped || string.IsNullOrEmpty(help) || quietTime < helpDelay) return;

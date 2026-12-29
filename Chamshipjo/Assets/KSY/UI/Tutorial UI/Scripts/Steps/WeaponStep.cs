@@ -9,8 +9,8 @@ namespace KSY.Tutorial
     {
         [Header("시험지")]
         [SerializeField] QuestionData[] exam = new QuestionData[0];
-        [Tooltip("앞 문제의 채점을 보여 준 뒤 새 시험지를 펴기까지의 시간.")]
-        [SerializeField, Min(0f)] float turnDelay = 0.4f;
+        [Tooltip("앞 문제에 동그라미를 친 뒤 새 시험지를 펴기까지의 시간.")]
+        [SerializeField, Min(0f)] float turnDelay = 1.2f;
 
         [Header("글자 뽑기")]
         [SerializeField, TextArea] string pull = "[반짝이는 글자]는 무기가 돼!\n가까이 가서 [Space]!";
@@ -35,7 +35,7 @@ namespace KSY.Tutorial
         {
             yield return Stage.WaitFinished();
             yield return Wait(turnDelay);
-            yield return Stage.StartExam(exam, true);
+            yield return Stage.StartExam(exam, true, true);
         }
 
         protected override IEnumerator Run()
@@ -51,8 +51,9 @@ namespace KSY.Tutorial
         IEnumerator PullLetter()
         {
             View.ShowKeys(TutorialKey.Pull);
-            Say(pull);
-            Stage.Arrow.Point(Stage.Weapons.LetterPosition(TutorialWeapons.Grapple));
+            Vector2 letter = Stage.Weapons.LetterPosition(TutorialWeapons.Grapple);
+            yield return Explain(() => TutorialSpot.At(letter, 0.95f), pull, timing);
+            Stage.Arrow.Point(letter);
 
             bool pulling = false, celebrated = false;
             while (!Stage.Weapons.Has(TutorialWeapons.Grapple))
@@ -81,7 +82,7 @@ namespace KSY.Tutorial
         IEnumerator SwitchWeapon()
         {
             View.ShowKeys(TutorialKey.SwitchWeapon);
-            Say(change);
+            yield return Explain(() => Stage.Panels.Weapons, change);
             while (Stage.Weapons.Holding(TutorialWeapons.Grapple)) yield return null;
             Say(changeBack);
             while (!Stage.Weapons.Holding(TutorialWeapons.Grapple)) yield return null;
@@ -90,16 +91,16 @@ namespace KSY.Tutorial
         IEnumerator PullPencil()
         {
             View.ShowKeys(TutorialKey.Attack);
-            Murmur(wrongMurmur);
-            Say(stand);
-            Vector2 spot = Stage.Choices.Correct.Position;
-            Stage.Marker.Show(spot);
+            yield return Read();
             yield return Stage.Pencil.Bring(Stage.At(pencilSpot), bringTime);
+            yield return Listen(wrongMurmur);
+            Stage.Marker.Show(Stage.Choices.Correct.Position);
+            yield return Explain(() => Stage.CorrectSpot, stand);
 
             while (!Stage.Marker.Contains(Stage.PlayerPosition)) yield return null;
             Stage.Pencil.Free(returnDelay, Stage.Choices.Correct);
+            yield return Explain(() => Stage.Pencil.Spot, shoot);
             Stage.BeginAnswer();
-            Say(shoot);
             Stage.Arrow.Follow(() => Stage.Pencil.Position);
             yield return UntilConfirmed();
         }

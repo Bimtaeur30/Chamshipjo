@@ -10,9 +10,8 @@ namespace KSY.Tutorial
         [SerializeField] int question = 1;
         [SerializeField] string crossAttack = "ColorChange_Calm";
         [SerializeField, Range(0.3f, 1f)] float speed = 0.7f;
-        [SerializeField, Min(0f)] float introTime = 2.5f;
-        [Tooltip("못 막았을 때 X표를 보여 주는 시간.")]
-        [SerializeField, Min(0f)] float missedTime = 1.5f;
+        [Tooltip("색연필이 정답 원에 이만큼 다가오면 멈추고 알려 준다.")]
+        [SerializeField, Min(0f)] float warnDistance = 2.4f;
         [SerializeField, TextArea] string intro = "1 + 2는 3!\n정답은 [3번]이야.";
         [SerializeField, TextArea] string onWrong = "[빨간 색연필]을 들었어!\n틀린 답에 치는 X는 괜찮아.";
         [SerializeField, TextArea] string onCorrect = "안 돼, 그건 [정답]이야!\n색연필을 때리자!";
@@ -27,41 +26,41 @@ namespace KSY.Tutorial
 
         protected override IEnumerator Run()
         {
-            Say(intro);
-            Stage.Arrow.Point(Stage.Choices.Correct.Position);
-            yield return Wait(introTime);
-            Stage.Arrow.Hide();
             View.ShowKeys(TutorialKey.Attack);
+            yield return Explain(() => Stage.CorrectSpot, intro);
 
-            yield return OneAttack();
+            yield return OneAttack(true);
             while (Stage.Choices.Correct.Crossed)
             {
-                SayRetry(missed);
-                Murmur(missedMurmur);
-                yield return Wait(missedTime);
+                yield return Explain(() => Stage.CorrectSpot, missed);
+                yield return Listen(missedMurmur);
                 Stage.Attacks.ClearMarks();
                 Stage.Choices.ClearCrosses();
-                yield return OneAttack();
+                yield return OneAttack(false);
             }
 
             Advance();
-            Say(blocked, 1.6f);
+            Say(blocked);
             yield return UntilConfirmed(ChooseAttack, speed);
             Advance();
         }
 
-        IEnumerator OneAttack()
+        /// <param name="teach">처음이면 멈추고 설명하고, 다시 할 때는 글만 띄운다.</param>
+        IEnumerator OneAttack(bool teach)
         {
-            Say(onWrong);
             Stage.Attacks.Begin(crossAttack, speed);
+            while (Stage.Attacks.Playing && !Stage.Pencil.CanHit) yield return null;
+            if (teach) yield return Explain(() => Stage.Pencil.Spot, onWrong);
+
             bool warned = false;
             while (Stage.Attacks.Playing)
             {
                 // 한결이는 언제나 오답에 먼저 X표를 치고 나서 정답으로 간다.
-                if (!warned && Stage.Choices.AnyWrongCrossed)
+                if (!warned && Stage.Choices.AnyWrongCrossed && NearCorrect)
                 {
                     warned = true;
-                    Say(onCorrect);
+                    if (teach) yield return Explain(() => Stage.CorrectSpot, onCorrect);
+                    else Say(onCorrect);
                     Murmur(crossMurmur);
                     Stage.Arrow.Follow(() => Stage.Pencil.Position);
                 }
@@ -69,6 +68,8 @@ namespace KSY.Tutorial
             }
             Stage.Arrow.Hide();
         }
+
+        bool NearCorrect => Vector2.Distance(Stage.Pencil.Position, Stage.Choices.Correct.Position) <= warnDistance;
 
         protected override void PointHelp()
         {

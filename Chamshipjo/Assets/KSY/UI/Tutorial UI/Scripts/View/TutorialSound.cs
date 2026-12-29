@@ -13,6 +13,8 @@ namespace KSY.Tutorial
         [SerializeField] PixelUISoundCue bubble = new PixelUISoundCue();
         [SerializeField] PixelUISoundCue lamp = new PixelUISoundCue();
         [SerializeField] PixelUISoundCue fly = new PixelUISoundCue();
+        [Tooltip("봐야 할 곳에 노란 동그라미를 그릴 때.")]
+        [SerializeField] PixelUISoundCue circle = new PixelUISoundCue();
         [Tooltip("목표 수가 구를 때 숫자가 지나가는 소리.")]
         [SerializeField] PixelUISoundCue rollTick = new PixelUISoundCue();
         [Tooltip("도장이 떨어지기 시작할 때.")]
@@ -39,6 +41,7 @@ namespace KSY.Tutorial
         public void Bubble() => Play(bubble);
         public void Lamp() => Play(lamp);
         public void Fly() => Play(fly);
+        public void Circle() => Play(circle);
         public void RollTick() => Play(rollTick);
         public void StampFly() => Play(stampFly);
         public void Reveal() => Play(reveal);

@@ -15,6 +15,17 @@ namespace KSY.Tutorial
 
         public bool Playing { get; private set; }
 
+        /// <summary>지금 바닥에 차오르는 공격 표시. 없으면 비어 있다.</summary>
+        public TutorialSpot Warning
+        {
+            get
+            {
+                Telegraph telegraph = FindAnyObjectByType<Telegraph>();
+                if (telegraph == null) return TutorialSpot.None;
+                return TutorialSpot.At(telegraph.transform.position, telegraph.GetComponent<SpriteRenderer>().bounds.extents.x + 0.25f);
+            }
+        }
+
         void Awake()
         {
             context = new BossContext(boss);

@@ -13,7 +13,6 @@ namespace KSY.Tutorial
         [SerializeField, Min(0)] int slot = 3;
         [Tooltip("원 밖에서 썼을 때 다시 채워 주기까지의 시간. 연필이 멈춰 있는 시간과 같게 둔다.")]
         [SerializeField, Min(0f)] float refillDelay = 4f;
-        [SerializeField, Min(0f)] float introTime = 2.5f;
         [SerializeField, TextArea] string intro = "내 가방에 [아이템]이 있지!\n시험마다 하나씩 쓸 수 있어.";
         [SerializeField, TextArea] string first = "먼저 연필을 정답에 넣자.\n지우는 건 [2번] 지우개!";
         [SerializeField, TextArea] string now = "지금! [4번 웹슈터]로\n연필을 멈추자.";
@@ -24,21 +23,20 @@ namespace KSY.Tutorial
         [Tooltip("연필이 멈췄을 때 한결이의 혼잣말.")]
         [SerializeField] string stuckMurmur = "어? 연필이 안 움직여!";
 
-        bool learned;
+        bool learned, taught;
         float refillAt;
 
         public override IEnumerator Prepare() => Stage.WaitQuestion(question);
 
         protected override IEnumerator Run()
         {
-            learned = false;
+            learned = taught = false;
             refillAt = 0f;
             Stage.Controls.RefillItems();
             Stage.Choices.CorrectLocked = true;
             View.ShowKeys(TutorialKey.Items);
-            Say(intro);
-            yield return Wait(introTime);
-            Say(first);
+            yield return Explain(() => Stage.Panels.Items, intro);
+            yield return Explain(() => Stage.CorrectSpot, first);
             Stage.Arrow.Point(Stage.Choices.Correct.Position);
             yield return UntilConfirmed(ChooseAttack, 1f);
             Advance();
@@ -54,8 +52,13 @@ namespace KSY.Tutorial
                 return;
             }
             View.ShowKeys(TutorialKey.Web);
-            Say(now);
+            if (taught) Say(now);
+            else Teach(ExplainNow(() => Stage.Panels.Item(slot), now));
+            taught = true;
         }
+
+        // 정답 원에 들어간 바로 그때가 아이템을 쓸 때다.
+        protected override bool Urgent(Spot spot) => spot == Spot.Correct && !taught && !learned && View.Glanced;
 
         protected override void OnWatch()
         {
@@ -84,7 +87,7 @@ namespace KSY.Tutorial
             }
             learned = true;
             Stage.Choices.CorrectLocked = false;
-            Say(used, 2.5f);
+            Say(used);
             Murmur(stuckMurmur);
         }
 
