@@ -10,6 +10,8 @@ namespace KSY.Tutorial
     {
         /// <summary>입체기동장치로 바뀌는 글자.</summary>
         public const char Grapple = '?';
+        // 이만큼 남으면 새것으로 돌려놓는다. 부서지면 이번 문제에서 다시 뽑을 수 없어 단계를 끝낼 수 없다.
+        const int SpareUses = 2;
 
         [SerializeField] ExamSheet sheet;
         [SerializeField] QuestionHookPickup pickup;
@@ -21,6 +23,14 @@ namespace KSY.Tutorial
 
         public bool Has(char letter) => pickup.Available(weapons.FindWeapon(letter));
         public bool Holding(char letter) => weapons.Current.Symbol == letter;
+
+        // 연습하는 동안에는 무기가 부서지지 않는다.
+        void Update()
+        {
+            WeaponBase weapon = weapons.Current;
+            bool worn = weapon.Durability < weapon.MaxDurability && weapon.Durability <= SpareUses;
+            if (worn && !weapon.Busy) weapon.ResetWeapon();
+        }
 
         /// <summary>
         /// 이번 문제에서 반짝이는 글자를 숨긴다. 뽑는 연출 중이었다면 그만두고 멈춘 시간도 되돌린다.

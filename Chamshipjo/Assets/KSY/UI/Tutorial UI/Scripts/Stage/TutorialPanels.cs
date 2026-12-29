@@ -11,14 +11,16 @@ namespace KSY.Tutorial
         InGameHud Hud => hud != null ? hud : hud = Object.FindAnyObjectByType<InGameHud>();
 
         public TutorialSpot Weapons => Spot(Find<WeaponView>(), new Vector2(1.03f, 1.2f));
-        public TutorialSpot Items => Spot(Find<ItemBarView>(), Vector2.one * 1.24f);
+        public TutorialSpot Relics => Spot(Find<RelicBarView>(), Vector2.one * 1.2f);
 
-        /// <param name="slot">0부터 센 칸.</param>
-        public TutorialSpot Item(int slot)
+        /// <summary>
+        /// 시험을 시작할 때 요정 위에 뜨는 '나' 표시를 치운다.
+        /// 첫 장면에서는 요정이 아직 화면 밖에 있어서, 두면 화면 끝에 혼자 떠 있다.
+        /// </summary>
+        public void HideStartMarker()
         {
-            // 꺼 둔 틀은 빼고, 보이는 카드만 왼쪽부터 온다.
-            ItemCardView[] cards = Hud != null ? Hud.GetComponentsInChildren<ItemCardView>() : new ItemCardView[0];
-            return slot < cards.Length ? Spot(cards[slot], Vector2.one * 1.16f) : Items;
+            var marker = Object.FindAnyObjectByType<PlayerStartMarker>();
+            if (marker != null) marker.gameObject.SetActive(false);
         }
 
         T Find<T>() where T : Component => Hud != null ? Hud.GetComponentInChildren<T>() : null;

@@ -26,16 +26,15 @@ namespace KSY.Tutorial
         [SerializeField] Material highlightMaterial;
 
         [Header("오답 막기")]
-        [Tooltip("한 원에 이만큼 머물면 확정되기 전에 비운다. 시험지의 확정 시간(3초)보다 0.34초 넘게 짧아야 프레임이 끊겨도 안전하다.")]
-        [SerializeField, Min(0.1f)] float holdLimit = 2.6f;
+        [Tooltip("한 원에 머물면 답이 확정되는 시간. 시험지의 Hold Duration과 같게 둔다.")]
+        [SerializeField, Min(0.1f)] float confirmTime = 3f;
+        [Tooltip("확정되기 이만큼 전에 비운다. 0.34초보다 길어야 프레임이 끊겨도 안전하다.")]
+        [SerializeField, Min(0.1f)] float stopBefore = 0.4f;
         [Tooltip("오답 원에서 연필을 튕겨 내는 속도.")]
         [SerializeField] Vector2 kick = new Vector2(0f, 4.5f);
 
         readonly List<BossChoice> proxies = new();
-        bool wrongStopped, correctStopped;
-
-        /// <summary>켜 두면 정답도 확정되지 않는다. 먼저 배워야 할 것이 있을 때 쓴다.</summary>
-        public bool CorrectLocked { get; set; }
+        bool wrongStopped;
 
         /// <summary>정답 원. 보스가 X표를 쳤는지도 여기서 본다.</summary>
         public BossChoice Correct => proxies[sheet.CurrentQuestion.CorrectIndex];
@@ -59,7 +58,7 @@ namespace KSY.Tutorial
                 bool studentPick = (center - sheet.StudentTargetPosition).sqrMagnitude < 0.01f;
                 proxies[i].Configure(i + 1, radius, i == question.CorrectIndex, studentPick);
             }
-            CorrectLocked = wrongStopped = correctStopped = false;
+            wrongStopped = false;
         }
 
         public void Hide()
@@ -80,15 +79,10 @@ namespace KSY.Tutorial
         }
 
         /// <summary>마지막 확인 뒤로 오답을 막은 적이 있는지.</summary>
-        public bool TakeWrongStopped() => Take(ref wrongStopped);
-
-        /// <summary>마지막 확인 뒤로 잠가 둔 정답을 비운 적이 있는지.</summary>
-        public bool TakeCorrectStopped() => Take(ref correctStopped);
-
-        static bool Take(ref bool flag)
+        public bool TakeWrongStopped()
         {
-            bool taken = flag;
-            flag = false;
+            bool taken = wrongStopped;
+            wrongStopped = false;
             return taken;
         }
 
@@ -100,6 +94,9 @@ namespace KSY.Tutorial
                 if (proxies[i].gameObject.activeSelf) Guard(proxies[i], choices[i]);
         }
 
+        // 유물에 따라 오답이 확정되는 시간이 달라진다.
+        float WrongLimit => (sheet.AdjustHoldDuration?.Invoke(false, confirmTime) ?? confirmTime) - stopBefore;
+
         void Guard(BossChoice proxy, SheetChoice choice)
         {
             // X표를 친 선택지는 시험지에서도 차오르지 않는다.
@@ -108,14 +105,9 @@ namespace KSY.Tutorial
                 choice.ResetHold();
                 return;
             }
-            if (choice.HeldTime < holdLimit || (proxy.Correct && !CorrectLocked)) return;
+            if (proxy.Correct || choice.HeldTime < WrongLimit) return;
 
             choice.ResetHold();
-            if (proxy.Correct)
-            {
-                correctStopped = true;
-                return;
-            }
             wrongStopped = true;
             boss.RightHand.GetComponent<PencilTip>().Push(kick);
         }

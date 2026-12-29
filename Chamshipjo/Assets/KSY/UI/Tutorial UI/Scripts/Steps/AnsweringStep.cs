@@ -64,7 +64,6 @@ namespace KSY.Tutorial
             seenTime = 0f;
             lesson = null;
             Stage.Choices.TakeWrongStopped();
-            Stage.Choices.TakeCorrectStopped();
         }
 
         IEnumerator Watch()

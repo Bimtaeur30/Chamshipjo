@@ -1,23 +1,18 @@
-using System;
-using KSY.InGame;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace KSY.Tutorial
 {
     /// <summary>단계마다 쓸 수 있는 조작. 이동과 대시는 언제나 된다.</summary>
-    [Flags]
-    public enum TutorialAbility { None = 0, Attack = 1, Items = 2 }
+    public enum TutorialAbility { None, Attack }
 
     /// <summary>요정이 할 수 있는 것을 열고 닫고, 연습하는 동안에는 쓰러지지 않게 체력을 채워 준다.</summary>
     public sealed class TutorialControls : MonoBehaviour
     {
         [SerializeField] KTJ.Player player;
-        [SerializeField] GameHudInstaller hud;
         [Tooltip("맞은 뒤 하트를 다시 채우기까지의 시간. 하트가 깨지는 모습을 볼 수 있을 만큼 둔다.")]
         [SerializeField, Min(0f)] float healDelay = 0.8f;
 
-        ItemUseInput itemKeys;
-        PlayerBag bag;
         int fullHealth, lastHealth;
         float healAt;
         bool hurt, frozen;
@@ -27,12 +22,6 @@ namespace KSY.Tutorial
         public bool Protected { get; set; } = true;
         public bool Dead => player.State == KTJ.PlayerState.Dead;
         public bool Dashing => player.State == KTJ.PlayerState.Dash;
-
-        void Awake()
-        {
-            itemKeys = hud.GetComponent<ItemUseInput>();
-            bag = new PlayerBag(player.GetComponent<KTJ.PlayerItemController>());
-        }
 
         // 체력은 Player의 Awake에서 만들어진다.
         void Start()
@@ -76,11 +65,8 @@ namespace KSY.Tutorial
 
         void Apply()
         {
-            bool items = !frozen && (allowed & TutorialAbility.Items) != 0;
             player.SetMovementEnabled(!frozen);
-            player.SetAttackEnabled(!frozen && (allowed & TutorialAbility.Attack) != 0);
-            player.SetItemEnabled(items);
-            itemKeys.enabled = items;
+            player.SetAttackEnabled(!frozen && allowed == TutorialAbility.Attack);
         }
 
         /// <summary>마지막 확인 뒤로 맞은 적이 있는지.</summary>
@@ -91,16 +77,13 @@ namespace KSY.Tutorial
             return taken;
         }
 
-        public bool HasItem(int slot) => bag.HasItem(slot);
-
-        /// <summary>빈 아이템 칸을 다시 채운다.</summary>
-        public void RefillItems() => hud.RefillItems();
-
-        /// <summary>쓰러진 요정을 일으킨다. 얻은 무기는 남는다.</summary>
+        /// <summary>쓰러진 요정을 일으킨다. 얻은 무기와 유물은 남는다.</summary>
         public void Revive()
         {
+            var relics = new List<KTJ.Relic>();
+            for (int i = 0; i < player.Relics.Count; i++) relics.Add(player.Relics[i]);
             player.ResetPlayer();
-            RefillItems();
+            foreach (KTJ.Relic relic in relics) player.Relics.Acquire(relic);
         }
     }
 }
