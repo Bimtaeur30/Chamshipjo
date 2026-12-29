@@ -321,6 +321,9 @@ namespace Chamshipjo.Boss
         /// <summary>요정이 연필을 때리는 등 거슬리는 행동을 하면 호출.</summary>
         public void AddAnnoyance(float amount) => mood.Add(amount);
 
+        /// <summary>문제의 첫 패턴을 시작하기 직전. 돌려준 초만큼 기다렸다가 시작한다.</summary>
+        public Func<BossPattern, float> BeforeFirstPattern { get; set; }
+
         IEnumerator PhaseRoutine()
         {
             for (int i = 0; i < patternsPerPhase; i++)
@@ -334,6 +337,8 @@ namespace Chamshipjo.Boss
                     Debug.LogWarning("실행할 수 있는 보스 패턴이 없습니다.", this);
                     break;
                 }
+
+                if (i == 0 && BeforeFirstPattern != null) yield return new WaitForSeconds(BeforeFirstPattern(pattern));
 
                 last = pattern;
                 Log(pattern, current, $"보스 {i + 1}/{patternsPerPhase}");

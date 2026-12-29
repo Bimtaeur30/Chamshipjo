@@ -28,6 +28,9 @@ namespace Chamshipjo.Game
         PaperRip rip;
         bool confirmingKiller;       // 킬러문항을 풀어서 시험지가 바로 확정해도 되는지
 
+        [Header("줄다리기")]
+        [SerializeField, Tooltip("요정이 밀어 넣은 답에서 학생이 한 번 버티는 문제 번호. 킬러문항에서는 하지 않는다")] int[] tugQuestions = { 2, 3, 4, 5, 6, 7 };
+
         [Header("화면")]
         [SerializeField, Range(0f, 25f), Tooltip("카메라를 눕히는 각도. 클수록 원근이 강하다. 0이면 정면")] float tiltAngle = 10f;
 
@@ -35,6 +38,8 @@ namespace Chamshipjo.Game
         [SerializeField, Min(0f), Tooltip("첫 문제가 뜨고 보스가 공격을 시작하기까지(초)")] float startDelay = 2.5f;
         [SerializeField, Min(0f), Tooltip("마지막 문제에서의 startDelay(초). 문제가 넘어갈 때마다 여기까지 고르게 줄어든다")] float lastStartDelay = 0.8f;
         [SerializeField, Min(0f), Tooltip("문제가 뜰 때 학생이 말하면 공격까지 적어도 이만큼은 기다린다(초)")] float talkDelay = 2.3f;
+        [SerializeField, Min(0f), Tooltip("요정을 알아챈 말을 하고 공격하기까지(초)")] float noticeTime = 0.8f;
+        [SerializeField, Tooltip("공격 직전에 하는 말. 비우면 안 한다")] string[] noticeLines = { "아, 근데 이 파리 뭐야!", "어딜 알짱거려!", "집중 좀 하자, 저리 가!" };
         Coroutine opening;
         [SerializeField, Min(0f), Tooltip("쓰러진 뒤 보스를 멈추기까지(초). 때린 손이 지나가는 것을 보여준다")] float deathDelay = 0.8f;
         Coroutine stopping;
@@ -71,6 +76,7 @@ namespace Chamshipjo.Game
             rip.TearLines = ripLines;
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
             gameObject.AddComponent<PlayerScreenBounds>().Setup(sheet, boss, player);
+            gameObject.AddComponent<PencilTug>().Setup(sheet, boss, tugQuestions);
         }
 
         void OnEnable()
@@ -84,6 +90,7 @@ namespace Chamshipjo.Game
             sheet.AnswerConfirmed += OnAnswerConfirmed;
             boss.PhaseFinished += OnBossPhaseFinished;
             boss.AnsweringChanged += OnAnsweringChanged;
+            boss.BeforeFirstPattern = BeforePattern;
             weapons.Contact += OnWeaponContact;
         }
 
@@ -91,6 +98,7 @@ namespace Chamshipjo.Game
         {
             sheet.AdjustHoldDuration = null;
             boss.AdjustHold = null;
+            boss.BeforeFirstPattern = null;
             if (boss && boss.Killer) boss.Killer.Solved -= OnKillerSolved;   // Play 를 끌 때는 보스가 먼저 사라졌을 수 있다
             if (pencil) pencil.Bind(null);
             if (relicPickup) relicPickup.Hide();
@@ -187,8 +195,47 @@ namespace Chamshipjo.Game
             countdown.Show(0, default);
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // ───────── 디버그 ─────────
+
+        /// <summary>F8: 지금 문제를 버리고 킬러문항으로 간다. 킬러문항에서 누르면 처음부터 다시.</summary>
+        void SkipToKiller()
+        {
+            if (killerQuestion <= 0 || !sheet.IsRunning || sheet.IntroHeld || rip.Playing) return;
+            if (opening != null) StopCoroutine(opening);
+            if (stopping != null) StopCoroutine(stopping);
+            opening = stopping = null;
+            rip.ClearTable();
+            relicPickup.Hide();
+            sheet.EndAnswerPhase();
+            boss.StopPhase();
+            boss.Mood.Reset();
+            if (boss.Vfx) boss.Vfx.ClearMarks();
+            foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
+            player.ResetPlayer();
+            confirmingKiller = false;
+            gameOver = false;
+
+            // 채점은 문제 번호로 결과를 찾으므로 건너뛰는 문제는 맞은 것으로 채워 둔다.
+            int target = Mathf.Min(killerQuestion, sheet.QuestionCount) - 1;
+            while (sheet.Score.Results.Count < target)
+                sheet.Score.Add(new Exam.AnswerResult(sheet.Score.Results.Count, 0, 0));
+
+            var go = typeof(Exam.ExamSheet).GetMethod("GoToQuestion", Hidden);
+            if (go == null) Debug.LogError("ExamSheet 내부 이름이 바뀌어 건너뛸 수 없습니다.", this);
+            else go.Invoke(sheet, new object[] { target });
+        }
+#endif
+
         void Update()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (UnityEngine.InputSystem.Keyboard.current?.f8Key.wasPressedThisFrame == true)
+            {
+                SkipToKiller();
+                return;
+            }
+#endif
             if (gameOver)
             {
                 var keys = UnityEngine.InputSystem.Keyboard.current;
@@ -229,10 +276,23 @@ namespace Chamshipjo.Game
         System.Collections.IEnumerator StartBoss(int round, float delay)
         {
             yield return new WaitForSeconds(delay);
+            // 킬러문항은 늘 공격으로 시작한다. 평소 문제는 첫 패턴을 보고 정한다(BeforePattern).
+            if (!gameOver && InKiller) yield return new WaitForSeconds(Notice());
             opening = null;
             if (gameOver) yield break;
             if (InKiller) boss.StartKiller();
             else boss.StartPhase(round);
+        }
+
+        // 답을 고르는 패턴으로 시작하면 문제를 푸는 흐름이라 아무 말도 끼우지 않는다.
+        float BeforePattern(BossPattern pattern) => pattern is PencilChoosePattern ? 0f : Notice();
+
+        /// <summary>문제 얘기를 하다가 갑자기 찌르지 않게, 요정을 알아채는 말을 한다. 돌려주는 값은 공격까지 기다릴 시간.</summary>
+        float Notice()
+        {
+            if (noticeLines.Length == 0) return 0f;
+            boss.Say(noticeLines[Random.Range(0, noticeLines.Length)]);
+            return noticeTime;
         }
 
         float StartDelay(int round)
