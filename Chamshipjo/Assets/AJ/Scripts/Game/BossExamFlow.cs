@@ -117,10 +117,25 @@ namespace Chamshipjo.Game
             pencil.Bind(player);
             relicPickup = gameObject.AddComponent<KTJ.RelicPickup>();
             sheet.PencilTip = boss.RightHand.transform;
+            UseSpeechFont();
             EndExamAtKiller();
             sheet.StartExam();
 
             playerStart = player.transform.position;
+        }
+
+        /// <summary>학생 말풍선의 글꼴을 바꾼다. 말풍선 프리팹(CHG)은 건드리지 않고 실행 중에만 끼운다.</summary>
+        void UseSpeechFont()
+        {
+            var talk = FindAnyObjectByType<StudentTalk>();
+            var field = typeof(StudentTalk).GetField("bubble", Hidden);
+            if (!boss.SpeechFont || !talk || field?.GetValue(talk) is not KSY.Tutorial.TutorialBubble bubble) return;
+            foreach (var text in bubble.GetComponentsInChildren<UnityEngine.UI.Text>(true))
+            {
+                text.font = boss.SpeechFont;
+                // Mona12 는 12의 배수에서 도트가 고르게 나온다.
+                text.fontSize = Mathf.Max(12, Mathf.RoundToInt(text.fontSize / 12f) * 12);
+            }
         }
 
         /// <summary>쓰러진 뒤 R 키로 다시 할 수 있는지. 게임 오버 씬으로 넘어가면 끈다.</summary>

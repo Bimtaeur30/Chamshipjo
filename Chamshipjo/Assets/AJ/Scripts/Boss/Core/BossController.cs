@@ -28,6 +28,9 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("패턴이 시작될 때마다 콘솔에 찍는다")] bool logPatterns = true;
         [SerializeField] BossMoodSystem mood = new();
 
+        [SerializeField, Tooltip("학생 말풍선에 쓸 글꼴. 비우면 말풍선에 원래 있던 글꼴")] Font speechFont;
+        public Font SpeechFont => speechFont;
+
         [Header("학생 혼잣말")]
         [SerializeField, Min(0f), Tooltip("마지막으로 말한 뒤 이만큼은 혼잣말을 하지 않는다(초). 줄이면 말이 많아진다")] float chatGap = 3f;
         [SerializeField, Tooltip("요정을 맞혔을 때")] string[] caughtLines = { "잡았다!", "맞았지?", "명중!", "모기 주제에!" };

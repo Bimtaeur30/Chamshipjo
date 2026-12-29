@@ -2847,6 +2847,7 @@ MonoBehaviour:
   - "\uBA85\uC911!"
   - "\uBAA8\uAE30 \uC8FC\uC81C\uC5D0!"
   maxHealth: 250
+  speechFont: {fileID: 12800000, guid: 4b9753b0dc097da4bb7ac5fec6e0d599, type: 3}
 --- !u!114 &8683241514567042764
 MonoBehaviour:
   m_ObjectHideFlags: 0
