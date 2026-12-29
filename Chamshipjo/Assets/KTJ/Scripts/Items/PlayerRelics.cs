@@ -13,16 +13,33 @@ namespace KTJ
     // One inventory per run. Never mutate shared PlayerDataSO or WeaponDataSO.
     public sealed class PlayerRelics
     {
-        readonly HashSet<Relic> owned = new();
+        public const int Capacity = 6;
+        readonly List<Relic> owned = new(Capacity);
+        public bool Full => owned.Count >= Capacity;
+        public Relic this[int index] => owned[index];
+        public event System.Action Changed;
+        public event System.Action<int, Vector2> PickedUp;
         readonly PlayerHealth health;
         float boostedUntil;
+        public int Count => owned.Count;
         public int Streak { get; private set; }
         public PlayerRelics(PlayerHealth health) => this.health = health;
         public bool Has(Relic id) => owned.Contains(id);
+
+        public bool AcquireAt(Relic id, Vector2 worldPoint)
+        {
+            int slot = Count;
+            if (!Acquire(id)) return false;
+            PickedUp?.Invoke(slot, worldPoint);
+            return true;
+        }
+
         public bool Acquire(Relic id)
         {
-            if ((int)id < 1 || (int)id > (int)Relic.Marker || !owned.Add(id)) return false;
+            if (Full || (int)id < 1 || (int)id > (int)Relic.Marker || Has(id)) return false;
+            owned.Add(id);
             if (id == Relic.Pass) health.AddHeart();
+            Changed?.Invoke();
             return true;
         }
 
@@ -31,6 +48,7 @@ namespace KTJ
             owned.Clear();
             Streak = 0;
             boostedUntil = 0;
+            Changed?.Invoke();
         }
 
         internal void AfterDash()

@@ -7,13 +7,15 @@ namespace KTJ
     {
         [SerializeField] InputActionAsset actions;
         InputActionMap map;
-        InputAction move, dash, grab, attack, previous, next, item;
+        InputAction move, dash, grab, attack, previous, next;
 
         public Vector2 Move => Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1);
         public bool Dash => dash.WasPressedThisFrame();
         public bool Grab => grab.WasPressedThisFrame();
-        public bool Attack => attack.WasPressedThisFrame();
-        public bool Item => item.WasPressedThisFrame();
+        int consumedFrame = -1;
+        public void ConsumePointerAttack() => consumedFrame = Time.frameCount;
+        public bool Attack => attack.WasPressedThisFrame() &&
+            (consumedFrame != Time.frameCount || attack.activeControl?.device is Gamepad);
         public int Switch => previous.WasPressedThisFrame() ? -1 : next.WasPressedThisFrame() ? 1 : 0;
 
         void Awake()
@@ -30,7 +32,6 @@ namespace KTJ
             // Keep the shared asset and gamepad controls unchanged.
             previous.ApplyBindingOverride(new InputBinding { path = "<Keyboard>/1", overridePath = "" });
             next.ApplyBindingOverride(new InputBinding { path = "<Keyboard>/2", overridePath = "<Keyboard>/tab" });
-            item = map["Interact"];
         }
 
         void OnEnable() => map.Enable();

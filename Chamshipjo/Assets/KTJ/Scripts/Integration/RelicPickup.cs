@@ -11,7 +11,7 @@ namespace KTJ
             ("", ""),
             ("실내화", "이동속도 +15%"),
             ("전자시계", "대시 쿨타임 -20%"),
-            ("양호실 출입증", "최대 체력 +1, 즉시 1 회복"),
+            ("양호실 출입증", "즉시 체력 1 회복 (최대 3)"),
             ("30cm 자", "무기 사거리 +20%"),
             ("고무 골무", "잡기 유지 연타 -30%"),
             ("스프링 노트", "대시 후 1초간 위력 +50%"),
@@ -90,7 +90,9 @@ namespace KTJ
             label.enabled = true;
             label.transform.position = close ? caption : point + Vector2.left * (Mathf.Sign(point.x - caption.x) * 1.05f);
             label.fontSize = close ? 4.8f : 4f;
-            label.text = close ? $"{title}   [F] 획득\n{Info[(int)offered].effect}" : "낙서";
+            label.text = !close ? "낙서" : player.Relics.Full
+                ? $"유물 보유 한도 도달 ({PlayerRelics.Capacity}개)"
+                : $"{title}   [F] 획득\n{Info[(int)offered].effect}";
         }
 
         public void Hide()
@@ -113,7 +115,7 @@ namespace KTJ
             if (near != close) ShowHint(close);
             if (!close || Time.timeScale == 0 || player.State is not (PlayerState.Move or PlayerState.Idle)
                 || weapons.Current.Busy || player.Grip.Holding || (weapons.HookPickup && weapons.HookPickup.Active)
-                || Keyboard.current?.fKey.wasPressedThisFrame != true || !player.Relics.Acquire(offered)) return;
+                || Keyboard.current?.fKey.wasPressedThisFrame != true || !player.Relics.AcquireAt(offered, point)) return;
             star.enabled = false;
             label.text = title + " 획득!";
             collectedUntil = Time.time + 1.2f;

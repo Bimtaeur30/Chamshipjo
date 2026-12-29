@@ -532,22 +532,6 @@ MonoBehaviour:
   highlightMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   tiltAngle: 15
   hitStopTime: 0.06
---- !u!114 &736096807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 736096804}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b715f620a03343d1a0273c886da07bc3, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::KTJ.QuestionHookPickup
-  sheet: {fileID: 612062185103830276}
-  player: {fileID: 40755721}
-  glyphShader: {fileID: 4800000, guid: 93abef99da8a4016801182b2b398ff93, type: 3}
-  cartoon: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
 --- !u!4 &736096806
 Transform:
   m_ObjectHideFlags: 0
@@ -563,6 +547,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &736096807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736096804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b715f620a03343d1a0273c886da07bc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTJ.QuestionHookPickup
+  sheet: {fileID: 612062185103830276}
+  player: {fileID: 40755721}
+  glyphShader: {fileID: 4800000, guid: 93abef99da8a4016801182b2b398ff93, type: 3}
+  cartoon: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
 --- !u!1001 &1518315226
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -816,8 +816,16 @@ PrefabInstance:
       value: ExamSheet
       objectReference: {fileID: 0}
     - target: {fileID: 2123357326707104434, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_fontSize
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 2123357326707104434, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
       propertyPath: m_fontStyle
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2123357326707104434, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 19
       objectReference: {fileID: 0}
     - target: {fileID: 2123357326707104434, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
       propertyPath: m_fontColor32.rgba

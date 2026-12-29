@@ -29,7 +29,8 @@ namespace KSY.InGame
         public HudEntry GetWeapon(int index)
         {
             KTJ.WeaponBase weapon = usable[index];
-            return new HudEntry(weapon.Label, catalog.Find(weapon.name).Icon);
+            var entry = catalog.Find(weapon.name);
+            return new HudEntry(weapon.Label, entry.Icon, entry.Tint, entry.IconScale);
         }
 
         protected override bool Read()
@@ -38,7 +39,7 @@ namespace KSY.InGame
             int count = 0;
             foreach (KTJ.WeaponBase weapon in all)
             {
-                if (!CanEquip(weapon)) continue;
+                if (!controller.CanEquip(weapon)) continue;
                 if (count == usable.Count) usable.Add(null);
                 changed |= usable[count] != weapon;
                 usable[count++] = weapon;
@@ -52,11 +53,5 @@ namespace KSY.InGame
             return changed;
         }
 
-        // 시험지에서 글자를 뽑아야 얻는 무기는, 얻기 전에는 Tab이 건너뛰므로 화면에서도 뺀다.
-        bool CanEquip(KTJ.WeaponBase weapon)
-        {
-            KTJ.QuestionHookPickup pickup = controller.HookPickup;
-            return pickup == null || pickup.Available(weapon);
-        }
     }
 }
