@@ -112,7 +112,7 @@ namespace Chamshipjo.Boss
             if (target.Correct)
             {
                 // 정답에 X가 쳐졌다.
-                ctx.HitPlayer(damage, this);
+                ctx.HitPlayer(damage, this, target.Position);
                 ctx.Say(string.Format(crossedLine, target.Number));
                 ctx.Shake(shake);
                 if (ctx.Vfx) ctx.Vfx.RedBurst(target.Position);

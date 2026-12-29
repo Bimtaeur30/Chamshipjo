@@ -37,7 +37,7 @@ namespace Chamshipjo.Boss
             var splat = new GameObject("GumSplat").AddComponent<SpriteRenderer>();
             splat.transform.position = gum;
             splat.sprite = sprite;
-            splat.sortingOrder = 17;      // 손(19, 20) 아래
+            splat.sortingOrder = 17;      // 손(39~41) 아래
             ctx.Keep(splat.gameObject);
 
             var trap = go.AddComponent<GumTrap>();

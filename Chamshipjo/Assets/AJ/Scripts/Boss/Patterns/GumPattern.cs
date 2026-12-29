@@ -237,7 +237,7 @@ namespace Chamshipjo.Boss
             ctx.ShowCircle(land, spitRadius, spitTime);
             var shadow = View(ctx, "GumShadow", 9);
             shadow.color = new Color(0f, 0f, 0f, 0.3f);
-            var body = View(ctx, "GumSpit", 28);
+            var body = View(ctx, "GumSpit", 48);
             for (float t = 0f, duration = ctx.Scaled(spitTime); t < duration; t += Time.deltaTime)
             {
                 float k = t / duration, up = Mathf.Sin(k * Mathf.PI);

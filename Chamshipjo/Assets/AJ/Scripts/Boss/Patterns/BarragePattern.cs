@@ -163,7 +163,7 @@ namespace Chamshipjo.Boss
             if (!chip) chip = FlickPattern.MakeChip();
             var view = new GameObject("BarrageChip").AddComponent<SpriteRenderer>();
             view.sprite = chip;
-            view.sortingOrder = 24;
+            view.sortingOrder = 44;
             view.transform.position = position;
             ctx.Track(view.gameObject);
 

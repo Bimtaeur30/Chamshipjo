@@ -11,7 +11,7 @@ namespace Chamshipjo.Boss
     /// </summary>
     public class DoodleFx : MonoBehaviour
     {
-        ParticleSystem scraps, crumbs, sparkles, gather, shockwave, smoke;
+        ParticleSystem scraps, crumbs, lead, sparkles, gather, shockwave, smoke;
         Material material;
         SpriteRenderer dim, flash;
         float dimTarget, flashAlpha, zoomTarget = 1f, zoom = 1f, baseSize;
@@ -31,6 +31,9 @@ namespace Chamshipjo.Boss
             {
                 fx.scraps = fx.Spawn(prefabs.scraps);
                 fx.crumbs = fx.Spawn(prefabs.crumbs);
+                // 연필심 가루는 손과 연필(39~41)에 가리지 않게 위에 그린다.
+                fx.lead = fx.Spawn(prefabs.crumbs);
+                if (fx.lead) fx.lead.GetComponent<ParticleSystemRenderer>().sortingOrder = 43;
                 fx.sparkles = fx.Spawn(prefabs.sparkles);
                 fx.gather = fx.Spawn(prefabs.gather);
                 fx.shockwave = fx.Spawn(prefabs.shockwave);
@@ -106,6 +109,21 @@ namespace Chamshipjo.Boss
                 Emit(crumbs, position + Random.insideUnitCircle * 0.5f, Random.insideUnitCircle * 2.5f,
                     4f / 18f, Random.Range(0.35f, 0.7f), new Color(0.55f, 0.52f, 0.55f),
                     Random.Range(0f, 360f), Random.Range(-500f, 500f));
+        }
+
+        /// <summary>연필심 가루. 맞은 방향으로 부채꼴로 튀고, 몇 알은 반대로 튄다.</summary>
+        public void Lead(Vector2 position, Vector2 direction, int count, float power)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                bool back = i % 5 == 4;
+                float turn = Random.Range(-55f, 55f) + (back ? 180f : 0f);
+                Vector2 ray = Quaternion.Euler(0f, 0f, turn) * direction;
+                float speed = (back ? Random.Range(1.5f, 3.5f) : Random.Range(3f, 9f)) * power;
+                float shade = Random.Range(0.13f, 0.32f);
+                Emit(lead, position + ray * Random.Range(0.05f, 0.3f), ray * speed, 4f / 18f, Random.Range(0.3f, 0.6f),
+                    new Color(shade, shade, shade * 1.08f), Random.Range(0f, 360f), Random.Range(-500f, 500f));
+            }
         }
 
         public void Sparkles(Vector2 position, int count, float spread, Color color)
