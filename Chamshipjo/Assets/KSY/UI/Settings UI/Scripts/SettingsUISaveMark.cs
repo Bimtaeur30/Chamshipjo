@@ -8,7 +8,7 @@ public class SettingsUISaveMark
     const float StrokeTime = 0.18f;
     const float TextAt = 0.1f;
     // 체크가 들어갈 자리만큼 글자를 옮기는 거리 (도트)
-    const float TextShift = 6f;
+    const float TextShift = 7f;
 
     const float CheckAt = 0.12f;
     // 체크를 긋기 시작한 뒤 각 장면이 끝나는 때
@@ -64,7 +64,7 @@ public class SettingsUISaveMark
         if (before < StrokeTime && time >= StrokeTime)
         {
             board.Shake(new Vector2(0f, -1.6f));
-            board.Puff(new Vector2(197f, -142f), 12, 90f, 180f, 95f, 0.3f, DustColor);
+            board.Puff(new Vector2(206f, -140f), 12, 90f, 180f, 95f, 0.3f, DustColor);
             board.Sound.SavePop();
         }
 

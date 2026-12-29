@@ -103,6 +103,7 @@ namespace KTJ
             if (!value) weapons.Cancel();
         }
 
+        public bool DamageEnabled => canDamage;
         public void SetDamageEnabled(bool value) => canDamage = value;
 
         public void ResetPlayer()

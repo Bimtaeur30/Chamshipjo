@@ -8,10 +8,12 @@ public class ResultAnswer : PixelUIMenuItem<ResultSound>
 {
     [Tooltip("마우스를 올리고 있는 동안 칸에 깔리는 색.")]
     [SerializeField] GameObject hoverFill;
-    [Tooltip("골랐을 때 번호를 덮는 빈 동그라미. 이 안에 체크가 그어진다.")]
+    [Tooltip("골랐을 때 나타나는 부분. 이 안에 체크가 그어진다.")]
     [SerializeField] GameObject checkMark;
     [Tooltip("그어지는 체크.")]
     [SerializeField] InkFrames checkStroke;
+    [Tooltip("획 전체에서 꼭짓점이 있는 곳. 체크 그림에 맞춘다.")]
+    [SerializeField, Range(0f, 1f)] float corner = 10f / 24f;
     [SerializeField] JellyPart checkJelly;
     [Tooltip("체크를 다 그었을 때 함께 출렁이는 답안지.")]
     [SerializeField] JellyPart sheet;
@@ -20,8 +22,6 @@ public class ResultAnswer : PixelUIMenuItem<ResultSound>
     const float DownTime = 0.12f;
     const float HoldTime = 0.05f;
     const float UpTime = 0.14f;
-    // 획 전체에서 꼭짓점이 있는 곳.
-    const float Corner = 10f / 24f;
 
     /// <summary>긋기 시작해서 위로 꺾어 올라가는 때.</summary>
     public const float UpStart = DownTime + HoldTime;
@@ -55,11 +55,11 @@ public class ResultAnswer : PixelUIMenuItem<ResultSound>
         sheet.Kick(hop: -2f, squash: 0.03f);
     }
 
-    static float StrokeLength(float time)
+    float StrokeLength(float time)
     {
-        if (time < DownTime) return Corner * PixelUIEase.InOut(time / DownTime);
-        if (time < UpStart) return Corner;
-        return Mathf.Lerp(Corner, 1f, PixelUIEase.Out((time - UpStart) / UpTime));
+        if (time < DownTime) return corner * PixelUIEase.InOut(time / DownTime);
+        if (time < UpStart) return corner;
+        return Mathf.Lerp(corner, 1f, PixelUIEase.Out((time - UpStart) / UpTime));
     }
 
     // 아직 고를 수 없을 때 누르면 맨 땅을 누른 소리가 난다.
