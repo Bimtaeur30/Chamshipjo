@@ -38,6 +38,7 @@ namespace KTJ
         void LateUpdate() => vignette.Tick(Time.unscaledTime);
         void OnDisable()
         {
+            if (weapons) weapons.ClearSwitch();
             vignette?.Hide();
             if (visual) visual.ShowDash(1);
         }
@@ -50,9 +51,15 @@ namespace KTJ
             if (pickup && (pickup.Active || (fsm.CanAct && canMove && canAttack &&
                 !weapons.Current.Busy && input.Pull && pickup.TryStart())))
             {
+                weapons.ClearSwitch();
                 weapons.ShowRange(false);
                 return;
             }
+            // 공격, 대시, 피격 중에도 마지막 교체 입력 하나를 보관한다.
+            if (canAttack && input.enabled && State != PlayerState.Dead)
+                weapons.QueueSwitch(input.Switch);
+            else
+                weapons.ClearSwitch();
             if (fsm.CanAct)
             {
                 // 일시정지 메뉴가 입력을 끄면 조준도 멈춘다.
@@ -64,7 +71,7 @@ namespace KTJ
                     visual.ShowDash(fsm.DashFill);
                     weapons.Cancel();
                 }
-                else if (canAttack) weapons.Read(input.Switch, input.Attack);
+                else if (canAttack && input.enabled) weapons.Read(input.Attack);
             }
             weapons.ShowRange(fsm.CanAct && canAttack);
             visual.Show(State, Health.Invulnerable);
@@ -105,7 +112,11 @@ namespace KTJ
         public void SetAttackEnabled(bool value)
         {
             canAttack = value;
-            if (!value) weapons.Cancel();
+            if (!value)
+            {
+                weapons.ClearSwitch();
+                weapons.Cancel();
+            }
         }
 
         public bool DamageEnabled => canDamage;

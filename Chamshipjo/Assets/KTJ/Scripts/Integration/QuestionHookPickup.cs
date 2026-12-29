@@ -29,9 +29,9 @@ namespace KTJ
         float lastPull, age, releaseDelay, savedTimeScale, savedSize;
         Vector3 mark, stance, landing, cameraOrigin, bodyScale;
         float side;
-        bool directionVisible, revealed, ownLetter;
+        bool directionVisible, revealed, traceApplied;
         // 문제에 필요한 글자를 뽑은 자리에 남기는 옅은 자국.
-        const string Trace = "#00000080", Erased = "#00000000";
+        const string Trace = "#00000080";
         const float Beat = .53f;
         internal const float HitRadius = 11f/36f;
         const string Symbols = "?!=⊥*^";
@@ -91,7 +91,8 @@ namespace KTJ
             Restore();
             reward = null;
             string letter = sheet.CurrentQuestion.weaponLetter;
-            ownLetter = !string.IsNullOrEmpty(letter);
+            traceApplied = false;
+            bool ownLetter = !string.IsNullOrEmpty(letter);
             if (ownLetter)
             {
                 // 문제에 정해진 무기만 나온다. 이미 가지고 있으면 뽑을 글자가 없다.
@@ -218,12 +219,22 @@ namespace KTJ
             }
         }
 
-        /// <summary>뽑던 글자를 놓친다. 글자는 그대로 남아 처음부터 다시 뽑을 수 있다.</summary>
+        /// <summary>놓친 글자는 옅게 남고 처음부터 다시 뽑을 수 있다.</summary>
         internal void Drop()
         {
             Restore();
             if (glyphIndex < 0) passage.enabled = true;
+            else LeaveTrace();
             Enter(Phase.Ready);
+        }
+
+        void LeaveTrace()
+        {
+            // 재시도할 때 같은 글자에 색상 태그를 중복 삽입하지 않는다.
+            if (traceApplied || glyphIndex < 0) return;
+            passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
+                $"<color={Trace}>{printed.character}</color>");
+            traceApplied = true;
         }
 
         void Pull()
@@ -299,10 +310,12 @@ namespace KTJ
         void Release(Vector3 pose)
         {
             fx.BreakInk();
-            // Only remove the ink on success. Preserve line breaks and the original glyph advance.
             if (!relic && glyphIndex >= 0)
-                passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
-                    $"<color={(ownLetter ? Trace : Erased)}>{printed.character}</color>");
+            {
+                LeaveTrace();
+                // 재시도 성공 시에도 위로 당긴 글자를 원래 위치로 돌린다.
+                passage.ForceMeshUpdate();
+            }
             releaseDelay = age - lastPull;
             revealed = false;
             stance = pose;
@@ -376,7 +389,10 @@ namespace KTJ
             float zoom = SmoothStep(0,1,age/.31f)*(1-exit);
             float punch = Exp(-Abs(strike-.13f)*14);
             Vector3 target = new Vector3(landing.x,landing.y+.44f,cameraOrigin.z);
-            rig.transform.position = Vector3.Lerp(cameraOrigin,target,zoom)+Vector3.up*(.035f*rebound);
+            // 보상 섬광에 맞춰 흔들고, 보상 포즈가 잠시 멈춰도 진동은 계속 감쇠한다.
+            float shake = elapsed < 0 ? 0 : .085f*Pow(1-Clamp01(elapsed/.22f),2);
+            rig.transform.position = Vector3.Lerp(cameraOrigin,target,zoom)
+                + Vector3.up*(.035f*rebound) + Jolt(elapsed,shake);
             rig.Lens.OrthographicSize = Lerp(savedSize,1.75f,zoom)-.09f*punch+.04f*brace-.12f*rebound;
             float lift = 1-Pow(1-up,3);
             Vector3 pos = landing + Vector3.up*(.1f*pop-.11f*crouch+.12f*Sin(PI*Clamp01(strike/.37f)));
