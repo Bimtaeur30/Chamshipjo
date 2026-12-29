@@ -498,6 +498,8 @@ MonoBehaviour:
   sheet: {fileID: 8248352944232373570}
   paperShadow: {fileID: 1238930958976726250}
   paperLand: {fileID: 8300000, guid: f982f12c93a3be7b46ac8a53444e6630, type: 3}
+  titleMusic: {fileID: 56323440}
+  openHand: {fileID: 21300000, guid: 16868d24a68dd334dab8d087249f6dd5, type: 3}
   startButton: {fileID: 1892209085}
   nameLabel: {fileID: 3494436942556929876}
   nameLine: {fileID: 7218911784795382714}

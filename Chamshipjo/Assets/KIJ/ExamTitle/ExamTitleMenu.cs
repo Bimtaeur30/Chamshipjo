@@ -17,6 +17,8 @@ namespace KIJ.ExamTitle
         [SerializeField] Transform sheet;
         [SerializeField] Transform paperShadow;
         [SerializeField] AudioClip paperLand;
+        [SerializeField] AudioSource titleMusic;
+        [SerializeField] Sprite openHand;
         [SerializeField, InspectorName("시작하기")] TextMeshPro startButton;
         [SerializeField] TextMeshPro nameLabel;
         [SerializeField] SpriteRenderer nameLine;
@@ -42,6 +44,7 @@ namespace KIJ.ExamTitle
 
         Camera view;
         Transform stage;
+        TitleHandDance hands;
         PlayerVisual actor;
         SettingsUI settings;
         HookPresentation fx;
@@ -72,6 +75,8 @@ namespace KIJ.ExamTitle
             view.orthographic = false;
             FrameDesk();
             stage = new GameObject("Title performance").transform;
+            if (openHand && titleMusic && titleMusic.clip)
+                hands = new TitleHandDance(stage, openHand, titleMusic);
             sheet.Find("Paper").gameObject.AddComponent<TitlePaperCurl>().Build(paperShadow.GetComponent<SpriteRenderer>());
             entry = new ExamNameEntry(nameLabel, nameLine, speechBubble, speechFont, stage, view);
             actor = Instantiate(actorPrefab, stage);
@@ -282,6 +287,7 @@ namespace KIJ.ExamTitle
             else Idle();
             entry.Tick(actor.transform.position, selected == NameChoice);
         }
+        void LateUpdate() => hands?.Tick();
         void OnDisable() => entry?.Blur();
         bool pointerSeen, held;
 
