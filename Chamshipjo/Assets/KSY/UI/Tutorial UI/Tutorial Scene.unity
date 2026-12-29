@@ -890,6 +890,14 @@ PrefabInstance:
       propertyPath: m_text
       value: "\uc81c 2\ud559\uae30 \uae30\ub9d0\uace0\uc0ac \ub300\ube44"
       objectReference: {fileID: 0}
+    - target: {fileID: 7199093720356852937, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: floorSprite
+      value: 
+      objectReference: {fileID: 4127730918264550913, guid: ed7896125f9fc714aa559b5cf272aa36, type: 3}
+    - target: {fileID: 7199093720356852937, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: tableSprite
+      value: 
+      objectReference: {fileID: 7350218846611093127, guid: ed7896125f9fc714aa559b5cf272aa36, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
