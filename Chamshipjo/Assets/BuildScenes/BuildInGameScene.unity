@@ -599,7 +599,8 @@ MonoBehaviour:
   killerQuestion: 8
   ripOnDefeat: 0
   tiltAngle: 15
-  startDelay: 2.5
+  startDelay: 0.5
+  lastStartDelay: 0.8
   deathDelay: 0.8
   hitStopTime: 0.06
 --- !u!4 &736096806

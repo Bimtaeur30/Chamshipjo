@@ -31,7 +31,7 @@ namespace Chamshipjo.Boss
             {
                 // 왕복: 짝수 번은 왼쪽으로, 홀수 번은 오른쪽으로 민다. 줄은 매번 요정을 따라간다.
                 float direction = i % 2 == 0 ? -1f : 1f;
-                var player = ctx.ClampToArena(ctx.PlayerPosition);
+                var player = ctx.ClampToPlayerArea(ctx.PlayerPosition);
                 float startX = Mathf.Clamp(player.x - direction * strokeLength / 2f, arena.xMin, arena.xMax);
                 float endX = Mathf.Clamp(startX + direction * strokeLength, arena.xMin, arena.xMax);
                 var start = new Vector2(startX, player.y);

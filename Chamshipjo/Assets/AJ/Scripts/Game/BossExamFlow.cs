@@ -59,6 +59,7 @@ namespace Chamshipjo.Game
             rip = gameObject.AddComponent<PaperRip>();
             rip.Setup(boss, player.transform);
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
+            gameObject.AddComponent<PlayerScreenBounds>().Setup(sheet, boss, player);
         }
 
         void OnEnable()

@@ -141,7 +141,7 @@ namespace Chamshipjo.Boss
                 yield return ctx.Wait(harassInterval);
                 if (!stuck) yield break;
                 harassing = true;
-                yield return Palm.Slam(ctx, this, ctx.ClampToArena(ctx.PlayerPosition), harassWarnTime, damage, 0.8f);
+                yield return Palm.Slam(ctx, this, ctx.ClampToPlayerArea(ctx.PlayerPosition), harassWarnTime, damage, 0.8f);
                 yield return ctx.Wait(0.15f);
                 yield return Palm.Hide(ctx);
                 harassing = false;

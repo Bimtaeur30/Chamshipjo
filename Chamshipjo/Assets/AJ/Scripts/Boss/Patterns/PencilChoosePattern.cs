@@ -264,7 +264,7 @@ namespace Chamshipjo.Boss
             slapping = true;
             var hand = ctx.LeftHand;
             hand.SetPose(HandPose.Back);
-            var target = ctx.ClampToArena(ctx.PlayerPosition);
+            var target = ctx.ClampToPlayerArea(ctx.PlayerPosition);
             ctx.ShowCircle(target, harassRadius, harassWarnTime + 0.1f);
             yield return hand.MoveTo(target, 1f, ctx.Scaled(harassWarnTime));
             yield return hand.MoveTo(target, 0f, ctx.Scaled(0.1f));

@@ -29,7 +29,9 @@ namespace KTJ
         float lastPull, age, releaseDelay, savedTimeScale, savedSize;
         Vector3 mark, stance, landing, cameraOrigin, bodyScale;
         float side;
-        bool directionVisible, revealed;
+        bool directionVisible, revealed, ownLetter;
+        // 문제에 필요한 글자를 뽑은 자리에 남기는 옅은 자국.
+        const string Trace = "#00000080", Erased = "#00000000";
         const float Beat = .53f;
         internal const float HitRadius = 11f/36f;
         const string Symbols = "?!=⊥*^";
@@ -88,7 +90,15 @@ namespace KTJ
         {
             Restore();
             reward = null;
-            for (int i = 0; i < Symbols.Length; i++)
+            string letter = sheet.CurrentQuestion.weaponLetter;
+            ownLetter = !string.IsNullOrEmpty(letter);
+            if (ownLetter)
+            {
+                // 문제에 정해진 무기만 나온다. 이미 가지고 있으면 뽑을 글자가 없다.
+                var candidate = weapons.FindWeapon(letter[0]);
+                if (candidate && !Available(candidate)) reward = candidate;
+            }
+            else for (int i = 0; i < Symbols.Length; i++)
             {
                 var candidate = weapons.FindWeapon(Symbols[(index+i)%Symbols.Length]);
                 if (!candidate || Available(candidate)) continue;
@@ -102,12 +112,12 @@ namespace KTJ
             char symbol = reward.Symbol;
             if (symbol == '⊥' && !passage.font.HasCharacter(symbol, false, true)) symbol = 'T';
             fx.Prepare(symbol, reward);
-            // Never erase an operator needed to solve an equation.
+            // Never erase an operator needed to solve an equation, unless the question is made for it.
             glyphIndex = -1;
             for (int i = passage.textInfo.characterCount - 1; i >= 0; i--)
             {
                 var glyph = passage.textInfo.characterInfo[i];
-                if (!glyph.isVisible || glyph.character != symbol || symbol is not ('?' or '!')) continue;
+                if (!glyph.isVisible || glyph.character != symbol || !(ownLetter || symbol is '?' or '!')) continue;
                 printed = glyph;
                 glyphIndex = glyph.index;
                 break;
@@ -292,7 +302,7 @@ namespace KTJ
             // Only remove the ink on success. Preserve line breaks and the original glyph advance.
             if (!relic && glyphIndex >= 0)
                 passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
-                    $"<color=#00000000>{printed.character}</color>");
+                    $"<color={(ownLetter ? Trace : Erased)}>{printed.character}</color>");
             releaseDelay = age - lastPull;
             revealed = false;
             stance = pose;

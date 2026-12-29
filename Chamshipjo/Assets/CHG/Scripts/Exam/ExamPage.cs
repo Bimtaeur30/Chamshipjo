@@ -70,7 +70,7 @@ namespace Exam
             shadow.localPosition = paper.transform.localPosition + (Vector3)shadowOffset;
         }
 
-        ChoiceLayout LayoutOf(int index, int count)
+        internal ChoiceLayout LayoutOf(int index, int count)
         {
             if (layouts.Length == 0) return ChoiceLayout.Row;
             float progress = count > 1 ? index / (count - 1f) : 0f;

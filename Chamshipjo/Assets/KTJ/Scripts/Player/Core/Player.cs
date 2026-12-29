@@ -55,7 +55,8 @@ namespace KTJ
             }
             if (fsm.CanAct)
             {
-                if (!weapons.Current.Busy) aim.TrackPointer();
+                // 일시정지 메뉴가 입력을 끄면 조준도 멈춘다.
+                if (input.enabled && !weapons.Current.Busy) aim.TrackPointer();
                 if (canMove && input.Dash &&
                     fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
                 {

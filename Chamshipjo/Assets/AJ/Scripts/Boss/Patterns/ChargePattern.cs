@@ -37,7 +37,7 @@ namespace Chamshipjo.Boss
         {
             var hand = fromRight ? ctx.RightHand : ctx.LeftHand;
             float side = fromRight ? 1f : -1f;
-            float y = Mathf.Clamp(ctx.PlayerPosition.y, ctx.Arena.yMin + 0.5f, ctx.Arena.yMax - 0.5f);
+            float y = Mathf.Clamp(ctx.PlayerPosition.y, ctx.PlayerArea.yMin + 0.5f, ctx.PlayerArea.yMax - 0.5f);
             float edge = fromRight ? ctx.Arena.xMax : ctx.Arena.xMin;   // 주먹이 들어오는 모서리
             var wait = new Vector2(edge, y);
             var outside = wait + Vector2.right * (side * 9f);

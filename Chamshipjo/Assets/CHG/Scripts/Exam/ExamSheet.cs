@@ -112,7 +112,27 @@ namespace Exam
         void Update() => Tick(Time.deltaTime);
 
         /// <summary>문제 목록에서 무작위로 뽑아 시작한다. 부를 때마다 문제와 순서가 달라진다.</summary>
-        public void StartExam() => StartExam(questions.OrderBy(_ => Random.value).Take(questionsPerExam));
+        public void StartExam() => StartExam(Draw().Take(questionsPerExam));
+
+        // 한 시험에서 모든 무기를 만날 수 있게, 무기 글자가 서로 다른 문제를 하나씩 먼저 낸다.
+        IEnumerable<QuestionData> Draw()
+        {
+            List<QuestionData> shuffled = questions.OrderBy(_ => Random.value).ToList();
+            List<QuestionData> first = shuffled.Where(q => q != null && !string.IsNullOrEmpty(q.weaponLetter))
+                .GroupBy(q => q.weaponLetter).Select(group => group.First()).ToList();
+            List<QuestionData> drawn = first.Concat(shuffled.Where(q => !first.Contains(q))).ToList();
+
+            // 피해야 하는 배치의 자리에 걸린 문제는 뒤에 남은 다른 문제와 바꾼다.
+            int count = Mathf.Min(questionsPerExam, drawn.Count);
+            for (int i = 0; i < count; i++)
+            {
+                ChoiceLayout layout = page.LayoutOf(i, count);
+                if (drawn[i] == null || (drawn[i].avoidLayouts & layout) == 0) continue;
+                int other = drawn.FindIndex(i + 1, q => q != null && (q.avoidLayouts & layout) == 0);
+                if (other >= 0) (drawn[i], drawn[other]) = (drawn[other], drawn[i]);
+            }
+            return drawn;
+        }
 
         /// <summary>정해진 문제를 순서대로 낸다.</summary>
         public void StartExam(IEnumerable<QuestionData> examQuestions)
