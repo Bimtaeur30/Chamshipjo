@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 235e4b72cfff5ba409b101796d59db02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2052967308060731878
+    second: Clap_0
+  - first:
+      213: -523914811540082961
+    second: Clap_1
+  - first:
+      213: -4308196507281196056
+    second: Clap_2
+  - first:
+      213: 3602809486362776885
+    second: Clap_3
+  - first:
+      213: 8090142626252451698
+    second: Clap_4
+  - first:
+      213: 1822294656077597605
+    second: Clap_5
+  - first:
+      213: 4979296088341409738
+    second: Clap_6
+  - first:
+      213: 6443450461367304012
+    second: Clap_7
+  - first:
+      213: -455307752213583825
+    second: Clap_8
+  - first:
+      213: -3377302466970483077
+    second: Clap_9
+  - first:
+      213: -1781146131021040676
+    second: Clap_10
+  - first:
+      213: -2610889710370705651
+    second: Clap_11
+  - first:
+      213: 8344141255673135295
+    second: Clap_12
+  - first:
+      213: -7199195959563738736
+    second: Clap_13
+  - first:
+      213: -6206287548335948709
+    second: Clap_14
+  - first:
+      213: -5786740336976104347
+    second: Clap_15
+  - first:
+      213: 7148407217232865449
+    second: Clap_16
+  - first:
+      213: -1100262327561455526
+    second: Clap_17
+  - first:
+      213: -518245158660179787
+    second: Clap_18
+  - first:
+      213: -2066177421680300600
+    second: Clap_19
+  - first:
+      213: 3399348252427357907
+    second: Clap_20
+  - first:
+      213: 5143264905056007710
+    second: Clap_21
+  - first:
+      213: 5565925617366403025
+    second: Clap_22
+  - first:
+      213: 3601020241013616116
+    second: Clap_23
+  - first:
+      213: -8551847968780186925
+    second: Clap_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Clap_0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 59
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16dc834c156283e0800000000000000
+      internalID: -2052967308060731878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_1
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 54
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee6695314eaab8f0800000000000000
+      internalID: -523914811540082961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_2
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 59
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebfce83a163634c0800000000000000
+      internalID: -4308196507281196056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_3
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 45
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5359f0ca320cff130800000000000000
+      internalID: 3602809486362776885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_4
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 26
+        width: 22
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27fe50cead5f54070800000000000000
+      internalID: 8090142626252451698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_5
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 67
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab0993b5571a4910800000000000000
+      internalID: 1822294656077597605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_6
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 4
+        width: 189
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acfe41139630a1540800000000000000
+      internalID: 4979296088341409738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_7
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 52
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4fff954e0cbb6950800000000000000
+      internalID: 6443450461367304012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_8
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 44
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28e3ddf20c6ea9f0800000000000000
+      internalID: -455307752213583825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_9
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 45
+        width: 34
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b768c2dcc496121d0800000000000000
+      internalID: -3377302466970483077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_10
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 44
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3fd6fd7091847e0800000000000000
+      internalID: -1781146131021040676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_11
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 28
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0fa1a934a144cbd0800000000000000
+      internalID: -2610889710370705651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_12
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 14
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0441c43485cc370800000000000000
+      internalID: 8344141255673135295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 18
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 091a6c1fa61571c90800000000000000
+      internalID: -7199195959563738736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_14
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 32
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c718b6b56ded9a0800000000000000
+      internalID: -6206287548335948709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_15
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 26
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5647d1fa25e51bfa0800000000000000
+      internalID: -5786740336976104347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_16
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 12
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8e00d7d7e343360800000000000000
+      internalID: 7148407217232865449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_17
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 28
+        width: 31
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5874f51e351bb0f0800000000000000
+      internalID: -1100262327561455526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_18
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 12
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b87e7326c2dec8f0800000000000000
+      internalID: -518245158660179787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_19
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 13
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd20d105967353e0800000000000000
+      internalID: -2066177421680300600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_20
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 9
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de07cd9939ec2f20800000000000000
+      internalID: 3399348252427357907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_21
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 5
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16b8935e2c806740800000000000000
+      internalID: 5143264905056007710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_22
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 8
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d70f550cd32e3d40800000000000000
+      internalID: 5565925617366403025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_23
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 2
+        width: 31
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fdab9684d469f130800000000000000
+      internalID: 3601020241013616116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clap_24
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 9
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da06bff49bb15980800000000000000
+      internalID: -8551847968780186925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Clap_0: -2052967308060731878
+      Clap_1: -523914811540082961
+      Clap_10: -1781146131021040676
+      Clap_11: -2610889710370705651
+      Clap_12: 8344141255673135295
+      Clap_13: -7199195959563738736
+      Clap_14: -6206287548335948709
+      Clap_15: -5786740336976104347
+      Clap_16: 7148407217232865449
+      Clap_17: -1100262327561455526
+      Clap_18: -518245158660179787
+      Clap_19: -2066177421680300600
+      Clap_2: -4308196507281196056
+      Clap_20: 3399348252427357907
+      Clap_21: 5143264905056007710
+      Clap_22: 5565925617366403025
+      Clap_23: 3601020241013616116
+      Clap_24: -8551847968780186925
+      Clap_3: 3602809486362776885
+      Clap_4: 8090142626252451698
+      Clap_5: 1822294656077597605
+      Clap_6: 4979296088341409738
+      Clap_7: 6443450461367304012
+      Clap_8: -455307752213583825
+      Clap_9: -3377302466970483077
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
