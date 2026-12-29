@@ -3,7 +3,7 @@ using UnityEngine;
 namespace KTJ
 {
     [RequireComponent(typeof(PlayerInputReader), typeof(PlayerMovement), typeof(PlayerAim))]
-    [RequireComponent(typeof(PlayerVisual), typeof(PlayerWeaponController), typeof(PlayerItemController))]
+    [RequireComponent(typeof(PlayerVisual), typeof(PlayerWeaponController))]
     public sealed class Player : MonoBehaviour, IDamageable
     {
         [SerializeField] PlayerDataSO data;
@@ -13,9 +13,10 @@ namespace KTJ
         PlayerAim aim;
         PlayerVisual visual;
         PlayerWeaponController weapons;
-        PlayerItemController items;
-        bool canMove = true, canAttack = true, canDamage = true, canUseItem = true;
+        bool canMove = true, canAttack = true, canDamage = true;
 
+        [SerializeField] Relic[] startingRelics = System.Array.Empty<Relic>();
+        public PlayerRelics Relics { get; private set; }
         public PlayerHealth Health { get; private set; }
         public PencilGrip Grip { get; private set; }
         public PlayerState State => fsm.State;
@@ -27,10 +28,11 @@ namespace KTJ
             aim = GetComponent<PlayerAim>();
             visual = GetComponent<PlayerVisual>();
             weapons = GetComponent<PlayerWeaponController>();
-            items = GetComponent<PlayerItemController>();
             Health = new PlayerHealth(data);
-            Grip = new PencilGrip(data, GetComponent<CircleCollider2D>());
-            fsm = new PlayerStateMachine(data);
+            Relics = new PlayerRelics(Health);
+            foreach (var id in startingRelics) Relics.Acquire(id);
+            Grip = new PencilGrip(data, GetComponent<CircleCollider2D>(), Relics);
+            fsm = new PlayerStateMachine(data, Relics);
         }
 
         void Update()
@@ -57,7 +59,6 @@ namespace KTJ
                 {
                     if (Grip.Holding && weapons.Current.Busy) weapons.Cancel();
                     if (canAttack && !Grip.Holding) weapons.Read(input.Switch, input.Attack);
-                    if (input.Item && canUseItem) items.TryUse();
                 }
             }
             weapons.ShowRange(fsm.CanAct && canAttack && !Grip.Holding);
@@ -79,6 +80,7 @@ namespace KTJ
         {
             if (weapons.HookPickup && weapons.HookPickup.Active) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
+            if (weapons.Sounds) weapons.Sounds.Hurt();
             fsm.Hit(Health.Current == 0);
             Grip.Cancel();
             weapons.Cancel();
@@ -102,16 +104,16 @@ namespace KTJ
         }
 
         public void SetDamageEnabled(bool value) => canDamage = value;
-        public void SetItemEnabled(bool value) => canUseItem = value;
 
         public void ResetPlayer()
         {
             fsm.Reset();
             visual.ResetWalk();
             Grip.Cancel();
-            weapons.ResetWeapons();
-            items.Clear();
+            Relics.Reset();
             Health.Reset();
+            foreach (var id in startingRelics) Relics.Acquire(id);
+            weapons.ResetWeapons();
         }
     }
 }

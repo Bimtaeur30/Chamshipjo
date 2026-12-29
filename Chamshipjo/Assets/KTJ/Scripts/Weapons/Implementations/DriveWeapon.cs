@@ -41,10 +41,17 @@ namespace KTJ
         protected override void Begin()
         {
             travelled = 0;
+            if (gear && Sounds) Sounds.GrappleFire();
             cable.enabled = true;
             Fx.Kick(-Forward, .13f);
             Fx.Burst(Origin + Forward * .48f, Forward, tint, .48f);
             Follow(Origin + Forward * 1.06f);
+        }
+
+        protected override void OnPencil(Chamshipjo.Boss.PencilTip tip)
+        {
+            base.OnPencil(tip);
+            if (!gear && Sounds) Sounds.PlungerAttach();
         }
 
         protected override void Rest()

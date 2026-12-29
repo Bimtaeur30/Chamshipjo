@@ -157,6 +157,7 @@ namespace KIJ.Wish
 
         void RoomLight(bool room, float clock, float wish)
         {
+            float ambient=clock+idleSeconds;
             System.Array.Copy(bg, room ? W*H : 0, pixels, 0, pixels.Length);
             if (wish > 0)
                 for (int i=0; i<pixels.Length; i++) pixels[i] = Color32.Lerp(pixels[i],moonlit[i],wish);
@@ -167,7 +168,7 @@ namespace KIJ.Wish
                 {
                     int x = 238 + i*29%55, y = 30 + (i*13+i*i*7)%23;
                     if (x < 242 || x > 289 || Abs(x-266)<5 || (Abs(x-255)<11 && y>32)) continue;
-                    float wave = Pow(.5f + .5f*Sin(clock*2.4f + i*5.7f), 5);
+                    float wave = Pow(.5f + .5f*Sin(ambient*2.4f + i*5.7f), 5);
                     Glint(x,y,wave>.84f ? 3 : 1,0xffffdc,wave*.85f);
                 }
                 // A single distant streak remains outdoors, above the window crossbar.
@@ -184,8 +185,8 @@ namespace KIJ.Wish
             // Sparse drifting dust, anchored to the light in the room rather than the camera.
             for (int i=0; i<30; i++)
             {
-                float p = clock * (.35f + .045f*(i%7)) + i*1.31f;
-                int y = 52 + FloorToInt(Repeat(i*43 - clock*(1.6f + i%4),128));
+                float p = ambient * (.35f + .045f*(i%7)) + i*1.31f;
+                int y = 52 + FloorToInt(Repeat(i*43 - ambient*(1.6f + i%4),128));
                 int x = (room ? 251 : 190) - RoundToInt((y-70)*.64f) + i*67%111 - 55 + RoundToInt(6*Sin(p));
                 float glimmer = Pow(.5f+.5f*Cos(p*2.8f),2);
                 if (room && y<85) continue;

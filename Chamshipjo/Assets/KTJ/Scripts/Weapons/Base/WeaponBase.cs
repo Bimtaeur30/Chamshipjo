@@ -23,6 +23,7 @@ namespace KTJ
         PlayerWeaponController controller;
         protected WeaponFeedback Fx => controller.Feedback;
         protected ArcadeWeaponFx Arcade => controller.Arcade;
+        protected WeaponSounds Sounds => controller.Sounds;
         protected virtual bool PlayImpact(Vector2 point) => false;
         protected virtual float Impact => .75f;
         protected virtual float HitStop => Impact >= 1 ? .065f : .03f;
@@ -43,9 +44,17 @@ namespace KTJ
 
         internal virtual Sprite PrizeSprite => shape.GetComponent<SpriteRenderer>().sprite;
         public string Label => data.label;
+        // SO에는 최대치만 두고 사용 횟수는 각 플레이어의 무기에 보관한다.
+        int uses;
+        public int MaxDurability => this is GloveWeapon ? 0 : Mathf.Max(1, data.maxDurability);
+        public int Durability => Mathf.Max(0, MaxDurability - uses);
+        public bool Broken => !Busy && MaxDurability > 0 && Durability == 0;
         public float Cooldown => Mathf.Max(0, readyAt - Time.time);
         public bool Busy { get; private set; }
-        public float Reach => data.reach;
+        public float Reach => data.reach * (controller ? controller.Relics?.Reach ?? 1 : 1);
+        protected virtual float HitImpulse => data.impulse;
+        protected float HitPower { get; private set; }
+        protected float Power => controller ? controller.Relics?.Power ?? 1 : 1;
         public virtual float Arc => 0;
         public abstract float Width { get; }
         public event Action<Collider2D> Contact;
@@ -59,12 +68,14 @@ namespace KTJ
 
         public bool TryAttack()
         {
-            if (Busy || Time.time < readyAt) return false;
+            if (Busy || Broken || Time.time < readyAt) return false;
             Busy = true;
-            readyAt = Time.time + data.cooldown / SpeedMultiplier;
+            if (MaxDurability > 0) uses++;
+            readyAt = Time.time + data.cooldown * controller.Relics.WeaponCooldown / SpeedMultiplier;
             Elapsed = 0;
             Origin = transform.position;
             Forward = transform.parent.right;
+            if (controller.Relics.Has(Relic.Fairy)) controller.Echo.Begin(Origin, Forward);
             struck.Clear();
             Begin();
             return true;
@@ -79,6 +90,7 @@ namespace KTJ
 
         public void ResetWeapon()
         {
+            uses = 0;
             readyAt = 0;
             Cancel();
         }
@@ -103,7 +115,7 @@ namespace KTJ
         protected abstract void Advance(float dt);
         protected abstract void Rest();
 
-        protected virtual void OnPencil(PencilTip tip) => tip.Push(Forward * data.impulse);
+        protected virtual void OnPencil(PencilTip tip) { }
 
         // Sweep the whole travelled interval, including the final step at maximum range.
         protected void Sweep(Vector2 origin, float from, float to, int strike = 0)
@@ -131,6 +143,9 @@ namespace KTJ
             var filter = new ContactFilter2D { useTriggers = true };
             filter.SetLayerMask(targets);
             Physics2D.OverlapBox(center, size, angle, filter, contacts);
+            if (controller.Relics.Has(Relic.Fairy))
+                controller.Echo.Record(this, strike, center, size, angle, targets,
+                    ImpactDirection, HitImpulse, Power);
             foreach (var hit in contacts)
             {
                 if (!Busy) break;
@@ -140,6 +155,16 @@ namespace KTJ
                 var tip = hit.GetComponentInParent<PencilTip>();
                 if (tip && tip.Movable)
                 {
+                    bool extra = controller.Relics.Has(Relic.Carbon) && UnityEngine.Random.value < .15f;
+                    float power = Power;
+                    HitPower = power * (extra ? 2 : 1);
+                    Vector2 impulse = ImpactDirection * (HitImpulse * power);
+                    tip.Push(impulse, HitPower);
+                    if (extra)
+                    {
+                        tip.Push(impulse, HitPower);
+                        Fx.Burst(tip.TipPosition, -ImpactDirection, Color.cyan, .8f);
+                    }
                     OnPencil(tip);
                     pauseLeft = HitStop;
                     bool custom = Arcade && PlayImpact(tip.TipPosition);

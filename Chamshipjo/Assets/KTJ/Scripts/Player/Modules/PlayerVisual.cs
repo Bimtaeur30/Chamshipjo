@@ -44,9 +44,10 @@ namespace KTJ
         void LateUpdate() => dust?.Tick();
         void OnDisable() => dust?.Clear();
 
-        public void EquipHands(Sprite sprite)
+        public void EquipHands(Sprite sprite, Color tint)
         {
             leftImage.sprite = rightImage.sprite = sprite;
+            leftImage.color = rightImage.color = tint;
             rightImage.flipY = true;
         }
 
@@ -54,6 +55,7 @@ namespace KTJ
         {
             leftImage.sprite = bareLeft;
             rightImage.sprite = bareRight;
+            leftImage.color = rightImage.color = Color.white;
             rightImage.flipY = false;
             leftHand.localPosition = LeftRest;
             rightHand.localPosition = RightRest;

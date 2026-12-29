@@ -30,6 +30,8 @@ namespace Chamshipjo.Game
 
         readonly List<AnswerChoice> proxies = new();
         KTJ.PlayerWeaponController weapons;
+        KTJ.RelicPickup relicPickup;
+        PencilTip pencil;
         bool gameOver, hitStopping;
         Vector3 playerStart;
 
@@ -43,6 +45,8 @@ namespace Chamshipjo.Game
 
         void OnEnable()
         {
+            sheet.AdjustHoldDuration = (correct, seconds) => player.Relics.Duration(correct, seconds);
+            if (pencil) pencil.Bind(player);
             sheet.QuestionShown += OnQuestionShown;
             sheet.AnswerConfirmed += OnAnswerConfirmed;
             boss.PhaseFinished += OnBossPhaseFinished;
@@ -52,6 +56,9 @@ namespace Chamshipjo.Game
 
         void OnDisable()
         {
+            sheet.AdjustHoldDuration = null;
+            if (pencil) pencil.Bind(null);
+            if (relicPickup) relicPickup.Hide();
             sheet.QuestionShown -= OnQuestionShown;
             sheet.AnswerConfirmed -= OnAnswerConfirmed;
             boss.PhaseFinished -= OnBossPhaseFinished;
@@ -62,6 +69,9 @@ namespace Chamshipjo.Game
         void Start()
         {
             player.GetComponent<KTJ.PlayerMovement>().SetBounds(boss.Arena);
+            pencil = boss.RightHand.GetComponent<PencilTip>();
+            pencil.Bind(player);
+            relicPickup = gameObject.AddComponent<KTJ.RelicPickup>();
             sheet.PencilTip = boss.RightHand.transform;
             sheet.StartExam();
 
@@ -104,6 +114,7 @@ namespace Chamshipjo.Game
             }
             if (player.State != KTJ.PlayerState.Dead) return;
             gameOver = true;
+            relicPickup.Hide();
             boss.StopPhase();
             Debug.Log("게임 오버: 요정이 쓰러졌습니다. R 키로 다시 시작");
         }
@@ -113,6 +124,7 @@ namespace Chamshipjo.Game
             if (gameOver) return;
             MoveToQuestion();
             PlaceProxies();
+            relicPickup.Place(player, boss.Arena, sheet.CurrentBlock.Passage.font, index);
             boss.StartPhase(index + 1);
         }
 
@@ -138,6 +150,8 @@ namespace Chamshipjo.Game
 
         void OnAnswerConfirmed(Exam.AnswerResult result)
         {
+            player.Relics.Answer(result.IsCorrect);
+            relicPickup.Hide();
             boss.NotifyImpact(0.5f);
             boss.StopPhase();
             foreach (var proxy in proxies) proxy.gameObject.SetActive(false);

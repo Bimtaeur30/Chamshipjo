@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bgm-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const fs=require('fs'),d=process.env.USERPROFILE+'/Downloads/youtube_to_mp3_windows/downloads/';let mp3='';try{mp3=fs.readdirSync(d,{recursive:true}).filter(x=>x.endsWith('III. Minuetto.mp3')).map(x=>d+x)[0]||''}catch{}require('http').createServer((q,r)=>{const u=q.url.split('?')[0],[f,c]=u==='/title.mp3'?[mp3,'audio/mpeg']:u==='/boccherini-battle.wav'?['Claude outputs/boccherini-battle.wav','audio/wav']:['Claude outputs/bgm-preview.html','text/html; charset=utf-8'];if(!f){r.writeHead(404);return r.end()}const n=fs.statSync(f).size,m=/bytes=(\\d+)-(\\d*)/.exec(q.headers.range||''),a=m?+m[1]:0,b=m&&m[2]?Math.min(+m[2],n-1):n-1;if(a>b){r.writeHead(416,{'Content-Range':'bytes */'+n});return r.end()}const h={'Content-Type':c,'Content-Length':b-a+1,'Accept-Ranges':'bytes','Cache-Control':'no-cache'};if(m)h['Content-Range']='bytes '+a+'-'+b+'/'+n;r.writeHead(m?206:200,h);fs.createReadStream(f,{start:a,end:b}).pipe(r)}).listen(4178,'127.0.0.1')"
+      ],
+      "port": 4178
+    }
+  ]
+}

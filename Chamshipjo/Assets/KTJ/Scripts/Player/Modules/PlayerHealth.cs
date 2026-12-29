@@ -10,8 +10,16 @@ namespace KTJ
 
     public sealed class PlayerHealth
     {
+        public const int Limit = 3;
         readonly PlayerDataSO data;
         float immunity;
+        public int Max { get; private set; }
+        internal void AddHeart()
+        {
+            Max = Mathf.Min(Max + 1, Limit);
+            Current = Mathf.Min(Current + 1, Max);
+            Changed?.Invoke(Current);
+        }
         public int Current { get; private set; }
         public bool Invulnerable => immunity > 0;
         public event Action<int> Changed;
@@ -24,7 +32,7 @@ namespace KTJ
 
         public void Reset()
         {
-            Current = data.maxHealth;
+            Current = Max = Mathf.Clamp(data.maxHealth, 1, Limit);
             immunity = 0;
             Changed?.Invoke(Current);
         }

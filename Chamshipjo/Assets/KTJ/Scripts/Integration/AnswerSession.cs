@@ -15,6 +15,7 @@ namespace KTJ
         [SerializeField] int[] answers = { 3, 1, 4, 2 };
         [SerializeField, Min(.1f)] float studentSpeed = 1;
         [SerializeField, Min(.1f)] float confirmTime = 3;
+        readonly Stack<int> streaks = new();
         readonly List<int> history = new();
         PencilTip tip;
         PlayerWeaponController weapons;
@@ -27,7 +28,7 @@ namespace KTJ
         public string Phase { get; private set; }
         public string Result { get; private set; }
         public float Held { get; private set; }
-        public float ConfirmTime => confirmTime;
+        public float ConfirmTime => player.Relics.Duration(history.Count >= answers.Length || Holding == Correct, confirmTime);
         public int Holding { get; private set; }
         public string Progress => $"{Mathf.Min(history.Count + 1, answers.Length)} / {answers.Length}";
 
@@ -39,6 +40,7 @@ namespace KTJ
             player.GetComponent<PlayerMovement>().SetBounds(boss.Arena);
             tip = boss.RightHand.GetComponent<PencilTip>();
             Effects = tip.GetComponent<PencilEffects>();
+            tip.Bind(player);
             Restart();
         }
 
@@ -60,8 +62,8 @@ namespace KTJ
             boss.Mood.Reset();
             player.ResetPlayer();
             player.GetComponent<Rigidbody2D>().position = spawn;
-            player.GetComponent<ExamItems>().Refill();
             history.Clear();
+            streaks.Clear();
             Result = "";
             retry = false;
             StartCoroutine(Rounds());
@@ -73,7 +75,6 @@ namespace KTJ
             tip.SetMovable(false);
             Effects.Clear();
             player.SetAttackEnabled(false);
-            player.SetItemEnabled(false);
             player.SetDamageEnabled(false);
             Held = 0;
             Holding = 0;
@@ -101,7 +102,6 @@ namespace KTJ
                 tip.SetMovable(true);
                 player.Grip.SetTarget(tip.GetComponent<CircleCollider2D>());
                 player.SetAttackEnabled(true);
-                player.SetItemEnabled(true);
                 yield return Choose();
                 EndChoice();
                 yield return boss.RightHand.ReturnHome(.45f);
@@ -120,7 +120,7 @@ namespace KTJ
                 float dt = Time.deltaTime;
                 var from = tip.TipPosition;
                 float motionDt = weapons.Current.InHitStop ? 0 : dt;
-                var student = Vector2.MoveTowards(from, wrong.Position, studentSpeed * motionDt) - from;
+                var student = Vector2.MoveTowards(from, wrong.Position, studentSpeed * tip.StudentControl * motionDt) - from;
                 // Advance both impulse and drag faster without speeding up the student or the timer.
                 Vector2 impact = Vector2.zero;
                 for (int i = 0; i < WeaponBase.SpeedMultiplier; i++)
@@ -140,8 +140,10 @@ namespace KTJ
                 Holding = inside;
                 foreach (var c in choices)
                 {
-                    c.SetProgress(c.Number == inside ? Held / confirmTime : 0);
-                    if (c.Number != inside || Held < confirmTime) continue;
+                    c.SetProgress(c.Number == inside ? Held / ConfirmTime : 0);
+                    if (c.Number != inside || Held < ConfirmTime) continue;
+                    streaks.Push(player.Relics.Streak);
+                    player.Relics.Answer(c.Correct);
                     history.Add(inside);
                     Result = $"{history.Count}번 문제  ·  {inside}번 {(c.Correct ? "정답" : "오답")}";
                     boss.NotifyAnswerConfirmed(c);
@@ -154,6 +156,7 @@ namespace KTJ
         public bool Undo()
         {
             if (!Choosing || !CanUndo || retry) return false;
+            player.Relics.RestoreStreak(streaks.Pop());
             history.RemoveAt(history.Count - 1);
             retry = true;
             Result = "직전 답안 취소";
