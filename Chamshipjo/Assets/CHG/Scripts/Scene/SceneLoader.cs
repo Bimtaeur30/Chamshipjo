@@ -13,6 +13,9 @@ public class SceneLoader : MonoBehaviour
     // 로딩 직후처럼 프레임이 크게 끊겨도 움직임이 통째로 건너뛰지 않게 한다.
     const float MaxFrameTime = 0.05f;
 
+    // Star Neon Spin은 68.7%에서 닫히고 70.5%부터 별이 다시 커지는 효과가 시작된다.
+    const float CoveredProgress = 0.7f;
+
     static SceneLoader instance;
 
     [Tooltip("화면을 덮는 효과. 직접 재생하므로 Play On Start는 꺼 둔다.")]
@@ -30,7 +33,7 @@ public class SceneLoader : MonoBehaviour
 
     /// <summary>
     /// 씬을 바꾼다. 화면을 덮고 새 씬을 불러오는 중이면 무시한다.
-    /// 새 씬의 화면이 열리는 중이면 기억해 두었다가 다 열린 뒤에 바꾼다.
+    /// 화면이 열리는 동안에는 다른 씬으로 가는 요청만 기억해 두었다가 다 열린 뒤에 바꾼다.
     /// </summary>
     /// <param name="sceneName">Build Profiles의 씬 목록에 들어 있는 씬 이름</param>
     public static void Load(string sceneName)
@@ -48,18 +51,19 @@ public class SceneLoader : MonoBehaviour
         }
 
         if (!instance.loading) instance.StartCoroutine(instance.Run(sceneName));
-        else if (instance.opening) instance.requested = sceneName;
+        else if (instance.opening && sceneName != SceneManager.GetActiveScene().name)
+            instance.requested = sceneName;
     }
 
     IEnumerator Run(string sceneName)
     {
         loading = true;
-        yield return Animate(0f, 1f);
+        yield return Animate(0f, CoveredProgress);
         // 새 씬이 가려진 채로 먼저 진행되지 않도록 다 열릴 때까지 시간을 멈춘다.
         Time.timeScale = 0f;
         yield return SceneManager.LoadSceneAsync(sceneName);
         opening = true;
-        yield return Animate(1f, 0f);
+        yield return Animate(CoveredProgress, 0f);
         Time.timeScale = 1f;
         loading = opening = false;
 
@@ -75,7 +79,7 @@ public class SceneLoader : MonoBehaviour
         // 일시정지 화면에서 나갈 때도 들리게 한다.
         sound.ignoreListenerPause = true;
         sound.PlayOneShot(transitionSound, SettingsUIData.EffectsVolume);
-        float duration = transition.Duration;
+        float duration = transition.Duration * Mathf.Abs(to - from);
         for (float time = 0f; time < duration; time += Mathf.Min(Time.unscaledDeltaTime, MaxFrameTime))
         {
             transition.SetProgress(Mathf.Lerp(from, to, time / duration));

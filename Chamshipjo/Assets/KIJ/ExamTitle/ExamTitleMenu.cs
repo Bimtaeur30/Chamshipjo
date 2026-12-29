@@ -14,7 +14,15 @@ namespace KIJ.ExamTitle
     [RequireComponent(typeof(Camera))]
     public sealed class ExamTitleMenu : MonoBehaviour
     {
-        [SerializeField] TextMeshPro[] choices;
+        [SerializeField] Transform sheet;
+        [SerializeField] Transform paperShadow;
+        [SerializeField] AudioClip paperLand;
+        [SerializeField, InspectorName("시작하기")] TextMeshPro startButton;
+        [SerializeField, InspectorName("설정하기")] TextMeshPro settingsButton;
+        [SerializeField, InspectorName("종료하기")] TextMeshPro quitButton;
+        [SerializeField] Texture2D inkOrb;
+        [SerializeField, Range(1f,1.2f)] float hoverScale = 1.1f;
+        TextMeshPro[] choices;
         [SerializeField] PlayerVisual actorPrefab;
         [SerializeField] SettingsUI settingsPrefab;
         [SerializeField] TMP_FontAsset cartoon;
@@ -31,10 +39,15 @@ namespace KIJ.ExamTitle
         readonly Bounds[] hit = new Bounds[3];
         readonly Vector3[] centers = new Vector3[3];
         readonly Color[] ink = new Color[3];
-        readonly Transform[] drops = new Transform[32];
-        Transform ball, shine, underline;
-        Sprite dot;
-        Texture2D texture;
+        readonly Transform[] drops = new Transform[64];
+        readonly Vector3[] baseScale = new Vector3[3];
+        readonly Matrix4x4[] hitSpace = new Matrix4x4[3];
+        readonly float[] expansion = new float[3], speed = new float[3];
+        readonly Sprite[] orbFrames = new Sprite[4];
+        Transform ball;
+        SpriteRenderer orb;
+        Sprite dot, blot;
+        Texture2D texture, blotTexture;
         Vector3 originalFocus, restScale;
         float punch, shake;
         int selected = -1, previous = -1;
@@ -42,6 +55,7 @@ namespace KIJ.ExamTitle
 
         void Start()
         {
+            choices = new[] { startButton, settingsButton, quitButton };
             view = GetComponent<Camera>();
             originalFocus = transform.position;
             originalFocus.z = 0;
@@ -60,10 +74,115 @@ namespace KIJ.ExamTitle
                 centers[i] = label.transform.TransformPoint(hit[i].center);
                 hit[i].Expand(new Vector3(.62f, .42f, 1));
                 ink[i] = label.color;
+                baseScale[i] = label.transform.localScale;
+                hitSpace[i] = label.transform.worldToLocalMatrix;
             }
             actor.transform.position = Stand(0) + Vector3.left * 1.65f;
             Idle();
             CreateInk();
+            StartCoroutine(Entrance());
+        }
+
+        static float Pop(float seconds)
+        {
+            if (seconds <= 0) return 0;
+            if (seconds >= .39f) return 1;
+            return 1 - Exp(-15*seconds)*(Cos(23*seconds)+15f/23*Sin(23*seconds));
+        }
+
+        IEnumerator Entrance()
+        {
+            busy = true;
+            var origin = sheet.localPosition;
+            var angle = sheet.localRotation;
+            var paperScale = sheet.localScale;
+            var shadowRest = paperShadow.localPosition;
+            var labels = sheet.GetComponentsInChildren<TextMeshPro>();
+            var scales = new Vector3[labels.Length];
+            var delays = new float[labels.Length];
+            for (int i=0; i<labels.Length; i++)
+            {
+                scales[i] = labels[i].transform.localScale;
+                float depth = -sheet.InverseTransformPoint(labels[i].transform.position).y;
+                delays[i] = .31f + Clamp(depth,0,11)*.059f;
+            }
+            float travel = view.orthographicSize * Max(1,1.53f/view.aspect)*1.4f + origin.y;
+            foreach (var label in labels) label.transform.localScale = Vector3.zero;
+            actor.transform.localScale = Vector3.zero;
+            // Sweep in above the desk. The shadow closes the gap as the sheet drops.
+            for (float t=0; t<1; t+=Min(.04f,Time.unscaledDeltaTime)/.29f)
+            {
+                float slide = 1-t*t*(2-t);
+                float lift = (1-t*t);
+                sheet.localPosition = origin + new Vector3(-1.9f,-travel,0)*slide;
+                sheet.localRotation = angle * Quaternion.Euler(0,0,11*slide-2.2f*Sin(PI*t));
+                sheet.localScale = paperScale*(1+.16f*lift);
+                paperShadow.localPosition = shadowRest + new Vector3(.65f,-1.1f)*lift;
+                punch = -.04f*t;
+                FrameDesk();
+                yield return null;
+            }
+            paperShadow.localPosition = shadowRest;
+            if (paperLand)
+            {
+                var sound = gameObject.AddComponent<AudioSource>();
+                sound.playOnAwake = false;
+                sound.PlayOneShot(paperLand,SettingsUIData.EffectsVolume);
+                Destroy(sound,paperLand.length+.1f);
+            }
+            // Hold the contact pose briefly, then release the compression in two diminishing rebounds.
+            for (float t=0; t<1.13f; t+=Min(.04f,Time.unscaledDeltaTime))
+            {
+                float release = Max(0,t-.048f);
+                float rebound = Exp(-10*release)*Cos(26*release);
+                sheet.localPosition = origin + Vector3.up*(.22f*rebound);
+                sheet.localRotation = angle*Quaternion.Euler(0,0,-1.4f*rebound);
+                sheet.localScale = Vector3.Scale(paperScale,new Vector3(1+.042f*rebound,1-.06f*rebound,1));
+                punch = .086f*Exp(-9*release)*Cos(17*release);
+                shake = .105f*Pow(1-Clamp01(t/.23f),2);
+                FrameDesk();
+                if (t<.33f) LandingMarks(t);
+                for (int i=0; i<labels.Length; i++)
+                {
+                    float age = t+.29f-delays[i];
+                    labels[i].transform.localScale = Vector3.Scale(scales[i],
+                        new Vector3(Pop(age),Pop(age-.022f),1));
+                }
+                float arrival = Pop(t-.53f);
+                actor.transform.localScale = new Vector3(arrival,arrival,1);
+                yield return null;
+            }
+            sheet.localPosition = origin;
+            sheet.localRotation = angle;
+            sheet.localScale = paperScale;
+            punch = shake = 0;
+            FrameDesk();
+            for (int i=0; i<labels.Length; i++) labels[i].transform.localScale = scales[i];
+            actor.transform.localScale = Vector3.one;
+            busy = false;
+        }
+
+        void LandingMarks(float age)
+        {
+            // Reuse the black spatter sprites as short outward strokes along the paper edges.
+            for (int i=0; i<16; i++)
+            {
+                var mark = drops[i];
+                int pair = i/2;
+                float side = i%2==0 ? -1 : 1;
+                float u = (age-.012f*(pair%3))/.235f;
+                bool visible = u>=0 && u<1;
+                mark.gameObject.SetActive(visible);
+                if (!visible) continue;
+                float y = pair<3 ? -.72f : pair<6 ? -4.5f : -8.3f;
+                float slope = .63f-.38f*(pair%3)-pair*.088f;
+                var axis = new Vector3(side,slope).normalized;
+                float reach = 1-Pow(1-u,3);
+                Vector3 edge = sheet.TransformPoint(new Vector3(side*8.95f,y));
+                mark.SetPositionAndRotation(edge+axis*(.18f+reach*(1.25f+.28f*(pair%3))),
+                    Quaternion.Euler(0,0,Atan2(axis.y,axis.x)*Rad2Deg));
+                mark.localScale = new Vector3((pair%3==1 ? 1.1f : .65f)*(1-u*u),.1f*(1-u),1);
+            }
         }
 
         // Use the gameplay framing calculation with a fixed focus instead of a Cinemachine brain.
@@ -91,7 +210,8 @@ namespace KIJ.ExamTitle
                 var tr = choices[i].transform;
                 if (new Plane(tr.forward, tr.position).Raycast(ray, out float distance))
                 {
-                    var p = tr.InverseTransformPoint(ray.GetPoint(distance));
+                    // Keep the hit area fixed while the text springs in and out.
+                    var p = hitSpace[i].MultiplyPoint3x4(ray.GetPoint(distance));
                     p.z = hit[i].center.z;
                     if (hit[i].Contains(p)) return i;
                 }
@@ -101,6 +221,10 @@ namespace KIJ.ExamTitle
 
         void Update()
         {
+            var mouse = Mouse.current;
+            bool down = mouse != null && mouse.leftButton.isPressed;
+            bool click = (down && !held) || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+            held = down;
             if (busy) return;
             FrameDesk();
             if (settings && settings.IsOpen)
@@ -108,10 +232,10 @@ namespace KIJ.ExamTitle
                 if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) settings.Close();
                 return;
             }
-            var mouse = Mouse.current;
+
             var keys = Keyboard.current;
             int next = selected;
-            bool click = mouse != null && mouse.leftButton.wasPressedThisFrame;
+
             if (mouse != null && (mouse.delta.ReadValue() != Vector2.zero || click || Time.frameCount < 3 || !pointerSeen))
             {
                 pointerSeen = true;
@@ -124,23 +248,38 @@ namespace KIJ.ExamTitle
                 click |= keys.enterKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame;
             }
             if (next != selected) Highlight(next);
+            AnimateHover();
             if (selected < 0) { Idle(); return; }
             if (click) StartCoroutine(Extract(selected));
             else RunTo(Stand(selected));
         }
-        bool pointerSeen;
+        bool pointerSeen, held;
 
         void Highlight(int index)
         {
-            if (selected >= 0) choices[selected].color = ink[selected];
             selected = index;
-            underline.gameObject.SetActive(index >= 0);
-            if (index < 0) return;
-            var label = choices[index];
-            label.color = new Color32(158, 37, 41, 255);
-            underline.SetPositionAndRotation(centers[index] - label.transform.up * hit[index].extents.y, label.transform.rotation);
-            underline.localScale = new Vector3(hit[index].size.x - .42f, .065f, 1);
-            previous = index;
+            if (index >= 0) previous = index;
+        }
+
+        void AnimateHover()
+        {
+            // Exact damped spring step. Carry momentum through quick pointer reversals.
+            float dt = Time.unscaledDeltaTime;
+            float c = Cos(28*dt), s = Sin(28*dt), decay = Exp(-17*dt);
+            for (int i=0; i<choices.Length; i++)
+            {
+                float goal = i==selected ? hoverScale-1 : 0;
+                float a = expansion[i]-goal, b = (speed[i]+17*a)/28;
+                float value = decay*(a*c+b*s);
+                speed[i] = 28*decay*(b*c-a*s)-17*value;
+                expansion[i] = goal+value;
+                if (Abs(value)<.0001f && Abs(speed[i])<.002f)
+                {
+                    expansion[i]=goal;
+                    speed[i]=0;
+                }
+                choices[i].transform.localScale = baseScale[i]*(1+expansion[i]);
+            }
         }
 
         bool RunTo(Vector3 target)
@@ -200,7 +339,7 @@ namespace KIJ.ExamTitle
         {
             busy = true;
             var label = choices[index];
-            while (!RunTo(Stand(index))) yield return null;
+            while (!RunTo(Stand(index))) { AnimateHover(); yield return null; }
             Highlight(-1);
             label.color = Color.black;
             label.ForceMeshUpdate();
@@ -213,9 +352,15 @@ namespace KIJ.ExamTitle
             for (float s=0; s<1; s+=Time.unscaledDeltaTime/.21f)
             {
                 float t = SmoothStep(0,1,s);
+                AnimateHover();
                 actor.transform.position = Vector3.Lerp(home,near,t);
                 Pose(-.13f*t,-24*t,-.22f*t,new Vector3(.19f,.1f),new Vector3(.4f,.06f));
                 yield return null;
+            }
+            for (int i=0; i<choices.Length; i++)
+            {
+                choices[i].transform.localScale = baseScale[i];
+                speed[i] = expansion[i] = 0;
             }
             var lifted = home + new Vector3(.46f,.68f);
             for (float s=0; s<1; s+=Time.unscaledDeltaTime/.56f)
@@ -243,7 +388,7 @@ namespace KIJ.ExamTitle
                 float hop = .34f*Sin(PI*t);
                 Pose(hop, 17+15*t,.13f-.26f*t, hand-home-Vector3.up*hop, new Vector3(.39f,.1f));
                 Orb(hand,.7f+.1f*Sin(PI*t),1);
-                fx.Burst(anchor,t,1.55f,true);
+                fx.Burst(anchor,t,1.55f,blackInk:true);
                 shake = .065f*Max(0,1-4*t);
                 FrameDesk();
                 yield return null;
@@ -264,21 +409,13 @@ namespace KIJ.ExamTitle
             {
                 punch = .075f*(1-t);
                 FrameDesk();
-                var lens = transform.position + transform.forward*.95f;
+                var lens = transform.position + transform.forward*3.3f;
                 var pos = Vector3.Lerp(launch,lens,t) + transform.up * (1.55f*Sin(PI*t));
                 Orb(pos,.72f+.17f*t,1+.18f*Sin(PI*t));
                 Pose(.12f-.16f*t,-23+23*t,.14f-.2f*t,new Vector3(.32f,.27f-.4f*t),new Vector3(.28f,-.15f));
                 yield return null;
             }
-            punch = 0;
-            FrameDesk();
-            shine.gameObject.SetActive(false);
-            for (float t=0; t<1; t+=Time.unscaledDeltaTime/.27f)
-            {
-                Splash(t, true);
-                yield return null;
-            }
-            Splash(1, true);
+            yield return LensImpact();
             yield return new WaitForSecondsRealtime(.2f);
             if (index == 0)
             {
@@ -305,7 +442,7 @@ namespace KIJ.ExamTitle
             if (index == 1) OpenSettings();
             for (float t=1; t>0; t-=Time.unscaledDeltaTime/.26f)
             {
-                Splash(t);
+                Splash(t, false);
                 yield return null;
             }
             foreach (var d in drops) d.gameObject.SetActive(false);
@@ -343,6 +480,7 @@ namespace KIJ.ExamTitle
             }
             texture.Apply();
             dot = Sprite.Create(texture,new Rect(0,0,n,n),Vector2.one*.5f,n,0,SpriteMeshType.FullRect);
+            CreateBlot();
             Transform Make(string title, int order, Color color)
             {
                 var sr = new GameObject(title).AddComponent<SpriteRenderer>();
@@ -353,41 +491,97 @@ namespace KIJ.ExamTitle
                 sr.gameObject.SetActive(false);
                 return sr.transform;
             }
-            underline = Make("Red pencil",4,new Color32(176,37,36,255));
-            ball = Make("Ink",110,Color.black);
-            shine = Make("Reflection",111,new Color32(180,179,196,255));
+            ball = Make("Ink Orb",110,Color.white);
+            orb = ball.GetComponent<SpriteRenderer>();
+            int side = inkOrb.height;
+            for (int i=0; i<orbFrames.Length; i++)
+                orbFrames[i] = Sprite.Create(inkOrb,new Rect(side*i,0,side,side),Vector2.one*.5f,
+                    side-2,0,SpriteMeshType.FullRect);
             for (int i=0;i<drops.Length;i++) drops[i]=Make("Spatter",109,Color.black);
         }
 
         void Orb(Vector3 point,float size,float stretch)
         {
             ball.gameObject.SetActive(true);
+            orb.sprite = orbFrames[FloorToInt(Time.unscaledTime*12)%orbFrames.Length];
+            orb.color = Color.white;
             ball.SetPositionAndRotation(point,transform.rotation);
             ball.localScale = new Vector3(size/stretch,size*stretch,1);
-            shine.gameObject.SetActive(true);
-            shine.SetPositionAndRotation(point+transform.rotation*new Vector3(-.18f,.23f,-.01f)*size,
-                transform.rotation * Quaternion.Euler(0,0,38));
-            shine.localScale = new Vector3(.24f*size,.11f*size,1);
         }
 
-        void Splash(float t, bool impact = false)
+        // A solid centre with uneven fingers of ink. Keep the silhouette pixel-sharp on the lens.
+        void CreateBlot()
+        {
+            const int n = 192;
+            var pixels = new Color32[n*n];
+            for (int y=0; y<n; y++)
+            for (int x=0; x<n; x++)
+            {
+                float dx=(2*x+1-n)/(float)n, dy=(2*y+1-n)/(float)n;
+                float a=Atan2(dy,dx);
+                float edge=.56f+.065f*Sin(5*a)+.045f*Cos(9*a)+.024f*Sin(23*a);
+                float fingers=Pow(Max(0,Cos(13*a+1.6f*Sin(4*a))),6);
+                edge+=fingers*(.25f+.08f*Sin(7*a));
+                if (dx*dx+dy*dy<edge*edge) pixels[y*n+x]=new Color32(255,255,255,255);
+            }
+            blotTexture = new Texture2D(n,n,TextureFormat.RGBA32,false) { filterMode=FilterMode.Point };
+            blotTexture.SetPixels32(pixels);
+            blotTexture.Apply(false,true);
+            blot = Sprite.Create(blotTexture,new Rect(0,0,n,n),Vector2.one*.5f,n,0,SpriteMeshType.FullRect);
+        }
+
+        IEnumerator LensImpact()
+        {
+            orb.sprite = blot;
+            orb.color = Color.black;
+            const float duration = .46f;
+            for (float age=0; age<duration; age+=Min(.035f,Time.unscaledDeltaTime))
+            {
+                // Kick immediately, then recoil. Draw the ink after moving the camera so it sticks to the glass.
+                float kick = Pow(1-Clamp01(age/.30f),2);
+                punch = .115f*kick*Cos(38*age);
+                FrameDesk();
+                transform.Translate(new Vector3(.21f*Sin(95*age),-.32f*Cos(78*age),0)*kick,Space.Self);
+                transform.Rotate(0,0,1.85f*kick*Cos(58*age),Space.Self);
+                Splash(age/duration,true);
+                yield return null;
+            }
+            punch = shake = 0;
+            FrameDesk();
+            Splash(1,true);
+        }
+
+        void Splash(float t, bool impact)
         {
             float half = Tan(view.fieldOfView*Deg2Rad*.5f);
-            float radius = half*Sqrt(1+view.aspect*view.aspect);
+            float diagonal = half*Sqrt(1+view.aspect*view.aspect);
             Vector3 center = transform.position+transform.forward;
-            float spread = 1-Pow(1-t,3);
+            // Let the first spray read against the desk before the heavier ink floods the corners.
+            float flood = SmoothStep(0,1,(t-.25f)/.75f);
+            float start = impact ? half*(.58f+.39f*(1-Pow(1-t,6))) : half*Min(1,t*4);
+            float radius = Lerp(start,diagonal*2.55f,flood);
             ball.SetPositionAndRotation(center,transform.rotation);
-            ball.localScale = Vector3.one * (2.3f*radius*spread + .9f*(impact ? 1 : Min(1,t*10)));
-            for(int i=0;i<drops.Length;i++)
+            ball.localScale = Vector3.one*(2*radius);
+            for (int i=0; i<drops.Length; ++i)
             {
-                var d = drops[i];
-                float u = Clamp01(t*2-i%5*.055f);
-                var axis = transform.rotation*Quaternion.Euler(0,0,i*137.508f);
-                float dist = radius*(.53f+.088f*(i%7))*(1-Pow(1-u,3));
-                d.gameObject.SetActive(u>0);
-                d.SetPositionAndRotation(center+axis*Vector3.up*dist,axis);
-                float width = radius*u*(.09f+.07f*(i%4));
-                d.localScale = new Vector3(width,width*(1.3f+i%3),1);
+                var d=drops[i];
+                float u=Clamp01((t-.028f*(i%5))*(2.3f+.19f*(i%4)));
+                d.gameObject.SetActive(u>0 && t<1);
+                if (u<=0 || t>=1) continue;
+                float angle=i*137.508f*Deg2Rad;
+                float x=Cos(angle), y=Sin(angle);
+                // Measure to the actual viewport edge in this direction, including on ultrawide screens.
+                float edge=half/Max(Abs(x)/view.aspect,Abs(y));
+                float travel=1-Pow(1-u,3);
+                bool jet=i%4==0;
+                float reach=jet ? .78f : .64f+.075f*(i%7);
+                float dist=Lerp(.21f*half,reach*edge,travel);
+                var offset=new Vector3(x*dist,y*dist-.13f*half*u*u,0);
+                var axis=transform.rotation*Quaternion.Euler(0,0,angle*Rad2Deg-90);
+                d.SetPositionAndRotation(center+transform.rotation*offset,axis);
+                float width=half*(jet ? .105f : .036f+.035f*(i%6))*Min(1,9*u);
+                float length=jet ? width+edge*.65f*Sin(PI*u) : width*(1+2.7f*(1-u)*(1-u));
+                d.localScale=new Vector3(width,length,1);
             }
         }
 
@@ -395,6 +589,9 @@ namespace KIJ.ExamTitle
         {
             if (stage) { fx?.Dispose(); Destroy(stage.gameObject); }
             if (dot) Destroy(dot);
+            if (blot) Destroy(blot);
+            if (blotTexture) Destroy(blotTexture);
+            foreach (var frame in orbFrames) if (frame) Destroy(frame);
             if (texture) Destroy(texture);
         }
     }
