@@ -200,7 +200,7 @@ namespace Chamshipjo.Game
             if (opening != null) StopCoroutine(opening);
             opening = null;
             boss.StopPhase();
-            Telegraph.Order = 12;
+            Telegraph.Order = 13; // 책상(11)과 책상 위 손자국(12)보다 위
             if (boss.Vfx) boss.Vfx.BareDesk = true;
             // CHG 의 시험 진행을 멈춰 다음 문제로 넘어가지 않게 한다. 보스 러시가 여기서 이어받는다.
             sheet.enabled = false;
@@ -270,8 +270,8 @@ namespace Chamshipjo.Game
             }
 
             // 연필을 미는 것은 무기(KTJ)가 직접 한다. 여기서는 타격감만 더한다.
-            if (hit.GetComponentInParent<IPencilMovable>() == null) return;
-            if (!boss.RightHand.TryGetComponent(out PencilTip tip) || !tip.Movable) return;
+            var tip = hit.GetComponentInParent<PencilTip>();   // 연필심, 압정, 주먹 손잡이
+            if (!tip || !tip.Movable) return;
             boss.NotifyImpact(0.25f);
             if (!hitStopping) StartCoroutine(HitStop());
         }

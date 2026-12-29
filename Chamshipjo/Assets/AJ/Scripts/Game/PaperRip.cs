@@ -635,7 +635,14 @@ namespace Chamshipjo.Game
 
             var shot = new RenderTexture(view.pixelWidth, view.pixelHeight, 24);
             var request = new RenderPipeline.StandardRequest { destination = shot };
+            // UI 가 카메라를 화면 일부로 줄여 둔 상태로 찍으면 그 비율이 사진에 한 번 더 적용된다.
+            // 찍는 동안만 사진 전체를 쓰고, 보이는 범위(가로세로 비율)는 그대로 둔다.
+            var area = view.rect;
+            view.aspect = (float)shot.width / shot.height;
+            view.rect = new Rect(0f, 0f, 1f, 1f);
             RenderPipeline.SubmitRenderRequest(view, request);
+            view.rect = area;
+            view.ResetAspect();
             foreach (var renderer in hidden)
                 if (renderer.transform.IsChildOf(player)) renderer.enabled = true;
                 else hiddenHands.Add(renderer);

@@ -6,7 +6,7 @@ namespace Chamshipjo.Boss
 {
     /// <summary>
     /// 왼손으로 옆으로 휩쓸기 → 지나간 길이 북 찢어짐 → 학생이 새 종이를 덧대고 테이프로 붙인다.
-    /// 책상 오른쪽 끝에는 피할 공간이 남는다. 찢긴 틈은 종이로 덮일 때까지 위험하다.
+    /// 책상 오른쪽 끝에는 피할 공간이 남는다. 찢긴 틈은 장식이라 밟아도 다치지 않는다.
     /// </summary>
     public class SweepPattern : BossPattern
     {
@@ -20,7 +20,6 @@ namespace Chamshipjo.Boss
         [Header("찢김")]
         [SerializeField] Material tearMaterial;
         [SerializeField, Tooltip("낙서 찢김보다 몇 배 넓게")] float tearScale = 3f;
-        [SerializeField] float tearHitRadius = 0.45f;
         [SerializeField] float openTime = 0.8f;
 
         [Header("땜질 (나중에 픽셀 그림으로 바꿔 끼우면 된다)")]
@@ -94,11 +93,7 @@ namespace Chamshipjo.Boss
         protected override IEnumerator Recover(BossContext ctx)
         {
             ctx.Run(ctx.LeftHand.ReturnHome(ctx.Scaled(0.5f)));
-            for (float t = 0f; t < ctx.Scaled(openTime); t += Time.deltaTime)
-            {
-                TouchTear(ctx);
-                yield return null;
-            }
+            yield return ctx.Wait(openTime);
 
             float length = endX - startX + 1.6f;
             var center = new Vector2((startX + endX) / 2f, laneY);
@@ -152,7 +147,6 @@ namespace Chamshipjo.Boss
                     hand.Position + gripOffset + held, Quaternion.Euler(0f, 0f, 9f * (1f - k * 0.6f)));
                 patch.transform.localScale = size * 1.1f;
                 shadow.transform.position = patch.transform.position + new Vector3(0.35f, -0.45f);
-                TouchTear(ctx);
                 yield return null;
             }
 
@@ -164,7 +158,6 @@ namespace Chamshipjo.Boss
             shadow.sortingOrder = BossVfx.PatchOrder - 2;
             shadow.transform.position = new Vector3(center.x + 0.06f, center.y - 0.09f,
                 patch.transform.position.z + 0.0005f);
-            // 덮인 틈은 더는 위험하지 않다.
             Destroy(tear.gameObject);
             tear = null;
             ctx.Shake(0.7f);
@@ -199,11 +192,6 @@ namespace Chamshipjo.Boss
             var position = view.transform.position;
             view.transform.position = new Vector3(position.x, position.y, ctx.Vfx ? ctx.Vfx.NextDepth() : -0.01f);
             ctx.Keep(view.gameObject);
-        }
-
-        void TouchTear(BossContext ctx)
-        {
-            if (tear && tear.IsTorn(ctx.PlayerPosition, tearHitRadius)) ctx.HitPlayer(damage, this);
         }
     }
 }

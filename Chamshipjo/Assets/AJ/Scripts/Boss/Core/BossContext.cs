@@ -27,6 +27,7 @@ namespace Chamshipjo.Boss
             controller.Player ? (Vector2)controller.Player.position : Arena.center;
 
         public bool ExternalJudge => controller.ExternalJudge;
+        public Transform PlayerTransform => controller.Player;
 
         public void SetAnswering(bool value) => controller.SetAnswering(value);
         public void SetBrowsing(bool value) => controller.Browsing = value;

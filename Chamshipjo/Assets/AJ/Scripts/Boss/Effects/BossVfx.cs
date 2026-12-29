@@ -15,6 +15,8 @@ namespace Chamshipjo.Boss
         public const int PatchOrder = 4;   // 방금 붙인 종이
         const int OldPatchOrder = 3;       // 그 전에 붙인 종이 (새 종이 밑)
         public const int MarkOrder = 5;    // 테이프, 손·연필 자국, X표
+        const int DeskMarkOrder = 12;      // 빈 책상(11) 위의 손·주먹 자국
+        static readonly Color DeskInk = new(0.08f, 0.04f, 0.02f, 1f); // 나무색 위에서도 보이게 더 진하게
         readonly List<SpriteRenderer> patches = new();
         int layers;
 
@@ -24,6 +26,8 @@ namespace Chamshipjo.Boss
         static readonly Color Graphite = new(0.2f, 0.2f, 0.24f, 0.8f);
         static readonly Color RedPencil = new(0.9f, 0.1f, 0.12f, 0.95f);
 
+        [SerializeField, Tooltip("처음 보는 패턴을 알려 주는 손글씨 글꼴")] TMPro.TMP_FontAsset hintFont;
+        public TMPro.TMP_FontAsset HintFont => hintFont;
         [SerializeField] Material printMaterial;
         [SerializeField] Material effectMaterial;
         [SerializeField] FxPrefabs particles = new();
@@ -123,21 +127,21 @@ namespace Chamshipjo.Boss
 
         public bool HasRed => red.Count > 0;
 
-        /// <summary>시험지를 치워 맨 책상이 됐는지. 책상에는 자국이 남지 않는다.</summary>
+        /// <summary>시험지를 치워 맨 책상이 됐는지. 손·주먹 자국은 책상에도 남고, 종잇조각이나 연필 자국은 안 생긴다.</summary>
         public bool BareDesk { get; set; }
         public FxPrefabs Particles => particles;
 
         /// <summary>손바닥으로 내려친 자리: 손 모양 자국, 충격파, 종잇조각.</summary>
         public void Slap(Sprite hand, Vector2 position, float power, bool stop)
         {
-            if (hand && printMaterial && !BareDesk)
+            if (hand && printMaterial)
             {
                 var print = new GameObject("Handprint").AddComponent<SpriteRenderer>();
                 marks.Add(print.gameObject);
                 print.transform.position = new Vector3(position.x, position.y, NextDepth());
                 print.sprite = hand;
                 print.sharedMaterial = printMaterial;
-                print.sortingOrder = MarkOrder;
+                print.sortingOrder = BareDesk ? DeskMarkOrder : MarkOrder;
                 FitPrint(print);
                 StartCoroutine(SettlePrint(print));
             }
@@ -149,7 +153,7 @@ namespace Chamshipjo.Boss
         }
 
         // 셰이더의 파임 깊이·일그러짐은 도트 수라서, 손 그림의 PPU 에 맞춰 환산한다.
-        static void FitPrint(SpriteRenderer print)
+        void FitPrint(SpriteRenderer print)
         {
             var sprite = print.sprite;
             float ppu = sprite.pixelsPerUnit;
@@ -160,20 +164,21 @@ namespace Chamshipjo.Boss
             block.SetFloat("_Edge", Mathf.Max(1.2f, 0.045f * ppu));
             // 손바닥 가운데(피벗)에서 한 칸쯤 아래가 손목이다.
             block.SetFloat("_CutY", Mathf.Max(0f, (sprite.pivot.y - ppu) / sprite.rect.height));
+            if (BareDesk) block.SetColor("_Ink", DeskInk);
             print.SetPropertyBlock(block);
         }
 
         /// <summary>주먹으로 내리친 자리: 주먹 그림 모양 그대로 파인다. 남는다.</summary>
         public void FistPrint(Sprite fist, bool flip, Vector2 position)
         {
-            if (!fist || !printMaterial || BareDesk) return;
+            if (!fist || !printMaterial) return;
             var print = new GameObject("FistPrint").AddComponent<SpriteRenderer>();
             marks.Add(print.gameObject);
             print.transform.position = new Vector3(position.x, position.y, NextDepth());
             print.sprite = fist;
             print.flipX = flip;
             print.sharedMaterial = printMaterial;
-            print.sortingOrder = MarkOrder;
+            print.sortingOrder = BareDesk ? DeskMarkOrder : MarkOrder;
             FitPrint(print);
             StartCoroutine(SettlePrint(print));
         }

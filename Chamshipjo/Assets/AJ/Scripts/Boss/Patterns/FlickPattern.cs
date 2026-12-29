@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Chamshipjo.Game;
 using UnityEngine;
 
 namespace Chamshipjo.Boss
@@ -7,6 +8,7 @@ namespace Chamshipjo.Boss
     /// <summary>
     /// 딱밤. 손이 화면 옆에서 요정 높이를 따라오다가 멈춰 힘을 모으고, 튕기면서 지우개 조각이 직선으로 날아간다.
     /// shots 로 연속 발사. 날아오는 조각을 무기로 치면(패링) 손으로 되돌아가 맞히고, 남은 발사는 끊긴다.
+    /// 돌진(chase)은 곁에 온 손을 튕기기 전에 분신으로 밀쳐 낸다.
     /// </summary>
     public class FlickPattern : BossPattern
     {
@@ -16,6 +18,7 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("요정 곁까지 다가가서 직접 때린다 (지우개 없음)")] bool chase;
         [SerializeField, Tooltip("다가갈 때 검지 끝(피벗)과 요정의 간격. OK 고리는 여기서 1.25 더 뒤에 있다")] float chaseGap = 0.5f;
         [SerializeField] float chaseRadius = 1.2f;
+        [SerializeField, Tooltip("분신에 밀려나는 거리")] float shoveDistance = 4f;
         [SerializeField, Tooltip("요정을 따라다니는 시간")] float aimTime = 0.8f;
         [SerializeField, Tooltip("멈춰서 힘을 모으는 시간")] float chargeTime = 0.6f;
         [SerializeField] float lineHeight = 1.2f;
@@ -43,7 +46,8 @@ namespace Chamshipjo.Boss
             bool fromRight = Random.value < 0.5f;
             if (chase)
             {
-                for (int i = 0; i < shots; i++, fromRight = !fromRight) yield return Chase(ctx, fromRight);
+                parried = false;
+                for (int i = 0; i < shots && !parried; i++, fromRight = !fromRight) yield return Chase(ctx, fromRight);
                 yield break;
             }
             for (int i = 0; i < shots; i++, fromRight = !fromRight)
@@ -113,24 +117,63 @@ namespace Chamshipjo.Boss
             hand.SetSprite(ready, !fromRight, angle);
             yield return hand.MoveTo(Beside(), 0f, ctx.Scaled(0.3f));
 
-            for (float t = 0f, duration = ctx.Scaled(aimTime); t < duration; t += Time.deltaTime)
+            // 손(OK 고리)을 분신으로 밀 수 있게 판정을 달고, 분신 기호를 떨어뜨린다.
+            Vector2 Ring() => hand.Position + Vector2.right * (side * 1.25f);
+            var grip = Pushable(ctx, "FlickHandGrip", Ring(), 1.1f);
+            var weapons = FindAnyObjectByType<KTJ.PlayerWeaponController>();
+            bool HoldingClone() => weapons && weapons.Current.Symbol == '=';
+            var drop = HoldingClone() ? null
+                : WeaponDrop.Create('=', ctx.ClampToArena(ctx.PlayerPosition + new Vector2(-side * 1.8f, -1.2f)));
+            if (drop) ctx.Track(drop.gameObject);
+            var hint = DrawnHint.Show(ctx, "shove",
+                () => drop ? "분신부터 주워!" : "분신으로 손을 밀쳐!",
+                () => ctx.PlayerPosition,
+                () => drop ? (Vector2)drop.transform.position : Ring());
+
+            // 분신으로 맞았으면 true. 다른 무기로는 꿈쩍하지 않는다.
+            bool Shoved()
+            {
+                grip.transform.position = Ring();
+                return grip.ConsumePushed() && HoldingClone();
+            }
+
+            void CleanUp()
+            {
+                Destroy(grip.gameObject);
+                if (drop) Destroy(drop.gameObject);
+            }
+
+            for (float t = 0f, duration = ctx.Scaled(aimTime); t < duration && !parried; t += Time.deltaTime)
             {
                 hand.Place(Vector2.Lerp(hand.Position, Beside(), 1f - Mathf.Exp(-9f * Time.deltaTime)), 0f);
+                parried = Shoved();
                 yield return null;
             }
 
             var origin = hand.Position;
             var target = origin - new Vector2(side * chaseGap, 0.15f);
-            ctx.ShowCircle(target, chaseRadius, chargeTime);
-            for (float t = 0f, duration = ctx.Scaled(chargeTime); t < duration; t += Time.deltaTime)
+            var warning = ctx.ShowCircle(target, chaseRadius, chargeTime);
+            for (float t = 0f, duration = ctx.Scaled(chargeTime); t < duration && !parried; t += Time.deltaTime)
             {
                 float k = t / duration;
                 hand.Jitter = Random.insideUnitCircle * (0.14f * k);
                 hand.Place(origin + Vector2.right * (side * 0.35f * k), 0f);
+                parried = Shoved();
                 yield return null;
             }
 
             hand.Jitter = Vector2.zero;
+            CleanUp();
+            if (parried)
+            {
+                // 밀려나며 아파한다. 튕기기는 취소.
+                if (hint) hint.Success();
+                if (warning) Destroy(warning.gameObject);
+                yield return Hurt(ctx, hand.Position, side, shoveDistance);
+                yield return hand.MoveTo(outside, 0f, ctx.Scaled(0.3f));
+                yield break;
+            }
+            if (hint) hint.Dismiss();
             hand.SetSprite(release, !fromRight, angle);
             hand.Place(target, 0f);
             ctx.HitCircle(target, chaseRadius, damage, this);
@@ -160,6 +203,8 @@ namespace Chamshipjo.Boss
             area.radius = parryRadius;
             var parry = view.gameObject.AddComponent<Parryable>();
 
+            var hint = DrawnHint.Show(ctx, "parry", () => "날아오는 지우개를 때려!",
+                () => ctx.PlayerPosition, () => view ? (Vector2)view.transform.position : ctx.PlayerPosition);
             var hit = new HashSet<IBossHittable>();
             float length = ctx.Arena.width + 4f;
             for (float travelled = 0f; travelled < length && !parry.Parried;)
@@ -171,6 +216,12 @@ namespace Chamshipjo.Boss
                 view.transform.Rotate(0f, 0f, -900f * direction.x * Time.deltaTime);
                 ctx.HitCircle(position, projectileRadius, damage, this, hit);
                 yield return null;
+            }
+
+            if (hint)
+            {
+                if (parry.Parried) hint.Success();
+                else hint.Dismiss();
             }
 
             if (parry.Parried)
@@ -199,7 +250,7 @@ namespace Chamshipjo.Boss
         }
 
         // 자기가 튕긴 조각에 맞고 손을 움츠리며 부르르 떤다.
-        IEnumerator Hurt(BossContext ctx, Vector2 from, float side)
+        IEnumerator Hurt(BossContext ctx, Vector2 from, float side, float distance = 1.6f)
         {
             var hand = ctx.LeftHand;
             ctx.Shake(2.2f);
@@ -211,7 +262,7 @@ namespace Chamshipjo.Boss
                 ctx.Vfx.Freeze(0.12f);
             }
 
-            var back = from + Vector2.right * (side * 1.6f);
+            var back = from + Vector2.right * (side * distance);
             for (float t = 0f; t < stunTime; t += Time.deltaTime)
             {
                 float k = t / stunTime;
@@ -231,7 +282,7 @@ namespace Chamshipjo.Boss
         }
 
         // 흰 몸통에 파란 띠를 두른 지우개 조각 (도트)
-        static Sprite MakeChip()
+        internal static Sprite MakeChip()
         {
             const int width = 16, height = 11;
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)

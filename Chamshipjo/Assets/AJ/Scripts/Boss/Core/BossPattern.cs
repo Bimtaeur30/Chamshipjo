@@ -38,6 +38,46 @@ namespace Chamshipjo.Boss
             yield return Recover(ctx);
         }
 
+        /// <summary>요정의 무기로 밀고 당길 수 있는 물건. 움직이는 것은 패턴이 매 프레임 Step 으로 해야 한다.</summary>
+        protected static PencilTip Pushable(BossContext ctx, string name, Vector2 position, float radius)
+        {
+            var go = new GameObject(name);
+            go.transform.position = position;
+            var pencil = ctx.RightHand.GetComponentInChildren<Collider2D>();
+            if (pencil) go.layer = pencil.gameObject.layer;   // 무기가 찾는 레이어
+            go.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            var area = go.AddComponent<CircleCollider2D>();
+            area.isTrigger = true;
+            area.radius = radius;
+            var tip = go.AddComponent<PencilTip>();
+            tip.SetMovable(true);
+            ctx.Track(go);
+            return tip;
+        }
+
+        /// <summary>학생이 다친다: 손이 밀려나며 빨갛게 번쩍이고 부르르 떤다.</summary>
+        protected static IEnumerator Hurt(BossContext ctx, HandActor hand, Vector2 from, Vector2 knock, float studentDamage, float stunTime)
+        {
+            ctx.Shake(2.2f);
+            ctx.DamageStudent(studentDamage);
+            if (ctx.Vfx)
+            {
+                ctx.Vfx.Thud(from, 1.3f);
+                ctx.Vfx.Freeze(0.12f);
+            }
+
+            for (float t = 0f; t < stunTime; t += Time.deltaTime)
+            {
+                float k = t / stunTime;
+                hand.Jitter = Random.insideUnitCircle * (0.28f * (1f - k));
+                hand.Place(from + knock * (1f - Mathf.Pow(1f - Mathf.Clamp01(t / 0.12f), 3f)), 0f);
+                hand.Tint(k < 0.6f && Mathf.Repeat(t * 9f, 1f) < 0.5f ? new Color(1f, 0.35f, 0.3f) : Color.white);
+                yield return null;
+            }
+            hand.Jitter = Vector2.zero;
+            hand.ClearTint();
+        }
+
         /// <summary>예고: 플레이어가 피할 시간을 준다.</summary>
         protected abstract IEnumerator Telegraph(BossContext ctx);
 
