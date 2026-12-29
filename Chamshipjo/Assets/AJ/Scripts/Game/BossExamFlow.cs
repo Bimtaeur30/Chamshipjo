@@ -274,7 +274,7 @@ namespace Chamshipjo.Game
         {
             yield return new WaitForSeconds(1f);
             opening = null;
-            if (!gameOver) boss.StartKiller(false);   // 다시 할 때는 책상 치는 연출을 건너뛴다
+            if (!gameOver) boss.StartKiller();
         }
 
         /// <summary>디버그: 앞 문제를 틀린 것으로 세고 킬러문항으로 바로 간다.</summary>
