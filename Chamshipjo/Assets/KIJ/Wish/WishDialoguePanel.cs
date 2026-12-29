@@ -19,6 +19,8 @@ namespace KIJ.Wish
         [Tooltip("초당 글자 수입니다. 0이면 대사 전체를 바로 표시합니다.")]
         [Range(0, 50)] public int charactersPerSecond = 19;
         [Range(0, .25f)] public float fadeSeconds = .12f;
+        [Tooltip("다 나온 대사를 눌러서 넘길 때 나는 소리입니다. 비워 두면 나지 않습니다.")]
+        public AudioClip nextSound;
         public Color32 paper = new Color32(255, 255, 255, 255);
         public Color32 ink = new Color32(58, 32, 41, 255);
 
@@ -39,6 +41,10 @@ namespace KIJ.Wish
         int lastPointSize, bodyStroke;
         readonly List<BodyDot> bodyDots = new List<BodyDot>();
         readonly List<string> rows = new List<string>();
+        // Visible letters and when each appears, for the talking voice.
+        readonly List<float> letterStarts = new List<float>();
+        string letters = "";
+        int spoken;
         [System.NonSerialized] WishFont face;
         [System.NonSerialized] string lastLine, lastSpeaker;
         // Keep both atlases available so changing speakers doesn't copy entire textures.
@@ -57,10 +63,49 @@ namespace KIJ.Wish
             }
         }
         readonly Portrait momFace = new Portrait(), sonFace = new Portrait();
+        AudioSource nextSource;
         float weight, alpha;
         internal bool LineComplete { get; private set; }
 
         protected override void Preview() => Show(previewSpeaker, previewText, Beat.Paper, 3, 4, 0, false, false);
+
+        protected override void OnDisable()
+        {
+            TalkVoice.Stop(this);
+            base.OnDisable();
+        }
+
+        public new void Hide()
+        {
+            TalkVoice.Stop(this);
+            base.Hide();
+        }
+
+        internal void PlayNext()
+        {
+            if (!nextSound) return;
+            if (!nextSource)
+            {
+                nextSource=gameObject.AddComponent<AudioSource>();
+                nextSource.playOnAwake=false;
+            }
+            // Matches the tutorial's volume for the same sound.
+            const float volume=.55f;
+            nextSource.PlayOneShot(nextSound,volume*SettingsUIData.EffectsVolume);
+        }
+
+        void Speak(string speaker,float read,bool revealAll)
+        {
+            if (!Application.IsPlaying(gameObject)) return;
+            int shown=0;
+            while (shown<letterStarts.Count && letterStarts[shown]<=read) shown++;
+            // A preview or a Timeline seek shows many letters at once. Only typing talks.
+            const int mostPerFrame=4;
+            if (revealAll) TalkVoice.Stop(this);
+            else if (shown-spoken<=mostPerFrame)
+                for (int i=spoken;i<shown;i++) TalkVoice.Say(this,TalkVoice.Find(speaker),letters,i);
+            spoken=shown;
+        }
 
         // Time is always relative to the current Timeline clip, even after seeking backwards.
         internal void Show(string speaker, string line, Beat pose, float t, float end,
@@ -83,6 +128,7 @@ namespace KIJ.Wish
             float read = revealAll ? weight : textTime < delay ? -1 :
                 charactersPerSecond == 0 ? weight : (textTime-delay)*speed;
             LineComplete=read>=weight;
+            Speak(speaker,read,revealAll || charactersPerSecond==0);
             bool mom = speaker == "엄마";
             Begin(AtlasWidth,PanelHeight);
             int background = (paper.r<<16) | (paper.g<<8) | paper.b;
@@ -155,6 +201,9 @@ namespace KIJ.Wish
             face.Prepare(speaker+" "+line);
             rows.Clear();
             bodyDots.Clear();
+            letterStarts.Clear();
+            var visible=new System.Text.StringBuilder();
+            spoken=0;
             // Wrap the final string once. Revealing a new character must never reflow a word.
             foreach (string paragraph in line.Replace("\r","").Split('\n'))
             {
@@ -196,12 +245,15 @@ namespace KIJ.Wish
                             });
                         }
                         weight=clock;
+                        visible.Append(c);
+                        letterStarts.Add(clock);
                     }
                     advance+=glyph.advance;
                     clock+=c==' '? .35f : c=='…'? 3.4f : c==','? 2 : c=='.'||c=='!'||c=='?'? 2.7f : 1;
                 }
                 y+=Leading*Scale;
             }
+            letters=visible.ToString();
         }
 
         // Coordinates below are reference canvas pixels so the motion can move

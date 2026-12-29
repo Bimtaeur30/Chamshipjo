@@ -78,6 +78,7 @@ namespace KSY.Tutorial
             plate.sizeDelta = new Vector2((dots + dots % 2 + shadowDots) * pixelSize, plate.sizeDelta.y);
             label.rectTransform.anchoredPosition = new Vector2(padding * pixelSize, label.rectTransform.anchoredPosition.y);
 
+            typing.Speaker = TalkSpeaker.Taejun;
             typing.Play(text);
             jelly.Pose(squash: -0.35f, zoom: -0.55f);
             jelly.Kick(tilt: 3f);
