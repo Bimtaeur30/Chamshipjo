@@ -44,8 +44,6 @@ namespace KTJ
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
-        /// <summary>글자를 뽑으려고 타이밍을 맞추는 동안에는 맞을 수 있다. 유물을 뽑거나 보상을 보여 주는 동안에는 맞지 않는다.</summary>
-        internal bool Vulnerable => phase == Phase.Pull && !relic;
         bool InReach => sheet.IsQuestionReady && Vector2.Distance(player.transform.position,mark) <= 1.35f;
 
         void Awake()
@@ -82,6 +80,7 @@ namespace KTJ
         void ResetPickup()
         {
             Restore();
+            fx?.StopBreak();
             unlocked.Clear();
             weapons.ResetWeapons();
         }
@@ -198,6 +197,7 @@ namespace KTJ
 
         void Update()
         {
+            fx?.TickBreak(Time.unscaledDeltaTime);
             if (phase == Phase.Hidden) return;
             age += Time.unscaledDeltaTime;
             switch (phase)
@@ -228,33 +228,26 @@ namespace KTJ
 
         void Pull()
         {
-            if (age >= 5f)
+            if (hits < 3 && age >= 5f)
             {
-                if (relic)
-                {
-                    var retry = finishRelic;
-                    Restore();
-                    retry(false);
-                    return;
-                }
-                Drop();
+                FailPull();
                 return;
             }
             int beat = FloorToInt(age/Beat);
             float cursor = PingPong(age/Beat,1)*2-1;
-            if (Time.frameCount != startFrame && input.Pull && lastBeat != beat)
+            if (hits < 3 && Time.frameCount != startFrame && input.Pull && lastBeat != beat)
             {
-                bool success = Abs(cursor) <= HitRadius;
-                fx.Press(age,cursor,success);
-                if (success)
+                if (Abs(cursor) > HitRadius)
                 {
-                    lastBeat = beat;
-                    lastPull = age;
-                    hits++;
-                    if (weapons.Sounds) weapons.Sounds.Timing(hits);
-                    weapons.Feedback.Burst(mark,Vector2.up,HookPresentation.FairyWing,.3f);
+                    FailPull();
+                    return;
                 }
-                else if (weapons.Sounds) weapons.Sounds.Miss();
+                fx.Press(age,cursor);
+                lastBeat = beat;
+                lastPull = age;
+                hits++;
+                if (weapons.Sounds) weapons.Sounds.Timing(hits);
+                weapons.Feedback.Burst(mark,Vector2.up,HookPresentation.FairyWing,.3f);
             }
             float elapsed = age-lastPull;
             float snap = SmoothStep(0,1,elapsed/.055f)*Exp(-Max(0,elapsed-.085f)*11);
@@ -286,7 +279,7 @@ namespace KTJ
             Vector3 pose = Vector3.Lerp(stance,grip+lean,SmoothStep(0,1,age/.14f));
             if (!relic)
             {
-                // 맞을 수 있으므로 몸도 보이는 자리에 둔다.
+                // 몸도 보이는 자리에 둔다.
                 body.position = pose;
                 player.transform.position = new Vector3(pose.x,pose.y,stance.z);
             }
@@ -296,13 +289,29 @@ namespace KTJ
             if (hits == 3 && elapsed >= .085f) Release(pose);
         }
 
+        void FailPull()
+        {
+            var finish = finishRelic;
+            var point = relic ? relic.transform.position : mark;
+            ConsumeSymbol(Erased);
+            Restore();
+            if (weapons.Sounds) weapons.Sounds.Miss();
+            fx.PlayBreak(point, player.transform.position);
+            finish?.Invoke(false);
+        }
+
+        void ConsumeSymbol(string color)
+        {
+            // Keep the original glyph advance so the question doesn't reflow.
+            if (!relic && glyphIndex >= 0)
+                passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
+                    $"<color={color}>{printed.character}</color>");
+        }
+
         void Release(Vector3 pose)
         {
             fx.BreakInk();
-            // Only remove the ink on success. Preserve line breaks and the original glyph advance.
-            if (!relic && glyphIndex >= 0)
-                passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
-                    $"<color={(ownLetter ? Trace : Erased)}>{printed.character}</color>");
+            ConsumeSymbol(ownLetter ? Trace : Erased);
             releaseDelay = age - lastPull;
             revealed = false;
             stance = pose;

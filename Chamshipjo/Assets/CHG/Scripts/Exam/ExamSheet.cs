@@ -82,6 +82,21 @@ namespace Exam
         /// <summary>마지막 문제의 채점까지 다 보여줌 (총점)</summary>
         public event Action<int> ExamFinished;
 
+        /// <summary>시작 컷신이 전체 시험지를 보여주는 단계를 붙들고 있는지</summary>
+        public bool IntroHeld { get; private set; }
+
+        /// <summary>EndIntro를 부를 때까지 1번 문제로 가지 않는다. 그동안 카메라는 부른 쪽이 움직인다. ExamStarted 때 부른다.</summary>
+        public void HoldIntro() => IntroHeld = step == Step.Intro;
+
+        /// <param name="atQuestion">카메라가 벌써 1번 문제에 가 있으면 기다리지 않고 바로 시작한다.</param>
+        public void EndIntro(bool atQuestion)
+        {
+            if (!IntroHeld) return;
+            IntroHeld = false;
+            GoToQuestion(0);
+            if (atQuestion) view.Tick(view.MoveDuration);
+        }
+
         public Transform PencilTip { get => pencilTip; set => pencilTip = value; }
         public bool IsRunning => step != Step.Idle;
         public bool IsAnswerPhase { get; private set; }
@@ -138,6 +153,7 @@ namespace Exam
         public void StartExam(IEnumerable<QuestionData> examQuestions)
         {
             TransitionPaused = false;
+            IntroHeld = false;
             step = Step.Idle;
             IsAnswerPhase = false;
 
@@ -199,6 +215,7 @@ namespace Exam
             switch (step)
             {
                 case Step.Intro:
+                    if (IntroHeld) break;
                     waitTimer -= deltaTime;
                     if (waitTimer <= 0f) GoToQuestion(0);
                     break;

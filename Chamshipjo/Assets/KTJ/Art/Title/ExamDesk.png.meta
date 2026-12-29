@@ -1,0 +1,1185 @@
+fileFormatVersion: 2
+guid: e41f9216d8f534144ab752df90a12ed7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5782547296165435735
+    second: ExamDesk_0
+  - first:
+      213: -1013760989069315590
+    second: ExamDesk_1
+  - first:
+      213: -2752247494899084236
+    second: ExamDesk_2
+  - first:
+      213: -6884624089899600963
+    second: ExamDesk_3
+  - first:
+      213: 5516341340892290454
+    second: ExamDesk_4
+  - first:
+      213: -1560928510050335272
+    second: ExamDesk_5
+  - first:
+      213: -4116458692907548327
+    second: ExamDesk_6
+  - first:
+      213: -8412019744147911100
+    second: ExamDesk_7
+  - first:
+      213: 8746635700956741402
+    second: ExamDesk_8
+  - first:
+      213: -313770452430065377
+    second: ExamDesk_9
+  - first:
+      213: 1062991168245132478
+    second: ExamDesk_10
+  - first:
+      213: 8824628424184357678
+    second: ExamDesk_11
+  - first:
+      213: 1715016876025051722
+    second: ExamDesk_12
+  - first:
+      213: 7062018627476881586
+    second: ExamDesk_13
+  - first:
+      213: -2708565418789320585
+    second: ExamDesk_14
+  - first:
+      213: -7033668877609693893
+    second: ExamDesk_15
+  - first:
+      213: 2113851918676626237
+    second: ExamDesk_16
+  - first:
+      213: -3243249630465414232
+    second: ExamDesk_17
+  - first:
+      213: -5309962220302028836
+    second: ExamDesk_18
+  - first:
+      213: -110458256434442885
+    second: ExamDesk_19
+  - first:
+      213: -5805307943945057381
+    second: ExamDesk_20
+  - first:
+      213: -2196718316882905605
+    second: ExamDesk_21
+  - first:
+      213: 6862739206052036924
+    second: ExamDesk_22
+  - first:
+      213: 2291717056128445526
+    second: ExamDesk_23
+  - first:
+      213: 2330290812347599788
+    second: ExamDesk_24
+  - first:
+      213: -5231559550054025703
+    second: ExamDesk_25
+  - first:
+      213: 7473967926618287868
+    second: ExamDesk_26
+  - first:
+      213: 8320302486463905502
+    second: ExamDesk_27
+  - first:
+      213: 2631817743018277348
+    second: ExamDesk_28
+  - first:
+      213: 3313172392523184265
+    second: ExamDesk_29
+  - first:
+      213: 8201305731088554366
+    second: ExamDesk_30
+  - first:
+      213: -2729906295459150867
+    second: ExamDesk_31
+  - first:
+      213: -5934225832497162632
+    second: ExamDesk_32
+  - first:
+      213: 8084104040003047039
+    second: ExamDesk_33
+  - first:
+      213: 4526981810874200188
+    second: ExamDesk_34
+  - first:
+      213: -6624816450035702591
+    second: ExamDesk_35
+  - first:
+      213: -89677280033919985
+    second: ExamDesk_36
+  - first:
+      213: 5934150992862589211
+    second: ExamDesk_37
+  - first:
+      213: 3130652823868084326
+    second: ExamDesk_38
+  - first:
+      213: 5562389873896515134
+    second: ExamDesk_39
+  - first:
+      213: 7857790371393494901
+    second: ExamDesk_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ExamDesk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 1626
+        height: 586
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75916dce02cbf3050800000000000000
+      internalID: 5782547296165435735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_1
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 391
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af1ff5760c56ee1f0800000000000000
+      internalID: -1013760989069315590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_2
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 363
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434d4944c7d0ec9d0800000000000000
+      internalID: -2752247494899084236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_3
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 357
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3ff65ddd6e470a0800000000000000
+      internalID: -6884624089899600963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_4
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 367
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ddfa3093bfd8c40800000000000000
+      internalID: 5516341340892290454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_5
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 351
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d58bae4ac7765ae0800000000000000
+      internalID: -1560928510050335272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_6
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 335
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9514da4f0a66fd6c0800000000000000
+      internalID: -4116458692907548327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_7
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 342
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ecd7a8c90824b80800000000000000
+      internalID: -8412019744147911100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_8
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 338
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1fb64f04da426970800000000000000
+      internalID: 8746635700956741402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_9
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 319
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1174e99f6345abf0800000000000000
+      internalID: -313770452430065377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_10
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 315
+        width: 43
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebce0a6e5d080ce00800000000000000
+      internalID: 1062991168245132478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_11
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 333
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23e2520cc0677a70800000000000000
+      internalID: 8824628424184357678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_12
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 327
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4af54f13c6fcc710800000000000000
+      internalID: 1715016876025051722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_13
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 321
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b083f78684510260800000000000000
+      internalID: 7062018627476881586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_14
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 318
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778c72a2a1e396ad0800000000000000
+      internalID: -2708565418789320585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_15
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 303
+        width: 51
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d8a5afb63636e90800000000000000
+      internalID: -7033668877609693893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_16
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 317
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b8f70de19e55d10800000000000000
+      internalID: 2113851918676626237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_17
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 321
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab213205a9adf2d0800000000000000
+      internalID: -3243249630465414232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_18
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 319
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf27287e793f46b0800000000000000
+      internalID: -5309962220302028836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_19
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 321
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d47be0dc2977ef0800000000000000
+      internalID: -110458256434442885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_20
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 311
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9bc66dce276f6fa0800000000000000
+      internalID: -5805307943945057381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_21
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 303
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5b99a5450b381e0800000000000000
+      internalID: -2196718316882905605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_22
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 319
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31c0e292f85d3f50800000000000000
+      internalID: 6862739206052036924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_23
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 321
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c6d304580ddcf10800000000000000
+      internalID: 2291717056128445526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_24
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 319
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cabc55db52bd65020800000000000000
+      internalID: 2330290812347599788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_25
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 309
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9163ab5ae44c567b0800000000000000
+      internalID: -5231559550054025703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_26
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 303
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfeeeb00b3ed8b760800000000000000
+      internalID: 7473967926618287868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_27
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 305
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edefa715707a77370800000000000000
+      internalID: 8320302486463905502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_28
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 295
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9bc261b48168420800000000000000
+      internalID: 2631817743018277348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_29
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 289
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988b9ffacb0cafd20800000000000000
+      internalID: 3313172392523184265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_30
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 287
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7998eb2c14e0d170800000000000000
+      internalID: 8201305731088554366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_31
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 293
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de30e0d10bc6d1ad0800000000000000
+      internalID: -2729906295459150867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_32
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 255
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8765f05db0565ada0800000000000000
+      internalID: -5934225832497162632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_33
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 279
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e8eaffac1803070800000000000000
+      internalID: 8084104040003047039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_34
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 279
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70bfc5d8f113de30800000000000000
+      internalID: 4526981810874200188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_35
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 261
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c42579d98cef04a0800000000000000
+      internalID: -6624816450035702591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_36
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 263
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ca72b2df661cef0800000000000000
+      internalID: -89677280033919985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_37
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 263
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b113b1533e65a5250800000000000000
+      internalID: 5934150992862589211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_38
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 255
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6601bb90820527b20800000000000000
+      internalID: 3130652823868084326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_39
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 240
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e36e4d79e14913d40800000000000000
+      internalID: 5562389873896515134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExamDesk_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1665
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fd46ed5ba7c0d60800000000000000
+      internalID: 7857790371393494901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ExamDesk_0: 5782547296165435735
+      ExamDesk_1: -1013760989069315590
+      ExamDesk_10: 1062991168245132478
+      ExamDesk_11: 8824628424184357678
+      ExamDesk_12: 1715016876025051722
+      ExamDesk_13: 7062018627476881586
+      ExamDesk_14: -2708565418789320585
+      ExamDesk_15: -7033668877609693893
+      ExamDesk_16: 2113851918676626237
+      ExamDesk_17: -3243249630465414232
+      ExamDesk_18: -5309962220302028836
+      ExamDesk_19: -110458256434442885
+      ExamDesk_2: -2752247494899084236
+      ExamDesk_20: -5805307943945057381
+      ExamDesk_21: -2196718316882905605
+      ExamDesk_22: 6862739206052036924
+      ExamDesk_23: 2291717056128445526
+      ExamDesk_24: 2330290812347599788
+      ExamDesk_25: -5231559550054025703
+      ExamDesk_26: 7473967926618287868
+      ExamDesk_27: 8320302486463905502
+      ExamDesk_28: 2631817743018277348
+      ExamDesk_29: 3313172392523184265
+      ExamDesk_3: -6884624089899600963
+      ExamDesk_30: 8201305731088554366
+      ExamDesk_31: -2729906295459150867
+      ExamDesk_32: -5934225832497162632
+      ExamDesk_33: 8084104040003047039
+      ExamDesk_34: 4526981810874200188
+      ExamDesk_35: -6624816450035702591
+      ExamDesk_36: -89677280033919985
+      ExamDesk_37: 5934150992862589211
+      ExamDesk_38: 3130652823868084326
+      ExamDesk_39: 5562389873896515134
+      ExamDesk_4: 5516341340892290454
+      ExamDesk_40: 7857790371393494901
+      ExamDesk_5: -1560928510050335272
+      ExamDesk_6: -4116458692907548327
+      ExamDesk_7: -8412019744147911100
+      ExamDesk_8: 8746635700956741402
+      ExamDesk_9: -313770452430065377
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
