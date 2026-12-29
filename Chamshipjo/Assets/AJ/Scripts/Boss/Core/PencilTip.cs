@@ -23,6 +23,16 @@ namespace Chamshipjo.Boss
         PencilHint hint;
 
         public Vector2 TipPosition => transform.position;
+        KTJ.Player fairy;
+        public bool Pinned => fairy && Movable && fairy.Grip.Holding;
+        public float StudentControl => fairy && fairy.Relics.Has(KTJ.Relic.Oil) ? .5f : 1f;
+
+        public void Bind(KTJ.Player owner)
+        {
+            if (fairy) fairy.Grip.SetTarget(null);
+            fairy = owner;
+            if (fairy && Movable) fairy.Grip.SetTarget(GetComponent<CircleCollider2D>());
+        }
 
         /// <summary>고르기 패턴이 도는 동안에만 밀린다.</summary>
         public bool Movable { get; private set; }
@@ -30,6 +40,7 @@ namespace Chamshipjo.Boss
         public void SetMovable(bool value)
         {
             Movable = value;
+            if (fairy) fairy.Grip.SetTarget(value ? GetComponent<CircleCollider2D>() : null);
             velocity = Vector2.zero;
             pushed = Vector2.zero;
             ShowHint(value);
@@ -43,13 +54,17 @@ namespace Chamshipjo.Boss
             if (hint) hint.Show(show);
         }
 
-        public void Push(Vector2 push)
+        public void Push(Vector2 push) => Push(push, 1f);
+
+        public void Push(Vector2 push, float power)
         {
             // 안 밀릴 때는 반응하지 않는다. 반응이 있으면 밀린 줄 알게 된다.
             if (!Movable) return;
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
             if (hint) hint.Bump();
-            velocity = Vector2.ClampMagnitude(velocity + push, maxSpeed);
+            // A boosted hit can exceed the base cap. Small follow-up hits must not brake it.
+            velocity = Vector2.ClampMagnitude(velocity + push,
+                Mathf.Max(velocity.magnitude, maxSpeed * Mathf.Max(1, power)));
             pushed += push;
         }
 
@@ -60,7 +75,15 @@ namespace Chamshipjo.Boss
         public Vector2 Step(float deltaTime)
         {
             var move = velocity * deltaTime;
-            velocity *= Mathf.Exp(-drag * deltaTime);
+            velocity *= Mathf.Exp(-drag * StudentControl * deltaTime);
+            if (fairy && fairy.State != KTJ.PlayerState.Dead && fairy.Relics.Has(KTJ.Relic.Static))
+            {
+                Vector2 away = TipPosition - (Vector2)fairy.transform.position;
+                float distance = away.magnitude;
+                if (distance < 2.5f)
+                    move += (distance > .001f ? away / distance : Vector2.up)
+                        * ((1 - distance / 2.5f) * 4f * deltaTime);
+            }
             return move;
         }
 

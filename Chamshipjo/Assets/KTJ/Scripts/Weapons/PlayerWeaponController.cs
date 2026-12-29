@@ -9,6 +9,9 @@ namespace KTJ
         [SerializeField] bool showRange = true;
         WeaponRangeView rangeView;
         PlayerVisual visual;
+        Player owner;
+        internal PlayerRelics Relics => owner ? owner.Relics : null;
+        internal FairyEcho Echo { get; private set; }
         public WeaponFeedback Feedback { get; private set; }
         public ArcadeWeaponFx Arcade { get; private set; }
         public WeaponSounds Sounds { get; private set; }
@@ -21,7 +24,9 @@ namespace KTJ
 
         void Awake()
         {
+            owner = GetComponent<Player>();
             visual = GetComponent<PlayerVisual>();
+            Echo = new FairyEcho(this, visual);
             Arcade = GetComponent<ArcadeWeaponFx>();
             Sounds = GetComponent<WeaponSounds>();
             Feedback = gameObject.AddComponent<WeaponFeedback>();
@@ -35,6 +40,7 @@ namespace KTJ
 
         public void ResetWeapons()
         {
+            Echo.Clear();
             Feedback.Clear();
             if (Arcade) Arcade.Clear();
             index = 0;
@@ -75,7 +81,21 @@ namespace KTJ
             if (attack) Current.TryAttack();
         }
 
-        internal void Step(float dt) => Current.Step(dt);
+        internal void Step(float dt)
+        {
+            bool attacking = Current.Busy;
+            Current.Step(dt);
+            if (Relics.Has(Relic.Fairy)) Echo.Step();
+            if (!attacking || Current.Busy || !Relics.Has(Relic.Calculator)) return;
+            // Uniform draw from other unlocked weapons, including the starting hands.
+            int pick = index, count = 0;
+            for (int i = 0; i < weapons.Length; i++)
+            {
+                if (i == index || (HookPickup && !HookPickup.Available(weapons[i]))) continue;
+                if (UnityEngine.Random.Range(0, ++count) == 0) pick = i;
+            }
+            if (pick != index) Equip(pick);
+        }
         internal void ShowRange(bool allowed) => rangeView.Show(Current, showRange && allowed);
         internal void Cancel() => Current.Cancel();
     }

@@ -12,7 +12,12 @@ namespace KTJ
         public PlayerState State { get; private set; }
         public bool CanAct => State == PlayerState.Idle || State == PlayerState.Move;
 
-        public PlayerStateMachine(PlayerDataSO data) => this.data = data;
+        public PlayerStateMachine(PlayerDataSO data, PlayerRelics relics = null)
+        {
+            this.data = data;
+            this.relics = relics;
+        }
+        readonly PlayerRelics relics;
 
         public void Reset()
         {
@@ -38,7 +43,7 @@ namespace KTJ
             State = PlayerState.Dash;
             dashDirection = direction.normalized;
             remaining = data.dashDuration;
-            cooldown = data.dashCooldown;
+            cooldown = data.dashCooldown * (relics?.DashCooldown ?? 1);
             return true;
         }
 
@@ -57,10 +62,11 @@ namespace KTJ
                         ? dashDirection * (data.dashDistance * slice / data.dashDuration)
                         : Vector2.zero;
                 }
+                if (State == PlayerState.Dash) relics?.AfterDash();
                 State = PlayerState.Idle;
             }
             State = move == Vector2.zero ? PlayerState.Idle : PlayerState.Move;
-            return move * (data.speed * dt);
+            return move * (data.speed * (relics?.Speed ?? 1) * dt);
         }
     }
 }

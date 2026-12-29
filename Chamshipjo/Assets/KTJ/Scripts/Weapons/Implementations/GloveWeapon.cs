@@ -1,4 +1,3 @@
-using Chamshipjo.Boss;
 using UnityEngine;
 
 namespace KTJ
@@ -30,11 +29,8 @@ namespace KTJ
             if (Visual && isActiveAndEnabled) Visual.ResetHands();
         }
 
-        protected override void OnPencil(PencilTip tip)
-        {
-            float share = punches == 1 ? 1 : Finisher ? finisherShare : (1 - finisherShare) / (punches - 1);
-            tip.Push(Forward * (Data.impulse * share));
-        }
+        protected override float HitImpulse => Data.impulse *
+            (punches == 1 ? 1 : Finisher ? finisherShare : (1 - finisherShare) / (punches - 1));
 
         protected override void Advance(float dt)
         {
