@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KSY.Tutorial
 {
-    /// <summary>한결이가 조는 동안 손 위로 z가 떠오르고, 깨면 느낌표가 톡 뜬다.</summary>
+    /// <summary>태준이가 조는 동안 손 위로 z가 떠오르고, 깨면 느낌표가 톡 뜬다.</summary>
     public sealed class TutorialDoze : MonoBehaviour
     {
         const float PixelsPerUnit = 18f;

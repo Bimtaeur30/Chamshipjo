@@ -8,9 +8,9 @@ namespace KSY.Tutorial
     /// <summary>튜토리얼 안내 화면. 단계는 이 창구로만 글과 그림을 바꾼다.</summary>
     public class TutorialView : PixelUIAnimatedScreen
     {
-        [SerializeField] TutorialNote note;
-        [SerializeField] TutorialProgress progress;
-        [SerializeField] TutorialStamp stamp;
+        [SerializeField] TutorialQuest quest;
+        [SerializeField] TutorialHints hints;
+        [SerializeField] TutorialThumbUp thumb;
         [SerializeField] TutorialSkip skip;
         [SerializeField] TutorialEnding ending;
         [SerializeField] TutorialSound sound;
@@ -18,20 +18,18 @@ namespace KSY.Tutorial
         [Header("이야기")]
         [SerializeField] TutorialNight night;
         [SerializeField] TutorialCaption caption;
+        [SerializeField] TutorialCurtain curtain;
+        [SerializeField] TutorialDialogue dialogue;
         [SerializeField] TutorialBubble bubble;
         [SerializeField] TutorialSparkle sparkle;
         [SerializeField] TutorialSpotlight spotlight;
-        [SerializeField] string fairyName = "요정";
 
-        // 게임을 하느라 누르던 것 때문에 설명이 바로 넘어가지 않게, 글이 바뀐 뒤 이만큼은 받지 않는다.
-        const float ClickGuard = 0.9f;
-        const float SpaceGuard = 0.2f;
+        // 게임을 하느라 누르던 것 때문에 첫 말이 바로 넘어가지 않게, 이만큼은 받지 않는다.
+        const float FirstGuard = 0.6f;
+        const float NextGuard = 0.12f;
 
         public TutorialNight Night => night;
         public TutorialCaption Caption => caption;
-
-        /// <summary>도장이 종이에 닿는 순간.</summary>
-        public event Action Stamped;
 
         public event Action Skipped
         {
@@ -39,10 +37,8 @@ namespace KSY.Tutorial
             remove => skip.Skipped -= value;
         }
 
-        /// <summary>안내 글을 아직 읽는 중인지.</summary>
-        public bool Reading => note.Reading;
-        /// <summary>안내 글이 다 나오고 훑어볼 시간이 지났는지.</summary>
-        public bool Glanced => note.Glanced;
+        /// <summary>요정이나 태준이가 게임 중에 한 말을 아직 읽는 중인지.</summary>
+        public bool Reading => hints.Reading || bubble.Busy;
 
         void Awake()
         {
@@ -50,17 +46,20 @@ namespace KSY.Tutorial
             bubble.Popped += sound.Bubble;
         }
 
+        /// <param name="fairy">대화 상자가 가리지 말아야 할 요정.</param>
+        public void Setup(Transform fairy) => dialogue.Setup(fairy);
+
         /// <summary>처음 모습으로 되돌린다.</summary>
         public void ResetScreen()
         {
-            note.Hide();
-            stamp.Hide();
+            quest.Hide();
+            hints.Drop();
+            thumb.Hide();
             ending.Hide();
-            skip.Show(true);
-            skip.ResetHold();
-            progress.gameObject.SetActive(true);
-            progress.Set(0);
+            skip.Restart();
             caption.Hide();
+            curtain.Hide();
+            dialogue.Hide();
             bubble.Hide();
             sparkle.Clear();
             spotlight.Clear();
@@ -69,81 +68,92 @@ namespace KSY.Tutorial
         void Update()
         {
             float delta = Timeline.Delta;
-            note.Tick(delta);
-            progress.Tick(delta);
-            stamp.Tick(delta);
+            quest.Tick(delta);
+            hints.Tick(delta);
+            thumb.Tick(delta);
             ending.Tick(delta);
             skip.Tick(Time.unscaledDeltaTime);
         }
 
-        /// <summary>새 단계의 종이를 내린다.</summary>
-        /// <param name="step">0부터 센 단계. 종이에는 1부터 적힌다.</param>
-        public void Open(int step, string title, int goalCount)
+        /// <summary>새 단계의 할 일을 띄운다.</summary>
+        /// <param name="tasks">하나면 goalCount만큼 되풀이하고, 여러 개면 차례로 한다.</param>
+        public void Open(string title, string[] tasks, int goalCount)
         {
-            progress.Set(step);
-            note.Open(step, title, goalCount);
+            quest.Open(title, tasks, goalCount);
         }
 
-        /// <summary>요정의 말을 차례로 들려준다. Space나 마우스를 눌러야 넘어간다.</summary>
-        public IEnumerator Tell(string[] lines)
-        {
-            note.OpenStory(fairyName);
-            yield return Explain(TutorialSpot.None, lines);
-        }
+        /// <summary>요정의 말을 대화 상자로 차례로 들려준다. 마우스를 눌러야 넘어간다.</summary>
+        public IEnumerator Tell(params string[] lines) => Explain(TutorialSpot.None, lines);
 
-        /// <summary>봐야 할 곳을 짚으며 차례로 설명한다. Space나 마우스를 눌러야 넘어간다.</summary>
+        /// <summary>봐야 할 곳을 짚으며 요정이 차례로 설명한다. 마우스를 눌러야 넘어간다.</summary>
         public IEnumerator Explain(TutorialSpot spot, params string[] lines)
         {
-            while (!note.Ready) yield return null;
+            hints.Drop();
+            yield return WaitMurmur();
             if (!spot.Empty)
             {
                 spotlight.Show(spot);
                 sound.Circle();
             }
-            foreach (string line in lines)
+            for (int i = 0; i < lines.Length; i++)
             {
-                note.Explain(line);
-                yield return WaitNext(() => note.Finished, note.FinishText);
-                note.MarkRead();
+                dialogue.Ask(lines[i], spot);
+                yield return WaitClick(i == 0 ? FirstGuard : NextGuard, () => dialogue.Finished, dialogue.Finish);
             }
             spotlight.Hide();
+            dialogue.Close();
+            while (dialogue.Busy) yield return null;
+        }
+
+        /// <summary>태준이의 말을 말풍선으로 들려준다. 마우스를 눌러야 넘어간다.</summary>
+        public IEnumerator Listen(string text)
+        {
+            if (string.IsNullOrEmpty(text)) yield break;
+            hints.Drop();
+            dialogue.Close();
+            while (bubble.Busy || dialogue.Busy) yield return null;
+            bubble.Hold(text);
+            yield return WaitClick(FirstGuard, () => bubble.Finished, bubble.Finish);
+            bubble.Release();
+            yield return WaitMurmur();
         }
 
         // 저절로 넘어가지 않는다. 글이 나오는 중에 누르면 먼저 글을 다 보여 주고, 다 나온 뒤에 누르면 넘어간다.
-        IEnumerator WaitNext(Func<bool> finished, Action finish)
+        IEnumerator WaitClick(float guard, Func<bool> finished, Action finish)
         {
             for (float time = 0f; ; time += Time.unscaledDeltaTime)
             {
                 yield return null;
-                if (!NextPressed(time)) continue;
+                if (time < guard || Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) continue;
                 if (finished()) break;
                 finish();
             }
             sound.Press();
         }
 
-        static bool NextPressed(float time) =>
-            (time >= SpaceGuard && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) ||
-            (time >= ClickGuard && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
-
-        /// <summary>게임을 하는 동안 한결이의 혼잣말을 말풍선으로 띄운다. 다 읽을 만큼 떠 있다가 저절로 들어간다.</summary>
-        public void Murmur(string text) => bubble.Say(text);
-
-        /// <summary>한결이의 말을 들려준다. Space나 마우스를 눌러야 넘어간다.</summary>
-        public IEnumerator Listen(string text)
-        {
-            if (string.IsNullOrEmpty(text)) yield break;
-            yield return WaitMurmur();
-            bubble.Hold(text);
-            yield return WaitNext(() => bubble.Finished, bubble.Finish);
-            bubble.Release();
-            yield return WaitMurmur();
-        }
-
         /// <summary>게임 중에 띄운 혼잣말이 들어갈 때까지 기다린다.</summary>
         public IEnumerator WaitMurmur()
         {
             while (bubble.Busy) yield return null;
+        }
+
+        /// <summary>게임을 하는 동안 태준이의 혼잣말을 말풍선으로 띄운다. 다 읽을 만큼 떠 있다가 저절로 들어간다.</summary>
+        public void Murmur(string text) => bubble.Say(text);
+
+        /// <summary>어두운 막으로 화면을 덮고, 그 위에 장면을 설명하는 글을 띄운다.</summary>
+        public void CloseCurtain(string text)
+        {
+            curtain.Close();
+            if (text.Length > 0) caption.Show(text);
+        }
+
+        /// <summary>막이 글과 함께 위로 걷힌다.</summary>
+        public IEnumerator LiftCurtain()
+        {
+            sound.Rise();
+            yield return curtain.Lift();
+            caption.Hide();
+            curtain.Hide();
         }
 
         /// <summary>스탠드 스위치 소리.</summary>
@@ -163,42 +173,41 @@ namespace KSY.Tutorial
             sparkle.Burst(position);
         }
 
-        public void ShowNote(bool show) => note.Show(show);
+        /// <summary>게임을 이어 가면서 요정이 짧게 말한다. 앞의 말을 읽을 시간이 지난 뒤에 바뀐다.</summary>
+        /// <param name="spot">대화 상자가 가리지 말아야 할 곳.</param>
+        public void Say(string text, TutorialSpot spot) => hints.Say(text, spot, false);
 
-        /// <summary>안내 글을 바꾼다. 앞의 글을 읽을 시간이 지난 뒤에 바뀐다. [ ] 로 감싼 말은 빨갛게 나온다.</summary>
-        public void Say(string text) => note.Say(text);
-
-        /// <summary>다시 해 보라는 글.</summary>
-        public void SayRetry(string text) => note.SayRetry(text);
-
-        public void ShowKeys(TutorialKey key) => note.ShowKeys(key);
-
-        public void RaiseGoal(int current, int goalCount) => note.RaiseGoal(current, goalCount);
-
-        /// <summary>통과 도장을 찍고, 도장이 사라질 때까지 기다린다.</summary>
-        public IEnumerator Pass(int step)
+        /// <summary>요정이 게임 중에 하던 말을 그만둔다.</summary>
+        public void Hush()
         {
-            sound.StampFly();
-            yield return stamp.Play(step + 1, Timeline, () =>
-            {
-                sound.Stamp();
-                note.Jolt();
-                Stamped?.Invoke();
-            }, () =>
-            {
-                sound.Reveal();
-                note.Cheer();
-                progress.Complete(step);
-            });
+            hints.Drop();
+            dialogue.Close();
         }
+
+        /// <summary>다시 해 보라는 말.</summary>
+        public void SayRetry(string text) => hints.Say(text, TutorialSpot.None, true);
+
+        public void ShowKeys(TutorialKey key) => quest.ShowKeys(key);
+
+        /// <summary>모든 단계가 끝나 할 일이 화면 위로 사라진다.</summary>
+        public void CloseQuest() => quest.Leave();
+
+        /// <summary>할 일을 하나 해냈다.</summary>
+        /// <param name="current">지금까지 해낸 수.</param>
+        public void RaiseGoal(int current) => quest.Raise(current);
+
+        /// <summary>해냈다고 따봉을 보여 주고, 사라질 때까지 기다린다.</summary>
+        public IEnumerator Pass() => thumb.Play(Timeline, sound.Reveal);
 
         public void ShowEnding()
         {
-            note.Show(false);
-            stamp.Hide();
-            skip.Show(false);
-            progress.gameObject.SetActive(false);
+            quest.Hide();
+            hints.Drop();
+            thumb.Hide();
+            skip.Hide();
             caption.Hide();
+            curtain.Hide();
+            dialogue.Hide();
             bubble.Hide();
             sparkle.Clear();
             spotlight.Clear();
