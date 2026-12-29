@@ -96,7 +96,7 @@ namespace Exam.Tests
         void Begin(IEnumerable<QuestionData> exam)
         {
             sheet.StartExam(exam);
-            Run(2.2f);
+            Run(2.5f);
         }
 
         void Answer(bool correctly)
@@ -511,19 +511,19 @@ namespace Exam.Tests
         }
 
         [Test]
-        public void Fonts_TitleAndScoreUseDnf_EverythingElseUsesMona()
+        public void Fonts_TitleUsesDnf_EverythingElseUsesMona()
         {
             sheet.StartExam();
             int titles = 0;
             foreach (var text in sheet.GetComponentsInChildren<TMPro.TMP_Text>(true))
             {
-                bool isTitle = text.name is "Title" or "Score";
+                bool isTitle = text.name == "Title";
                 if (isTitle) titles++;
                 Assert.AreEqual($"Assets/CHG/Font/{(isTitle ? "DNFBitBitv2" : "Mona12TextKR")} SDF.asset", AssetDatabase.GetAssetPath(text.font), text.name);
                 string words = Regex.Replace(text.text + "0123456789", "<.*?>", "");
                 Assert.IsTrue(text.font.HasCharacters(words, out uint[] _, false, true), $"폰트에 없는 글자가 있다: {words}");
             }
-            Assert.AreEqual(2, titles);
+            Assert.AreEqual(1, titles);
         }
 
         [Test]
@@ -646,6 +646,40 @@ namespace Exam.Tests
         }
 
         [Test]
+        public void MoveStarted_ComesBeforeEachQuestion_WithTheTimeUntilItArrives()
+        {
+            var events = new List<string>();
+            float announced = 0f, waited = 0f;
+            sheet.QuestionMoveStarted += (i, seconds) =>
+            {
+                Assert.IsFalse(sheet.IsQuestionReady);
+                Assert.AreEqual(0f, Vector2.Distance(Blocks[i].transform.position, sheet.QuestionArea.center), 1e-3f, "움직이기 시작할 때 이미 다음 문제의 영역이어야 한다");
+                events.Add($"move {i}");
+                announced = seconds;
+                waited = 0f;
+            };
+            sheet.QuestionShown += i =>
+            {
+                events.Add($"shown {i}");
+                Assert.AreEqual(announced, waited, Step + 1e-3f, "알려준 시간에 도착해야 한다");
+            };
+            sheet.QuestionGraded += _ => events.Add("graded");
+            sheet.StartExam(new[] { Question(), Question() });
+            sheet.AnswerConfirmed += _ => tip.position = Outside;
+            RunUntil(() =>
+            {
+                waited += Step;
+                if (sheet.IsQuestionReady)
+                {
+                    sheet.BeginAnswerPhase();
+                    tip.position = sheet.CorrectPosition;
+                }
+                return events.Count == 6;
+            });
+            CollectionAssert.AreEqual(new[] { "move 0", "shown 0", "move 1", "shown 1", "graded", "graded" }, events);
+        }
+
+        [Test]
         public void StartsWithWholeSheetVisible_EvenWithManyQuestions()
         {
             void AssertWholeSheetVisible()
@@ -668,39 +702,30 @@ namespace Exam.Tests
         }
 
         [Test]
-        public void Score_AppearsOnlyAtTheTopOfTheSheet()
+        public void Exam_EndsWhereTheLastQuestionWasGraded_WithoutShowingTheScore()
         {
             ExamEffects effects = Effects();
             var exam = new List<QuestionData>();
             for (int i = 0; i < 10; i++) exam.Add(Question());
-            exam[0].passage = "사탕 3개를 먹고 2개가 남았어요. 처음 사탕은 몇 개였을까요?"; // 두 줄이라 맨 위 화면에 가장 가깝다.
-            Transform page = sheet.transform.Find("Page"), score = page.Find("Score");
-            bool finished = false;
-            sheet.ExamFinished += _ => finished = true;
+            int graded = 0, total = -1;
+            float waited = 0f;
+            sheet.QuestionGraded += _ => graded++;
+            sheet.ExamFinished += s => total = s;
             Begin(exam);
-            for (int i = 0; i < 10; i++) Answer(true);
-            RunUntil(() => { effects.Tick(Step); Assert.AreEqual(finished, score.gameObject.activeSelf, "도착하기 전에 점수가 보인다"); return finished; });
-            effects.Tick(1f);
-
-            Assert.AreEqual(5f, Eye.orthographicSize, 1e-3f, "풀 때와 같은 크기여야 한다");
-            Rect Seen(string path)
+            for (int i = 0; i < 10; i++) Answer(i != 1 && i != 9);
+            RunUntil(() => { effects.Tick(Step); return graded == 10; });
+            RunUntil(() =>
             {
-                Bounds b = page.Find(path).GetComponent<Renderer>().bounds;
-                if (page.Find(path).TryGetComponent(out TMPro.TMP_Text text)) { text.ForceMeshUpdate(); b = text.textBounds; b = new Bounds(text.transform.TransformPoint(b.center), Vector3.Scale(b.size, text.transform.lossyScale)); }
-                Vector2 min = eye.WorldToViewportPoint(b.min), max = eye.WorldToViewportPoint(b.max);
-                return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-            }
-            foreach (string part in new[] { "Title", "Score", "ScoreUnderline1", "ScoreUnderline2" })
-            {
-                Rect r = Seen(part);
-                Assert.IsTrue(r.xMin > 0f && r.yMin > 0f && r.xMax < 1f && r.yMax < 1f, $"{part}이(가) 화면 밖으로 나간다: {r}");
-            }
-            foreach (var text in Blocks[0].GetComponentsInChildren<TMPro.TMP_Text>())
-            {
-                text.ForceMeshUpdate();
-                Assert.Less(eye.WorldToViewportPoint(text.transform.TransformPoint(text.textBounds.max)).y, 0f, "1번 문제가 걸쳐 보인다");
-            }
-            Assert.AreEqual(0f, Blocks[0].transform.Find("CorrectMark").GetComponent<SpriteRenderer>().color.a, "1번 채점 표시가 걸쳐 보인다");
+                effects.Tick(Step);
+                waited += Step;
+                Assert.AreEqual(0f, Vector2.Distance(Blocks[9].transform.position, Eye.transform.position), 1e-3f, "마지막 채점 뒤에 카메라가 움직인다");
+                return total >= 0;
+            });
+            Assert.AreEqual(80, total);
+            Assert.Less(waited, 1.2f, "채점이 끝나면 바로 끝나야 한다");
+            Assert.IsFalse(sheet.IsRunning);
+            Assert.IsTrue(MarkVisible(Blocks[9], "WrongMark"));
+            foreach (var text in sheet.GetComponentsInChildren<TMPro.TMP_Text>()) Assert.AreNotEqual("80", text.text, "시험지에 점수가 보인다");
         }
 
         [Test]
@@ -718,20 +743,15 @@ namespace Exam.Tests
             Assert.IsFalse(sheet.IsQuestionReady);
             Assert.AreEqual(0f, sheet.CurrentBlock.Choices[0].HeldTime);
 
-            Run(0.3f);
+            Run(0.6f);
             tip.position = sheet.CorrectPosition;
             Run(3.1f);
             Assert.AreEqual(1, confirmed, "이동 중에 시작한 답안 페이즈가 도착 후 이어져야 한다");
         }
 
-        // 실제로 그려진 화면에서 테두리가 막 지나간 곳(12시 조금 뒤)의 색을 읽는다.
-        Color GaugeColorOnScreen(AnswerChoice choice)
+        // 실제로 그려진 화면에서 그 자리의 색을 읽는다.
+        Color ColorOnScreen(Vector3 spot)
         {
-            var gauge = choice.transform.Find("Gauge").GetComponent<SpriteRenderer>();
-            float radius = gauge.sharedMaterial.GetFloat("_Radius") * gauge.bounds.extents.y;
-            const float turn = 0.05f * 2f * Mathf.PI;
-            Vector3 spot = gauge.transform.position + new Vector3(Mathf.Sin(turn), Mathf.Cos(turn)) * radius;
-
             var screen = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             var image = new Texture2D(960, 540, TextureFormat.RGB24, false);
             created.Add(screen);
@@ -751,26 +771,48 @@ namespace Exam.Tests
         }
 
         [Test]
-        public void Gauge_TurnsFromYellowToOrange_AsItFills()
+        public void Gauge_ClosesInOnTheCircle_AndGetsClearer_AsItFills()
         {
             Begin(new[] { Question() });
             AnswerChoice choice = sheet.CurrentBlock.Choices[0];
-            var material = choice.transform.Find("Gauge").GetComponent<SpriteRenderer>().sharedMaterial;
-            Color start = material.GetColor("_StartColor"), end = material.GetColor("_EndColor");
+            var gauge = choice.transform.Find("Gauge").GetComponent<SpriteRenderer>();
+            Material material = gauge.sharedMaterial;
+            Color color = material.GetColor("_RingColor");
+            float startRadius = material.GetFloat("_StartRadius"), endRadius = material.GetFloat("_Radius"), startAlpha = material.GetFloat("_StartAlpha");
+            Assert.Greater(startRadius, endRadius, "바깥에서 안으로 조여들어야 한다");
+            Assert.Less(startAlpha, 1f, "처음에는 흐려야 한다");
+            Assert.LessOrEqual(startRadius + material.GetFloat("_Thickness") / 2f, 1f, "스프라이트 밖으로 잘리면 안 된다");
+
+            // 조준원이 그 정도로 찼을 때 지나는 자리 (12시 조금 뒤)
+            Vector3 Spot(float progress)
+            {
+                const float turn = 0.05f * 2f * Mathf.PI;
+                float radius = Mathf.Lerp(startRadius, endRadius, progress) * gauge.bounds.extents.y;
+                return gauge.transform.position + new Vector3(Mathf.Sin(turn), Mathf.Cos(turn)) * radius;
+            }
+
+            void AssertSame(Color expected, Color seen, string message)
+            {
+                Assert.AreEqual(expected.r, seen.r, 0.03f, message);
+                Assert.AreEqual(expected.g, seen.g, 0.03f, message);
+                Assert.AreEqual(expected.b, seen.b, 0.03f, message);
+            }
+
             sheet.BeginAnswerPhase();
             tip.position = choice.Center;
-
-            float lastGreen = 1f;
-            foreach (float charge in new[] { 0.2f, 0.5f, 0.9f })
+            float last = 0f;
+            foreach (float charge in new[] { 0.1f, 0.5f, 0.9f })
             {
                 while (sheet.HoldProgress < charge) sheet.Tick(0.02f);
-                Color seen = GaugeColorOnScreen(choice);
-                Color expected = Color.Lerp(start.linear, end.linear, Charged(choice)).gamma;
-                Assert.AreEqual(expected.r, seen.r, 0.03f, $"{charge}");
-                Assert.AreEqual(expected.g, seen.g, 0.03f, $"{charge}");
-                Assert.AreEqual(expected.b, seen.b, 0.03f, $"{charge}");
-                Assert.Less(seen.g, lastGreen, "찰수록 노랑에서 주황으로 진해져야 한다");
-                lastGreen = seen.g;
+                float progress = Charged(choice);
+                Color seen = ColorOnScreen(Spot(progress)), left = ColorOnScreen(Spot(last));
+                gauge.enabled = false;
+                Color behind = ColorOnScreen(Spot(progress)), leftBehind = ColorOnScreen(Spot(last));
+                gauge.enabled = true;
+
+                AssertSame(Color.Lerp(behind.linear, color.linear, Mathf.Lerp(startAlpha, 1f, progress)).gamma, seen, $"{charge}");
+                if (last > 0f) AssertSame(leftBehind, left, $"{charge}: 지나온 자리에는 남지 않아야 한다");
+                last = progress;
             }
         }
 
@@ -784,10 +826,10 @@ namespace Exam.Tests
             Material material = gauge.sharedMaterial;
             float fontPixel = choice.Find("Number").GetComponent<TMPro.TMP_Text>().fontSize * 0.1f / 12f; // Mona12는 12픽셀 폰트이고 글자 크기 10이 월드 1이다.
             Assert.AreEqual(fontPixel, ring.transform.lossyScale.x / ring.sprite.pixelsPerUnit, 1e-4f, "동그라미");
-            Assert.AreEqual(fontPixel, gauge.bounds.size.x / material.GetFloat("_Pixels"), 1e-4f, "차오르는 테두리");
+            Assert.AreEqual(fontPixel, gauge.bounds.size.x / material.GetFloat("_Pixels"), 1e-4f, "조준원");
             Assert.AreEqual(FilterMode.Point, ring.sprite.texture.filterMode);
 
-            // 동그라미의 모든 픽셀이 테두리가 칠하는 범위 안에 있어야 다 찼을 때 검은 선이 남지 않는다.
+            // 동그라미의 모든 픽셀이 다 조여든 조준원이 칠하는 범위 안에 있어야 다 찼을 때 검은 선이 남지 않는다.
             var image = new Texture2D(2, 2);
             created.Add(image);
             image.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(ring.sprite)));
@@ -878,7 +920,7 @@ namespace Exam.Tests
             Assert.IsFalse(other.IsMarked);
             Assert.AreEqual(0f, Charged(other), "다른 원의 게이지는 지워져야 한다");
             chosen.Tick(1f);
-            Assert.AreEqual(1f, Burst(chosen), "테두리는 퍼지며 사라져야 한다");
+            Assert.AreEqual(1f, Burst(chosen), "조준원은 사라져야 한다");
             Assert.IsTrue(Checked(chosen), "고른 답에 체크가 남아야 한다");
             Assert.IsFalse(Checked(other));
         }
@@ -958,7 +1000,7 @@ namespace Exam.Tests
             Assert.IsTrue(finished);
             Assert.AreEqual(4, graded);
             Assert.Greater(drawing, 0.4f);
-            Assert.AreEqual(0f, Vector2.Distance(sheet.GetComponentInChildren<ExamPage>().Header.center, Eye.transform.position), 1e-3f);
+            Assert.AreEqual(0f, Vector2.Distance(sheet.Blocks[4].transform.position, Eye.transform.position), 1e-3f, "마지막 문제를 보던 자리에서 끝나야 한다");
             Assert.AreEqual("OXOXO", Grades());
         }
 
@@ -1042,12 +1084,13 @@ namespace Exam.Tests
             view.MoveToQuestion(to);
             float last = 0f, lastStep = float.MaxValue;
             bool arrived = false;
+            float step = view.MoveDuration / 10f + 1e-4f;
             for (int i = 0; i < 10; i++)
             {
-                arrived = view.Tick(0.1001f);
+                arrived = view.Tick(step);
                 Assert.AreEqual(5f, Eye.orthographicSize, 1e-3f, "문제끼리 이동할 때는 크기가 그대로여야 한다");
                 float gone = Vector2.Distance(from, Eye.transform.position) / Vector2.Distance(from, to);
-                if (i == 2) Assert.Greater(gone, 0.6f, "초반에 대부분 이동해야 한다");
+                if (i == 2) Assert.Greater(gone, 0.5f, "초반에 절반 넘게 이동해야 한다");
                 Assert.Less(gone - last, lastStep, "갈수록 느려져야 한다");
                 lastStep = gone - last;
                 last = gone;
@@ -1129,7 +1172,35 @@ namespace Exam.Tests
             Assert.AreEqual(2, widest.Count);
             Assert.AreEqual(0f, widest[0], 1e-4f, "맞았을 때는 화면이 흔들리면 안 된다");
             Assert.Greater(widest[1], 0f);
-            Assert.AreEqual(0f, last, 1e-4f, "점수가 나올 때는 멎어 있어야 한다");
+            Assert.AreEqual(0f, last, 1e-4f, "시험이 끝날 때는 멎어 있어야 한다");
+        }
+
+        // 구김은 문제 한 칸마다 깨끗한 줄에서 이어지므로, 종이 길이가 칸 단위로 맞으면 어디서도 잘리지 않는다.
+        [Test]
+        public void Paper_RepeatsItsPicture_WithoutStretchingOrCuttingCreases([Values(3, 7, 10, 14)] int count)
+        {
+            var exam = new List<QuestionData>();
+            for (int i = 0; i < count; i++) exam.Add(Question());
+            sheet.StartExam(exam);
+
+            var paper = sheet.transform.Find("Page/Paper").GetComponent<SpriteRenderer>();
+            Sprite sprite = paper.sprite;
+            Assert.AreEqual(SpriteDrawMode.Tiled, paper.drawMode);
+            Assert.AreEqual(Vector3.one, paper.transform.lossyScale);
+            Assert.AreEqual(paper.size.x, sprite.bounds.size.x, 1e-3f, "가로는 그림 한 장과 같아야 한다");
+            Assert.AreEqual(FilterMode.Point, sprite.texture.filterMode);
+
+            const float cell = 70f; // 문제 한 칸의 픽셀 수
+            float bottom = sprite.border.y, top = sprite.border.w, middle = paper.size.y * sprite.pixelsPerUnit - bottom - top;
+            Assert.AreEqual(Mathf.Round(middle / cell), middle / cell, 1e-3f, "가운데가 칸 단위로 끝나야 한다");
+
+            var image = new Texture2D(2, 2);
+            created.Add(image);
+            image.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(sprite)));
+            Assert.AreEqual(image.height, sprite.texture.height, "가져올 때 줄어들면 안 된다");
+            int first = image.height - 1 - (int)top;
+            for (int y = first; y > bottom; y -= (int)cell)
+                Assert.AreEqual(image.GetPixels(0, first, image.width, 1), image.GetPixels(0, y, image.width, 1), $"{y}번째 줄에 구김이 걸쳐 있다");
         }
 
         // 순서가 같으면 카메라와의 거리로 정해져서, 원근 카메라에서는 그림자가 종이를 덮을 수 있다.
@@ -1181,33 +1252,6 @@ namespace Exam.Tests
             foreach (AnswerChoice c in Blocks[0].Choices) Assert.IsFalse(Checked(c), "지난 시험의 체크가 남아 있다");
             Assert.AreEqual(0f, Charged(Blocks[0].Choices[0]));
             Assert.AreEqual(2, sheet.GetComponentsInChildren<QuestionBlock>().Length);
-        }
-
-        [Test]
-        public void ScoreShownAtEnd_AndClearedOnRestart()
-        {
-            ExamEffects effects = Effects();
-            Transform score = sheet.transform.Find("Page/Score");
-            var underline = sheet.transform.Find("Page/ScoreUnderline2").GetComponent<LineRenderer>();
-            var exam = new[] { Question(), Question() };
-            Begin(exam);
-            Answer(true);
-            Answer(false);
-            Assert.IsFalse(score.gameObject.activeSelf, "채점이 끝나기 전에 점수가 보이면 안 된다");
-            for (int i = 0; i < 2000 && sheet.IsRunning; i++)
-            {
-                Assert.IsFalse(score.gameObject.activeSelf, "채점하는 동안에는 점수가 보이면 안 된다");
-                sheet.Tick(0.02f);
-                effects.Tick(0.02f);
-            }
-            effects.Tick(1f);
-            Assert.IsTrue(score.gameObject.activeSelf);
-            Assert.AreEqual("50", score.GetComponent<TMPro.TMP_Text>().text);
-            Assert.IsTrue(underline.enabled);
-
-            Begin(exam);
-            Assert.IsFalse(score.gameObject.activeSelf);
-            Assert.IsFalse(underline.enabled);
         }
 
         [Test]
