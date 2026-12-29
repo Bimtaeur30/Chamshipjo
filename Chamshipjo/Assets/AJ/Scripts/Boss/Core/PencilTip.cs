@@ -68,7 +68,11 @@ namespace Chamshipjo.Boss
             velocity = Vector2.ClampMagnitude(velocity + push,
                 Mathf.Max(velocity.magnitude, maxSpeed * Mathf.Max(1, power)));
             pushed += push;
+            LastPushedAt = Time.time;
         }
+
+        /// <summary>요정이 마지막으로 밀거나 끈 시각 (Time.time).</summary>
+        public float LastPushedAt { get; private set; } = -99f;
 
         /// <summary>무기가 연필을 직접 끌고 다니는 중인지. 그동안에는 지나가는 원에 걸리지 않는다.</summary>
         public bool Steered => Time.time < steeredUntil;
@@ -83,6 +87,7 @@ namespace Chamshipjo.Boss
             velocity = steerVelocity;
             pushed += steerVelocity * Time.fixedDeltaTime;
             steeredUntil = Time.time + 0.1f;
+            LastPushedAt = Time.time;
         }
 
         /// <summary>끌던 연필을 놓는다. 미끄러지지 않고 그 자리에 선다.</summary>
