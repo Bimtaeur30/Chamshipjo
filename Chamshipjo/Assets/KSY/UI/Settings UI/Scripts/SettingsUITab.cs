@@ -20,7 +20,7 @@ public class SettingsUITab : MonoBehaviour
 
     RectTransform rect;
     Vector2 contentHome;
-    TitleUISpring height;
+    PixelUISpring height;
     float hopTime = float.PositiveInfinity;
 
     public Button Button => button;
@@ -46,7 +46,7 @@ public class SettingsUITab : MonoBehaviour
     {
         hopTime += deltaTime;
         height.Step(hidden ? HiddenY : selected ? SelectedY : NormalY, 5.5f, 0.6f, deltaTime);
-        float y = Mathf.Round(height.Value - HopHeight * SettingsUI.Arc(hopTime / HopTime));
+        float y = Mathf.Round(height.Value - HopHeight * PixelUIEase.Arc(hopTime / HopTime));
         rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -y * pixelSize);
     }
 }

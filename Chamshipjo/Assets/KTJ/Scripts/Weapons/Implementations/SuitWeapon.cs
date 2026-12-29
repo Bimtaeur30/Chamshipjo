@@ -15,6 +15,9 @@ namespace KTJ
         bool assembled;
         int locked;
         protected override float Impact => 1.15f;
+        internal Sprite Fin => fin;
+        internal Sprite Thruster => thruster;
+        internal override Sprite PrizeSprite => core;
         public override float Width => 1.3f;
         public Vector2 PushStart { get; private set; }
         public Vector2 PushDirection => Busy ? Forward : (Vector2)transform.right;

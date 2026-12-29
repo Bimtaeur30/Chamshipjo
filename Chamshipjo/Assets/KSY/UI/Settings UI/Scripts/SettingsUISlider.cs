@@ -10,7 +10,7 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
     [Tooltip("자석까지 그어지는 색연필 선.")]
     [SerializeField] RectTransform line;
     [SerializeField] Text percent;
-    [SerializeField] TitleUILetters percentLetters;
+    [SerializeField] PixelUILetters percentLetters;
     [SerializeField] SettingsUIPiece magnet;
     [SerializeField] Graphic magnetShadow;
 
@@ -32,8 +32,8 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
 
     const int RestFrame = 0, LiftedFrame = 1, FlatFrame = 2;
 
-    TitleUISpring position;
-    TitleUISpring lift;
+    PixelUISpring position;
+    PixelUISpring lift;
     float dropTime = float.PositiveInfinity;
     float flatTime = float.PositiveInfinity;
     float hopTime = float.PositiveInfinity;
@@ -45,10 +45,10 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
     public override bool Complete => Written >= 1f && magnet.Attached;
     protected override bool Highlighted => base.Highlighted || grabbed;
 
-    public override void Setup(SettingsUI owner, RectTransform board, Transform fallingLayer, SettingsUIErase erase, float pixelSize)
+    public override void Setup(SettingsUIBoard board)
     {
-        base.Setup(owner, board, fallingLayer, erase, pixelSize);
-        magnet.Setup(fallingLayer, pixelSize);
+        base.Setup(board);
+        magnet.Setup(board);
         shadowRect = magnetShadow.rectTransform;
         shadowHome = shadowRect.anchoredPosition;
     }
@@ -64,16 +64,16 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (!Owner.AcceptsInput) return;
+        if (!Board.AcceptsInput) return;
         if (!RectTransformUtility.RectangleContainsScreenPoint(track, eventData.position, eventData.pressEventCamera)) return;
         grabbed = true;
-        Owner.Sound.MagnetGrab();
+        Board.Sound.MagnetGrab();
         Follow(eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (grabbed && Owner.AcceptsInput) Follow(eventData);
+        if (grabbed && Board.AcceptsInput) Follow(eventData);
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -94,13 +94,13 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
         SettingsUIData.Set(Key, level);
         ShowPercent();
         hopTime = 0f;
-        Owner.Sound.Step((float)level / SettingsUIData.Levels);
+        Board.Sound.Step((float)level / SettingsUIData.Levels);
 
         Vector2 spot = new Vector2(ZeroX + level * StepWidth, -CenterLine);
-        Owner.Puff(spot, 3, up ? 180f : 0f, 50f, 55f, 0.22f);
+        Board.Puff(spot, 3, up ? 180f : 0f, 50f, 55f, 0.22f);
         if (level != 0 && level != SettingsUIData.Levels) return;
-        Owner.Puff(spot, 7, up ? 0f : 180f, 70f, 90f, 0.3f);
-        Owner.Shake(new Vector2(up ? 1f : -1f, 0f));
+        Board.Puff(spot, 7, up ? 0f : 180f, 70f, 90f, 0.3f);
+        Board.Shake(new Vector2(up ? 1f : -1f, 0f));
     }
 
     void ShowPercent() => percent.text = Value * SettingsUIData.Levels + "%";
@@ -108,9 +108,9 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
     void Stick()
     {
         flatTime = 0f;
-        Owner.Ring(new Vector2(ZeroX + Value * StepWidth, -CenterLine));
-        Owner.Shake(new Vector2(0f, -1.5f));
-        Owner.Sound.MagnetStick();
+        Board.Ring(new Vector2(ZeroX + Value * StepWidth, -CenterLine));
+        Board.Shake(new Vector2(0f, -1.5f));
+        Board.Sound.MagnetStick();
     }
 
     public override void Refresh()
@@ -128,12 +128,8 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
         lift.Reset();
     }
 
-    public override void Knock(float left, float right, float direction)
-    {
-        if (!magnet.Attached || !Reached(ZeroX + position.Value, left, right, direction)) return;
-        magnet.Knock(direction);
-        Owner.Sound.Knock();
-    }
+    public override void Knock(float left, float right, float direction) =>
+        KnockPiece(magnet, ZeroX + position.Value, left, right, direction);
 
     public override void Clear()
     {
@@ -161,11 +157,7 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
         line.sizeDelta = new Vector2(Mathf.Max(0f, Mathf.Round(position.Value) + LineWidthAtZero) * PixelSize, line.sizeDelta.y);
         ShowMagnet();
         magnet.Tick(deltaTime);
-        for (int i = 0; i < percentLetters.Count; i++)
-        {
-            float hop = HopHeight * SettingsUI.Arc((hopTime - i * HopDelay) / HopTime);
-            percentLetters.Move(i, new Vector2(0f, Mathf.Round(hop) * PixelSize));
-        }
+        percentLetters.Hop(hopTime, HopDelay, HopTime, HopHeight, PixelSize);
     }
 
     void ShowMagnet()
@@ -180,7 +172,7 @@ public class SettingsUISlider : SettingsUIRow, IPointerDownHandler, IPointerUpHa
         magnet.Place(new Vector2(position.Value, height * 0.8f - (flat ? 2f : 0f)), lifted ? LiftedFrame : flat ? FlatFrame : RestFrame);
 
         // 들어 올릴수록 그림자가 오른쪽 아래로 벌어진다.
-        Vector2 cast = new Vector2(Mathf.Round(position.Value + height * 0.6f), Mathf.Round(-height * 0.7f));
+        Vector2 cast = PixelUIDots.Round(new Vector2(position.Value + height * 0.6f, -height * 0.7f));
         shadowRect.anchoredPosition = shadowHome + cast * PixelSize;
     }
 }

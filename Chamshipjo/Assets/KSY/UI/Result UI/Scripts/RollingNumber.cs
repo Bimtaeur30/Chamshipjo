@@ -40,7 +40,7 @@ public class RollingNumber : MonoBehaviour
     }
 
     /// <summary>seconds 동안 굴러가다가 value에서 멈춘다. impact가 클수록 세게 멈춘다. 숫자가 하나 지나갈 때마다 onPass를 부른다.</summary>
-    public IEnumerator Roll(int value, float seconds, float speed, float impact, Action onPass)
+    public IEnumerator Roll(int value, float seconds, float impact, PixelUITimeline timeline, Action onPass)
     {
         // 값과 자릿수가 같은 숫자들이 차례로 지나가고, 마지막에 정확히 value가 온다.
         int range = 10;
@@ -50,12 +50,12 @@ public class RollingNumber : MonoBehaviour
         numberMask.enabled = true;
         float time = 0f;
         int lastIndex = 0;
-        for (; time < WindUpTime; time += Time.unscaledDeltaTime * speed)
+        for (; time < WindUpTime; time += timeline.Delta)
         {
-            reel.Pose(hop: -WindUp * EaseOut(time / WindUpTime));
+            reel.Pose(hop: -WindUp * EaseWindUp(time / WindUpTime));
             yield return null;
         }
-        for (; time < seconds; time += Time.unscaledDeltaTime * speed)
+        for (; time < seconds; time += timeline.Delta)
         {
             float passed = count * EaseRoll((time - WindUpTime) / (seconds - WindUpTime));
             int index = (int)passed;
@@ -79,7 +79,7 @@ public class RollingNumber : MonoBehaviour
 
     static int Wrap(int number, int range) => (number % range + range) % range;
 
-    static float EaseOut(float t) => 1f - (1f - t) * (1f - t);
+    static float EaseWindUp(float t) => 1f - (1f - t) * (1f - t);
 
     // 빠르게 흘러가다가 마지막 몇 개는 하나씩 눈에 보이게 느려진다.
     static float EaseRoll(float t) => 1f - Mathf.Pow(1f - t, 1.7f);

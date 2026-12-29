@@ -12,7 +12,9 @@ namespace KTJ
         protected virtual bool Pull => false;
         protected override Vector2 ImpactDirection => Pull ? -Forward : Forward;
         public bool Connected => Target && Target.Movable;
-        public float MaxDistance => maxDistance;
+        public float MaxDistance => maxDistance * (Connected ? HitPower : Power);
+        internal bool IsPull => Pull;
+        internal float BaseDistance => maxDistance;
         float remaining;
         float attachedAt;
         protected float AttachedTime => Elapsed - attachedAt;
@@ -23,7 +25,6 @@ namespace KTJ
             Target = tip;
             attachedAt = Elapsed;
             remaining = maxDistance;
-            tip.Push((Pull ? -Forward : Forward) * Data.impulse);
         }
 
         protected override void Rest() => Target = null;
@@ -55,11 +56,12 @@ namespace KTJ
             float u = Mathf.Clamp01(AttachedTime * transportSpeed / maxDistance);
             float budget = maxDistance * (u + .48f * u * (1 - u));
             float distance = Mathf.Clamp(budget - (maxDistance - remaining), 0, remaining);
-            if (Pull) distance = Mathf.Min(distance, toOwner.magnitude - .5f);
             remaining = u >= 1 ? 0 : remaining - distance;
             OnDrive(position, direction);
+            distance *= HitPower;
+            if (Pull) distance = Mathf.Min(distance, toOwner.magnitude - .5f);
             if (hasEffects) effects.Drive(direction * distance);
-            else Target.Push(direction * (distance * 5f));
+            else Target.Push(direction * (distance * 5f), HitPower);
         }
 
         // Follow the final hand position after the answer coroutine has applied movement.

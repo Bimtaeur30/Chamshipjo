@@ -1,16 +1,15 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>초기화, 저장하기, 돌아가기 버튼. 올리면 테두리가 밝아지고 누르면 오므라들었다가 펴진다.</summary>
-public class SettingsUIBox : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class SettingsUIBox : PixelUIHoverable
 {
     [SerializeField] Button button;
     [SerializeField] RectTransform frame;
     [SerializeField] Image fill;
     [SerializeField] SettingsUIOutline edge;
     [SerializeField] Text label;
-    [SerializeField] TitleUILetters letters;
+    [SerializeField] PixelUILetters letters;
     [Tooltip("눌렀을 때 테두리를 따라 그어지는 선. 저장하기에만 있다.")]
     [SerializeField] SettingsUIOutline stroke;
 
@@ -35,7 +34,6 @@ public class SettingsUIBox : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     Vector2 labelHome;
     Color normalText;
     string normalLabel;
-    bool hovered;
     float pressTime = float.PositiveInfinity;
     float hopTime = float.PositiveInfinity;
 
@@ -49,12 +47,6 @@ public class SettingsUIBox : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         normalLabel = label.text;
         Unmark();
     }
-
-    public void OnPointerEnter(PointerEventData eventData) => hovered = true;
-
-    public void OnPointerExit(PointerEventData eventData) => hovered = false;
-
-    void OnDisable() => hovered = false;
 
     public void Press() => pressTime = 0f;
 
@@ -93,14 +85,10 @@ public class SettingsUIBox : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         frame.sizeDelta = size - Vector2.one * (2f * shrink * pixelSize);
 
         Color tint = fill.color;
-        tint.a = pressTime < PressTime ? PressAlpha : hovered ? HoverAlpha : NormalAlpha;
+        tint.a = pressTime < PressTime ? PressAlpha : Hovered ? HoverAlpha : NormalAlpha;
         fill.color = tint;
-        edge.color = hovered ? brightEdge : normalEdge;
+        edge.color = Hovered ? brightEdge : normalEdge;
 
-        for (int i = 0; i < letters.Count; i++)
-        {
-            float hop = HopHeight * SettingsUI.Arc((hopTime - i * LetterDelay) / HopTime);
-            letters.Move(i, new Vector2(0f, Mathf.Round(hop) * pixelSize));
-        }
+        letters.Hop(hopTime, LetterDelay, HopTime, HopHeight, pixelSize);
     }
 }

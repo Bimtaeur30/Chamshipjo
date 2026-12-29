@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// 같은 오브젝트의 글씨나 그림을 왼쪽부터 써 나가고, 지우개가 지나간 자리를 도려낸다.
-/// 글자를 움직이는 TitleUILetters가 있으면 그 아래에 둔다.
+/// 글자를 움직이는 UILetters가 있으면 그 아래에 둔다.
 /// </summary>
 public class SettingsUIWipe : BaseMeshEffect
 {
@@ -15,11 +15,11 @@ public class SettingsUIWipe : BaseMeshEffect
     static readonly UIVertex[] Quad = new UIVertex[QuadVertices];
 
     RectTransform board;
-    SettingsUIErase erase;
+    SettingsUIErasedArea erase;
     float pixelSize;
     float writtenTo;
 
-    public void Setup(RectTransform boardRect, SettingsUIErase eraseMarks, float dotSize)
+    public void Setup(RectTransform boardRect, SettingsUIErasedArea eraseMarks, float dotSize)
     {
         board = boardRect;
         erase = eraseMarks;
@@ -64,15 +64,15 @@ public class SettingsUIWipe : BaseMeshEffect
 
         float left = piece.Min.x;
         float right = Mathf.Min(piece.Max.x, writtenTo * pixelSize - origin.x);
-        float rubTop = -SettingsUIErase.Top * pixelSize - origin.y;
-        float rubBottom = -SettingsUIErase.Bottom * pixelSize - origin.y;
+        float rubTop = -SettingsUIErasedArea.Top * pixelSize - origin.y;
+        float rubBottom = -SettingsUIErasedArea.Bottom * pixelSize - origin.y;
         piece.AddTo(mesh, left, right, Mathf.Max(piece.Min.y, rubTop), piece.Max.y);
         piece.AddTo(mesh, left, right, piece.Min.y, Mathf.Min(piece.Max.y, rubBottom));
 
-        for (int band = 0; band < SettingsUIErase.BandCount; band++)
+        for (int band = 0; band < SettingsUIErasedArea.BandCount; band++)
         {
-            float top = Mathf.Min(piece.Max.y, -SettingsUIErase.BandTop(band) * pixelSize - origin.y);
-            float bottom = Mathf.Max(piece.Min.y, -SettingsUIErase.BandBottom(band) * pixelSize - origin.y);
+            float top = Mathf.Min(piece.Max.y, -SettingsUIErasedArea.BandTop(band) * pixelSize - origin.y);
+            float bottom = Mathf.Max(piece.Min.y, -SettingsUIErasedArea.BandBottom(band) * pixelSize - origin.y);
             Vector2 erased = fixture && !erase.Everything ? Vector2.zero : erase.Range(band);
             if (erased.x == erased.y)
             {

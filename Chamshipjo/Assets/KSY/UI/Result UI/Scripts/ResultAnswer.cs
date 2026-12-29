@@ -1,14 +1,11 @@
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 /// <summary>
 /// 성적표 답안지의 한 칸. 마우스를 올리고 있는 동안에만 칸이 칠해지고, 고르면 번호 자리에 체크가 슥삭 그어진다.
 /// </summary>
-public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler
+public class ResultAnswer : PixelUIMenuItem<ResultSound>
 {
-    [SerializeField] Button button;
     [Tooltip("마우스를 올리고 있는 동안 칸에 깔리는 색.")]
     [SerializeField] GameObject hoverFill;
     [Tooltip("골랐을 때 번호를 덮는 빈 동그라미. 이 안에 체크가 그어진다.")]
@@ -18,9 +15,6 @@ public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] JellyPart checkJelly;
     [Tooltip("체크를 다 그었을 때 함께 출렁이는 답안지.")]
     [SerializeField] JellyPart sheet;
-
-    [Header("고르면 실행할 동작 (체크가 잠깐 보인 뒤에 실행된다)")]
-    [SerializeField] UnityEvent onChosen;
 
     // 왼쪽 위에서 꼭짓점까지 슥 내려오고, 잠깐 멈췄다가, 오른쪽 위로 삭 올라간다.
     const float DownTime = 0.12f;
@@ -33,17 +27,9 @@ public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public const float UpStart = DownTime + HoldTime;
     public const float CheckTime = UpStart + UpTime;
 
-    ResultSound sound;
-    bool pointerInside;
-
-    public Button Button => button;
-
-    /// <summary>ResultReport가 시작할 때 효과음을 넘겨준다.</summary>
-    public void Setup(ResultSound resultSound) => sound = resultSound;
-
     public void SetInteractable(bool interactable)
     {
-        button.interactable = interactable;
+        Button.interactable = interactable;
         UpdateHover();
     }
 
@@ -71,50 +57,27 @@ public class ResultAnswer : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     static float StrokeLength(float time)
     {
-        if (time < DownTime)
-        {
-            float down = time / DownTime;
-            return Corner * down * down * (3f - 2f * down);
-        }
-        if (time < DownTime + HoldTime) return Corner;
-        float left = 1f - (time - DownTime - HoldTime) / UpTime;
-        return 1f - (1f - Corner) * left * left * left;
-    }
-
-    public void InvokeChosen()
-    {
-        onChosen.Invoke();
-    }
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        pointerInside = true;
-        UpdateHover();
-        if (button.interactable) sound.Hover();
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        pointerInside = false;
-        UpdateHover();
+        if (time < DownTime) return Corner * PixelUIEase.InOut(time / DownTime);
+        if (time < UpStart) return Corner;
+        return Mathf.Lerp(Corner, 1f, PixelUIEase.Out((time - UpStart) / UpTime));
     }
 
     // 아직 고를 수 없을 때 누르면 맨 땅을 누른 소리가 난다.
-    public void OnPointerDown(PointerEventData eventData)
+    public override void OnPointerDown(PointerEventData eventData)
     {
-        if (button.interactable) sound.ClickAnswer();
-        else sound.ClickGround();
+        if (Button.interactable) Sound.ClickAnswer();
+        else Sound.ClickGround();
     }
 
-    void OnDisable()
+    protected override void OnHoverChanged()
     {
-        pointerInside = false;
         UpdateHover();
+        if (Hovered && Button.interactable) Sound.Hover();
     }
 
     // 연출이 끝나기 전에 미리 올려 둔 마우스도 누를 수 있게 되는 순간 칠해진다.
     void UpdateHover()
     {
-        hoverFill.SetActive(pointerInside && button.interactable);
+        hoverFill.SetActive(Hovered && Button.interactable);
     }
 }

@@ -22,9 +22,7 @@ public class InkFrames : MonoBehaviour
         int last = columns * rows - 1;
         // 0.001은 딱 떨어지는 값이 계산 오차로 한 장면 앞에 머물지 않게 한다.
         int frame = Mathf.Min(last, Mathf.FloorToInt(progress * last + 0.001f));
-        float width = 1f / columns;
-        float height = 1f / rows;
-        picture.uvRect = new Rect(frame % columns * width, 1f - (frame / columns + 1) * height, width, height);
+        picture.uvRect = PixelUIFrames.Cell(frame, columns, rows);
         picture.enabled = true;
     }
 }

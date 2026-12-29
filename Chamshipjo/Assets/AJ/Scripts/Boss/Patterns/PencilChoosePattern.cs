@@ -149,6 +149,7 @@ namespace Chamshipjo.Boss
                 }
                 if (stagger > 0f) position = Vector2.Lerp(current, position, staggerControl);
                 else if (caught) position = Vector2.Lerp(current, position, caughtControl);
+                position = Vector2.Lerp(current, position, tip.StudentControl);
                 position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * (PushScale * knockbackScale));
 
                 // 방금 친 연필이 원 근처를 지나가면 걸려서 멈춘다. 친 자리의 원에는 다시 안 걸린다.
@@ -182,6 +183,7 @@ namespace Chamshipjo.Boss
                     position = Vector2.MoveTowards(position, caught.Position, catchPull * Time.deltaTime);
                     if (!Near(position, caught)) caught = null;
                 }
+                if (tip.Pinned) position = current;
                 hand.Place(position, 0f);
                 OnTick(ctx, position, Time.deltaTime);
                 // 연필이 다른 원에 올라가 있는 동안에는 "이거다" 표시를 숨긴다.

@@ -12,14 +12,14 @@ public class SettingsUISmear : MaskableGraphic
     const float FadeTime = 0.4f;
     const int FadeSteps = 4;
 
-    readonly Vector2[] ranges = new Vector2[SettingsUIErase.BandCount];
+    readonly Vector2[] ranges = new Vector2[SettingsUIErasedArea.BandCount];
 
-    SettingsUIErase erase;
+    SettingsUIErasedArea erase;
     float pixelSize;
     float age = float.PositiveInfinity;
     float strength;
 
-    public void Setup(SettingsUIErase eraseMarks, float dotSize)
+    public void Setup(SettingsUIErasedArea eraseMarks, float dotSize)
     {
         erase = eraseMarks;
         pixelSize = dotSize;
@@ -60,7 +60,7 @@ public class SettingsUISmear : MaskableGraphic
             if (right <= left) continue;
             for (int i = 0; i < LinesPerBand; i++)
             {
-                float y = SettingsUIErase.BandTop(band) + FirstLine + i * LineGap + (i * 7 + band) % 3;
+                float y = SettingsUIErasedArea.BandTop(band) + FirstLine + i * LineGap + (i * 7 + band) % 3;
                 int first = mesh.currentVertCount;
                 mesh.AddVert(new Vector3(left, -y - 1f) * pixelSize, tint, Vector2.zero);
                 mesh.AddVert(new Vector3(left, -y) * pixelSize, tint, Vector2.zero);
