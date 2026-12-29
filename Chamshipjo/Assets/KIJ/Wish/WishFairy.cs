@@ -343,7 +343,11 @@ namespace KIJ.Wish
             const int scale=4;
             int pivot=direction==4 ? -4 : direction==5 ? 8 : direction==0 ? 0 : 2;
             int x=RoundToInt(center.x)-62+pivot, y=RoundToInt(center.y)-62;
-            // Paint bottom-up so the nod overlaps the collar.
+            // Build one continuous rim from the registered wing, body and foot
+            // positions. The source GIF has a double rim. Leave portrait data intact.
+            Color32 ink=SkyColor(0x292929);
+            const int rim=scale+1;
+            for (int pass=0;pass<2;pass++)
             for (int row=Tile-1; row>=0; row--)
             {
                 bool flap=row>=10 && row<=(direction==4 ? 20 : 21);
@@ -353,7 +357,14 @@ namespace KIJ.Wish
                 for (int col=0;col<Tile;col++)
                 {
                     var c=WingPixel(flap ? tile : first,(Tile-1-sourceY)*Tile+col);
-                    if (c.a!=0) SkyDot(left+col*scale,top,scale,scale,c);
+                    if (c.a==0 || (c.r==ink.r && c.g==ink.g && c.b==ink.b)) continue;
+                    int px=left+col*scale;
+                    if (pass==0)
+                    {
+                        SkyDot(px-rim,top-1,scale+2*rim,scale+2,ink);
+                        SkyDot(px-1,top-rim,scale+2,scale+2*rim,ink);
+                    }
+                    else SkyDot(px,top,scale,scale,c);
                 }
             }
         }
