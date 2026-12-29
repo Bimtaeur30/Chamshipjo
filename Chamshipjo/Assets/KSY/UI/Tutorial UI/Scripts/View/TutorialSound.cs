@@ -10,6 +10,12 @@ namespace KSY.Tutorial
         [SerializeField] PixelUISoundCue goal = new PixelUISoundCue();
         [SerializeField] PixelUISoundCue retry = new PixelUISoundCue();
         [SerializeField] PixelUISoundCue bubble = new PixelUISoundCue();
+        [Tooltip("요정의 대화 상자가 뜰 때.")]
+        [SerializeField] PixelUISoundCue talk = new PixelUISoundCue();
+        [Tooltip("대화에서 강조한 글자가 하나씩 찍힐 때.")]
+        [SerializeField] PixelUISoundCue stamp = new PixelUISoundCue();
+        [Tooltip("건너뛰려고 C를 누르기 시작할 때.")]
+        [SerializeField] PixelUISoundCue hold = new PixelUISoundCue();
         [SerializeField] PixelUISoundCue lamp = new PixelUISoundCue();
         [SerializeField] PixelUISoundCue fly = new PixelUISoundCue();
         [Tooltip("봐야 할 곳에 노란 동그라미를 그릴 때.")]
@@ -35,6 +41,10 @@ namespace KSY.Tutorial
         public void Retry() => Play(retry);
         /// <summary>태준이가 말할 때.</summary>
         public void Bubble() => Play(bubble);
+        /// <summary>요정이 말하기 시작할 때.</summary>
+        public void Talk() => Play(talk);
+        public void Stamp() => Play(stamp);
+        public void Hold() => Play(hold);
         public void Lamp() => Play(lamp);
         public void Fly() => Play(fly);
         public void Circle() => Play(circle);

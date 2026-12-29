@@ -11,7 +11,7 @@ namespace KSY.Tutorial
         [Tooltip("차례로 나오는 공격. 끝나면 답이 정해질 때까지 고르기가 이어진다.")]
         [SerializeField] string[] attacks = { "Slap_Annoyed", "PencilPoke_Annoyed", "Sweep_Annoyed" };
         [SerializeField, Min(0f)] float rest = 1f;
-        [SerializeField, TextArea] string intro = "이것만 맞히면 [100점]!\n이번엔 힌트 없이 해 보자.";
+        [SerializeField, TextArea] string intro = "이것만 맞히면 100점!\n이번엔 힌트 없이 해 보자.";
         [SerializeField, TextArea] string fallen = "괜찮아, 아직 연습이야.\n[R]을 눌러 다시 하자!";
 
         [Tooltip("첫 공격을 할 때 태준이의 혼잣말.")]
