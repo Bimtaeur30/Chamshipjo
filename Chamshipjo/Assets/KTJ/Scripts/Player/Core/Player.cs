@@ -79,11 +79,9 @@ namespace KTJ
 
         void FixedUpdate()
         {
+            if (weapons.HookPickup && weapons.HookPickup.Active) return;
             float dt = Time.fixedDeltaTime;
-            var pickup = weapons.HookPickup;
-            bool pulling = pickup && pickup.Active;
-            if (!pulling || pickup.Vulnerable) Health.Tick(dt);
-            if (pulling) return;
+            Health.Tick(dt);
             Vector2 offset = fsm.Step(canMove ? input.Move : Vector2.zero, dt);
             Vector2 displacement = movement.Step(offset);
             visual.StepWalk(State, displacement, dt);
@@ -92,11 +90,9 @@ namespace KTJ
 
         public bool TakeDamage(int amount)
         {
-            var pickup = weapons.HookPickup;
-            bool pulling = pickup && pickup.Active;
-            if (pulling && !pickup.Vulnerable) return false;
+            // 글자나 유물을 뽑는 동안에는 맞지 않는다.
+            if (weapons.HookPickup && weapons.HookPickup.Active) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
-            if (pulling) pickup.Drop();
             if (weapons.Sounds) weapons.Sounds.Hurt(Health.Current == 0);
             fsm.Hit(Health.Current == 0);
             weapons.Cancel();

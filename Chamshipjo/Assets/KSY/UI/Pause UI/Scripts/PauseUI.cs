@@ -17,7 +17,7 @@ namespace KSY.Pause
         [Tooltip("설정 화면을 놓는 곳. 메뉴보다 앞에 보여야 한다.")]
         [SerializeField] RectTransform settingsParent;
         [Tooltip("타이틀 가기를 고르면 여는 씬. Build Profiles의 씬 목록에 있어야 한다.")]
-        [SerializeField] string titleScene = "StartScene";
+        [SerializeField] string titleScene = "Start_OHY";
         [Tooltip("끄면 게임 씬에 저절로 뜨지 않는다. 그러면 씬에 원래 있던 PauseMenu가 쓰인다.")]
         [SerializeField] bool autoLoad = true;
         [Tooltip("켜 두면 씬이 시작될 때 바로 열린다. 이 화면만 따로 볼 때 쓴다.")]

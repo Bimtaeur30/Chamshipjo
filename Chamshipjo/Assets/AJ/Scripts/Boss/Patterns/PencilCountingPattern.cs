@@ -12,10 +12,16 @@ namespace Chamshipjo.Boss
         [SerializeField] float firstBeat = 0.08f;
         [SerializeField] float lastBeat = 0.5f;
         [SerializeField] float hopSpeed = 4f;
+        [SerializeField, Tooltip("건너가며 부르는 노래. 세는 동안을 고르게 나눠 한 줄씩 말한다. 비우면 안 한다")]
+        string[] song = { "어느 것을 고를까요~", "알아맞혀 보세요~" };
 
         AnswerChoice[] order;
-        int index, hop, hops;
+        int index, hop, hops, sung;
         float pause;
+
+        // 하나만 남았으면 셀 것이 없다.
+        public override bool CanRun(BossContext ctx) =>
+            base.CanRun(ctx) && FindObjectsByType<AnswerChoice>().Count(c => c.OpenWrong) >= 2;
 
         protected override void Begin(BossContext ctx)
         {
@@ -28,12 +34,14 @@ namespace Chamshipjo.Boss
         {
             hop = 0;
             pause = 0f;
+            sung = -1;
             hops = Random.Range(minHops, maxHops + 1);
         }
 
         protected override Vector2 Think(BossContext ctx, Vector2 position, float deltaTime)
         {
             bool stopped = hop >= hops;
+            if (!stopped) Sing(ctx);
             var target = order[index];
             var next = Toward(ctx, position, target.Position, stopped ? 1f : hopSpeed, deltaTime);
 
@@ -50,6 +58,14 @@ namespace Chamshipjo.Boss
                 index = (index + 1) % order.Length;
             }
             return next;
+        }
+
+        void Sing(BossContext ctx)
+        {
+            int line = hop * song.Length / hops;
+            if (line == sung || line >= song.Length) return;
+            sung = line;
+            ctx.Say(song[line]);
         }
     }
 }

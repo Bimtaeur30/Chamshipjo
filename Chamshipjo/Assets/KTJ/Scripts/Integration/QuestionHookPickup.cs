@@ -29,9 +29,9 @@ namespace KTJ
         float lastPull, age, releaseDelay, savedTimeScale, savedSize;
         Vector3 mark, stance, landing, cameraOrigin, bodyScale;
         float side;
-        bool directionVisible, revealed, traceApplied;
-        // 문제에 필요한 글자를 뽑은 자리에 남기는 옅은 자국.
-        const string Trace = "#00000080";
+        bool directionVisible, revealed;
+        // 성공하면 글자 자국을 남기고, 실패하면 자리만 유지한다.
+        const string Trace = "#00000080", Erased = "#00000000";
         const float Beat = .53f;
         internal const float HitRadius = 11f/36f;
         const string Symbols = "?!=⊥*^";
@@ -44,8 +44,6 @@ namespace KTJ
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
-        /// <summary>글자를 뽑으려고 타이밍을 맞추는 동안에는 맞을 수 있다. 유물을 뽑거나 보상을 보여 주는 동안에는 맞지 않는다.</summary>
-        internal bool Vulnerable => phase == Phase.Pull && !relic;
         bool InReach => sheet.IsQuestionReady && Vector2.Distance(player.transform.position,mark) <= 1.35f;
 
         void Awake()
@@ -82,6 +80,7 @@ namespace KTJ
         void ResetPickup()
         {
             Restore();
+            fx?.StopBreak();
             unlocked.Clear();
             weapons.ResetWeapons();
         }
@@ -91,7 +90,6 @@ namespace KTJ
             Restore();
             reward = null;
             string letter = sheet.CurrentQuestion.weaponLetter;
-            traceApplied = false;
             bool ownLetter = !string.IsNullOrEmpty(letter);
             if (ownLetter)
             {
@@ -199,6 +197,7 @@ namespace KTJ
 
         void Update()
         {
+            fx?.TickBreak(Time.unscaledDeltaTime);
             if (phase == Phase.Hidden) return;
             age += Time.unscaledDeltaTime;
             switch (phase)
@@ -219,53 +218,28 @@ namespace KTJ
             }
         }
 
-        /// <summary>놓친 글자는 옅게 남고 처음부터 다시 뽑을 수 있다.</summary>
-        internal void Drop()
-        {
-            Restore();
-            if (glyphIndex < 0) passage.enabled = true;
-            else LeaveTrace();
-            Enter(Phase.Ready);
-        }
-
-        void LeaveTrace()
-        {
-            // 재시도할 때 같은 글자에 색상 태그를 중복 삽입하지 않는다.
-            if (traceApplied || glyphIndex < 0) return;
-            passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
-                $"<color={Trace}>{printed.character}</color>");
-            traceApplied = true;
-        }
-
         void Pull()
         {
-            if (age >= 5f)
+            if (hits < 3 && age >= 5f)
             {
-                if (relic)
-                {
-                    var retry = finishRelic;
-                    Restore();
-                    retry(false);
-                    return;
-                }
-                Drop();
+                FailPull();
                 return;
             }
             int beat = FloorToInt(age/Beat);
             float cursor = PingPong(age/Beat,1)*2-1;
-            if (Time.frameCount != startFrame && input.Pull && lastBeat != beat)
+            if (hits < 3 && Time.frameCount != startFrame && input.Pull && lastBeat != beat)
             {
-                bool success = Abs(cursor) <= HitRadius;
-                fx.Press(age,cursor,success);
-                if (success)
+                if (Abs(cursor) > HitRadius)
                 {
-                    lastBeat = beat;
-                    lastPull = age;
-                    hits++;
-                    if (weapons.Sounds) weapons.Sounds.Timing(hits);
-                    weapons.Feedback.Burst(mark,Vector2.up,HookPresentation.FairyWing,.3f);
+                    FailPull();
+                    return;
                 }
-                else if (weapons.Sounds) weapons.Sounds.Miss();
+                fx.Press(age,cursor);
+                lastBeat = beat;
+                lastPull = age;
+                hits++;
+                if (weapons.Sounds) weapons.Sounds.Timing(hits);
+                weapons.Feedback.Burst(mark,Vector2.up,HookPresentation.FairyWing,.3f);
             }
             float elapsed = age-lastPull;
             float snap = SmoothStep(0,1,elapsed/.055f)*Exp(-Max(0,elapsed-.085f)*11);
@@ -297,7 +271,7 @@ namespace KTJ
             Vector3 pose = Vector3.Lerp(stance,grip+lean,SmoothStep(0,1,age/.14f));
             if (!relic)
             {
-                // 맞을 수 있으므로 몸도 보이는 자리에 둔다.
+                // 몸도 보이는 자리에 둔다.
                 body.position = pose;
                 player.transform.position = new Vector3(pose.x,pose.y,stance.z);
             }
@@ -307,13 +281,31 @@ namespace KTJ
             if (hits == 3 && elapsed >= .085f) Release(pose);
         }
 
+        void FailPull()
+        {
+            var finish = finishRelic;
+            var point = relic ? relic.transform.position : mark;
+            ConsumeSymbol(Erased);
+            Restore();
+            if (weapons.Sounds) weapons.Sounds.Miss();
+            fx.PlayBreak(point, player.transform.position);
+            finish?.Invoke(false);
+        }
+
+        void ConsumeSymbol(string color)
+        {
+            // Keep the original glyph advance so the question doesn't reflow.
+            if (!relic && glyphIndex >= 0)
+                passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
+                    $"<color={color}>{printed.character}</color>");
+        }
+
         void Release(Vector3 pose)
         {
             fx.BreakInk();
             if (!relic && glyphIndex >= 0)
             {
-                LeaveTrace();
-                // 재시도 성공 시에도 위로 당긴 글자를 원래 위치로 돌린다.
+                ConsumeSymbol(Trace);
                 passage.ForceMeshUpdate();
             }
             releaseDelay = age - lastPull;

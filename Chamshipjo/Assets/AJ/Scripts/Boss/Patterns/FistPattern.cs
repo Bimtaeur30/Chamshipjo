@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Chamshipjo.Boss
 {
     /// <summary>
-    /// 주먹으로 책상 내리치기. 원 예고 → 높이 들었다가 쾅 → 충격파 고리가 퍼져 한 번 더 피해야 한다.
+    /// 주먹으로 책상 내리치기. 원 예고 → 높이 들었다가 쾅. waveRadius 를 주면 충격파 고리가 퍼져 한 번 더 피해야 한다.
     /// count 로 연타, bothHands 로 양손 동시.
     /// </summary>
     public class FistPattern : BossPattern
@@ -17,7 +17,7 @@ namespace Chamshipjo.Boss
         [SerializeField] float warnTime = 0.9f;
         [SerializeField] float slamTime = 0.09f;
         [SerializeField] float holdTime = 0.35f;
-        [SerializeField, Tooltip("충격파가 퍼지는 최대 반지름. 0이면 없음")] float waveRadius = 4.5f;
+        [SerializeField, Tooltip("충격파가 퍼지는 최대 반지름. 0이면 없음")] float waveRadius;
         [SerializeField] float waveSpeed = 7f;
 
         public override bool LeftHandOnly => !bothHands;
@@ -60,7 +60,7 @@ namespace Chamshipjo.Boss
             ctx.Shake(shake);
             if (ctx.Vfx)
             {
-                ctx.Vfx.Thud(target, 1.6f);
+                ctx.Vfx.Thud(target, 1.6f, false);
                 ctx.Vfx.FistPrint(print ? print : hand.Sprite, hand.Flipped, target);
             }
             if (waveRadius > radius) ctx.Run(Wave(ctx, target));

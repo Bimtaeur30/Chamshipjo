@@ -1,4 +1,4 @@
-// 찢어진 종이. _TearTex 의 R = 찢긴 선까지의 거리(0~1, _Range 배), G = 찢긴 시각.
+// 찢어진 종이. _TearTex 의 R = 찢긴 선까지의 거리(0~1, _Range 배), G = 찢긴 시각, B = 덧댄 종이에 덮임.
 // 틈(책상) → 뜯긴 흰 종이 결과 말린 조각 → 들뜬 그림자 순으로 바깥으로 그린다.
 Shader "Chamshipjo/Paper Tear"
 {
@@ -85,7 +85,7 @@ Shader "Chamshipjo/Paper Tear"
                 }
                 float4 field = SAMPLE_TEXTURE2D_LOD(_TearTex, sampler_TearTex, i.uv, 0);
                 float d = field.r * _Range;
-                if (d > _Range * 0.97) discard;
+                if (d > _Range * 0.97 || field.b > 0.5) discard;   // b = 덧댄 종이에 덮인 곳
 
                 float2 p = i.world;
                 // 찢는 순간 "쩍" 하고 벌어졌다가 살짝 되돌아온다.

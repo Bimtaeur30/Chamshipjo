@@ -226,9 +226,9 @@ namespace Chamshipjo.Boss
         }
 
         /// <summary>종이나 테이프를 탁 누르는 순간.</summary>
-        public void Thud(Vector2 position, float power)
+        public void Thud(Vector2 position, float power, bool ring = true)
         {
-            Fx.Shockwave(position, 2.6f * power, new Color(0.45f, 0.4f, 0.35f, 0.7f));
+            if (ring) Fx.Shockwave(position, 2.6f * power, new Color(0.45f, 0.4f, 0.35f, 0.7f));
             Fx.Crumbs(position, Mathf.RoundToInt(10 * power));
         }
 
@@ -250,16 +250,17 @@ namespace Chamshipjo.Boss
             foreach (var old in patches) old.sortingOrder = OldPatchOrder;
             patches.Add(patch);
 
-            foreach (var go in marks) HideUnderPaper(go);
-            foreach (var go in spawned) HideUnderPaper(go);
+            foreach (var go in marks) HideUnderPaper(go, patch);
+            foreach (var go in spawned) HideUnderPaper(go, patch);
             // 긋던 선을 이어 그으면 가려진 채로 남으므로 새 선에서 다시 시작한다.
             scratch = null;
             redLine = null;
         }
 
-        static void HideUnderPaper(GameObject go)
+        static void HideUnderPaper(GameObject go, SpriteRenderer paper)
         {
             if (!go) return;
+            if (go.TryGetComponent(out PaperTear hole)) hole.Hide(paper);
             foreach (var view in go.GetComponentsInChildren<Renderer>())
             {
                 if (view is SpriteRenderer sprite) sprite.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
@@ -445,6 +446,9 @@ namespace Chamshipjo.Boss
             redLast = point;
             return line;
         }
+
+        /// <summary>빨간 색연필을 꺼내 들 때 터지는 가루. 바닥에 고리가 없어서 공격으로 보이지 않는다.</summary>
+        public void RedPowder(Vector2 position) => Fx.RedPowder(position, 26);
 
         /// <summary>색연필 가루가 터진다.</summary>
         public void RedBurst(Vector2 position)

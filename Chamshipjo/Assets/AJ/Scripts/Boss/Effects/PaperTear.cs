@@ -108,6 +108,44 @@ namespace Chamshipjo.Boss
             });
         }
 
+        /// <summary>
+        /// 덧댄 종이에 덮인 부분을 숨긴다. 이 층은 종이보다 위에 그려져서 직접 비워야 한다.
+        /// 거리(R)는 그대로 두고 B 에 표시만 해서, 종이 가장자리에서 틈이 깔끔하게 끊긴다.
+        /// </summary>
+        public void Hide(SpriteRenderer paper)
+        {
+            if (!paper || !paper.sprite) return;
+            var bounds = paper.bounds;
+            var sprite = paper.sprite;
+            var alpha = Pixels(sprite.texture);
+            int across = sprite.texture.width;
+            var rect = sprite.textureRect;
+            var toPaper = paper.transform.worldToLocalMatrix;
+            ForTexels(bounds.min, bounds.max, (index, point) =>
+            {
+                // 종이 그림에서 이 자리의 도트. 뜯긴 가장자리의 투명한 곳은 가리지 않는다.
+                var pixel = (Vector2)toPaper.MultiplyPoint3x4(point) * sprite.pixelsPerUnit + sprite.pivot;
+                if (pixel.x < 0f || pixel.y < 0f || pixel.x >= rect.width || pixel.y >= rect.height) return;
+                if (alpha[(int)(rect.y + pixel.y) * across + (int)(rect.x + pixel.x)].a > 25) field[index].b = 1f;
+            });
+        }
+
+        // 그림이 읽기 금지로 들어와 있어서 한 번 그려서 읽는다.
+        static Color32[] Pixels(Texture2D source)
+        {
+            var target = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32);
+            var before = RenderTexture.active;
+            Graphics.Blit(source, target);
+            RenderTexture.active = target;
+            var copy = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+            copy.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
+            RenderTexture.active = before;
+            RenderTexture.ReleaseTemporary(target);
+            var pixels = copy.GetPixels32();
+            Destroy(copy);
+            return pixels;
+        }
+
         public void Clear()
         {
             for (int i = 0; i < field.Length; i++) field[i] = new Color(1f, 0f, 0f, 0f);
