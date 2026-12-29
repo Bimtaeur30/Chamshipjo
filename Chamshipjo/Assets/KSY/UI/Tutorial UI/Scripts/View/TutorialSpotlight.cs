@@ -77,7 +77,7 @@ namespace KSY.Tutorial
         void LateUpdate()
         {
             if (phase == Phase.Off) return;
-            float deltaTime = PixelUITimeline.LimitFrame(Time.unscaledDeltaTime);
+            float deltaTime = TutorialClock.Delta;
             float before = time;
             time += deltaTime;
             if (phase == Phase.Closing && before < closeTime + drawTime && time >= closeTime + drawTime)

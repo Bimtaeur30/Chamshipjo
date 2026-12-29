@@ -9,6 +9,8 @@ namespace KSY.Tutorial
     /// </summary>
     public sealed class TutorialEnding : PixelUIAnimatedScreen
     {
+        protected override float Speed => base.Speed * TutorialClock.Speed;
+
         [SerializeField] TutorialDialogue dialogue;
         [SerializeField, TextArea] string line = "이제 진짜 시험이야!\n태준아, 100점 맞자!";
         [Tooltip("대화 상자 안에 있는 고르는 칸 전체.")]

@@ -45,9 +45,9 @@ namespace KSY.Tutorial
 
         void LateUpdate()
         {
-            specks.Tick(PixelUITimeline.LimitFrame(Time.unscaledDeltaTime));
+            specks.Tick(TutorialClock.Delta);
             if (target == null) return;
-            wait -= Time.unscaledDeltaTime;
+            wait -= TutorialClock.Delta;
             if (wait > 0f) return;
             wait = trailGap;
             specks.Burst(ToDots(target.position), 1, -90f, 70f, 26f, 0.6f, 3, colors[next++ % colors.Length], 50f);

@@ -54,7 +54,7 @@ namespace KSY.Tutorial
             Stage.Attacks.Stop();
             View.ShowKeys(TutorialKey.Retry);
             SayRetry(fallen);
-            while (Keyboard.current == null || !Keyboard.current.rKey.wasPressedThisFrame) yield return null;
+            while (TutorialClock.Stopped || Keyboard.current == null || !Keyboard.current.rKey.wasPressedThisFrame) yield return null;
 
             Stage.Attacks.ClearMarks();
             Stage.Choices.OpenAll();

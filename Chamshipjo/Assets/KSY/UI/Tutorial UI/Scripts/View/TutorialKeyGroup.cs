@@ -40,7 +40,7 @@ namespace KSY.Tutorial
 
         void Update()
         {
-            time += Time.unscaledDeltaTime;
+            time += TutorialClock.Delta;
             foreach (TutorialKeyCap cap in caps)
             {
                 used |= cap.Held;

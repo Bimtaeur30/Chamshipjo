@@ -31,6 +31,8 @@ namespace KIJ.Wish
                 return;
             }
 #endif
+            // 일시정지 화면을 누른 것으로 대사가 넘어가지 않게 한다.
+            if (Time.timeScale == 0f) return;
             if (!clockSource || !clockSource.isActiveAndEnabled ||
                 !dialoguePanel || !dialoguePanel.isActiveAndEnabled ||
                 string.IsNullOrWhiteSpace(currentLine) || reading.Released)

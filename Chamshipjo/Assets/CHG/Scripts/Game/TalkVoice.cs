@@ -35,7 +35,8 @@ public sealed class TalkVoice : MonoBehaviour
 
     /// <summary>방금 나타난 글자를 소리 낸다. 공백과 문장부호이거나 앞 소리와 너무 가까우면 내지 않는다.</summary>
     /// <param name="owner">글자를 보여 주는 쪽. Stop을 부를 때 같은 것을 넘긴다.</param>
-    public static void Say(Object owner, TalkSpeaker speaker, string text, int index)
+    /// <param name="loudness">기본 크기의 몇 배로 말할지.</param>
+    public static void Say(Object owner, TalkSpeaker speaker, string text, int index, float loudness = 1f)
     {
         // 일시정지 중에 낸 소리는 풀리는 순간 한꺼번에 나므로 아예 내지 않는다.
         if (speaker == TalkSpeaker.None || AudioListener.pause || !Speakable(text[index])) return;
@@ -45,7 +46,7 @@ public sealed class TalkVoice : MonoBehaviour
             DontDestroyOnLoad(body);
             instance = body.AddComponent<TalkVoice>();
         }
-        instance.Play(owner, (int)speaker, text, index);
+        instance.Play(owner, (int)speaker, text, index, loudness);
     }
 
     /// <summary>owner가 말하던 중이면 바로 멈춘다.</summary>
@@ -78,7 +79,7 @@ public sealed class TalkVoice : MonoBehaviour
                 clips[i, j] = Resources.Load<AudioClip>($"TalkVoice/{Files[i]}_{Sounds[j]}");
     }
 
-    void Play(Object owner, int speaker, string text, int index)
+    void Play(Object owner, int speaker, string text, int index, float loudness)
     {
         // 튜토리얼은 설명하는 동안 게임 시간을 멈추므로 실제 시간으로 잰다.
         float now = Time.unscaledTime;
@@ -89,7 +90,7 @@ public sealed class TalkVoice : MonoBehaviour
         AudioSource source = sources[next];
         next = (next + 1) % sources.Length;
         source.clip = clips[speaker, Sound(text[index])];
-        source.volume = Volume * SettingsUIData.EffectsVolume;
+        source.volume = Volume * loudness * SettingsUIData.EffectsVolume;
         source.pitch = Pitch(text, index);
         source.Play();
     }

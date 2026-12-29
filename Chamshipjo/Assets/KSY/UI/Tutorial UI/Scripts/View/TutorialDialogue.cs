@@ -155,7 +155,7 @@ namespace KSY.Tutorial
         void Update()
         {
             if (!Busy) return;
-            float deltaTime = PixelUITimeline.LimitFrame(Time.unscaledDeltaTime);
+            float deltaTime = TutorialClock.Delta;
             if (closing)
             {
                 closed += deltaTime / closeTime;

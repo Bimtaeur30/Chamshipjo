@@ -8,7 +8,7 @@ namespace KSY.Pause
 {
     /// <summary>
     /// ESC로 여닫는 일시정지 화면. 게임을 멈추고 메뉴를 보여 준 뒤, 고른 것을 한다.
-    /// 게임 씬이 열리면 PauseUIAutoLoader가 저절로 띄우므로 씬에 놓지 않아도 된다.
+    /// 게임, 튜토리얼, 컷신 씬이 열리면 PauseUIAutoLoader가 저절로 띄우므로 씬에 놓지 않아도 된다.
     /// </summary>
     public sealed class PauseUI : MonoBehaviour
     {

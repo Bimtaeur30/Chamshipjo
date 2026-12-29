@@ -59,7 +59,7 @@ namespace KIJ.Homecoming
         void Update()
         {
             if (!Application.IsPlaying(gameObject) || !director || !shot) return;
-            // 씬 전환이 화면을 가리는 동안에는 시간이 멈춰 있다. 가려진 채로 진행하지 않게 기다린다.
+            // 씬 전환이 화면을 가리거나 일시정지 화면이 열린 동안에는 시간이 멈춰 있다.
             if (leaving || Time.timeScale==0f) return;
             var k=Keyboard.current;
             // 안내가 나온 뒤에는 아무 키나 눌러 타이틀로 간다.
@@ -112,9 +112,11 @@ namespace KIJ.Homecoming
             finished=next>=end;
         }
 
+        // ESC는 일시정지 화면을 여는 키라서 뺀다.
         static bool AnyPress()
         {
             var mouse=Mouse.current;
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame==true) return false;
             return Keyboard.current?.anyKey.wasPressedThisFrame==true || mouse?.leftButton.wasPressedThisFrame==true ||
                    mouse?.rightButton.wasPressedThisFrame==true || mouse?.middleButton.wasPressedThisFrame==true;
         }

@@ -92,6 +92,9 @@ namespace KSY.Tutorial
             if (paused) Time.timeScale = 0f;
         }
 
+        /// <summary>설명을 읽느라 게임을 멈춰 두었는지.</summary>
+        public bool Paused => paused;
+
         /// <summary>설명을 읽는 동안 게임을 멈춘다. 때린 순간의 멈칫함이나 무기를 얻는 연출이 끝난 뒤에 멈춘다.</summary>
         public IEnumerator Pause()
         {

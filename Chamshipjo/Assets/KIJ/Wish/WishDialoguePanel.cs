@@ -21,6 +21,8 @@ namespace KIJ.Wish
         [Range(0, .25f)] public float fadeSeconds = .12f;
         [Tooltip("다 나온 대사를 눌러서 넘길 때 나는 소리입니다. 비워 두면 나지 않습니다.")]
         public AudioClip nextSound;
+        [Tooltip("말소리의 크기입니다. 1이면 튜토리얼의 말소리와 같습니다.")]
+        [Range(0, 2)] public float voiceLoudness = 1;
         public Color32 paper = new Color32(255, 255, 255, 255);
         public Color32 ink = new Color32(58, 32, 41, 255);
 
@@ -103,7 +105,7 @@ namespace KIJ.Wish
             const int mostPerFrame=4;
             if (revealAll) TalkVoice.Stop(this);
             else if (shown-spoken<=mostPerFrame)
-                for (int i=spoken;i<shown;i++) TalkVoice.Say(this,TalkVoice.Find(speaker),letters,i);
+                for (int i=spoken;i<shown;i++) TalkVoice.Say(this,TalkVoice.Find(speaker),letters,i,voiceLoudness);
             spoken=shown;
         }
 
