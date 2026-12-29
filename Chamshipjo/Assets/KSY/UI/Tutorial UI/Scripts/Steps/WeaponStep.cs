@@ -15,7 +15,7 @@ namespace KSY.Tutorial
         [Header("글자 뽑기")]
         [SerializeField, TextArea] string pull = "[반짝이는 글자]는 무기가 돼!\n가까이 가서 [Space]!";
         [SerializeField, TextArea] string timing = "막대가 가운데 올 때 [Space]!\n[놓치지 않고 3번]이면 뽑혀.";
-        [SerializeField, TextArea] string pullFailed = "연습이니까 글자가 또 나와!\n막대를 보고 다시 해 보자.";
+        [SerializeField, TextArea] string pullFailed = "막대를 보고 다시 해 보자.";
         [SerializeField, TextArea] string got = "[입체기동장치]를 얻었다!";
         [Tooltip("놓쳐서 부서진 글자를 다시 찍기까지의 시간.")]
         [SerializeField, Min(0f)] float restoreDelay = 1f;
@@ -23,7 +23,7 @@ namespace KSY.Tutorial
         [SerializeField, Min(1)] int failuresForGift = 3;
         [Tooltip("뽑지 않고 이만큼 지나도 대신 뽑아 준다.")]
         [SerializeField, Min(1f)] float waitForGift = 40f;
-        [SerializeField, TextArea] string giftLine = "어려우면 괜찮아!\n이번엔 [내가 뽑아 줄게].";
+        [SerializeField, TextArea] string giftLine = "어려우면 괜찮아!\n이번엔 내가 뽑아 줄게.";
 
         [Header("무기 바꾸기")]
         [SerializeField, TextArea] string change = "[Tab]을 눌러서\n맨손으로 바꿔 보자.";
