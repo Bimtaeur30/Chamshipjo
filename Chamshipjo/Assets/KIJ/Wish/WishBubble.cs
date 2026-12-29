@@ -164,5 +164,93 @@ namespace KIJ.Wish
                 cursorY += Leading;
             }
         }
+
+        // Compact, centered variant for the two classroom close-ups.
+        readonly List<int> schoolOrigins = new List<int>();
+        [System.NonSerialized] float[] schoolCues;
+        int schoolWidth, schoolHeight, schoolBaseline;
+
+        void MeasureSchoolInk()
+        {
+            // Layout replaces cues only when the text, wrapping or font changes.
+            // Center the full ink bounds before revealing the first character.
+            if (schoolCues == cues) return;
+            schoolOrigins.Clear();
+            int top = int.MaxValue, bottom = int.MinValue, widest = 0, row = 0;
+            foreach (string part in lines)
+            {
+                int left = int.MaxValue, right = int.MinValue, pen = 0;
+                foreach (char ch in part)
+                {
+                    var glyph = glyphs[ch];
+                    foreach (var dot in glyph.dots)
+                    {
+                        left = Min(left, pen + dot.x);
+                        right = Max(right, pen + dot.x);
+                        top = Min(top, row + dot.y);
+                        bottom = Max(bottom, row + dot.y);
+                    }
+                    pen += glyph.advance;
+                }
+                if (left > right) left = right = 0;
+                schoolOrigins.Add((left + right) / 2);
+                widest = Max(widest, right - left + 1);
+                row += Leading;
+            }
+            if (top > bottom) { top = 0; bottom = glyphs.CapHeight - 1; }
+            schoolWidth = Min(SurfaceWidth - 1, Max(41, (widest + 22) | 1));
+            schoolHeight = bottom - top + 1 + 14;
+            schoolBaseline = 7 - top;
+            schoolCues = cues;
+        }
+
+        internal void SayClassroom(string text, Vector2 head, float time, float duration, RectTransform screen)
+        {
+            if (string.IsNullOrWhiteSpace(text) || !font) { Hide(); return; }
+            Layout(text);
+            MeasureSchoolInk();
+            int w = schoolWidth, h = schoolHeight;
+            float left = Clamp(head.x - w * .5f, 6, WishStage.W - 6 - w);
+            float settle = 2 * Pow(1 - Clamp01(time / .12f), 2);
+            float top = Max(4, head.y - headGap - h + settle);
+            int tip = Clamp(RoundToInt(head.x - left - .5f), 10, w - 11);
+
+            Begin(SurfaceWidth, RasterHeight);
+            const int edge = 0x301f2c, white = 0xffffff;
+            for (int y = 0; y < h; y++)
+            {
+                int d = Min(y, h - 1 - y);
+                int x = d == 0 ? 4 : d == 1 ? 2 : d < 4 ? 1 : 0;
+                Fill(x, y, w - 2*x, 1, edge);
+                if (d == 0) continue;
+                int inset = d == 1 ? 4 : x + 1;
+                Fill(inset, y, w - 2*inset, 1, white);
+            }
+            // Open the lower border into a five-pixel centered pointer.
+            for (int i = 0; i <= 5; i++)
+            {
+                int r = 5 - i, y = h - 1 + i;
+                Fill(tip - r, y, 2*r + 1, 1, edge);
+                if (r > 0) Fill(tip - r + 1, y, 2*r - 1, 1, white);
+            }
+
+            float ticks = time * Max(lettersPerSecond, cues[cues.Length - 1] / Max(.1f, duration * .67f));
+            int index = 0;
+            for (int i = 0; i < lines.Count; i++)
+            {
+                int x = w / 2 - schoolOrigins[i], y = schoolBaseline + i * Leading;
+                foreach (char ch in lines[i])
+                {
+                    if (index >= cues.Length || cues[index++] > ticks) break;
+                    var glyph = glyphs[ch];
+                    foreach (var dot in glyph.dots) Fill(x + dot.x, y + dot.y, 1, 1, letter);
+                    x += glyph.advance;
+                }
+                index++;
+            }
+            Vector2 anchor = rectTransform.anchorMin;
+            Vector2 delta = new Vector2(left / WishStage.W - anchor.x, 1f - top / WishStage.H - anchor.y);
+            Present(0, Vector2.Scale(delta, screen.rect.size), (float)RasterHeight / SurfaceHeight);
+        }
     }
 }

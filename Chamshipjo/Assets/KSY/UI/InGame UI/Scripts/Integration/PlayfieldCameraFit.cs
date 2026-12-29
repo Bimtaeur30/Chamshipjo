@@ -11,7 +11,7 @@ namespace KSY.InGame
     {
         InGameHud hud;
         Camera view;
-        float lastSize, lastFieldOfView;
+        float lastSize, lastFieldOfView, lastVisible = 1;
 
         public void Bind(InGameHud inGameHud) => hud = inGameHud;
 
@@ -22,18 +22,30 @@ namespace KSY.InGame
             if (view == null) return;
 
             float visible = 1f - Mathf.Clamp(hud.CoveredWidth, 0f, 0.9f);
+            float previous = lastVisible;
+            lastVisible = visible;
             view.rect = new Rect(0f, 0f, visible, 1f);
 
             // 다른 코드가 이번 프레임에 새로 정한 값만 넓힌다. 우리가 넓힌 값을 또 넓히면 끝없이 멀어진다.
             if (view.orthographic)
             {
-                if (Mathf.Approximately(view.orthographicSize, lastSize)) return;
-                lastSize = view.orthographicSize = view.orthographicSize / visible;
+                float size = view.orthographicSize;
+                if (Mathf.Approximately(size, lastSize))
+                {
+                    if (previous == visible) return;
+                    size *= previous;
+                }
+                lastSize = view.orthographicSize = size / visible;
             }
             else
             {
-                if (Mathf.Approximately(view.fieldOfView, lastFieldOfView)) return;
-                float half = Mathf.Tan(view.fieldOfView * 0.5f * Mathf.Deg2Rad) / visible;
+                float half = Mathf.Tan(view.fieldOfView * 0.5f * Mathf.Deg2Rad);
+                if (Mathf.Approximately(view.fieldOfView, lastFieldOfView))
+                {
+                    if (previous == visible) return;
+                    half *= previous;
+                }
+                half /= visible;
                 lastFieldOfView = view.fieldOfView = Mathf.Atan(half) * 2f * Mathf.Rad2Deg;
             }
         }

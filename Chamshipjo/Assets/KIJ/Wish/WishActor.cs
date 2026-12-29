@@ -19,8 +19,15 @@ namespace KIJ.Wish
         bool IsMom => role == Role.Mom;
         // Both actors use the same world pixel size. Keep the original prefab bounds.
         const int Scale = 2;
+        // Half-pixel precision for the outline only. All poses and pivots
+        // stay on the original stage grid and the texture remains point sampled.
+        const int Detail = 2;
+        const int Block = Scale * Detail;
         int Size => IsMom ? 96 : 64;
         int FloorY => Size - 4;
+
+        void StageFill(int x, int y, int w, int h, int rgb) =>
+            Fill(x * Detail, y * Detail, w * Detail, h * Detail, rgb);
 
         [System.NonSerialized] Texture2D cachedSheet;
         [System.NonSerialized] Color32[] source;
@@ -65,28 +72,28 @@ namespace KIJ.Wish
             }
             int columns = sheet.width / Cell;
             index = Mathf.Clamp(index, 0, columns * (sheet.height / Cell) - 1);
-            int scale = Scale, center = Size / 2;
-            Begin(Size, Size);
+            int center = Size / 2;
+            Begin(Size * Detail, Size * Detail);
             if (IsMom)
             {
-                Fill(center - 20, FloorY, 40, 3, 0x813e3a);
-                Fill(center - 16, FloorY - 1, 32, 5, 0x713539);
-                Fill(center - 11, FloorY - 1, 22, 3, 0x582c34);
+                StageFill(center - 20, FloorY, 40, 3, 0x813e3a);
+                StageFill(center - 16, FloorY - 1, 32, 5, 0x713539);
+                StageFill(center - 11, FloorY - 1, 22, 3, 0x582c34);
             }
             else
             {
                 int edge = bedroom ? 0x352547 : 0x884441;
                 int core = bedroom ? 0x291e38 : 0x65323a;
-                Fill(center - 16, FloorY, 32, 3, edge);
-                Fill(center - 12, FloorY - 1, 24, 5, edge);
-                Fill(center - 10, FloorY - 1, 20, 3, core);
+                StageFill(center - 16, FloorY, 32, 3, edge);
+                StageFill(center - 12, FloorY - 1, 24, 5, edge);
+                StageFill(center - 10, FloorY - 1, 20, 3, core);
             }
 
             // Rows in the source texture run bottom-up. Align each pose to the soles.
             // The mother's pivot is offset to leave room on the right for the
             // exam sheet and her outstretched hand, both drawn into each cel.
-            int left = IsMom ? center - 12 * scale : 1;
-            int top = FloorY - (IsMom ? 31 : 30) * scale;
+            int left = IsMom ? center - 12 * Scale : 1;
+            int top = FloorY - (IsMom ? 31 : 30) * Scale;
             const int shoulder = 19;
             bool raisedPage = IsMom && index >= (int)MomPose.Read && index <= (int)MomPose.Gather;
             int sx = index % columns * Cell;
@@ -102,25 +109,38 @@ namespace KIJ.Wish
                     // Keep the raised paper rigid as her shoulders rise.
                     int up = y <= shoulder && (!raisedPage || x < 17) ? breath : 0;
                     int dx = y < shoulder ? lean : y < shoulder + 2 ? lean / 2 : 0;
-                    int join = y == shoulder && up > 0 ? up : 0;
+                    int join = y == shoulder && up > 0 ? up * Detail : 0;
                     pixel.a = 255;
-                    if (bedroom)
+                    bool west = x == 0 || source[src - 1].a == 0;
+                    bool east = x == Cell - 1 || source[src + 1].a == 0;
+                    bool north = y == 0 || source[src + stride].a == 0;
+                    bool south = y == Cell - 1 || source[src - stride].a == 0;
+                    bool outline = west || east || north || south;
+                    if (bedroom && !outline)
+                        pixel = Color32.Lerp(pixel, new Color32(37, 28, 82, 255), .22f);
+                    int px = (left + dx) * Detail + x * Block;
+                    int py = (top - up) * Detail + y * Block;
+                    // Leave three of four texels on an exposed edge (1.5 stage pixels).
+                    // Preserve isolated marks and carry the ink around diagonal steps.
+                    bool trimX = west != east, trimY = north != south;
+                    int insetX = trimX && west ? 1 : 0, insetY = trimY && north ? 1 : 0;
+                    Fill(px + insetX, py + insetY, Block - (trimX ? 1 : 0),
+                         Block + join - (trimY ? 1 : 0), pixel);
+                    if (trimX && trimY)
                     {
-                        // Preserve the sprite's outline on all four sides. Only tint the interior.
-                        bool outline = x == 0 || y == 0 || x == Cell - 1 || y == Cell - 1 ||
-                                       source[src - 1].a == 0 || source[src + 1].a == 0 ||
-                                       source[src - stride].a == 0 || source[src + stride].a == 0;
-                        if (!outline)
-                            pixel = Color32.Lerp(pixel, new Color32(37, 28, 82, 255), .22f);
+                        int stepX = west ? 1 : -1, stepY = north ? stride : -stride;
+                        if (y > 0 && y < Cell - 1 && source[src + stepX + stepY].a != 0)
+                            Fill(px + insetX, py + (north ? 0 : Block + join - 1), Block - 1, 1, pixel);
+                        if (x > 0 && x < Cell - 1 && source[src - stepX - stepY].a != 0)
+                            Fill(px + (west ? 0 : Block - 1), py + insetY, 1, Block - 1 + join, pixel);
                     }
-                    Fill(left + x * scale + dx, top + y * scale - up, scale, scale + join, pixel);
                 }
             if (startle)
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    Fill(7 - i, 18 - i, 3, 2, 0xffefb6);
-                    Fill(14 - i, 12 - i * 2, 2, 2, 0xffefb6);
+                    StageFill(7 - i, 18 - i, 3, 2, 0xffefb6);
+                    StageFill(14 - i, 12 - i * 2, 2, 2, 0xffefb6);
                 }
             }
             Present(fade, shift, zoom: zoom);
