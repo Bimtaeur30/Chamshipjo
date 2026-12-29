@@ -16,13 +16,14 @@ namespace KSY.Tutorial
         [Tooltip("손 둘레로 퍼지는 빛줄기.")]
         [SerializeField] RawImage rays;
         [SerializeField] PixelUISpecks specks;
-        [SerializeField, Min(0.01f)] float pixelSize = 4f;
+        [Tooltip("도트 한 칸의 크기. 따봉은 다른 그림보다 두 배 굵은 도트로 그렸다.")]
+        [SerializeField, Min(0.01f)] float pixelSize = 8f;
 
         [Header("나올 때의 모습")]
         [Tooltip("뒤로 젖혀진 각도.")]
         [SerializeField] float tilt = 32f;
         [Tooltip("아래로 내려가 있는 거리. 도트 단위다.")]
-        [SerializeField] float drop = 16f;
+        [SerializeField] float drop = 8f;
         [Tooltip("작아져 있는 정도.")]
         [SerializeField, Range(0f, 0.9f)] float shrink = 0.6f;
 
@@ -58,7 +59,7 @@ namespace KSY.Tutorial
             yield return timeline.Wait(burstDelay);
 
             onBurst();
-            foreach (Color32 color in confetti) specks.Burst(Vector2.zero, 8, 90f, 120f, 170f, 0.7f, 4, color, 330f);
+            foreach (Color32 color in confetti) specks.Burst(Vector2.zero, 8, 90f, 120f, 85f, 0.7f, 2, color, 165f);
             StartCoroutine(Shine(timeline));
             yield return timeline.Wait(stay);
 

@@ -189,6 +189,9 @@ namespace KSY.Tutorial
 
         public void ShowKeys(TutorialKey key) => quest.ShowKeys(key);
 
+        /// <summary>모든 단계가 끝나 할 일이 화면 위로 사라진다.</summary>
+        public void CloseQuest() => quest.Leave();
+
         /// <summary>할 일을 하나 해냈다.</summary>
         /// <param name="current">지금까지 해낸 수.</param>
         public void RaiseGoal(int current) => quest.Raise(current);

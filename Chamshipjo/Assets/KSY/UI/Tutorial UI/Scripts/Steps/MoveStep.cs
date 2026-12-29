@@ -25,16 +25,10 @@ namespace KSY.Tutorial
                 if (i == 0) yield return Explain(() => TutorialSpot.At(spot, 1.15f), move);
                 else if (i <= next.Length) Say(next[i - 1], TutorialSpot.At(spot, 1.15f));
                 while (!Stage.Marker.Contains(Stage.PlayerPosition)) yield return null;
-                Stage.Arrow.Hide();
                 Advance();
                 View.Twinkle(spot);
                 yield return Stage.Marker.Complete();
             }
-        }
-
-        protected override void PointHelp()
-        {
-            if (Done < spots.Length) Stage.Arrow.Point(Stage.At(spots[Done]));
         }
     }
 }

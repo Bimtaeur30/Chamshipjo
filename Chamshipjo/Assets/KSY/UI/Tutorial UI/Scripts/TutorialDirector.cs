@@ -62,6 +62,7 @@ namespace KSY.Tutorial
                 yield return view.Pass();
             }
             stage.Controls.Allow(TutorialAbility.None);
+            view.CloseQuest();
             yield return finale.Play();
             TutorialRecord.Done = true;
             view.ShowEnding();

@@ -2778,6 +2778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KSY.Tutorial.TutorialQuest
   root: {fileID: 352615926927960575}
   pop: {fileID: 760656649483746561}
+  body: {fileID: 983474750436104751}
   plate: {fileID: 379613779850463739}
   tall: 65
   small: 40
@@ -2793,6 +2794,9 @@ MonoBehaviour:
   keys: {fileID: 25905741509173605}
   ink: {fileID: 723834161434396031}
   checkedTime: 0.7
+  leaveDip: 4
+  leaveDipTime: 0.14
+  leaveTime: 0.4
   pixelSize: 4
   sound: {fileID: 532207621769428655}
 --- !u!1 &352615926927960575
@@ -7011,9 +7015,9 @@ MonoBehaviour:
   hand: {fileID: 516888225944889897}
   rays: {fileID: 209159785609817535}
   specks: {fileID: 711839851325748763}
-  pixelSize: 4
+  pixelSize: 8
   tilt: 32
-  drop: 16
+  drop: 8
   shrink: 0.6
   burstDelay: 0.08
   rayFrameTime: 0.06
@@ -7229,8 +7233,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -43.2, y: -78.4}
-  m_SizeDelta: {x: 216, y: 224}
+  m_AnchoredPosition: {x: -43.2, y: -72.8}
+  m_SizeDelta: {x: 216, y: 208}
   m_Pivot: {x: 0.3, y: 0.15}
 --- !u!222 &758136721172865035
 CanvasRenderer:
@@ -7284,7 +7288,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JellyPart
   wobblesPerSecond: 3.6
   damping: 0.27
-  pixelSize: 4
+  pixelSize: 8
 --- !u!1 &364804323107251393
 GameObject:
   m_ObjectHideFlags: 0
@@ -9805,7 +9809,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 412592372825414135}
-  - {fileID: 852337962610584345}
   - {fileID: 961305630787319475}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9922,116 +9925,6 @@ MonoBehaviour:
   checkTime: 0.4
   checkHop: 0.5
   hopTime: 0.24
---- !u!1 &1035654985117018659
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 852337962610584345}
-  - component: {fileID: 717290577035866267}
-  - component: {fileID: 348545706870317595}
-  m_Layer: 0
-  m_Name: Arrow
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &852337962610584345
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1035654985117018659}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 503917656832937331}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &717290577035866267
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1035654985117018659}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 45
-  m_Sprite: {fileID: 21300000, guid: d459aadf678099e38568a8f825b82e2e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!114 &348545706870317595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1035654985117018659}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 653756c95e81d3bc4b3dacc559cd8b27, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KSY.Tutorial.TutorialArrow
-  height: 1
-  bobDots: 6
-  bobTime: 0.46
-  restTime: 0.3
-  turn:
-  - {fileID: 21300000, guid: 008ed626b04ec2ce225f7e810478900c, type: 3}
-  - {fileID: 21300000, guid: b797af9a01ac09717adbb3210b3460cb, type: 3}
-  - {fileID: 21300000, guid: c3a0a67dab109b069e03b749d108065f, type: 3}
-  - {fileID: 21300000, guid: b79ecf7893319d22a3d4525075e76b1a, type: 3}
-  - {fileID: 21300000, guid: 8ecb32e00aaffaa44ce69e2ecd5be879, type: 3}
-  - {fileID: 21300000, guid: 952333800c7178788a578283bc610d8f, type: 3}
-  - {fileID: 21300000, guid: b0a4f6cd82297d784e9dff6ac6761281, type: 3}
-  - {fileID: 21300000, guid: 1dcaa69f7997856fbda857b715ed2f91, type: 3}
 --- !u!1 &866384733851328359
 GameObject:
   m_ObjectHideFlags: 0
@@ -10585,7 +10478,7 @@ MonoBehaviour:
   title: "\ucc45\uc0c1 \uc704 \ub0a0\uc544 \ubcf4\uae30"
   tasks:
   - "\ub178\ub780 \ud45c\uc2dc\ub85c \ub0a0\uc544\uac00\uae30"
-  help: "[\ud654\uc0b4\ud45c]\uac00 \uc788\ub294 \uacf3\uc774\uc57c.\nW A S D\ub97c \ub20c\ub7ec \ubcf4\uc790."
+  help: "[\ub178\ub780 \ud45c\uc2dc]\uae4c\uc9c0 \ub0a0\uc544\uac00\uc790.\nW A S D\ub97c \ub20c\ub7ec \ubd10."
   helpDelay: 8
   goal: 3
   abilities: 0
@@ -10799,7 +10692,7 @@ MonoBehaviour:
   - "\uae00\uc790\uc5d0\uc11c \ubb34\uae30 \ubf51\uae30"
   - "\ubb34\uae30 \ubc14\uafd4 \ubcf4\uae30"
   - "\uc5f0\ud544\uc744 \uc815\ub2f5\uc73c\ub85c \ub2f9\uae30\uae30"
-  help: "[\ud654\uc0b4\ud45c]\ub97c \ub530\ub77c\uac00 \ubcf4\uc790.\n\ud0a4 \uadf8\ub9bc\ub3c4 \uc0b4\ud3b4\ubd10."
+  help: "\uc624\ub978\ucabd \uc704\uc758 [\ud560 \uc77c]\uacfc\n[\ud0a4 \uadf8\ub9bc]\uc744 \uc0b4\ud3b4\ubd10."
   helpDelay: 8
   goal: 3
   abilities: 1
@@ -10857,7 +10750,7 @@ MonoBehaviour:
   tasks:
   - "\uc815\ub2f5\uc5d0 X \ubabb \uce58\uac8c \ub9c9\uae30"
   - "\uc5f0\ud544\uc744 \uc815\ub2f5\uc5d0 \ub123\uae30"
-  help: "\ud654\uc0b4\ud45c\uac00 \uac00\ub9ac\ud0a4\ub294 \uacf3\uc774\n[\uc815\ub2f5]\uc778 [5\ubc88]\uc774\uc57c!"
+  help: "[\uc815\ub2f5]\uc740 \ub9e8 \uc624\ub978\ucabd\uc758\n[5\ubc88]\uc774\uc57c!"
   helpDelay: 8
   goal: 2
   abilities: 1
@@ -11150,7 +11043,6 @@ MonoBehaviour:
   boss: {fileID: 1518315227}
   player: {fileID: 40755721}
   marker: {fileID: 439461291879230197}
-  arrow: {fileID: 348545706870317595}
   doze: {fileID: 857173594921805021}
   tiltAngle: 15
   confirmShake: 0.5

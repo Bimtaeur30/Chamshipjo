@@ -71,18 +71,11 @@ namespace KSY.Tutorial
                     if (teach) yield return ExplainNow(() => Stage.CorrectSpot, onCorrect);
                     else Say(onCorrect);
                     Murmur(crossMurmur);
-                    Stage.Arrow.Follow(() => Stage.Pencil.Position);
                 }
                 yield return null;
             }
-            Stage.Arrow.Hide();
         }
 
         bool NearCorrect => Vector2.Distance(Stage.Pencil.Position, Stage.Choices.Correct.Position) <= warnDistance;
-
-        protected override void PointHelp()
-        {
-            if (!Stage.Confirmed) Stage.Arrow.Point(Stage.Choices.Correct.Position);
-        }
     }
 }

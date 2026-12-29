@@ -53,7 +53,6 @@ namespace KSY.Tutorial
             View.ShowKeys(TutorialKey.Pull);
             Vector2 letter = Stage.Weapons.LetterPosition(TutorialWeapons.Grapple);
             yield return Explain(() => TutorialSpot.At(letter, 0.95f), pull, timing);
-            Stage.Arrow.Point(letter);
 
             bool pulling = false, celebrated = false;
             while (!Stage.Weapons.Has(TutorialWeapons.Grapple))
@@ -61,7 +60,6 @@ namespace KSY.Tutorial
                 bool now = Stage.Weapons.Pulling;
                 if (now && !pulling)
                 {
-                    Stage.Arrow.Hide();
                     Say(timing);
                 }
                 else if (!now && pulling)
@@ -101,7 +99,6 @@ namespace KSY.Tutorial
             Stage.Pencil.Free(returnDelay, Stage.Choices.Correct);
             yield return Explain(() => Stage.Pencil.Spot, shoot);
             Stage.BeginAnswer();
-            Stage.Arrow.Follow(() => Stage.Pencil.Position);
             yield return UntilConfirmed();
         }
 
@@ -109,13 +106,7 @@ namespace KSY.Tutorial
         {
             base.OnSpotChanged(from, to);
             if (to != TutorialChoices.Spot.Correct) return;
-            Stage.Arrow.Hide();
             Stage.Marker.Hide();
-        }
-
-        protected override void PointHelp()
-        {
-            if (Done == 0) Stage.Arrow.Point(Stage.Weapons.LetterPosition(TutorialWeapons.Grapple));
         }
     }
 }

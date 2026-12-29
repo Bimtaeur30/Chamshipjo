@@ -65,9 +65,6 @@ namespace KSY.Tutorial
         /// <summary>하는 동안 매 프레임.</summary>
         protected virtual void Tick() { }
 
-        /// <summary>도움말이 나올 때 화살표로 가리킬 것이 있으면 여기서 가리킨다.</summary>
-        protected virtual void PointHelp() { }
-
         /// <summary>게임을 이어 가면서 띄우는 짧은 글. 앞의 글을 읽을 시간이 지난 뒤에 바뀐다.</summary>
         protected void Say(string text) => Say(text, TutorialSpot.None);
 
@@ -144,7 +141,6 @@ namespace KSY.Tutorial
             if (helped || string.IsNullOrEmpty(help) || quietTime < helpDelay) return;
             helped = true;
             View.Say(help, TutorialSpot.None);
-            PointHelp();
         }
     }
 }

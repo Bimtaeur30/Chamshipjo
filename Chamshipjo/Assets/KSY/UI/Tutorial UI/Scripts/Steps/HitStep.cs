@@ -33,7 +33,6 @@ namespace KSY.Tutorial
             Stage.Pencil.Pushed += OnPushed;
             Stage.Pencil.Free(returnDelay);
             yield return Explain(() => Stage.Pencil.Spot, intro, hit);
-            Stage.Arrow.Follow(() => Stage.Pencil.Position);
 
             while (Done < Goal) yield return null;
             // 마지막으로 때린 연필이 밀려나는 모습까지 보여 준다.
@@ -47,7 +46,6 @@ namespace KSY.Tutorial
             if (counted || Done >= Goal) return;
             counted = true;
             misses = 0;
-            Stage.Arrow.Hide();
             Advance();
             if (Done < Goal)
             {
@@ -69,12 +67,9 @@ namespace KSY.Tutorial
             {
                 misses = 0;
                 SayRetry(missed);
-                PointHelp();
             }
             attacking = counted = false;
         }
-
-        protected override void PointHelp() => Stage.Arrow.Follow(() => Stage.Pencil.Position);
 
         public override void Stop()
         {

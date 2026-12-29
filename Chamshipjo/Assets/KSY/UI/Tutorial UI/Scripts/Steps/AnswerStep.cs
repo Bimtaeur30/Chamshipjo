@@ -18,10 +18,5 @@ namespace KSY.Tutorial
             yield return UntilConfirmed(ChooseAttack, speed);
             Advance();
         }
-
-        protected override void PointHelp()
-        {
-            if (!Stage.Confirmed) Stage.Arrow.Point(Stage.Choices.Correct.Position);
-        }
     }
 }

@@ -14,6 +14,8 @@ namespace KSY.Tutorial
 
         [Header("판")]
         [SerializeField] TutorialPop pop;
+        [Tooltip("판과 그 위의 것 전부. 위로 사라질 때 이것을 움직인다.")]
+        [SerializeField] JellyPart body;
         [Tooltip("글 뒤에 까는 판. 키가 있고 없고에 따라 높이가 바뀐다.")]
         [SerializeField] RectTransform plate;
         [Tooltip("키가 있을 때와 없을 때의 높이. 도트 단위다.")]
@@ -39,6 +41,11 @@ namespace KSY.Tutorial
         [SerializeField] Color32 inkColor = new Color32(220, 51, 69, 255);
         [Tooltip("다음 할 일로 바뀌기 전에 체크를 보여 주는 시간.")]
         [SerializeField, Min(0f)] float checkedTime = 0.7f;
+        [Tooltip("다 끝나고 위로 사라질 때, 살짝 내려앉는 거리와 시간. 거리는 도트 단위다.")]
+        [SerializeField, Min(0f)] float leaveDip = 4f;
+        [SerializeField, Min(0.01f)] float leaveDipTime = 0.14f;
+        [Tooltip("화면 위로 올라가는 시간.")]
+        [SerializeField, Min(0.01f)] float leaveTime = 0.4f;
         [SerializeField, Min(0.01f)] float pixelSize = 4f;
         [SerializeField] TutorialSound sound;
 
@@ -83,6 +90,12 @@ namespace KSY.Tutorial
             root.SetActive(false);
         }
 
+        /// <summary>살짝 내려앉았다가 화면 위로 올라가 사라진다.</summary>
+        public void Leave()
+        {
+            if (root.activeSelf) StartCoroutine(Rise());
+        }
+
         public void ShowKeys(TutorialKey key)
         {
             keys.Show(key);
@@ -113,6 +126,16 @@ namespace KSY.Tutorial
         {
             string text = tasks.Length == 0 ? "" : tasks[Mathf.Min(done, tasks.Length - 1)];
             task.text = Counting ? text + string.Format(countFormat, done, goal) : text;
+        }
+
+        IEnumerator Rise()
+        {
+            sound.Rise();
+            float topMargin = -((RectTransform)transform).anchoredPosition.y / pixelSize;
+            float away = topMargin + height + pixelSize;
+            yield return timeline.Animate(leaveDipTime, t => body.Pose(hop: -leaveDip * PixelUIEase.Out(t)));
+            yield return timeline.Animate(leaveTime, t => body.Pose(hop: Mathf.LerpUnclamped(-leaveDip, away, PixelUIEase.In(t))));
+            Hide();
         }
 
         void Resize(float dots)
