@@ -246,9 +246,7 @@ namespace Exam.Tests
         }
 
         // 받은 문제표의 정답. 01번부터 순서대로.
-        const string AnswerKey = "나,2글자,차,작다,밤,멍멍,라,마셔요,느리다,토끼,3,3,9,2,8,8,7,3개,4개,5개,8,9,4개,20개,동그라미," +
-            "우산,칫솔,연필,지우개,초록색,양말,시계,안전모,숟가락,베개,물속,2개,참새,눈,여름,닭,기린,개굴개굴,당근,물," +
-            "오리,3,4개,^,ㅣ,8";
+        const string AnswerKey = "오리,3번,짧다,3,4,8,6,8,9,^,^_^,2개,ㅣ,ㅜ,고,8,다,세 시야";
 
         List<QuestionData> Pool()
         {
@@ -272,37 +270,69 @@ namespace Exam.Tests
         }
 
         [Test]
-        public void SymbolQuestions_HaveFiveChoicesAndCoverEveryPickup()
+        public void Pool_EveryPassageHoldsItsWeaponLetter()
         {
-            var symbols = new HashSet<string>();
             foreach (QuestionData q in Pool())
             {
-                if (string.IsNullOrEmpty(q.pickupSymbol)) continue;
-                Assert.AreEqual(5, q.choices.Length, q.name);
-                StringAssert.Contains(q.pickupSymbol, q.passage, q.name);
-                symbols.Add(q.pickupSymbol);
+                Assert.AreEqual(1, q.weaponLetter.Length, q.name);
+                StringAssert.Contains(q.weaponLetter, q.passage, q.name);
             }
-            CollectionAssert.AreEquivalent(new[] { "!", "=", "*", "^", "⊥", "?" }, symbols);
         }
 
         [Test]
-        public void StartExam_DrawsTenDifferentQuestions_NewOnesEachTime()
+        public void RandomExam_NeverFlipsQuestionsAboutDirection()
+        {
+            CollectionAssert.AreEquivalent(new[] { "Plunger14" }, Pool().FindAll(q => q.avoidLayouts != 0).ConvertAll(q => q.name));
+            const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            typeof(ExamSheet).GetField("questionsPerExam", hidden).SetValue(sheet, 8);
+            int early = 0;
+            for (int round = 0; round < 200; round++)
+            {
+                sheet.StartExam();
+                var active = (List<QuestionData>)typeof(ExamSheet).GetField("activeQuestions", hidden).GetValue(sheet);
+                Assert.AreEqual(8, active.Count);
+                CollectionAssert.AllItemsAreUnique(active);
+                // 7번은 답만, 8번은 시험지가 통째로 뒤집힌다.
+                Assert.AreNotEqual("Plunger14", active[6].name);
+                Assert.AreEqual(ChoiceLayout.Row, active[7].avoidLayouts, active[7].name);
+                if (active.Exists(q => q.name == "Plunger14")) early++;
+            }
+            Assert.Greater(early, 0, "1~6번에는 그대로 나와야 한다");
+        }
+
+        [Test]
+        public void RandomExam_MeetsEveryWeaponFirst()
+        {
+            var letters = new HashSet<string>(Pool().ConvertAll(q => q.weaponLetter));
+            Assert.AreEqual(6, letters.Count);
+            for (int round = 0; round < 20; round++)
+            {
+                sheet.StartExam();
+                var active = (List<QuestionData>)typeof(ExamSheet).GetField("activeQuestions",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(sheet);
+                CollectionAssert.AllItemsAreUnique(active);
+                Assert.IsTrue(letters.SetEquals(active.GetRange(0, letters.Count).ConvertAll(q => q.weaponLetter)));
+            }
+        }
+
+        [Test]
+        public void StartExam_DrawsEightDifferentQuestions_NewOnesEachTime()
         {
             var seen = new HashSet<string>();
             var exams = new HashSet<string>();
             for (int n = 0; n < 60; n++)
             {
                 sheet.StartExam();
-                Assert.AreEqual(10, sheet.QuestionCount);
+                Assert.AreEqual(8, sheet.QuestionCount);
                 var passages = new List<string>();
-                for (int i = 0; i < 10; i++)
+                for (int i = 0; i < 8; i++)
                     passages.Add(Regex.Replace(Blocks[i].transform.Find("Passage").GetComponent<TMPro.TMP_Text>().text, @"^Q\d+\. ", ""));
                 CollectionAssert.AllItemsAreUnique(passages);
                 seen.UnionWith(passages);
                 exams.Add(string.Join("|", passages));
             }
             Assert.AreEqual(60, exams.Count, "같은 시험이 또 나왔다");
-            Assert.AreEqual(Pool().Count, seen.Count, "한 번도 나오지 않는 문제가 있다");
+            Assert.AreEqual(18, seen.Count, "한 번도 나오지 않는 문제가 있다");
         }
 
         [Test]
@@ -413,9 +443,7 @@ namespace Exam.Tests
 
             CollectionAssert.IsOrdered(Xs(0));
             CollectionAssert.IsOrdered(Xs(1));
-            float[] reversed = Xs(2);
-            System.Array.Reverse(reversed);
-            CollectionAssert.AreEqual(Xs(0), reversed);
+            CollectionAssert.AreEqual(Xs(0), Xs(2), "번호는 늘 1번부터 놓인다");
             for (int b = 0; b < 5; b++)
             {
                 Assert.AreEqual(b < 3, InOneLine(b), $"{b + 1}번 문제");

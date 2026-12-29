@@ -42,7 +42,7 @@ namespace Chamshipjo.Boss
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             var arena = ctx.Arena;
-            laneY = ctx.ClampToArena(ctx.PlayerPosition).y;
+            laneY = ctx.ClampToPlayerArea(ctx.PlayerPosition).y;
             startX = arena.xMin;
             endX = arena.xMin + arena.width * reach;
 
@@ -55,7 +55,7 @@ namespace Chamshipjo.Boss
 
         protected override IEnumerator Strike(BossContext ctx)
         {
-            tear = PaperTear.Create(ctx.Arena, tearMaterial, tearScale);
+            tear = PaperTear.Create(ctx.PlayerArea, tearMaterial, tearScale);
             ctx.Track(tear.gameObject);
 
             alreadyHit.Clear();

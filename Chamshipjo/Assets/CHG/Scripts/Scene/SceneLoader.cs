@@ -19,8 +19,13 @@ public class SceneLoader : MonoBehaviour
     [SerializeField] StarTransitionMotion transition;
 
     bool loading;
+    bool opening;
+    string requested;
 
-    /// <summary>씬을 바꾼다. 이미 바꾸는 중이면 무시한다.</summary>
+    /// <summary>
+    /// 씬을 바꾼다. 화면을 덮고 새 씬을 불러오는 중이면 무시한다.
+    /// 새 씬의 화면이 열리는 중이면 기억해 두었다가 다 열린 뒤에 바꾼다.
+    /// </summary>
     /// <param name="sceneName">Build Profiles의 씬 목록에 들어 있는 씬 이름</param>
     public static void Load(string sceneName)
     {
@@ -37,6 +42,7 @@ public class SceneLoader : MonoBehaviour
         }
 
         if (!instance.loading) instance.StartCoroutine(instance.Run(sceneName));
+        else if (instance.opening) instance.requested = sceneName;
     }
 
     IEnumerator Run(string sceneName)
@@ -46,9 +52,15 @@ public class SceneLoader : MonoBehaviour
         // 새 씬이 가려진 채로 먼저 진행되지 않도록 다 열릴 때까지 시간을 멈춘다.
         Time.timeScale = 0f;
         yield return SceneManager.LoadSceneAsync(sceneName);
+        opening = true;
         yield return Animate(1f, 0f);
         Time.timeScale = 1f;
-        loading = false;
+        loading = opening = false;
+
+        if (requested == null) yield break;
+        string next = requested;
+        requested = null;
+        Load(next);
     }
 
     // 시간이 멈춰 있어도 움직이도록 timeScale의 영향을 받지 않는 시간을 쓴다.

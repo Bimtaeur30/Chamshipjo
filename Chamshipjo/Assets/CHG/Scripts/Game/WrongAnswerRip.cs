@@ -163,7 +163,13 @@ public class WrongAnswerRip : MonoBehaviour
             if (r) r.forceRenderingOff = true;
     }
 
-    static bool Visible(Renderer r) => r.enabled && !r.forceRenderingOff;
+    /// <summary>
+    /// 지금 보이는 모든 것. 글꼴 이미지가 여러 장이면 TMP가 둘째 장부터의 글자를 숨은 자식 오브젝트로 그리는데,
+    /// FindObjectsByType은 그것을 찾지 못하므로 자식까지 따로 모은다.
+    /// </summary>
+    static IEnumerable<Renderer> VisibleRenderers() => FindObjectsByType<Renderer>()
+        .SelectMany(r => r.GetComponentsInChildren<Renderer>()).Distinct()
+        .Where(r => r.enabled && !r.forceRenderingOff);
 
     /// <summary>책상, 손, 요정을 뺀 지금 보이는 모든 것. 보스가 시험지에 남긴 자국도 들어간다.</summary>
     void FindPaper()
@@ -171,15 +177,15 @@ public class WrongAnswerRip : MonoBehaviour
         onPaper.Clear();
         shadow = sheet.Page.transform.Find("Shadow").GetComponent<Renderer>();
         Transform desk = sheet.transform.Find("Desk");
-        foreach (Renderer r in FindObjectsByType<Renderer>())
-            if (Visible(r) && r.transform != desk && !r.transform.IsChildOf(player.transform) && !r.GetComponentInParent<HandActor>())
+        foreach (Renderer r in VisibleRenderers())
+            if (r.transform != desk && !r.transform.IsChildOf(player.transform) && !r.GetComponentInParent<HandActor>())
                 onPaper.Add(r);
     }
 
     /// <summary>종이만 투명한 배경에 찍는다. 그림자는 책상에 지는 것이라 뺀다.</summary>
     RenderTexture Photograph(Camera view)
     {
-        List<Renderer> hidden = FindObjectsByType<Renderer>().Where(r => Visible(r) && (r == shadow || !onPaper.Contains(r))).ToList();
+        List<Renderer> hidden = VisibleRenderers().Where(r => r == shadow || !onPaper.Contains(r)).ToList();
         foreach (Renderer r in hidden) r.forceRenderingOff = true;
 
         var shot = new RenderTexture(view.pixelWidth, view.pixelHeight, 24, RenderTextureFormat.ARGB32);

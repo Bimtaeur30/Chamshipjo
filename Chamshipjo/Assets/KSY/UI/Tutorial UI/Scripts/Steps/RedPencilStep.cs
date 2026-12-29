@@ -31,7 +31,7 @@ namespace KSY.Tutorial
             yield return Explain(() => Stage.CorrectSpot, intro);
 
             yield return OneAttack(true);
-            while (Stage.Choices.Correct.Marked)
+            while (Stage.Choices.Correct.Crossed)
             {
                 yield return Explain(() => Stage.CorrectSpot, missed);
                 yield return Listen(missedMurmur);

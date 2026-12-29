@@ -20,6 +20,12 @@ namespace Exam
         [Tooltip("학생이 정답이라고 착각하는 오답 번호 (1부터). 0이면 시험마다 오답 중 하나를 무작위로 고른다.")]
         [Min(0)] public int studentNumber;
 
+        [Tooltip("이 문제에서 뽑아 무기로 바꾸는 글자 (? ! = ⊥ * ^). 지문에 들어 있어야 한다. 비워 두면 무기가 문제 순서대로 나온다.")]
+        public string weaponLetter = "";
+
+        [Tooltip("이 배치로 나오는 자리에는 내지 않는다. 왼쪽·거꾸로처럼 방향을 묻는 문제에 쓴다.")]
+        public ChoiceLayout avoidLayouts;
+
         public int CorrectIndex => correctNumber - 1;
 
         /// <summary>학생이 이번 시험에서 고르려는 오답을 정한다. 무작위인 문제는 부를 때마다 달라진다.</summary>

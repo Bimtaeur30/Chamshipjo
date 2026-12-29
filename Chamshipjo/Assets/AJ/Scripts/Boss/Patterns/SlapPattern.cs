@@ -29,7 +29,7 @@ namespace Chamshipjo.Boss
             var hand = ctx.LeftHand;
             for (int i = 0; i < count; i++)
             {
-                target = aimAtPlayer ? ctx.ClampToArena(ctx.PlayerPosition) : ctx.RandomPoint();
+                target = aimAtPlayer ? ctx.ClampToPlayerArea(ctx.PlayerPosition) : ctx.RandomPoint();
                 if (ctx.DirectPalm)
                 {
                     yield return Palm.Slam(ctx, this, target, warnTime, damage, shake);

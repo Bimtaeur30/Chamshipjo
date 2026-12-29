@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05c907fb8825ab2438c4f2feb3ee20ad, type: 3}
+  m_Name: Plunger13
+  m_EditorClassIdentifier: Exam::Exam.QuestionData
+  passage: "\u22A5\uC5D0\uC11C \uAC00\uB85C\uC120\uC744 \uC9C0\uC6B0\uBA74 \uB0A8\uB294 \uBAA8\uC591\uC744 \uACE0\uB974\uC138\uC694."
+  choices:
+  - "\u3161"
+  - +
+  - "\u25CB"
+  - "\u3145"
+  - "\u3163"
+  correctNumber: 5
+  studentNumber: 0
+  weaponLetter: "\u22A5"
