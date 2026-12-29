@@ -19,7 +19,13 @@ namespace KTJ
         readonly Sprite[] bubbleFrames = new Sprite[13];
         readonly TextMeshPro space;
         float expansion, dodge, pressTime, pressCursor;
-        bool missed;
+        readonly Transform breakRoot;
+        readonly SpriteRenderer smoke, ring;
+        readonly Sprite[] smokeFrames, ringFrames;
+        readonly SpriteRenderer[] debris = new SpriteRenderer[14];
+        readonly TextMeshPro broken, shadow;
+        Vector3 textOrigin;
+        float breakAge;
         readonly SpriteRenderer wave;
         readonly SpriteRenderer inkPool, inkThread;
         readonly SpriteRenderer[] sparks = new SpriteRenderer[20];
@@ -46,6 +52,22 @@ namespace KTJ
         {
             root = new GameObject("Symbol extraction").transform;
             root.SetParent(parent, false);
+            breakRoot = new GameObject("Pull destruction").transform;
+            breakRoot.SetParent(root, false);
+            smokeFrames = Frames("smoke", Unit*1.5f);
+            ringFrames = Frames("ring", Unit*.8f);
+            var scraps = Frames("scrap_variants", Unit);
+            var crumbs = Frames("crumb_variants", Unit);
+            smoke = Fragment(smokeFrames[0], 73, new Color32(142,133,145,255));
+            ring = Fragment(ringFrames[0], 74, Scarlet);
+            for (int i=0; i<debris.Length; i++)
+                debris[i] = i%2 == 0 ? Fragment(scraps[i/2 % scraps.Length],75,Color.white)
+                                     : Fragment(crumbs[i/2 % crumbs.Length],76,dark);
+            broken = PaperText("파괴됨!",font);
+            shadow = PaperText(broken.text,font);
+            broken.sortingOrder = 91;
+            shadow.sortingOrder = 90;
+            StopBreak();
             bubble = new GameObject("Weapon bubble").AddComponent<SpriteRenderer>();
             bubble.transform.SetParent(root,false);
             bubble.sortingOrder = 79;
@@ -414,11 +436,84 @@ namespace KTJ
             return left;
         }
 
-        public void Press(float age, float cursor, bool success)
+        Sprite[] Frames(string name, float pixelSize)
+        {
+            var sheet = Resources.Load<Texture2D>("PullBreak/" + name);
+            int size = sheet.height;
+            var frames = new Sprite[sheet.width/size];
+            for (int i=0; i<frames.Length; i++)
+            {
+                frames[i] = Sprite.Create(sheet,new Rect(i*size,0,size,size),Vector2.one*.5f,
+                    1/pixelSize,0,SpriteMeshType.FullRect);
+                assets.Add(frames[i]);
+            }
+            return frames;
+        }
+
+        SpriteRenderer Fragment(Sprite sprite, int order, Color color)
+        {
+            var part = new GameObject("Fragment").AddComponent<SpriteRenderer>();
+            part.transform.SetParent(breakRoot,false);
+            part.sprite = sprite;
+            part.sortingOrder = order;
+            part.color = color;
+            return part;
+        }
+
+        public void PlayBreak(Vector3 point, Vector3 player)
+        {
+            breakRoot.position = point;
+            breakRoot.gameObject.SetActive(true);
+            textOrigin = player + Vector3.up*.68f;
+            broken.enabled = shadow.enabled = true;
+            breakAge = 0;
+            TickBreak(0);
+        }
+
+        public void StopBreak()
+        {
+            breakRoot.gameObject.SetActive(false);
+            broken.enabled = shadow.enabled = false;
+        }
+
+        // Continue after the timing UI closes and control returns to the player.
+        public void TickBreak(float dt)
+        {
+            if (!breakRoot.gameObject.activeSelf) return;
+            breakAge += dt;
+            if (breakAge >= .9f) { StopBreak(); return; }
+            int frame = FloorToInt(breakAge*24);
+            smoke.enabled = ring.enabled = frame < smokeFrames.Length;
+            if (smoke.enabled)
+            {
+                smoke.sprite = smokeFrames[frame];
+                ring.sprite = ringFrames[frame];
+            }
+            for (int i=0; i<debris.Length; i++)
+            {
+                var part = debris[i];
+                float t = breakAge / (.32f+.042f*(i%5));
+                part.enabled = t < 1;
+                if (!part.enabled) continue;
+                float angle = i*2.4f;
+                float radius = (.9f+.25f*(i%4))*t*(2-t);
+                part.transform.localPosition = new Vector3(Cos(angle)*radius,
+                    Sin(angle)*radius*.65f + t*(1.1f-1.85f*t));
+                part.transform.localRotation = Quaternion.Euler(0,0,90*Floor(t*5+i));
+                part.color = new Color(part.color.r,part.color.g,part.color.b,1-SmoothStep(0,1,(t-.55f)/.45f));
+            }
+            float u = breakAge/.9f;
+            float alpha = 1-SmoothStep(0,1,(u-.32f)/.68f);
+            broken.transform.position = textOrigin + Vector3.up*(1.1f*u*(2-u));
+            shadow.transform.position = broken.transform.position + new Vector3(Unit,-Unit);
+            broken.color = new Color(1,1,1,alpha);
+            shadow.color = new Color(0,0,0,alpha*.85f);
+        }
+
+        public void Press(float age, float cursor)
         {
             pressTime = age;
             pressCursor = cursor;
-            missed = !success;
         }
 
         public void Timing(Vector3 mark, Rect area, float cursor, int hits, float age)
@@ -429,21 +524,20 @@ namespace KTJ
             float t = age - pressTime;
             bool final = hits == pips.Length;
             float kick = Exp(-t*16)*Cos(t*38);
-            float impact = missed ? 0 : kick*(final ? 1.45f : 1);
+            float impact = kick*(final ? 1.45f : 1);
             float open = Exp(-age*22)*Cos(age*34);
             float close = final ? SmoothStep(0,1,(t-.16f)/.10f) : 0;
             slip.localScale = new Vector3(1-.24f*open-.03f*impact-.22f*close,
                 (1-.35f*open-.26f*impact)*(1-close),1);
             slip.localRotation = Quaternion.Euler(0,0,-1.6f*impact+5*close);
-            slip.position += new Vector3(missed ? .13f*Sin(t*119)*Exp(-t*16) : 0,
-                -.115f*impact-.3f*close,0);
+            slip.position += Vector3.down*(.115f*impact+.3f*close);
             keyFill.enabled = t < .085f || age < .065f;
             keyFill.transform.localPosition = left + Vector3.right * (52.5f*PaperPixel);
-            keyFill.color = missed ? Scarlet : Color.black;
+            keyFill.color = Color.black;
             key.color = keyFill.enabled ? Color.white : Color.black;
-            bar.color = Color.Lerp(Color.white, missed ? Rose : FairyWing, Exp(-t*18)*(missed ? 1 : .55f));
+            bar.color = Color.Lerp(Color.white, FairyWing, Exp(-t*18)*.55f);
             // Hold the mark after a hit. The next pass still uses the original clock.
-            if (!missed) cursor = Lerp(pressCursor,cursor,SmoothStep(0,1,(t-.045f)/.055f));
+            cursor = Lerp(pressCursor,cursor,SmoothStep(0,1,(t-.045f)/.055f));
             needle.transform.localPosition = left + Vector3.right * ((TrackCenter + cursor * TrackRadius) * PaperPixel);
             needle.transform.localScale = new Vector3(1+Max(0,impact),1+.32f*impact,1);
             for (int i=0;i<pips.Length;i++)
@@ -460,7 +554,7 @@ namespace KTJ
             for (int i=0;i<flecks.Length;i++)
             {
                 var part = flecks[i];
-                part.enabled = !missed && hits > 0 && u < 1;
+                part.enabled = hits > 0 && u < 1;
                 if (!part.enabled) continue;
                 var angle = Quaternion.Euler(0,0,45*i+12);
                 float reach = (.19f + .5f*(1-Pow(1-u,3)))*(final ? 1.35f : 1);
@@ -653,7 +747,6 @@ namespace KTJ
             BreakInk();
             ClearFocus();
             pressTime = -1;
-            missed = false;
             key.color = Color.black;
             keyFill.enabled = check.enabled = false;
             foreach (var part in flecks) part.enabled = false;

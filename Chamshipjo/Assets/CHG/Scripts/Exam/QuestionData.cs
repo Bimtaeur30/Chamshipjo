@@ -10,6 +10,8 @@ namespace Exam
         public const int MaxChoices = 5;
 
         [TextArea(2, 6)] public string passage;
+        [Tooltip("지문에서 무기로 뽑을 기호 한 글자. 비워 두면 기본 순서를 사용합니다.")]
+        public string pickupSymbol;
         public string[] choices = new string[MaxChoices];
 
         [Tooltip("실제 정답 번호 (1부터)")]
@@ -39,6 +41,9 @@ namespace Exam
             int count = choices?.Length ?? 0;
             if (string.IsNullOrWhiteSpace(passage))
                 error = "지문이 비어 있습니다.";
+            else if (!string.IsNullOrEmpty(pickupSymbol) &&
+                     (pickupSymbol.Length != 1 || char.IsWhiteSpace(pickupSymbol[0]) || !passage.Contains(pickupSymbol)))
+                error = "획득 기호는 지문에 있는 한 글자여야 합니다.";
             else if (count < MinChoices || count > MaxChoices)
                 error = $"선택지는 {MinChoices}~{MaxChoices}개여야 합니다. (현재 {count}개)";
             else if (System.Array.Exists(choices, string.IsNullOrWhiteSpace))

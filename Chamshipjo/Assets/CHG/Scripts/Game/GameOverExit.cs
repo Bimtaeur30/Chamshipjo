@@ -55,8 +55,8 @@ public class GameOverExit : MonoBehaviour
             leaving = true;
             StartCoroutine(Leave(gameOverScene, delay));
         }
-        // 오답으로 시험지가 찢기는 동안에는 시험지가 꺼져 있다. 그 시간은 세지 않는다.
-        else if (sheet.isActiveAndEnabled) seconds += Time.deltaTime;
+        // 오답으로 시험지가 찢기는 동안에는 시험지가 꺼져 있다. 그 시간은 세지 않는다. 시작 컷신도 뺀다.
+        else if (sheet.isActiveAndEnabled && !sheet.IntroHeld) seconds += Time.deltaTime;
     }
 
     void OnExamFinished(int score)

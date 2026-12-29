@@ -188,7 +188,8 @@ namespace Exam
             desk.transform.localScale = Vector3.one * scale;
         }
 
-        void MoveTo(Vector2 center, float size, float seconds)
+        /// <summary>정한 자리를 정한 크기로 비추러 간다. 도착할 때까지 Tick을 불러야 한다.</summary>
+        public void MoveTo(Vector2 center, float size, float seconds)
         {
             fromCenter = rig.transform.position;
             fromSize = rig.Lens.OrthographicSize;

@@ -1,0 +1,2615 @@
+fileFormatVersion: 2
+guid: fea9bdfdfbdd50a4787c0990d76bf736
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -12810575526191963
+    second: PerfectScoreFairy_0
+  - first:
+      213: -795789840577019832
+    second: PerfectScoreFairy_1
+  - first:
+      213: 8258211371522385074
+    second: PerfectScoreFairy_2
+  - first:
+      213: -8831477102312765504
+    second: PerfectScoreFairy_3
+  - first:
+      213: 3953105700636417369
+    second: PerfectScoreFairy_4
+  - first:
+      213: 4667930980367126469
+    second: PerfectScoreFairy_5
+  - first:
+      213: 5359343605989150389
+    second: PerfectScoreFairy_6
+  - first:
+      213: 6245197258460608957
+    second: PerfectScoreFairy_7
+  - first:
+      213: -6232346354443584711
+    second: PerfectScoreFairy_8
+  - first:
+      213: 6369448595746831580
+    second: PerfectScoreFairy_9
+  - first:
+      213: 6992777180026562327
+    second: PerfectScoreFairy_10
+  - first:
+      213: -6403436349529798463
+    second: PerfectScoreFairy_11
+  - first:
+      213: -8279418077050542964
+    second: PerfectScoreFairy_12
+  - first:
+      213: 7954612473536890615
+    second: PerfectScoreFairy_13
+  - first:
+      213: -1314129271789956003
+    second: PerfectScoreFairy_14
+  - first:
+      213: 3630626214375244363
+    second: PerfectScoreFairy_15
+  - first:
+      213: 3940890594601989896
+    second: PerfectScoreFairy_16
+  - first:
+      213: 3431588222285671245
+    second: PerfectScoreFairy_17
+  - first:
+      213: -5828606187524615942
+    second: PerfectScoreFairy_18
+  - first:
+      213: -2246184074358703373
+    second: PerfectScoreFairy_19
+  - first:
+      213: -4929850250947296218
+    second: PerfectScoreFairy_20
+  - first:
+      213: -4354513200350417430
+    second: PerfectScoreFairy_21
+  - first:
+      213: 4447462564136264880
+    second: PerfectScoreFairy_22
+  - first:
+      213: 2720414180491103797
+    second: PerfectScoreFairy_23
+  - first:
+      213: 4704731484481331906
+    second: PerfectScoreFairy_24
+  - first:
+      213: 5846814344332524983
+    second: PerfectScoreFairy_25
+  - first:
+      213: 3771449711995517132
+    second: PerfectScoreFairy_26
+  - first:
+      213: -1342765202172536835
+    second: PerfectScoreFairy_27
+  - first:
+      213: 4548557564864803398
+    second: PerfectScoreFairy_28
+  - first:
+      213: -4678744037560542452
+    second: PerfectScoreFairy_29
+  - first:
+      213: 6781047212884238519
+    second: PerfectScoreFairy_30
+  - first:
+      213: -8239097273323993618
+    second: PerfectScoreFairy_31
+  - first:
+      213: 6085768963738345988
+    second: PerfectScoreFairy_32
+  - first:
+      213: -6475186765679616192
+    second: PerfectScoreFairy_33
+  - first:
+      213: 8532642335451596689
+    second: PerfectScoreFairy_34
+  - first:
+      213: -3181326822800014221
+    second: PerfectScoreFairy_35
+  - first:
+      213: 6863731560910508731
+    second: PerfectScoreFairy_36
+  - first:
+      213: -2365286311705634321
+    second: PerfectScoreFairy_37
+  - first:
+      213: -6886750500601604858
+    second: PerfectScoreFairy_38
+  - first:
+      213: -691127234444333162
+    second: PerfectScoreFairy_39
+  - first:
+      213: 7227121899733532941
+    second: PerfectScoreFairy_40
+  - first:
+      213: -1456591077945671513
+    second: PerfectScoreFairy_41
+  - first:
+      213: 1810617274027493604
+    second: PerfectScoreFairy_42
+  - first:
+      213: 3922676285515492612
+    second: PerfectScoreFairy_43
+  - first:
+      213: 3633636696106752144
+    second: PerfectScoreFairy_44
+  - first:
+      213: -8850204145092144653
+    second: PerfectScoreFairy_45
+  - first:
+      213: 3000455198692109223
+    second: PerfectScoreFairy_46
+  - first:
+      213: -4459901640153012602
+    second: PerfectScoreFairy_47
+  - first:
+      213: -8320417428210013931
+    second: PerfectScoreFairy_48
+  - first:
+      213: 3125697913972574489
+    second: PerfectScoreFairy_49
+  - first:
+      213: -4205255413174013665
+    second: PerfectScoreFairy_50
+  - first:
+      213: -1910449200720850354
+    second: PerfectScoreFairy_51
+  - first:
+      213: -2548205720474529381
+    second: PerfectScoreFairy_52
+  - first:
+      213: 3556049489908201731
+    second: PerfectScoreFairy_53
+  - first:
+      213: -5555150744199568741
+    second: PerfectScoreFairy_54
+  - first:
+      213: -6145105271310504721
+    second: PerfectScoreFairy_55
+  - first:
+      213: 5333384277294001327
+    second: PerfectScoreFairy_56
+  - first:
+      213: -365034186764624187
+    second: PerfectScoreFairy_57
+  - first:
+      213: -6762574824102065699
+    second: PerfectScoreFairy_58
+  - first:
+      213: 2534545370860203249
+    second: PerfectScoreFairy_59
+  - first:
+      213: -2432216710165995204
+    second: PerfectScoreFairy_60
+  - first:
+      213: -3161258292339923566
+    second: PerfectScoreFairy_61
+  - first:
+      213: 8434437817789851250
+    second: PerfectScoreFairy_62
+  - first:
+      213: -687946691827399183
+    second: PerfectScoreFairy_63
+  - first:
+      213: 8376496680845580533
+    second: PerfectScoreFairy_64
+  - first:
+      213: 2073463400381973604
+    second: PerfectScoreFairy_65
+  - first:
+      213: 1706724512017270789
+    second: PerfectScoreFairy_66
+  - first:
+      213: 7214079400891310329
+    second: PerfectScoreFairy_67
+  - first:
+      213: -1907915148245868166
+    second: PerfectScoreFairy_68
+  - first:
+      213: 2623772057689661637
+    second: PerfectScoreFairy_69
+  - first:
+      213: -5529131896128615010
+    second: PerfectScoreFairy_70
+  - first:
+      213: 2893534171511882901
+    second: PerfectScoreFairy_71
+  - first:
+      213: 4486973959005145328
+    second: PerfectScoreFairy_72
+  - first:
+      213: 5948321310252664156
+    second: PerfectScoreFairy_73
+  - first:
+      213: -6228592285141542472
+    second: PerfectScoreFairy_74
+  - first:
+      213: -1799291397533087690
+    second: PerfectScoreFairy_75
+  - first:
+      213: 6433614700781223381
+    second: PerfectScoreFairy_76
+  - first:
+      213: 3906941279667331974
+    second: PerfectScoreFairy_77
+  - first:
+      213: 8281220705110312474
+    second: PerfectScoreFairy_78
+  - first:
+      213: 212992987531431124
+    second: PerfectScoreFairy_79
+  - first:
+      213: -4707495613866785208
+    second: PerfectScoreFairy_80
+  - first:
+      213: -4418546317863039554
+    second: PerfectScoreFairy_81
+  - first:
+      213: -1495351928324091394
+    second: PerfectScoreFairy_82
+  - first:
+      213: -8292068736331445517
+    second: PerfectScoreFairy_83
+  - first:
+      213: 8061442598332462164
+    second: PerfectScoreFairy_84
+  - first:
+      213: 84702822354621993
+    second: PerfectScoreFairy_85
+  - first:
+      213: -4183876229668992233
+    second: PerfectScoreFairy_86
+  - first:
+      213: 3876249648918540849
+    second: PerfectScoreFairy_87
+  - first:
+      213: -3462777042866925824
+    second: PerfectScoreFairy_88
+  - first:
+      213: 7025946564080496774
+    second: PerfectScoreFairy_89
+  - first:
+      213: 8438114214287547930
+    second: PerfectScoreFairy_90
+  - first:
+      213: 7532022912849238464
+    second: PerfectScoreFairy_91
+  - first:
+      213: 3857617349836254185
+    second: PerfectScoreFairy_92
+  - first:
+      213: 1866576486044072522
+    second: PerfectScoreFairy_93
+  - first:
+      213: 7656331076312826284
+    second: PerfectScoreFairy_94
+  - first:
+      213: 7528936647440959359
+    second: PerfectScoreFairy_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PerfectScoreFairy_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac946479dc72dff0800000000000000
+      internalID: -12810575526191963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_1
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 699
+        width: 57
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840ca843b59c4f4f0800000000000000
+      internalID: -795789840577019832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_2
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 699
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b4eeaf0d7f0b9270800000000000000
+      internalID: 8258211371522385074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_3
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 708
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c7c6aadd5a407580800000000000000
+      internalID: -8831477102312765504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_4
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 665
+        width: 88
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d5106b0b04cd630800000000000000
+      internalID: 3953105700636417369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_5
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 712
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfc2d0be72d7c040800000000000000
+      internalID: 4667930980367126469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_6
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 665
+        width: 25
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be8e385d96306a40800000000000000
+      internalID: 5359343605989150389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_7
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 711
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db9b9ce61d56ba650800000000000000
+      internalID: 6245197258460608957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_8
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 693
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b7032d2024289a0800000000000000
+      internalID: -6232346354443584711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_9
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 703
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcb99440c3d46850800000000000000
+      internalID: 6369448595746831580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_10
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 707
+        width: 35
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717e0f0cbc55b0160800000000000000
+      internalID: 6992777180026562327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_11
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 700
+        width: 75
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8c374219c6227a0800000000000000
+      internalID: -6403436349529798463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_12
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 691
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c84647a0029991d80800000000000000
+      internalID: -8279418077050542964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_13
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 709
+        width: 21
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f6ce0b36e5746e60800000000000000
+      internalID: 7954612473536890615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_14
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 707
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54540ec36643cde0800000000000000
+      internalID: -1314129271789956003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_15
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 707
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42ce0c5e43926230800000000000000
+      internalID: 3630626214375244363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_16
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 691
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807fde5bd1bd0b630800000000000000
+      internalID: 3940890594601989896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_17
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 691
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b60cc8e437f9f20800000000000000
+      internalID: 3431588222285671245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_18
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 690
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af093f0cd81ac1fa0800000000000000
+      internalID: -5828606187524615942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_19
+      rect:
+        serializedVersion: 2
+        x: 1819
+        y: 694
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fab5b33c73f3d0e0800000000000000
+      internalID: -2246184074358703373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_20
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 691
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6248a64f057a59bb0800000000000000
+      internalID: -4929850250947296218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_21
+      rect:
+        serializedVersion: 2
+        x: 1842
+        y: 701
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed2d53c059a193c0800000000000000
+      internalID: -4354513200350417430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_22
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 691
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4a03f63af88bd30800000000000000
+      internalID: 4447462564136264880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_23
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 683
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e8b16a84ad0c520800000000000000
+      internalID: 2720414180491103797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_24
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 691
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c22b10cb509a4140800000000000000
+      internalID: 4704731484481331906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_25
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 689
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd399d1bae042150800000000000000
+      internalID: 5846814344332524983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_26
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 667
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8fdb3f781e65430800000000000000
+      internalID: 3771449711995517132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_27
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 677
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df710c3b92a8d5de0800000000000000
+      internalID: -1342765202172536835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_28
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 677
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642be268109bf1f30800000000000000
+      internalID: 4548557564864803398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_29
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 667
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b1a3e3613c11fb0800000000000000
+      internalID: -4678744037560542452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_30
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 657
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b02e19338e1b1e50800000000000000
+      internalID: 6781047212884238519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_31
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 667
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee542a9bea8d8ad80800000000000000
+      internalID: -8239097273323993618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_32
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 647
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402a8b4f0aef47450800000000000000
+      internalID: 6085768963738345988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_33
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 661
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f1b5191f38326a0800000000000000
+      internalID: -6475186765679616192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_34
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 661
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1974d080ff80a6670800000000000000
+      internalID: 8532642335451596689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_35
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 622
+        width: 31
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374459c2c18a9d3d0800000000000000
+      internalID: -3181326822800014221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_36
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 584
+        width: 54
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb255b13d7fd04f50800000000000000
+      internalID: 6863731560910508731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_37
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 655
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe911be91a0dc2fd0800000000000000
+      internalID: -2365286311705634321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_38
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 614
+        width: 35
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605d5e248e85d60a0800000000000000
+      internalID: -6886750500601604858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_39
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 614
+        width: 20
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69fe858217f9866f0800000000000000
+      internalID: -691127234444333162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_40
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 644
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01401ea315eb4460800000000000000
+      internalID: 7227121899733532941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_41
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 644
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a08b08c12629cbe0800000000000000
+      internalID: -1456591077945671513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_42
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 588
+        width: 60
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8489251da902910800000000000000
+      internalID: 1810617274027493604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_43
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 642
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40deff66c45207630800000000000000
+      internalID: 3922676285515492612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_44
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 620
+        width: 21
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0985442c2554d6230800000000000000
+      internalID: 3633636696106752144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_45
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 589
+        width: 98
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1d71e6832cd2580800000000000000
+      internalID: -8850204145092144653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_46
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 649
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab648a2b12c3a920800000000000000
+      internalID: 3000455198692109223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_47
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 626
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6866f7d761f3b12c0800000000000000
+      internalID: -4459901640153012602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_48
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 648
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519a298be60f78c80800000000000000
+      internalID: -8320417428210013931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_49
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 616
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 919c38d21b5b06b20800000000000000
+      internalID: 3125697913972574489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_50
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 643
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1179fb6b7ee3a5c0800000000000000
+      internalID: -4205255413174013665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_51
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 645
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e42da9de298bc75e0800000000000000
+      internalID: -1910449200720850354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_52
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 653
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b915f70f564f2acd0800000000000000
+      internalID: -2548205720474529381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_53
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 645
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309ffa99b20a95130800000000000000
+      internalID: 3556049489908201731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_54
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 624
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92ec32a4d328e2b0800000000000000
+      internalID: -5555150744199568741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_55
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 612
+        width: 19
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec282c505338baa0800000000000000
+      internalID: -6145105271310504721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_56
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 648
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fac23c22ebcf30a40800000000000000
+      internalID: 5333384277294001327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_57
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 642
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce550757532feaf0800000000000000
+      internalID: -365034186764624187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_58
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 647
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd98562f6028622a0800000000000000
+      internalID: -6762574824102065699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_59
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 630
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fcab3116938c2320800000000000000
+      internalID: 2534545370860203249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_60
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 636
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3169cdd9c70f3ed0800000000000000
+      internalID: -2432216710165995204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_61
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 640
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29522d90554f024d0800000000000000
+      internalID: -3161258292339923566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_62
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 630
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2762c79f1842d0570800000000000000
+      internalID: 8434437817789851250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_63
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 642
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f50931f02ce376f0800000000000000
+      internalID: -687946691827399183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_64
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 642
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f81a04c95b4f3470800000000000000
+      internalID: 8376496680845580533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_65
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 645
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4648a8a1afb66cc10800000000000000
+      internalID: 2073463400381973604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_66
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 630
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 508cd3ca6e08fa710800000000000000
+      internalID: 1706724512017270789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_67
+      rect:
+        serializedVersion: 2
+        x: 1823
+        y: 626
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0e6974efe8d1460800000000000000
+      internalID: 7214079400891310329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_68
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 632
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71e73ff749b585e0800000000000000
+      internalID: -1907915148245868166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_69
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 628
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c0203ef8c2896420800000000000000
+      internalID: 2623772057689661637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_70
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 628
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9dc8f6c5d39443b0800000000000000
+      internalID: -5529131896128615010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_71
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 629
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5948b669ff5e72820800000000000000
+      internalID: 2893534171511882901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_72
+      rect:
+        serializedVersion: 2
+        x: 1689
+        y: 639
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f80eeeea0fe44e30800000000000000
+      internalID: 4486973959005145328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_73
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 638
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c550f7357beac8250800000000000000
+      internalID: 5948321310252664156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_74
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 640
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9566131589f89a0800000000000000
+      internalID: -6228592285141542472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_75
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 608
+        width: 40
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 638cf9ac102a707e0800000000000000
+      internalID: -1799291397533087690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_76
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 616
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ddbbcdcb7ac84950800000000000000
+      internalID: 6433614700781223381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_77
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 596
+        width: 22
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683a1ecd46e383630800000000000000
+      internalID: 3906941279667331974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_78
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 632
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16c5b20b5ecce270800000000000000
+      internalID: 8281220705110312474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_79
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 632
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcc5716ef3b4f200800000000000000
+      internalID: 212992987531431124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_80
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 626
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846c2c93ead9baeb0800000000000000
+      internalID: -4707495613866785208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_81
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 626
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdc92cc88b2ea2c0800000000000000
+      internalID: -4418546317863039554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_82
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 594
+        width: 39
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef11c0a08517f3be0800000000000000
+      internalID: -1495351928324091394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_83
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 628
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa87d5ea67acec80800000000000000
+      internalID: -8292068736331445517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_84
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 620
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454fec2f45fffdf60800000000000000
+      internalID: 8061442598332462164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_85
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 618
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9269be5a4ccec2100800000000000000
+      internalID: 84702822354621993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_86
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 622
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b016a7cb2efe5c0800000000000000
+      internalID: -4183876229668992233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_87
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 621
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132b588b4843bc530800000000000000
+      internalID: 3876249648918540849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_88
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 616
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f0a8740aeb1ffc0800000000000000
+      internalID: -3462777042866925824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_89
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 616
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680f4eacc2d218160800000000000000
+      internalID: 7025946564080496774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_90
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 602
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e98ccbb243a1570800000000000000
+      internalID: 8438114214287547930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_91
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 622
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c95b70deee178860800000000000000
+      internalID: 7532022912849238464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_92
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 614
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ebaf588a82098530800000000000000
+      internalID: 3857617349836254185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_93
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 594
+        width: 10
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4af0ccac6967e910800000000000000
+      internalID: 1866576486044072522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_94
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 7
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca109668c80c04a60800000000000000
+      internalID: 7656331076312826284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PerfectScoreFairy_95
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f778327adf72c7860800000000000000
+      internalID: 7528936647440959359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PerfectScoreFairy_0: -12810575526191963
+      PerfectScoreFairy_1: -795789840577019832
+      PerfectScoreFairy_10: 6992777180026562327
+      PerfectScoreFairy_11: -6403436349529798463
+      PerfectScoreFairy_12: -8279418077050542964
+      PerfectScoreFairy_13: 7954612473536890615
+      PerfectScoreFairy_14: -1314129271789956003
+      PerfectScoreFairy_15: 3630626214375244363
+      PerfectScoreFairy_16: 3940890594601989896
+      PerfectScoreFairy_17: 3431588222285671245
+      PerfectScoreFairy_18: -5828606187524615942
+      PerfectScoreFairy_19: -2246184074358703373
+      PerfectScoreFairy_2: 8258211371522385074
+      PerfectScoreFairy_20: -4929850250947296218
+      PerfectScoreFairy_21: -4354513200350417430
+      PerfectScoreFairy_22: 4447462564136264880
+      PerfectScoreFairy_23: 2720414180491103797
+      PerfectScoreFairy_24: 4704731484481331906
+      PerfectScoreFairy_25: 5846814344332524983
+      PerfectScoreFairy_26: 3771449711995517132
+      PerfectScoreFairy_27: -1342765202172536835
+      PerfectScoreFairy_28: 4548557564864803398
+      PerfectScoreFairy_29: -4678744037560542452
+      PerfectScoreFairy_3: -8831477102312765504
+      PerfectScoreFairy_30: 6781047212884238519
+      PerfectScoreFairy_31: -8239097273323993618
+      PerfectScoreFairy_32: 6085768963738345988
+      PerfectScoreFairy_33: -6475186765679616192
+      PerfectScoreFairy_34: 8532642335451596689
+      PerfectScoreFairy_35: -3181326822800014221
+      PerfectScoreFairy_36: 6863731560910508731
+      PerfectScoreFairy_37: -2365286311705634321
+      PerfectScoreFairy_38: -6886750500601604858
+      PerfectScoreFairy_39: -691127234444333162
+      PerfectScoreFairy_4: 3953105700636417369
+      PerfectScoreFairy_40: 7227121899733532941
+      PerfectScoreFairy_41: -1456591077945671513
+      PerfectScoreFairy_42: 1810617274027493604
+      PerfectScoreFairy_43: 3922676285515492612
+      PerfectScoreFairy_44: 3633636696106752144
+      PerfectScoreFairy_45: -8850204145092144653
+      PerfectScoreFairy_46: 3000455198692109223
+      PerfectScoreFairy_47: -4459901640153012602
+      PerfectScoreFairy_48: -8320417428210013931
+      PerfectScoreFairy_49: 3125697913972574489
+      PerfectScoreFairy_5: 4667930980367126469
+      PerfectScoreFairy_50: -4205255413174013665
+      PerfectScoreFairy_51: -1910449200720850354
+      PerfectScoreFairy_52: -2548205720474529381
+      PerfectScoreFairy_53: 3556049489908201731
+      PerfectScoreFairy_54: -5555150744199568741
+      PerfectScoreFairy_55: -6145105271310504721
+      PerfectScoreFairy_56: 5333384277294001327
+      PerfectScoreFairy_57: -365034186764624187
+      PerfectScoreFairy_58: -6762574824102065699
+      PerfectScoreFairy_59: 2534545370860203249
+      PerfectScoreFairy_6: 5359343605989150389
+      PerfectScoreFairy_60: -2432216710165995204
+      PerfectScoreFairy_61: -3161258292339923566
+      PerfectScoreFairy_62: 8434437817789851250
+      PerfectScoreFairy_63: -687946691827399183
+      PerfectScoreFairy_64: 8376496680845580533
+      PerfectScoreFairy_65: 2073463400381973604
+      PerfectScoreFairy_66: 1706724512017270789
+      PerfectScoreFairy_67: 7214079400891310329
+      PerfectScoreFairy_68: -1907915148245868166
+      PerfectScoreFairy_69: 2623772057689661637
+      PerfectScoreFairy_7: 6245197258460608957
+      PerfectScoreFairy_70: -5529131896128615010
+      PerfectScoreFairy_71: 2893534171511882901
+      PerfectScoreFairy_72: 4486973959005145328
+      PerfectScoreFairy_73: 5948321310252664156
+      PerfectScoreFairy_74: -6228592285141542472
+      PerfectScoreFairy_75: -1799291397533087690
+      PerfectScoreFairy_76: 6433614700781223381
+      PerfectScoreFairy_77: 3906941279667331974
+      PerfectScoreFairy_78: 8281220705110312474
+      PerfectScoreFairy_79: 212992987531431124
+      PerfectScoreFairy_8: -6232346354443584711
+      PerfectScoreFairy_80: -4707495613866785208
+      PerfectScoreFairy_81: -4418546317863039554
+      PerfectScoreFairy_82: -1495351928324091394
+      PerfectScoreFairy_83: -8292068736331445517
+      PerfectScoreFairy_84: 8061442598332462164
+      PerfectScoreFairy_85: 84702822354621993
+      PerfectScoreFairy_86: -4183876229668992233
+      PerfectScoreFairy_87: 3876249648918540849
+      PerfectScoreFairy_88: -3462777042866925824
+      PerfectScoreFairy_89: 7025946564080496774
+      PerfectScoreFairy_9: 6369448595746831580
+      PerfectScoreFairy_90: 8438114214287547930
+      PerfectScoreFairy_91: 7532022912849238464
+      PerfectScoreFairy_92: 3857617349836254185
+      PerfectScoreFairy_93: 1866576486044072522
+      PerfectScoreFairy_94: 7656331076312826284
+      PerfectScoreFairy_95: 7528936647440959359
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
