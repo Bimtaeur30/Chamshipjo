@@ -26,15 +26,17 @@ namespace KTJ
         TMP_CharacterInfo printed;
         readonly Vector3[] corners = new Vector3[4];
         int glyphIndex, hits, lastBeat, startFrame;
-        float lastPull, age, pulse, savedTimeScale, savedSize;
+        float lastPull, age, releaseDelay, savedTimeScale, savedSize;
         Vector3 mark, stance, landing, cameraOrigin, bodyScale;
         float side;
         bool directionVisible;
         const float Beat = .53f;
+        internal const float HitRadius = 11f/36f;
         const string Symbols = "?!=⊥*^";
         readonly System.Collections.Generic.HashSet<WeaponBase> unlocked = new();
         WeaponBase reward;
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
+        internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
         bool InReach => sheet.IsQuestionReady && Vector2.Distance(player.transform.position,mark) <= 1.35f;
 
@@ -132,7 +134,6 @@ namespace KTJ
             hits = 0;
             lastBeat = -1;
             lastPull = -1;
-            pulse = 0;
             stance = player.transform.position;
             side = stance.x > mark.x ? 1 : -1;
             bodyScale = visual.Body.transform.localScale;
@@ -181,18 +182,17 @@ namespace KTJ
             }
             int beat = FloorToInt(age/Beat);
             float cursor = PingPong(age/Beat,1)*2-1;
-            pulse = MoveTowards(pulse,0,Time.unscaledDeltaTime*4.5f);
             if (Time.frameCount != startFrame && input.Grab && lastBeat != beat)
             {
-                if (Abs(cursor) <= 11f/36f)
+                bool success = Abs(cursor) <= HitRadius;
+                fx.Press(age,cursor,success);
+                if (success)
                 {
                     lastBeat = beat;
-                    pulse = 1;
                     lastPull = age;
                     hits++;
                     weapons.Feedback.Burst(mark,Vector2.up,Color.yellow,.3f);
                 }
-                else pulse = -.5f;
             }
             float elapsed = age-lastPull;
             float snap = SmoothStep(0,1,elapsed/.055f)*Exp(-Max(0,elapsed-.085f)*11);
@@ -212,10 +212,7 @@ namespace KTJ
             Vector3 pose = Vector3.Lerp(stance,grip+lean,SmoothStep(0,1,age/.14f));
             Pose(pose,-side*(9+74*tug-16*brace),1-.21f*brace+.19f*snap,
                 grip+Vector3.left*.115f,grip+Vector3.right*.115f);
-            var barPos = mark+Vector3.down*1.24f;
-            var area = sheet.QuestionArea;
-            barPos.x = Clamp(barPos.x,area.xMin+1.7f,area.xMax-1.7f);
-            fx.Timing(barPos,cursor,hits,pulse);
+            fx.Timing(mark,sheet.QuestionArea,cursor,hits,age);
             if (hits == 3 && elapsed >= .085f) Release(pose);
         }
 
@@ -225,7 +222,7 @@ namespace KTJ
             if (glyphIndex >= 0)
                 passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
                     $"<color=#00000000>{printed.character}</color>");
-            fx.Clear();
+            releaseDelay = age - lastPull;
             stance = pose;
             Rect area = player.GetComponent<PlayerMovement>().Area;
             landing = pose + new Vector3(side*1.85f,-1.12f);
@@ -241,6 +238,7 @@ namespace KTJ
 
         void Recoil()
         {
+            fx.FinishTiming(mark, sheet.QuestionArea, releaseDelay + age);
             // A brief catch, a fast launch, then two progressively shorter contacts.
             float flight = Clamp01((age-.085f)/.405f);
             float bounce = Clamp01((age-.49f)/.24f);

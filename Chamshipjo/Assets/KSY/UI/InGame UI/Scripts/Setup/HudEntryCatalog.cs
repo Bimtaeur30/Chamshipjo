@@ -36,6 +36,8 @@ namespace KSY.InGame
             return new HudEntry(id, null);
         }
 
-        static HudEntry ToEntry(Row row) => new HudEntry(row.displayName, row.icon);
+        static HudEntry ToEntry(Row row) => row.id == "GiantHand"
+            ? new HudEntry(row.displayName, row.icon, KTJ.GiantHandWeapon.PalmTint, KTJ.GiantHandWeapon.VisualScale)
+            : new HudEntry(row.displayName, row.icon);
     }
 }

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BGM 후보 들어보기</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 20px 96px; background: #f6f4ee; color: #26282c; font: 15px/1.5 "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 2px; }
+  p { margin: 0; color: #5d6068; font-size: 14px; }
+  .track { margin-top: 10px; padding: 12px 14px; background: #fff; border: 1px solid #dcd8cc; border-radius: 8px; }
+  .track.on { border-color: #c8372d; box-shadow: 0 0 0 1px #c8372d; }
+  .head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+  .scene { color: #b52f26; font-weight: 700; font-size: 13px; }
+  .head a { color: inherit; font-weight: 700; }
+  .track p { margin: 2px 0 8px; }
+  audio { display: block; width: 100%; height: 40px; }
+  .st { color: #5d6068; font-size: 13px; margin-top: 6px; }
+  .st.ok { color: #22703f; }
+  .st.bad { color: #b52f26; }
+  .bar { position: fixed; inset: auto 0 0 0; background: #fff; border-top: 1px solid #dcd8cc; padding: 12px 20px; }
+  .bar div { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+  label { display: flex; gap: 8px; align-items: center; }
+  input { accent-color: #c8372d; }
+  button { font: inherit; font-size: 14px; padding: 6px 12px; margin-top: 4px; border: 1px solid #c9c4b5; border-radius: 6px; background: #faf8f2; color: inherit; cursor: pointer; }
+  button:hover { border-color: #c8372d; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BGM 후보 들어보기</h1>
+  <p>한 곡을 틀면 다른 곡은 멈춥니다. 곡 이름을 누르면 원본 페이지가 열립니다. OpenGameArt 서버가 느려서 위에서부터 차례로 불러오니, "재생 준비됨"이 뜬 곡부터 들어보세요.</p>
+  <p id="offline" class="st bad" hidden>파일로 열면 패널에서 음원이 재생되지 않을 수 있습니다. 브라우저 패널의 localhost:4178 탭에서 들어보세요.</p>
+  <script>document.getElementById('offline').hidden = location.protocol === 'http:';</script>
+  <section><h2>게임에서 들릴 모습: 시작 화면 → 전투</h2><p>시작 화면을 튼 뒤 "게임 시작"을 누르면 인트로 없이 바로 전투곡이 나옵니다.</p>
+    <div class="track" id="game"><div class="head"><span class="scene">게임 흐름</span><b>미뉴에트 원곡 → Boccherini Battle</b></div>
+      <p id="gameState">불러오는 중…</p>
+      <button id="goTitle">1. 시작 화면</button> <button id="goBattle">2. 게임 시작!</button> <button id="goLoop">전투곡이 반복되는 순간</button> <button id="gameStop">정지</button></div></section>
+  <div id="list"></div>
+</main>
+<div class="bar"><div>
+  <label>음량 <input id="vol" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+  <label><input id="loop" type="checkbox" checked> 반복 재생</label>
+</div></div>
+<script>
+const OGA = 'https://opengameart.org/content/', OF = 'https://opengameart.org/sites/default/files/';
+const INC = 'https://incompetech.com/music/royalty-free/index.html?isrc=', IF = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/';
+const sets = [
+  ['직접 만든 시안: 전투곡만 듣기', '원곡은 저작권이 끝난 곡이고, 음원은 코드로 새로 만들었습니다.', [
+    ['게임 중', 'Boccherini Battle (시안 2)', '176 BPM · 1분 18초 루프 · 첫 박부터 하이라이트, 0:45에 한 음 올라감', '/boccherini-battle.wav', '/boccherini-battle.wav']]],
+  ['새 후보: 긴박한 전투곡', '게임 중에 쓸 곡입니다. CC BY 곡은 크레딧 표기가 필수입니다.', [
+    ['추천', 'Urban Boss Battle', '135 BPM · 색소폰, 금관 · MintoDog · CC0', OGA + 'urban-boss-battle', OF + 'urban_boss_battle_bpm135_0.ogg'],
+    ['게임 중', 'Fairy Battles', '180 BPM · 신스 판타지 · MintoDog · CC0', OGA + 'fairy-battles', OF + 'fairy_battles_bpm180_0.ogg'],
+    ['게임 중', 'Boss Fight Bounce', '칩튠 보스전 · Locomule · CC0 선택 가능', OGA + 'boss-fight-bounce', OF + 'Boss%20Fight%20Bounce.mp3'],
+    ['게임 중', 'Professor Umlaut', '160 BPM · 기타, 베이스, 오르간 · Kevin MacLeod · CC BY 4.0', INC + 'USUAN1600020', IF + 'Professor%20Umlaut.mp3'],
+    ['게임 중', 'Le Grand Chase', '166 BPM · 피아노, 튜바, 자동차 경적 · Kevin MacLeod · CC BY 4.0', INC + 'USUAN1800021', IF + 'Le%20Grand%20Chase.mp3']]],
+  ['A 세트: 밝고 경쾌한 느낌 (추천)', 'MintoDog · CC0, 출처 표기 필요 없음', [
+    ['타이틀', 'Cozy Puzzle Title', '95 BPM · 금관, 플루트', OGA + 'cozy-puzzle-title', OF + 'cozy_puzzle_title_bpm95_0.ogg'],
+    ['게임 중', 'Urban Battle', '135 BPM · 색소폰, 금관', OGA + 'urban-battle', OF + 'urban_battle_bpm135_0.ogg'],
+    ['결과창 · 성공', 'Cozy Puzzle Clear', '미리듣기 파일', OGA + 'cozy-puzzle-jingle-result', OF + 'preview_cozy_puzzle_clear.ogg'],
+    ['결과창 · 실패', 'Cozy Puzzle Failure', '미리듣기 파일', OGA + 'cozy-puzzle-jingle-result', OF + 'preview_cozy_puzzle_failure.ogg']]],
+  ['B 세트: 만화 같은 코믹한 느낌', 'Kevin MacLeod · CC BY 4.0, 크레딧 표기 필수', [
+    ['타이틀', 'Sneaky Snitch', '87 BPM · 오보에, 현악기, 스네어', INC + 'USUAN1100772', IF + 'Sneaky%20Snitch.mp3'],
+    ['게임 중', 'Run Amok', '148 BPM · 코믹 액션 오케스트라', INC + 'USUAN1400024', IF + 'Run%20Amok.mp3'],
+    ['결과창', 'Happy Boy End Theme', '130 BPM · 클라리넷, 튜바, 기타', INC + 'USUAN1100648', IF + 'Happy%20Boy%20End%20Theme.mp3']]],
+  ['다른 전투곡 후보', '모두 CC0, 출처 표기 필요 없음', [
+    ['게임 중', 'Jazzy Battle Theme', '130 BPM · 색소폰 재즈', OGA + 'jazzy-battle-theme', OF + 'jazzy_battle_theme_bpm130_0.ogg'],
+    ['게임 중', '8bit Action Boss Battle', '145 BPM · 8비트', OGA + '8bit-action-boss-battle', OF + '8bit_action_boss_battle_bpm145_0.ogg'],
+    ['보스 체력이 적을 때', '8bit Action Boss Battle (Climax)', '185 BPM · 8비트', OGA + '8bit-action-boss-battle', OF + '8bit_action_boss_battle_climax_bpm185_0.ogg'],
+    ['게임 중', 'Backfoot', '밴조가 들어간 경쾌한 전투 루프', OGA + 'backfoot', OF + 'backfoot_0.ogg']]]
+];
+document.getElementById('list').innerHTML = sets.map(([t, d, tracks]) => `<section><h2>${t}</h2><p>${d}</p>` +
+  tracks.map(([scene, name, info, page, src]) => `<div class="track"><div class="head"><span class="scene">${scene}</span><a href="${page}" target="_blank" rel="noreferrer">${name}</a></div><p>${info}</p><audio controls preload="none" src="${src}" aria-label="${scene} ${name}"></audio><div class="st">대기 중</div></div>`).join('') + '</section>').join('');
+const all = [...document.querySelectorAll('audio')], vol = document.getElementById('vol'), loop = document.getElementById('loop');
+const apply = () => all.forEach(a => { a.volume = +vol.value; a.loop = loop.checked; });
+vol.oninput = loop.onchange = apply; apply();
+all.forEach(a => {
+  const box = a.closest('.track');
+  a.onplay = () => { stopGame(); all.forEach(b => b !== a && b.pause()); box.classList.add('on'); };
+  a.onpause = () => box.classList.remove('on');
+  a.onerror = () => { const st = box.querySelector('.st'); st.textContent = '재생할 수 없습니다. 곡 이름을 눌러 원본 페이지에서 들어보세요.'; st.className = 'st bad'; };
+});
+// 게임과 같은 흐름: 시작 화면 곡을 반복하다가 게임이 시작되면 짧게 줄이고 전투곡을 첫 박부터 튼다.
+const gameBox = document.getElementById('game'), gameState = document.getElementById('gameState');
+const ctx = new AudioContext({ sampleRate: 44100 }), gameGain = ctx.createGain(); gameGain.connect(ctx.destination);
+let now = null, clips = null;
+const LEVEL = [2.2, .5]; // MP3 녹음이 전투곡보다 훨씬 작아서 맞춘다
+const load = async name => ctx.decodeAudioData(await (await fetch(name)).arrayBuffer());
+Promise.all([load('/title.mp3'), load('/boccherini-battle.wav')]).then(c => { clips = c; gameState.textContent = '재생 준비됨'; }, () => gameState.textContent = '불러오지 못했습니다. 새로고침해 주세요.');
+function fadeOut(seconds) {
+  if (!now) return;
+  now.gain.gain.setValueAtTime(LEVEL[now.kind], ctx.currentTime); now.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + seconds);
+  now.node.stop(ctx.currentTime + seconds); now = null;
+}
+function stopGame() { fadeOut(.05); gameBox.classList.remove('on'); if (clips) gameState.textContent = '재생 준비됨'; }
+async function playGame(kind, offset = 0) {
+  if (!clips) return;
+  all.forEach(a => a.pause()); await ctx.resume(); fadeOut(.25);
+  const node = new AudioBufferSourceNode(ctx, { buffer: clips[kind], loop: true }), gain = new GainNode(ctx, { gain: LEVEL[kind] });
+  node.connect(gain).connect(gameGain); node.start(0, offset);
+  now = { node, gain, kind, zero: ctx.currentTime - offset }; gameBox.classList.add('on');
+}
+document.getElementById('goTitle').onclick = () => playGame(0);
+document.getElementById('goBattle').onclick = () => playGame(1);
+document.getElementById('goLoop').onclick = () => playGame(1, clips[1].duration - 5);
+document.getElementById('gameStop').onclick = stopGame;
+setInterval(() => {
+  gameGain.gain.value = +vol.value;
+  if (now) gameState.textContent = now.kind ? '전투곡 ' + (Math.floor((ctx.currentTime - now.zero) / clips[1].duration) + 1) + '번째 재생' : '시작 화면 (보내주신 MP3)';
+}, 100);
+// 앞 20초(짧은 곡은 전체)를 불러왔으면 준비된 것으로 본다.
+const ready = a => a.readyState >= 3 && a.buffered.length > 0 && a.buffered.end(a.buffered.length - 1) >= Math.min(20, a.duration - 1);
+// 느린 서버에 요청이 몰리지 않도록 사이트마다 한 곡씩 차례로 불러온다.
+const preload = async list => {
+  for (const a of list) {
+    const st = a.closest('.track').querySelector('.st');
+    if (!a.error) st.textContent = '불러오는 중…';
+    a.preload = 'auto';
+    for (let retry = 2; !ready(a) && (!a.error || retry > 0);) {
+      if (a.error) { retry--; st.textContent = '다시 불러오는 중…'; st.className = 'st'; a.load(); }
+      await new Promise(r => setTimeout(r, 500));
+    }
+    if (!a.error) { st.textContent = '재생 준비됨'; st.className = 'st ok'; }
+  }
+};
+preload(all.filter(a => a.src.startsWith(location.origin)));
+preload(all.filter(a => a.src.startsWith(OF)));
+preload(all.filter(a => a.src.startsWith(IF)));
+</script>
+</body>
+</html>

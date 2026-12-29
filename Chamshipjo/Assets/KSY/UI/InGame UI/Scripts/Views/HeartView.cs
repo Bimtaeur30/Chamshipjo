@@ -13,6 +13,8 @@ namespace KSY.InGame
         [SerializeField] Image color;
         [SerializeField] Sprite fullSprite;
         [SerializeField] Sprite crackedSprite;
+        internal Sprite CrackedSprite => crackedSprite;
+        internal static Color HeartTint(float alpha) => new Color(1f, .49f, .58f, alpha);
 
         [Header("조절")]
         [SerializeField, Min(0f)] float crackTime = 0.18f;
@@ -31,6 +33,8 @@ namespace KSY.InGame
             alive = isAlive;
             StopAllCoroutines();
             body.anchoredPosition = Vector2.zero;
+            body.localScale = Vector3.one;
+            body.localRotation = Quaternion.identity;
             color.sprite = fullSprite;
             SetColor(alive ? 1f : 0f);
             if (!alive && !instant && isActiveAndEnabled) StartCoroutine(Break());
@@ -41,16 +45,25 @@ namespace KSY.InGame
             color.sprite = crackedSprite;
             SetColor(1f);
             yield return HudClock.Timeline.Animate(crackTime, ShowShake);
-            body.anchoredPosition = Vector2.zero;
-            yield return HudClock.Timeline.Animate(fadeTime, t => SetColor(1f - t));
+            yield return HudClock.Timeline.Animate(fadeTime, t =>
+            {
+                float fall = Mathf.SmoothStep(0, 1, t);
+                body.anchoredPosition = Vector2.up * (63 * (1 - fall));
+                body.localScale = Vector3.one * (1 + .75f * (1 - fall) - .16f * Mathf.Sin(t * Mathf.PI * 2));
+                body.localRotation = Quaternion.Euler(0, 0, -12 * Mathf.Sin(t * Mathf.PI));
+                SetColor(1 - fall);
+            });
         }
 
         void ShowShake(float t)
         {
             float side = Mathf.FloorToInt(t * crackTime * ShakeRate) % 2 == 0 ? 1f : -1f;
-            body.anchoredPosition = new Vector2(side * shakeDistance, 0f);
+            float pop = 1 - Mathf.Pow(1 - t, 3);
+            body.anchoredPosition = new Vector2(side * shakeDistance * (1 - t), 63 * pop);
+            body.localScale = Vector3.one * (1 + .75f * pop + .36f * Mathf.Sin(t * Mathf.PI));
+            body.localRotation = Quaternion.Euler(0, 0, side * 9 * (1 - t));
         }
 
-        void SetColor(float amount) => color.color = new Color(1f, 1f, 1f, amount);
+        void SetColor(float amount) => color.color = HeartTint(amount);
     }
 }

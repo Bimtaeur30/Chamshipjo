@@ -8,6 +8,7 @@ namespace KTJ
         [SerializeField, Min(1)] int punches = 5;
         [SerializeField, Range(0,1)] float finisherShare = .72f;
         int punch;
+        int heard = -1;
         bool Left => punch % 2 == 0;
         bool Finisher => punch == punches - 1;
         protected override float Impact => Finisher ? 1.38f : .49f;
@@ -24,6 +25,7 @@ namespace KTJ
 
         protected override void Rest()
         {
+            heard = -1;
             if (Visual && isActiveAndEnabled) Visual.ResetHands();
         }
 
@@ -35,6 +37,11 @@ namespace KTJ
             float outTime = Reach / Data.attackSpeed;
             float cycle = outTime + Data.holdTime + Data.recovery;
             punch = Mathf.Min(punches - 1, Mathf.FloorToInt(Elapsed / cycle));
+            if (heard != punch)
+            {
+                heard = punch;
+                if (Sounds) Sounds.Punch(Finisher);
+            }
             var fist = Left ? Visual.LeftHand : Visual.RightHand;
             var guard = Left ? Visual.RightHand : Visual.LeftHand;
             Vector3 rest = Left ? Visual.LeftRest : Visual.RightRest;

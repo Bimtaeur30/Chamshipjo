@@ -4,6 +4,8 @@ namespace KTJ
 {
     public sealed class GiantHandWeapon : TransportWeapon
     {
+        public static readonly Color PalmTint = new Color32(126, 94, 255, 255);
+        public const float VisualScale = 1.2f;
         [SerializeField] Sprite palm;
         [SerializeField, Min(.01f)] float growthTime = .44f;
         float travelled;
@@ -17,7 +19,7 @@ namespace KTJ
 
         protected override void Begin()
         {
-            Visual.EquipHands(palm);
+            Visual.EquipHands(palm, PalmTint);
             Hands(transform.position, 0);
             if (Arcade) Arcade.Grow(Visual.LeftHand, Visual.RightHand, Forward);
         }
@@ -86,7 +88,7 @@ namespace KTJ
 
         void Hands(Vector2 center, float growth)
         {
-            float size = Mathf.LerpUnclamped(.24f, .64f, growth);
+            float size = Mathf.LerpUnclamped(.24f, .64f * VisualScale, growth);
             Place(Visual.LeftHand, Visual.LeftRest, .44f);
             Place(Visual.RightHand, Visual.RightRest, -.44f);
 

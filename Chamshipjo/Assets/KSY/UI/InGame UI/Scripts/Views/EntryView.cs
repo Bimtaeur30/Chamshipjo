@@ -7,6 +7,7 @@ namespace KSY.InGame
     public sealed class EntryView : MonoBehaviour
     {
         [SerializeField] Image icon;
+        internal Image Icon => icon;
         [Tooltip("이름을 보여 주지 않으려면 비워 둔다.")]
         [SerializeField] Text nameText;
 
@@ -14,6 +15,8 @@ namespace KSY.InGame
         {
             icon.enabled = entry.Icon != null;
             icon.sprite = entry.Icon;
+            icon.color = entry.Tint;
+            icon.rectTransform.localScale = Vector3.one * entry.IconScale;
             if (nameText != null) nameText.text = entry.Name;
         }
 
