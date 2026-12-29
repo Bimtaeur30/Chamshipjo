@@ -23,6 +23,7 @@ namespace KTJ
         PlayerWeaponController controller;
         protected WeaponFeedback Fx => controller.Feedback;
         protected ArcadeWeaponFx Arcade => controller.Arcade;
+        protected WeaponSounds Sounds => controller.Sounds;
         protected virtual bool PlayImpact(Vector2 point) => false;
         protected virtual float Impact => .75f;
         protected virtual float HitStop => Impact >= 1 ? .065f : .03f;

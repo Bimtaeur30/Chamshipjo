@@ -41,6 +41,9 @@ namespace Exam
             set => target = value;
         }
 
+        /// <summary>문제로 다가가거나 다음 문제로 내려가는 데 걸리는 시간(초)</summary>
+        public float MoveDuration => moveDuration;
+
         /// <summary>문제를 풀 때보다 몇 배 넓게 보고 있는지</summary>
         public float Widening => rig.Lens.OrthographicSize / questionSize;
 
@@ -59,9 +62,6 @@ namespace Exam
 
         /// <summary>채점할 문제를 풀 때와 같은 크기로 비춘다.</summary>
         public void MoveToGrade(Vector2 center) => MoveTo(center, questionSize, gradeMoveDuration);
-
-        /// <summary>제목과 점수가 있는 시험지 맨 위를 문제를 풀 때와 같은 크기로 비춘다.</summary>
-        public void MoveToHeader(Rect header) => MoveTo(header.center, questionSize, moveDuration);
 
         public void SnapToWhole(Rect area)
         {
