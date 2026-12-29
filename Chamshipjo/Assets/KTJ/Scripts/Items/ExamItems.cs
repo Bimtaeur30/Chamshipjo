@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace KTJ
 {
@@ -33,11 +32,6 @@ namespace KTJ
                 bag.TryAcquire(new Item(() => Use(names[slot], actions[slot])));
                 bag.Next();
             }
-        }
-
-        void Update()
-        {
-            if (Keyboard.current?.qKey.wasPressedThisFrame == true) bag.Next();
         }
 
         bool Use(string label, Func<bool> action)

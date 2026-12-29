@@ -62,7 +62,6 @@ namespace KTJ
             boss.Mood.Reset();
             player.ResetPlayer();
             player.GetComponent<Rigidbody2D>().position = spawn;
-            player.GetComponent<ExamItems>().Refill();
             history.Clear();
             streaks.Clear();
             Result = "";
@@ -76,7 +75,6 @@ namespace KTJ
             tip.SetMovable(false);
             Effects.Clear();
             player.SetAttackEnabled(false);
-            player.SetItemEnabled(false);
             player.SetDamageEnabled(false);
             Held = 0;
             Holding = 0;
@@ -104,7 +102,6 @@ namespace KTJ
                 tip.SetMovable(true);
                 player.Grip.SetTarget(tip.GetComponent<CircleCollider2D>());
                 player.SetAttackEnabled(true);
-                player.SetItemEnabled(true);
                 yield return Choose();
                 EndChoice();
                 yield return boss.RightHand.ReturnHome(.45f);

@@ -10,11 +10,16 @@ namespace KTJ
     {
         readonly List<Object> assets = new();
         readonly Transform root;
-        readonly SpriteRenderer ring, halo, bar, needle, dim;
+        readonly SpriteRenderer ring, halo, prompt, bar, needle, dim;
         readonly SpriteRenderer[] pips = new SpriteRenderer[3];
+        readonly Transform slip;
+        readonly SpriteRenderer keyFill, check;
+        readonly SpriteRenderer[] flecks = new SpriteRenderer[8];
+        float nearSince, pressTime, pressCursor;
+        bool missed;
         readonly SpriteRenderer wave;
         readonly SpriteRenderer[] sparks = new SpriteRenderer[20];
-        readonly TextMeshPro hint, glyph, margin, title;
+        readonly TextMeshPro key, hint, glyph, margin, title;
         readonly SpriteRenderer flash, seal;
         readonly SpriteRenderer[] twinkles = new SpriteRenderer[18];
         readonly Material ink;
@@ -27,6 +32,10 @@ namespace KTJ
         static readonly Color Gold = new Color32(255, 195, 42, 255);
         static readonly Color Coral = new Color32(255, 79, 48, 255);
         const float Unit = .04f;
+        const float PaperPixel = .016f;
+        const int PromptWidth = 246, BarWidth = 380, TrackRadius = 84;
+        const int TrackCenter = 199;
+        const int FirstBubble = 318, BubbleStep = 24;
 
         public HookPresentation(Transform parent, TMP_FontAsset font, TMP_FontAsset cartoon, Shader shader)
         {
@@ -49,18 +58,14 @@ namespace KTJ
                 if (r > reach) return Color.clear;
                 return new Color(1,.035f,.16f,.12f+.48f*Floor(5*(1-r/reach))/5);
             });
-            bar = Pixels("Timing", 78, 10, 80, (x,y) =>
-            {
-                if (Abs(x)+Abs(y)>41) return Color.clear;
-                if (Abs(x)>37 || Abs(y)>3) return dark;
-                if (Abs(x)<11) return Abs(y)>2 ? Gold : new Color32(255,234,94,255);
-                return new Color32(109,76,101,255);
-            });
-            needle = Pixels("Cursor", 5, 14, 82, (x,y) =>
-                Abs(x)>1 || Abs(y)>5 ? dark : Color.white);
+            prompt = PaperStrip(PromptWidth);
+            bar = PaperStrip(BarWidth);
+            needle = Pixels("Timing cursor", 16, 32, 82, (x,y) =>
+                Abs(x) < (y > 8 ? 2 + 2 * Floor((y-8)/2) : 2)
+                    ? new Color32(255,16,16,255) : Color.clear, PaperPixel);
             for (int i=0; i<pips.Length; i++)
-                pips[i] = Pixels("Pull " + (i+1), 6, 6, 81, (x,y) =>
-                    Abs(x)+Abs(y)>4 ? Color.clear : Max(Abs(x),Abs(y))>2 ? dark : Color.white);
+                pips[i] = Pixels("Pull " + (i+1), 14, 14, 81, (x,y) =>
+                    Abs(x)+Abs(y)>10 ? Color.clear : Color.black, PaperPixel);
 
             wave = Pixels("Shock ring", 64, 64, 31, (x,y) =>
             {
@@ -127,16 +132,31 @@ namespace KTJ
 
             glyph.fontSize = 8;
 
-            hint = Label("Pull prompt", cartoon, shader, 83, out var caption);
+            key = PaperText("SPACE", font);
+            hint = PaperText("무기 뽑기", font);
+            slip = new GameObject("OMR slip").transform;
+            slip.SetParent(root, false);
+            keyFill = Pixels("Pressed key", 96, 36, 81, (x,y) => Color.white, PaperPixel);
+            check = Pixels("Graded", 64, 58, 85, (x,y) =>
+            {
+                // A short downstroke and a longer, tapering red upstroke.
+                float d = x < -10 ? -16 - (x+10)*.85f : -16 + (x+10)*1.1f;
+                return Abs(y-d) < 6 - Max(0,x)*.13f ? Scarlet : Color.clear;
+            }, PaperPixel);
+            var fleck = Pixels("Stamp ink", 5, 12, 84, (x,y) =>
+                Abs(x) == 2 && Abs(y) > 4 ? Color.clear : Color.white, PaperPixel);
+            for (int i=0; i<flecks.Length; i++)
+                flecks[i] = i == 0 ? fleck : Object.Instantiate(fleck, root);
+            foreach (var part in new Component[] { prompt, key, hint, bar, keyFill, needle, check })
+                part.transform.SetParent(slip, false);
+            foreach (var pip in pips) pip.transform.SetParent(slip, false);
+            foreach (var part in flecks) part.transform.SetParent(slip, false);
+            title = Label("Reward name", cartoon, shader, 83, out var caption);
             caption.SetColor("_FaceColor", Color.white);
             caption.SetColor("_OutlineColor", dark);
             caption.SetColor("_OuterColor", dark);
             caption.SetFloat("_InnerEdge", .34f);
             caption.SetFloat("_OuterEdge", .16f);
-            hint.fontSize = 5.4f;
-            hint.text = "스페이스바 연타로 뽑기";
-            title = Object.Instantiate(hint,root);
-            title.name = "Reward name";
             title.fontSize = 4.5f;
             Clear();
         }
@@ -160,13 +180,59 @@ namespace KTJ
             return label;
         }
 
-        SpriteRenderer Pixels(string name, int w, int h, int order, System.Func<float,float,Color> paint)
+        TextMeshPro PaperText(string text, TMP_FontAsset font)
+        {
+            var label = new GameObject(text).AddComponent<TextMeshPro>();
+            label.transform.SetParent(root, false);
+            label.font = font;
+            label.fontSize = 24 * PaperPixel * 10;
+            label.color = Color.black;
+            label.alignment = TextAlignmentOptions.Midline;
+            label.sortingOrder = 83;
+            label.text = text;
+            return label;
+        }
+
+        SpriteRenderer PaperStrip(int width)
+        {
+            // Coordinates from the left edge of the OMR slip, with y centered.
+            return Pixels(width == BarWidth ? "Timing" : "Pull prompt", width, 42, 80, (x,y) =>
+            {
+                int col = (int)(x + width / 2);
+                if (Abs(x) > width / 2 - 3 || Abs(y) > 18) return Color.black;
+                bool timing = width == BarWidth;
+                if ((col == 99 || col == 100 || timing && (col == 297 || col == 298))
+                    && (int)(y + 18) % 7 < 4) return Color.black;
+                if (!timing) return Color.white;
+                if (col >= FirstBubble - 7 && Abs(y) < 7)
+                {
+                    float dx = Abs(x + width / 2 - FirstBubble);
+                    dx = Abs(dx - BubbleStep * Round(dx / BubbleStep));
+                    if (dx < 7 && dx + Abs(y) <= 10 && (Max(dx,Abs(y)) > 4 || dx + Abs(y) > 6))
+                        return Color.black;
+                }
+
+                float d = Abs(x + width / 2 - TrackCenter);
+                if (d <= TrackRadius + 1)
+                {
+                    int tick = RoundToInt(d / 7);
+                    if (Abs(y) < 1 || Abs(d - tick * 7) < 1 && y < 0 && y > (tick % 6 == 0 ? -11 : -4))
+                        return Color.black;
+                    float edge = Round(TrackRadius * QuestionHookPickup.HitRadius);
+                    if (Abs(d - edge) < 1 && Abs(y) < 13) return Color.black;
+                    if (d < edge && Abs(y) < 16) return new Color32(255,228,89,255);
+                }
+                return Color.white;
+            }, PaperPixel);
+        }
+
+        SpriteRenderer Pixels(string name, int w, int h, int order, System.Func<float,float,Color> paint, float pixelSize = Unit)
         {
             var tex = new Texture2D(w,h,TextureFormat.RGBA32,false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             for (int y=0;y<h;y++)
                 for (int x=0;x<w;x++) tex.SetPixel(x,y,paint(x-(w-1)*.5f,y-(h-1)*.5f));
             tex.Apply(false,true);
-            var sprite = Sprite.Create(tex,new Rect(0,0,w,h),Vector2.one*.5f,1/Unit,0,SpriteMeshType.FullRect);
+            var sprite = Sprite.Create(tex,new Rect(0,0,w,h),Vector2.one*.5f,1/pixelSize,0,SpriteMeshType.FullRect);
             assets.Add(sprite);
             assets.Add(tex);
             var renderer = new GameObject(name).AddComponent<SpriteRenderer>();
@@ -186,29 +252,93 @@ namespace KTJ
             ring.transform.localScale = Vector3.one * scale;
             ring.transform.rotation = Quaternion.Euler(0,0,12*pulse);
             ring.color = near ? Gold : Color.white;
-            hint.enabled = near;
-            pos.x = Clamp(pos.x,area.xMin+2.9f,area.xMax-2.9f);
-            hint.transform.position = pos + Vector3.down * (1.24f + .06f*Sin(age*7));
-            hint.transform.localRotation = Quaternion.Euler(0,0,2*Sin(age*6));
+            if (near && !prompt.enabled) nearSince = age;
+            prompt.enabled = hint.enabled = key.enabled = near;
+            if (!near) return;
+            var left = PlaceStrip(pos, area, PromptWidth);
+            hint.transform.localPosition = left + Vector3.right * (172 * PaperPixel);
+            float t = age - nearSince;
+            float pop = Exp(-t*16)*Cos(t*32);
+            slip.localScale = new Vector3(1-.16f*pop, 1-.62f*pop, 1);
+            slip.localRotation = Quaternion.Euler(0,0,-5*pop);
+            slip.position += Vector3.up * (.04f*Sin(t*6)-.14f*pop);
         }
 
-        public void Timing(Vector3 center, float cursor, int hits, float feedback)
+        Vector3 PlaceStrip(Vector3 mark, Rect area, int width)
         {
-            ring.enabled = hint.enabled = false;
-            bar.enabled = needle.enabled = true;
-            center.y += .07f*Abs(feedback);
-            bar.transform.position = center;
-            bar.transform.localScale = new Vector3(1,1+.4f*Abs(feedback),1);
-            bar.color = Color.Lerp(Color.white,feedback>0 ? Gold : Coral,Abs(feedback));
-            needle.transform.position = center + Vector3.right * (cursor*36*Unit);
+            float half = width * PaperPixel / 2;
+            var center = mark + Vector3.down * 1.24f;
+            center.x = Clamp(center.x, area.xMin + half + .12f, area.xMax - half - .12f);
+            if (center.y < area.yMin + .45f) center.y = mark.y + 1.24f;
+            slip.position = center;
+            var left = Vector3.left * half;
+            key.transform.localPosition = left + Vector3.right * (50 * PaperPixel);
+            return left;
+        }
+
+        public void Press(float age, float cursor, bool success)
+        {
+            pressTime = age;
+            pressCursor = cursor;
+            missed = !success;
+        }
+
+        public void Timing(Vector3 mark, Rect area, float cursor, int hits, float age)
+        {
+            ring.enabled = prompt.enabled = hint.enabled = false;
+            key.enabled = bar.enabled = needle.enabled = true;
+            var left = PlaceStrip(mark, area, BarWidth);
+            float t = age - pressTime;
+            bool final = hits == pips.Length;
+            float kick = Exp(-t*16)*Cos(t*38);
+            float impact = missed ? 0 : kick*(final ? 1.45f : 1);
+            float open = Exp(-age*22)*Cos(age*34);
+            float close = final ? SmoothStep(0,1,(t-.16f)/.10f) : 0;
+            slip.localScale = new Vector3(1-.24f*open-.03f*impact-.22f*close,
+                (1-.35f*open-.26f*impact)*(1-close),1);
+            slip.localRotation = Quaternion.Euler(0,0,-1.6f*impact+5*close);
+            slip.position += new Vector3(missed ? .13f*Sin(t*119)*Exp(-t*16) : 0,
+                -.115f*impact-.3f*close,0);
+            keyFill.enabled = t < .085f || age < .065f;
+            keyFill.transform.localPosition = left + Vector3.right * (51*PaperPixel);
+            keyFill.color = missed ? Scarlet : Color.black;
+            key.color = keyFill.enabled ? Color.white : Color.black;
+            bar.color = Color.Lerp(Color.white, missed ? Rose : Gold, Exp(-t*18)*(missed ? 1 : .55f));
+            // Hold the mark after a hit. The next pass still uses the original clock.
+            if (!missed) cursor = Lerp(pressCursor,cursor,SmoothStep(0,1,(t-.045f)/.055f));
+            needle.transform.localPosition = left + Vector3.right * ((TrackCenter + cursor * TrackRadius) * PaperPixel);
+            needle.transform.localScale = new Vector3(1+Max(0,impact),1+.32f*impact,1);
             for (int i=0;i<pips.Length;i++)
             {
                 var pip = pips[i];
-                pip.enabled = true;
-                pip.color = i<hits ? Gold : Color.gray;
-                pip.transform.position = center + new Vector3((i-1)*.35f,-.45f);
-                pip.transform.localScale = Vector3.one*(1+(i==hits-1 ? Max(0,feedback)*.6f : 0));
+                pip.enabled = i < hits;
+                pip.transform.localPosition = left + Vector3.right * ((FirstBubble + BubbleStep*i) * PaperPixel);
+                pip.transform.localScale = Vector3.one*(1+(i==hits-1 ? impact*.85f : 0));
             }
+            check.enabled = final;
+            check.transform.localPosition = left + new Vector3(340,15,0)*PaperPixel;
+            check.transform.localScale = Vector3.one*(1.12f+.5f*kick);
+            float u = Clamp01(t/.21f);
+            for (int i=0;i<flecks.Length;i++)
+            {
+                var part = flecks[i];
+                part.enabled = !missed && hits > 0 && u < 1;
+                if (!part.enabled) continue;
+                var angle = Quaternion.Euler(0,0,45*i+12);
+                float reach = (.19f + .5f*(1-Pow(1-u,3)))*(final ? 1.35f : 1);
+                part.transform.localPosition = pips[hits-1].transform.localPosition + angle*Vector3.up*reach;
+                part.transform.localRotation = angle;
+                part.transform.localScale = new Vector3(1-u, 1.6f*(1-u), 1);
+                part.color = i%2 == 0 ? Color.black : final ? Scarlet : Gold;
+            }
+        }
+
+        public void FinishTiming(Vector3 mark, Rect area, float elapsed)
+        {
+            if (!bar.enabled) return;
+            margin.enabled = false;
+            if (elapsed >= .26f) Clear();
+            else Timing(mark, area, pressCursor, pips.Length, pressTime + elapsed);
         }
 
         // Sample the phase clock directly so the burst keeps moving during the freeze.
@@ -271,6 +401,7 @@ namespace KTJ
             {
                 var part = prize[i];
                 part.sprite = sprite;
+                part.color = weapon is GiantHandWeapon ? GiantHandWeapon.PalmTint : Color.white;
                 part.enabled = true;
                 part.flipY = flip;
                 float scale = size / Max(sprite.bounds.size.x,sprite.bounds.size.y);
@@ -294,7 +425,7 @@ namespace KTJ
                 Part(0,weapon.PrizeSprite,.88f,-.26f,.06f);
                 Part(1,weapon.PrizeSprite,.88f,.26f,-.06f);
             }
-            else Part(0,weapon.PrizeSprite,1.15f);
+            else Part(0,weapon.PrizeSprite,1.15f * (weapon is GiantHandWeapon ? GiantHandWeapon.VisualScale : 1f));
         }
 
         public TMP_Text PrintInMargin(TMP_Text line)
@@ -362,9 +493,15 @@ namespace KTJ
 
         public void Clear()
         {
+            pressTime = -1;
+            missed = false;
+            key.color = Color.black;
+            keyFill.enabled = check.enabled = false;
+            foreach (var part in flecks) part.enabled = false;
             display.gameObject.SetActive(false);
             title.enabled = margin.enabled = flash.enabled = seal.enabled = false;
-            glyph.enabled = hint.enabled = ring.enabled = bar.enabled = needle.enabled = halo.enabled = dim.enabled = false;
+            prompt.enabled = key.enabled = hint.enabled = false;
+            glyph.enabled = ring.enabled = bar.enabled = needle.enabled = halo.enabled = dim.enabled = false;
             foreach (var p in pips) p.enabled = false;
             wave.enabled = false;
             foreach (var spark in sparks) spark.enabled = false;

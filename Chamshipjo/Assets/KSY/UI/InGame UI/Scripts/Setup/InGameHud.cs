@@ -7,12 +7,15 @@ namespace KSY.InGame
     public sealed class InGameHud : MonoBehaviour
     {
         [SerializeField] RectTransform panel;
+        [SerializeField] HalftoneView halftone;
         [SerializeField] ExamProgressView progress;
         [SerializeField] PortraitView portrait;
         [SerializeField] NoticeView notice;
         [SerializeField] WeaponView weapon;
-        [SerializeField] ItemBarView items;
         [SerializeField] HealthView health;
+
+        public void PlayWeaponTurn() => portrait.PlayTurn();
+        public void PlayWeaponPickup(Vector3 origin) => weapon.PlayPickup(origin);
 
         /// <summary>오른쪽 판이 화면 너비에서 차지하는 비율 (0~1).</summary>
         public float CoveredWidth
@@ -25,13 +28,13 @@ namespace KSY.InGame
         }
 
         public void Bind(IExamProgress progressSource, IHealth healthSource, IWeaponRack weaponSource,
-            IItemSlots itemSource, INotice noticeSource)
+            INotice noticeSource)
         {
             progress.Bind(progressSource);
             portrait.Bind(healthSource);
             health.Bind(healthSource);
+            if (halftone) halftone.Bind(healthSource);
             weapon.Bind(weaponSource);
-            items.Bind(itemSource);
             notice.Bind(noticeSource);
         }
     }
