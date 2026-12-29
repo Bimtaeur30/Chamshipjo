@@ -656,6 +656,7 @@ MonoBehaviour:
   player: {fileID: 40755721}
   glyphShader: {fileID: 4800000, guid: 93abef99da8a4016801182b2b398ff93, type: 3}
   cartoon: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
+  spaceFont: {fileID: 11400000, guid: 5f5e8bcdfd2412440a0ef5ce6c2f8715, type: 2}
 --- !u!1 &739863853
 GameObject:
   m_ObjectHideFlags: 0

@@ -70,7 +70,7 @@ namespace KTJ
 
         public void Answer(bool correct)
         {
-            Streak = correct && Has(Relic.Badge) ? Streak + 1 : 0;
+            if (correct && Has(Relic.Badge)) Streak++;
         }
 
         internal void RestoreStreak(int value) => Streak = value;

@@ -13,6 +13,7 @@ namespace KTJ
         [SerializeField] Player player;
         [SerializeField] Shader glyphShader;
         [SerializeField] TMP_FontAsset cartoon;
+        [SerializeField] TMP_FontAsset spaceFont;
 
         enum Phase { Hidden, Ready, Pull, Recoil, Reveal }
         Phase phase;
@@ -107,7 +108,7 @@ namespace KTJ
             if (!reward) return;
             passage = sheet.CurrentBlock.Passage;
             passage.ForceMeshUpdate();
-            fx ??= new HookPresentation(transform, passage.font, cartoon, glyphShader);
+            fx ??= new HookPresentation(transform, passage.font, cartoon, glyphShader, spaceFont);
             char symbol = reward.Symbol;
             if (symbol == '⊥' && !passage.font.HasCharacter(symbol, false, true)) symbol = 'T';
             fx.Prepare(symbol, reward);
@@ -154,7 +155,7 @@ namespace KTJ
 
         internal void FocusRelic(Vector3 point, float elapsed, bool isHeart)
         {
-            fx ??= new HookPresentation(transform, sheet.CurrentBlock.Passage.font, cartoon, glyphShader);
+            fx ??= new HookPresentation(transform, sheet.CurrentBlock.Passage.font, cartoon, glyphShader, spaceFont);
             fx.FocusRelic(player.transform.position, point, elapsed, isHeart);
         }
 
