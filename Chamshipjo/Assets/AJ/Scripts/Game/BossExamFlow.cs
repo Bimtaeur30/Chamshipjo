@@ -40,6 +40,8 @@ namespace Chamshipjo.Game
         readonly List<AnswerChoice> proxies = new();
         AnswerCountdown countdown;
         KTJ.PlayerWeaponController weapons;
+        KTJ.RelicPickup relicPickup;
+        PencilTip pencil;
         bool gameOver, hitStopping;
         Vector3 playerStart;
 
@@ -58,6 +60,8 @@ namespace Chamshipjo.Game
 
         void OnEnable()
         {
+            sheet.AdjustHoldDuration = (correct, seconds) => player.Relics.Duration(correct, seconds);
+            if (pencil) pencil.Bind(player);
             sheet.QuestionShown += OnQuestionShown;
             sheet.AnswerConfirmed += OnAnswerConfirmed;
             boss.PhaseFinished += OnBossPhaseFinished;
@@ -68,6 +72,9 @@ namespace Chamshipjo.Game
 
         void OnDisable()
         {
+            sheet.AdjustHoldDuration = null;
+            if (pencil) pencil.Bind(null);
+            if (relicPickup) relicPickup.Hide();
             sheet.QuestionShown -= OnQuestionShown;
             sheet.AnswerConfirmed -= OnAnswerConfirmed;
             boss.PhaseFinished -= OnBossPhaseFinished;
@@ -79,6 +86,9 @@ namespace Chamshipjo.Game
         void Start()
         {
             player.GetComponent<KTJ.PlayerMovement>().SetBounds(boss.Arena);
+            pencil = boss.RightHand.GetComponent<PencilTip>();
+            pencil.Bind(player);
+            relicPickup = gameObject.AddComponent<KTJ.RelicPickup>();
             sheet.PencilTip = boss.RightHand.transform;
             sheet.StartExam();
 
@@ -140,6 +150,7 @@ namespace Chamshipjo.Game
             }
             if (player.State != KTJ.PlayerState.Dead) return;
             gameOver = true;
+            relicPickup.Hide();
             // 바로 멈추면 손이 제자리로 순간이동해서, 닿기도 전에 죽은 것처럼 보인다.
             sheet.EndAnswerPhase();
             stopping = StartCoroutine(StopBossLater());
@@ -158,6 +169,7 @@ namespace Chamshipjo.Game
             if (gameOver) return;
             MoveToQuestion();
             PlaceProxies();
+            relicPickup.Place(player, boss.Arena, sheet.CurrentBlock.Passage.font, index);
             if (opening != null) StopCoroutine(opening);
             opening = StartCoroutine(StartBoss(index + 1));
         }
@@ -221,6 +233,8 @@ namespace Chamshipjo.Game
             sheet.Score.Add(new Exam.AnswerResult(index, -1, sheet.CurrentQuestion.CorrectIndex));   // 채점 순서가 밀리지 않게 기록
             step.SetValue(sheet, System.Enum.Parse(step.FieldType, "Answered"));
             wait.SetValue(sheet, giveUpDelay);
+            player.Relics.Answer(false);
+            relicPickup.Hide();
             FinishQuestion(index);
         }
 
@@ -239,6 +253,8 @@ namespace Chamshipjo.Game
 
         void OnAnswerConfirmed(Exam.AnswerResult result)
         {
+            player.Relics.Answer(result.IsCorrect);
+            relicPickup.Hide();
             boss.NotifyImpact(0.5f);
             FinishQuestion(result.QuestionIndex);
         }

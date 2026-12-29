@@ -12,6 +12,13 @@ namespace KTJ
     {
         readonly PlayerDataSO data;
         float immunity;
+        public int Max { get; private set; }
+        internal void AddHeart()
+        {
+            Max++;
+            Current++;
+            Changed?.Invoke(Current);
+        }
         public int Current { get; private set; }
         public bool Invulnerable => immunity > 0;
         public event Action<int> Changed;
@@ -24,7 +31,7 @@ namespace KTJ
 
         public void Reset()
         {
-            Current = data.maxHealth;
+            Current = Max = data.maxHealth;
             immunity = 0;
             Changed?.Invoke(Current);
         }

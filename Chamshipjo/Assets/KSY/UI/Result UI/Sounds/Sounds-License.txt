@@ -1,0 +1,10 @@
+게임 클리어, 게임 오버 효과음의 출처
+
+모두 아래 녹음을 자르고 겹쳐서 만들었다. 버튼 소리는 Title UI/Sounds의 것을 함께 쓴다.
+
+1. Books, Paper, Writing (Jan 2021)       Ben Burnes (abstractionmusic.com)  CC0
+2. Micro Pack - Organic Wooshes           Ben Burnes (abstractionmusic.com)  CC0
+3. Impact, RPG Audio, Interface Sounds, Music Jingles   Kenney (www.kenney.nl)  CC0
+4. 100 CC0 SFX, 100 CC0 metal and wood SFX, 75 CC0 breaking / falling / hit sfx   rubberduck (opengameart.org)  CC0
+
+CC0는 상업 게임에도 자유롭게 쓸 수 있고, 이름을 밝히지 않아도 된다.

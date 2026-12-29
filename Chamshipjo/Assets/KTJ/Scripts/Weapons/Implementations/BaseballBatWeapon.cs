@@ -13,16 +13,23 @@ namespace KTJ
         const float Pullback = .43f;
         float swept;
         bool connected;
-        void OnEnable()
+        void OnEnable() => Pose(0);
+        float alignedReach;
+        void LateUpdate()
+        {
+            if (alignedReach != Reach) AlignBarrel();
+        }
+        void AlignBarrel()
         {
             // Keep the authored pixel scale and align the barrel tip with the end of the hitbox.
+            alignedReach = Reach;
             float halfLength = shape.GetComponent<SpriteRenderer>().sprite.bounds.extents.x * shape.localScale.x;
             shape.localPosition = Vector3.right * (Reach - halfLength);
-            Pose(0);
         }
         protected override void Rest() => Pose(0);
         protected override void Begin()
         {
+            AlignBarrel();
             swept = 0;
             connected = false;
             Fx.Kick(-Forward, .12f);
@@ -68,7 +75,11 @@ namespace KTJ
                 return;
             }
 
-            if (Elapsed - dt < Windup) Fx.Kick(Forward, .14f);
+            if (Elapsed - dt < Windup)
+            {
+                Fx.Kick(Forward, .14f);
+                if (Sounds) Sounds.BatSwing();
+            }
             float duration = .72f * Reach * Arc * Mathf.Deg2Rad / Data.attackSpeed;
             float swing = Mathf.Clamp01((Elapsed - Windup) / duration);
             float goal = Mathf.Lerp(swing, Mathf.SmoothStep(0, 1, swing), .45f);

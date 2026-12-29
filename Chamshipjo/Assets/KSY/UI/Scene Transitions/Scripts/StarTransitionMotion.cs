@@ -31,8 +31,6 @@ public class StarTransitionMotion : MonoBehaviour
 
     // 이보다 큰 별 구멍은 화면 밖에 있어 보이지 않는다.
     const float MaxStarSize = 8f;
-    // 로딩 직후처럼 프레임이 크게 끊겨도 움직임이 통째로 건너뛰지 않게 한다.
-    const float MaxFrameTime = 0.05f;
     const float LoopPause = 0.6f;
 
     static readonly int ProgressId = Shader.PropertyToID("_T");
@@ -146,10 +144,7 @@ public class StarTransitionMotion : MonoBehaviour
         while (loop);
     }
 
-    float FrameTime()
-    {
-        return Mathf.Min(useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime, MaxFrameTime);
-    }
+    float FrameTime() => PixelUITimeline.LimitFrame(useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime);
 
     void Apply()
     {

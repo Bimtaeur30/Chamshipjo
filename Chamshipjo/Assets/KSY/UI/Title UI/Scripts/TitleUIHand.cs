@@ -41,8 +41,8 @@ public class TitleUIHand : MonoBehaviour
     /// <summary>종이에서 떨어진 높이. 0이면 닿아 있다.</summary>
     public float Lift { get; set; }
 
-    TitleUISpring armLean;
-    TitleUISpring squeeze;
+    PixelUISpring armLean;
+    PixelUISpring squeeze;
     bool leaning;
 
     void Awake()
@@ -79,12 +79,12 @@ public class TitleUIHand : MonoBehaviour
     public void Show(float pixelSize)
     {
         // 들어 올릴수록 손은 위로, 그림자는 오른쪽 아래로 벌어진다.
-        Vector2 held = Snap(Grip + new Vector2(-0.2f, 0.8f) * Lift) * pixelSize;
-        Vector2 cast = Snap(Grip + new Vector2(0.7f, -0.6f) * Lift) * pixelSize;
+        Vector2 held = PixelUIDots.Round(Grip + new Vector2(-0.2f, 0.8f) * Lift) * pixelSize;
+        Vector2 cast = PixelUIDots.Round(Grip + new Vector2(0.7f, -0.6f) * Lift) * pixelSize;
 
         // 닿아 있는 쪽으로 주먹이 밀린다. 연필은 제자리에 있다.
         float down = Mathf.Sin(Angle * Mathf.Deg2Rad) >= 0f ? -1f : 1f;
-        Vector2 slide = Snap(Direction(Angle) * (down * Mathf.Clamp(squeeze.Value, -2f, 4f))) * pixelSize;
+        Vector2 slide = PixelUIDots.Round(Direction(Angle) * (down * Mathf.Clamp(squeeze.Value, -2f, 4f))) * pixelSize;
 
         pencil.rectTransform.anchoredPosition = held;
         pencilShadow.rectTransform.anchoredPosition = cast;
@@ -92,10 +92,10 @@ public class TitleUIHand : MonoBehaviour
         armShadow.rectTransform.anchoredPosition = cast + slide;
 
         int turn = Mathf.RoundToInt(Mathf.Repeat(Angle, 360f) / PencilStep) % (PencilColumns * PencilRows);
-        pencil.uvRect = pencilShadow.uvRect = Cell(turn, PencilColumns, PencilRows);
+        pencil.uvRect = pencilShadow.uvRect = PixelUIFrames.Cell(turn, PencilColumns, PencilRows);
 
         int lean = Mathf.Clamp(Mathf.RoundToInt((armLean.Value - ArmFirst) / ArmStep), 0, ArmColumns * ArmRows - 1);
-        arm.uvRect = armShadow.uvRect = Cell(lean, ArmColumns, ArmRows);
+        arm.uvRect = armShadow.uvRect = PixelUIFrames.Cell(lean, ArmColumns, ArmRows);
     }
 
     // 그림이 5도씩 있으므로 끝점도 같은 각도로 계산해야 그림과 어긋나지 않는다.
@@ -104,9 +104,4 @@ public class TitleUIHand : MonoBehaviour
         float drawn = Mathf.Round(angle / PencilStep) * PencilStep * Mathf.Deg2Rad;
         return new Vector2(Mathf.Cos(drawn), Mathf.Sin(drawn));
     }
-
-    static Rect Cell(int index, int columns, int rows) =>
-        new Rect((float)(index % columns) / columns, 1f - (index / columns + 1f) / rows, 1f / columns, 1f / rows);
-
-    static Vector2 Snap(Vector2 dots) => new Vector2(Mathf.Round(dots.x), Mathf.Round(dots.y));
 }

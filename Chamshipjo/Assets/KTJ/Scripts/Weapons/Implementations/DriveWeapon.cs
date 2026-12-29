@@ -6,19 +6,6 @@ namespace KTJ
     {
         [SerializeField] bool gear;
         internal bool IsGrapple => gear;
-        bool symbol;
-
-        internal Transform SymbolAnchor => shape;
-        // The typeface points up while AimPivot fires along its local +X.
-        internal static float SymbolAngle(Vector2 direction) =>
-            Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
-
-        internal void SetSymbol(bool enabled)
-        {
-            symbol = enabled;
-            shape.GetComponent<SpriteRenderer>().enabled = !enabled;
-            if (!Busy) shape.localRotation = Quaternion.Euler(0, 0, enabled ? -90f : 0f);
-        }
         protected override bool PlayImpact(Vector2 point) => Arcade.Attach(Target.transform, Forward, gear);
         protected override bool Pull => true;
         public override float Width => .48f;
@@ -58,6 +45,12 @@ namespace KTJ
             Fx.Kick(-Forward, .13f);
             Fx.Burst(Origin + Forward * .48f, Forward, tint, .48f);
             Follow(Origin + Forward * 1.06f);
+        }
+
+        protected override void OnPencil(Chamshipjo.Boss.PencilTip tip)
+        {
+            base.OnPencil(tip);
+            if (!gear && Sounds) Sounds.PlungerAttach();
         }
 
         protected override void Rest()
@@ -102,28 +95,16 @@ namespace KTJ
             float tension = Connected ? Mathf.Exp(-AttachedTime * 5) * Mathf.Cos(AttachedTime * 26) : 0;
             if (Connected)
                 shape.localScale = Vector3.Scale(restSize, new Vector3(.85f - .38f * tension, 1.16f + .55f * tension, 1));
-            if (symbol)
+            if (Busy)
             {
-                shape.localScale = restSize;
-                if (!Busy) shape.localRotation = Quaternion.Euler(0, 0, -90f);
-                else if (delta.sqrMagnitude > .0001f)
-                    shape.rotation = Quaternion.Euler(0, 0, SymbolAngle(delta));
-                shape.position = Busy ? end : start + delta.normalized * .68f;
+                var size = shape.localScale;
+                size.x = Mathf.Min(size.x, distance / handleLength);
+                shape.localScale = size;
             }
-            else
-            {
-                // The original projectile pivots at its tip.
-                if (Busy)
-                {
-                    var size = shape.localScale;
-                    size.x = Mathf.Min(size.x, distance / handleLength);
-                    shape.localScale = size;
-                }
-                shape.position = end;
-                shape.rotation = delta.sqrMagnitude > .0001f
-                    ? Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg)
-                    : transform.rotation;
-            }
+            shape.position = end;
+            shape.rotation = delta.sqrMagnitude > .0001f
+                ? Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg)
+                : transform.rotation;
             if (!Busy) return;
 
             // A slack cable bows on release. The contact wave dies out as the cable tightens.

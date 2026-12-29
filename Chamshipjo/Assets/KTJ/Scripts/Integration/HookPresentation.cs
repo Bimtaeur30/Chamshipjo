@@ -14,7 +14,15 @@ namespace KTJ
         readonly SpriteRenderer[] pips = new SpriteRenderer[3];
         readonly SpriteRenderer wave;
         readonly SpriteRenderer[] sparks = new SpriteRenderer[20];
-        readonly TextMeshPro hint, glyph;
+        readonly TextMeshPro hint, glyph, margin, title;
+        readonly SpriteRenderer flash, seal;
+        readonly SpriteRenderer[] twinkles = new SpriteRenderer[18];
+        readonly Material ink;
+        static readonly Color Scarlet = new Color32(255, 38, 63, 255);
+        static readonly Color Rose = new Color32(255, 135, 153, 255);
+        readonly SpriteRenderer[] prize = new SpriteRenderer[5];
+        readonly Transform display;
+        float displayAngle;
         readonly Color dark = new Color32(43, 31, 47, 255);
         static readonly Color Gold = new Color32(255, 195, 42, 255);
         static readonly Color Coral = new Color32(255, 79, 48, 255);
@@ -22,7 +30,7 @@ namespace KTJ
 
         public HookPresentation(Transform parent, TMP_FontAsset font, TMP_FontAsset cartoon, Shader shader)
         {
-            root = new GameObject("Question mark effects").transform;
+            root = new GameObject("Symbol extraction").transform;
             root.SetParent(parent, false);
             ring = Pixels("Extract marker", 34, 34, 39, (x,y) =>
             {
@@ -37,9 +45,9 @@ namespace KTJ
             {
                 float a = Atan2(y,x);
                 float r = Sqrt(x*x+y*y);
-                float ray = Cos(12*a);
-                if (r > 33 + 5 * Cos(6*a) || ray < -.5f + r*.033f) return Color.clear;
-                return r < 17 || ray > .88f ? new Color32(255,239,129,255) : Gold;
+                float reach = 24 + 12*Pow(.5f+.5f*Cos(9*a),3);
+                if (r > reach) return Color.clear;
+                return new Color(1,.035f,.16f,.12f+.48f*Floor(5*(1-r/reach))/5);
             });
             bar = Pixels("Timing", 78, 10, 80, (x,y) =>
             {
@@ -73,11 +81,52 @@ namespace KTJ
                 sparks[i] = i < 2 ? source : Object.Instantiate(source,root);
             }
 
-            glyph = Label("Printed ?", font, shader, 34, out var ink);
+            display = new GameObject("Transformed weapon").transform;
+            display.SetParent(root,false);
+            for (int i=0;i<prize.Length;i++)
+            {
+                var part = new GameObject("Weapon part").AddComponent<SpriteRenderer>();
+                part.transform.SetParent(display,false);
+                part.sortingOrder = 71-i;
+                prize[i] = part;
+            }
+            var sparkle = Pixels("Fairy spark",13,13,73,(x,y) =>
+            {
+                float d = Abs(x)+Abs(y);
+                if (d <= 2) return Color.white;
+                if (x*y == 0 || d <= 3) return Rose;
+                return d <= 4 || (Min(Abs(x),Abs(y)) == 1 && d <= 6) ? Scarlet : Color.clear;
+            });
+            for (int i=0;i<twinkles.Length;i++)
+                twinkles[i] = i == 0 ? sparkle : Object.Instantiate(sparkle,root);
+            flash = Pixels("Transmutation", 56,56,75,(x,y) =>
+            {
+                float d = Sqrt(Abs(x))+Sqrt(Abs(y));
+                if (d > 5.45f) return Color.clear;
+                return d < 4.1f ? Color.white : d < 4.8f ? Rose : Scarlet;
+            });
+            seal = Pixels("Spell circle", 49,49,65,(x,y) =>
+            {
+                float r = Sqrt(x*x+y*y);
+                float sector = Repeat(Atan2(y,x)+PI/8,PI/4)-PI/8;
+                float diamond = Abs(r-20)+Abs(r*sector);
+                if (diamond < 2.8f) return Color.white;
+                if (r < 14 || r > 21 || diamond < 4) return Color.clear;
+                if (r > 19.5f || Abs(r-16)<.65f || Abs(sector)<.035f)
+                    return r > 19 ? Scarlet : Rose;
+                return Color.clear;
+            });
+            margin = new GameObject("Margin symbol").AddComponent<TextMeshPro>();
+            margin.transform.SetParent(root,false);
+            margin.font = font;
+            margin.alignment = TextAlignmentOptions.Center;
+            margin.sortingOrder = 10;
+            margin.rectTransform.sizeDelta = new Vector2(1.5f,1.5f);
+            glyph = Label("Extracted symbol", font, shader, 70, out ink);
             ink.SetFloat("_SquareEdges",1);
-            glyph.text = "?";
+
             glyph.fontSize = 8;
-            glyph.ForceMeshUpdate();
+
             hint = Label("Pull prompt", cartoon, shader, 83, out var caption);
             caption.SetColor("_FaceColor", Color.white);
             caption.SetColor("_OutlineColor", dark);
@@ -86,6 +135,9 @@ namespace KTJ
             caption.SetFloat("_OuterEdge", .16f);
             hint.fontSize = 5.4f;
             hint.text = "스페이스바 연타로 뽑기";
+            title = Object.Instantiate(hint,root);
+            title.name = "Reward name";
+            title.fontSize = 4.5f;
             Clear();
         }
 
@@ -160,7 +212,7 @@ namespace KTJ
         }
 
         // Sample the phase clock directly so the burst keeps moving during the freeze.
-        public void Burst(Vector3 center, float t, float radius, bool prize = false)
+        public void Burst(Vector3 center, float t, float radius)
         {
             wave.enabled = t >= 0 && t < .6f;
             if (wave.enabled)
@@ -181,7 +233,7 @@ namespace KTJ
                 var axis = Quaternion.Euler(0,0,angle);
                 float distance = radius*(.18f+.82f*(1-Pow(1-u,3)))*(.72f+(i%5)*.091f);
                 var pos = center + axis*Vector3.up*distance;
-                if (!prize) pos.y -= radius*.38f*u*u;
+                pos.y -= radius*.38f*u*u;
                 part.transform.SetPositionAndRotation(pos, star ? Quaternion.identity : axis);
                 float size = Min(1,radius)*Sin(PI*Pow(u,.6f));
                 part.transform.localScale = star ? Vector3.one*size :
@@ -202,36 +254,126 @@ namespace KTJ
         {
             dim.enabled = true;
             dim.transform.position = pos;
-            dim.color = new Color(.035f,.02f,.105f,.97f*Clamp01(scale*1.6f));
+            dim.color = new Color(.12f,.012f,.065f,.98f*Clamp01(scale*1.6f));
             halo.enabled = true;
             halo.transform.position = pos;
             halo.transform.localScale = Vector3.one*scale;
             halo.transform.rotation = Quaternion.Euler(0,0,Floor((t*62+75*(1-Exp(-7*t)))/3)*3);
         }
 
-        public void Equip(Transform anchor)
+        public void Prepare(char symbol, WeaponBase weapon)
         {
-            Clear();
-            glyph.transform.SetParent(anchor,false);
-            glyph.transform.localPosition = Vector3.zero;
-            glyph.transform.localRotation = Quaternion.identity;
-            glyph.transform.localScale = Vector3.one*1.5f;
-            glyph.sortingOrder = 37;
-            glyph.enabled = true;
+            glyph.text = margin.text = symbol.ToString();
+            title.text = weapon.Label.Split('/')[0].Trim();
+            foreach (var part in prize) part.enabled = false;
+            displayAngle = weapon is DriveWeapon or BaseballBatWeapon ? 48 : 0;
+            void Part(int i, Sprite sprite, float size, float x = 0, float y = 0, bool flip = false)
+            {
+                var part = prize[i];
+                part.sprite = sprite;
+                part.enabled = true;
+                part.flipY = flip;
+                float scale = size / Max(sprite.bounds.size.x,sprite.bounds.size.y);
+                var center = sprite.bounds.center;
+                if (flip) center.y *= -1;
+                part.transform.localScale = Vector3.one*scale;
+                part.transform.localPosition = new Vector3(x,y)-center*scale;
+            }
+            if (weapon is SuitWeapon suit)
+            {
+                Part(0, suit.PrizeSprite,.62f,.22f);
+                for (int i=0;i<2;i++)
+                {
+                    float side = i == 0 ? 1 : -1;
+                    Part(1+i, suit.Thruster,.56f,-.21f,side*.2f,i==1);
+                    Part(3+i, suit.Fin,.58f,.05f,side*.42f,i==1);
+                }
+            }
+            else if (weapon is CloneWeapon)
+            {
+                Part(0,weapon.PrizeSprite,.88f,-.26f,.06f);
+                Part(1,weapon.PrizeSprite,.88f,.26f,-.06f);
+            }
+            else Part(0,weapon.PrizeSprite,1.15f);
+        }
+
+        public TMP_Text PrintInMargin(TMP_Text line)
+        {
+            margin.enabled = true;
+            margin.color = line.color;
+            margin.fontSize = line.fontSize;
+            margin.transform.SetPositionAndRotation(line.transform.TransformPoint(
+                new Vector3(line.rectTransform.rect.xMin-.55f,0)),line.transform.rotation);
+            margin.ForceMeshUpdate();
+            return margin;
+        }
+
+        public void Magic(Vector3 center, Vector3 left, Vector3 right, float charge, float intensity, float elapsed)
+        {
+            ink.SetColor("_FaceColor", Color.Lerp(Color.black,Scarlet,charge*2));
+            // Two curved trails from the palms, followed by three staggered waves of stars.
+            for (int i=0;i<twinkles.Length;i++)
+            {
+                var star = twinkles[i];
+                float side = i%2 == 0 ? -1 : 1;
+                float t = elapsed < 0 ? (elapsed+.61f-(i/2)*.023f)/.43f
+                    : (elapsed-(i%3)*.115f-(i/3)*.018f)/.54f;
+                star.enabled = t > 0 && t < 1;
+                if (!star.enabled) continue;
+                float size;
+                Vector3 pos;
+                if (elapsed < 0)
+                {
+                    float arc = Sin(PI*t);
+                    pos = Vector3.Lerp(side < 0 ? left : right,center,t)
+                        + new Vector3(side*.60f*arc, .32f*arc-.21f*Sin(2*PI*t));
+                    size = (.71f-.053f*(i/2))*Sin(PI*Pow(t,.72f));
+                }
+                else
+                {
+                    float angle = i*137.51f*Deg2Rad + side*t*.42f;
+                    float distance = (.81f+(i%5)*.17f)*(1-Pow(1-t,4));
+                    pos = center + new Vector3(Cos(angle)*distance,Sin(angle)*distance*.74f+.35f*t);
+                    size = (.49f+.17f*(i%4))*Sin(PI*Pow(t,.68f));
+                }
+                star.transform.SetPositionAndRotation(pos,Quaternion.Euler(0,0,side*(t-.5f)*55));
+                star.transform.localScale = Vector3.one*size;
+            }
+            seal.enabled = charge > 0 && elapsed < .28f;
+            seal.transform.SetPositionAndRotation(center, Quaternion.Euler(0,0,elapsed*180));
+            seal.transform.localScale = Vector3.one*(.8f+.34f*charge+.7f*Max(0,elapsed));
+            seal.color = new Color(1,1,1,Clamp01(charge*4)*(1-SmoothStep(0,1,elapsed/.28f)));
+            flash.enabled = intensity > .015f;
+            flash.transform.SetPositionAndRotation(center,Quaternion.Euler(0,0,elapsed*135));
+            flash.transform.localScale = Vector3.one*(.08f*charge+intensity*1.6f);
+            flash.color = new Color(1,1,1,Clamp01(intensity*4));
+        }
+
+        public void ShowWeapon(Vector3 center, float scale, float elapsed)
+        {
+            glyph.enabled = false;
+            display.gameObject.SetActive(true);
+            display.SetPositionAndRotation(center,Quaternion.Euler(0,0,displayAngle-28*Exp(-elapsed*8)));
+            display.localScale = Vector3.one*scale;
+            title.enabled = elapsed > .1f && elapsed < .9f;
+            title.transform.position = center+Vector3.down*1.65f;
+            title.transform.localScale = Vector3.one*SmoothStep(0,1,(elapsed-.1f)/.12f);
         }
 
         public void Clear()
         {
-            glyph.transform.SetParent(root,false);
+            display.gameObject.SetActive(false);
+            title.enabled = margin.enabled = flash.enabled = seal.enabled = false;
             glyph.enabled = hint.enabled = ring.enabled = bar.enabled = needle.enabled = halo.enabled = dim.enabled = false;
             foreach (var p in pips) p.enabled = false;
             wave.enabled = false;
             foreach (var spark in sparks) spark.enabled = false;
+            foreach (var star in twinkles) star.enabled = false;
+            ink.SetColor("_FaceColor",Color.black);
         }
 
         public void Dispose()
         {
-            if (glyph) Object.Destroy(glyph.gameObject);
             Object.Destroy(root.gameObject);
             foreach (var asset in assets) Object.Destroy(asset);
         }

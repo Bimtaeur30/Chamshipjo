@@ -16,6 +16,8 @@ namespace KTJ
         PlayerItemController items;
         bool canMove = true, canAttack = true, canDamage = true, canUseItem = true;
 
+        [SerializeField] Relic[] startingRelics = System.Array.Empty<Relic>();
+        public PlayerRelics Relics { get; private set; }
         public PlayerHealth Health { get; private set; }
         public PencilGrip Grip { get; private set; }
         public PlayerState State => fsm.State;
@@ -29,8 +31,10 @@ namespace KTJ
             weapons = GetComponent<PlayerWeaponController>();
             items = GetComponent<PlayerItemController>();
             Health = new PlayerHealth(data);
-            Grip = new PencilGrip(data, GetComponent<CircleCollider2D>());
-            fsm = new PlayerStateMachine(data);
+            Relics = new PlayerRelics(Health);
+            foreach (var id in startingRelics) Relics.Acquire(id);
+            Grip = new PencilGrip(data, GetComponent<CircleCollider2D>(), Relics);
+            fsm = new PlayerStateMachine(data, Relics);
         }
 
         void Update()
@@ -79,6 +83,7 @@ namespace KTJ
         {
             if (weapons.HookPickup && weapons.HookPickup.Active) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
+            if (weapons.Sounds) weapons.Sounds.Hurt();
             fsm.Hit(Health.Current == 0);
             Grip.Cancel();
             weapons.Cancel();
@@ -109,9 +114,11 @@ namespace KTJ
             fsm.Reset();
             visual.ResetWalk();
             Grip.Cancel();
+            Relics.Reset();
+            Health.Reset();
+            foreach (var id in startingRelics) Relics.Acquire(id);
             weapons.ResetWeapons();
             items.Clear();
-            Health.Reset();
         }
     }
 }

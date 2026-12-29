@@ -3,17 +3,17 @@ using UnityEngine;
 
 namespace Exam
 {
-    /// <summary>선택지 하나: 판정 원 + 번호 + 내용 + 테두리 게이지 + 고른 표시.</summary>
+    /// <summary>선택지 하나: 판정 원 + 번호 + 내용 + 조준원 게이지 + 고른 표시.</summary>
     public class AnswerChoice : MonoBehaviour
     {
         [Tooltip("판정 원의 반지름 (로컬 단위)")]
         [SerializeField, Min(0.01f)] float radius = 0.4f;
         [SerializeField] TMP_Text label;
-        [Tooltip("연필이 올라가 있는 동안 테두리를 따라 도는 게이지")]
+        [Tooltip("연필이 올라가 있는 동안 답 원으로 조여드는 게이지")]
         [SerializeField] RingGauge gauge;
         [Tooltip("답으로 확정되면 그어지는 체크")]
         [SerializeField] MarkAnimation check;
-        [Tooltip("확정된 순간 테두리가 퍼지며 사라지는 시간(초)")]
+        [Tooltip("확정된 뒤 조준원이 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] float burstDuration = 0.35f;
 
         readonly HoldTimer timer = new();
@@ -66,7 +66,7 @@ namespace Exam
             Tick(0f);
         }
 
-        /// <summary>테두리가 퍼지는 연출을 한 프레임 그린다. 평소에는 Update가 부른다.</summary>
+        /// <summary>조준원이 사라지는 연출을 한 프레임 그린다. 평소에는 Update가 부른다.</summary>
         public void Tick(float deltaTime)
         {
             if (!IsMarked || burstTime >= burstDuration) return;

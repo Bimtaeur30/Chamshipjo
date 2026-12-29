@@ -86,8 +86,9 @@ namespace Chamshipjo.Boss
                     drawn += Time.deltaTime / ctx.Scaled(drawTime);
                     position = mark.Draw(Mathf.Clamp01(drawn));
                 }
+                position = Vector2.Lerp(hand.Position, position, tip.StudentControl);
                 position = ctx.ClampToArena(position + tip.Step(Time.deltaTime) * pushScale);
-                hand.Place(position, 0f);
+                hand.Place(tip.Pinned ? hand.Position : position, 0f);
 
                 if (tip.ConsumePushed(out _))
                 {
@@ -160,7 +161,7 @@ namespace Chamshipjo.Boss
         {
             for (float t = 0f; t < seconds; t += Time.deltaTime)
             {
-                ctx.RightHand.Place(ctx.ClampToArena(ctx.RightHand.Position + tip.Step(Time.deltaTime) * pushScale), 0f);
+                ctx.RightHand.Place(tip.Pinned ? ctx.RightHand.Position : ctx.ClampToArena(ctx.RightHand.Position + tip.Step(Time.deltaTime) * pushScale), 0f);
                 yield return null;
             }
         }

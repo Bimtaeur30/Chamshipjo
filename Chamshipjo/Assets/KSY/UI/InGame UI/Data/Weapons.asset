@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aeaeae8d6af0951bcadd57ff26bbe34, type: 3}
+  m_Name: Weapons
+  m_EditorClassIdentifier: 
+  rows:
+  - id: Glove
+    displayName: "\ub9e8\uc190"
+    icon: {fileID: 21300000, guid: 80e5be4fa21c8cad5c204f85e81a01d1, type: 3}
+  - id: BaseballBat
+    displayName: "\ub098\ubb34\ubabd\ub465\uc774"
+    icon: {fileID: 21300000, guid: f2f0eaa774b2ef8afc8f5a2cb08eb3a1, type: 3}
+  - id: Clone
+    displayName: "\ubd84\uc2e0"
+    icon: {fileID: 21300000, guid: 127ae56bf7daba26208d97a8b572b9d4, type: 3}
+  - id: Plunger
+    displayName: "\ub6ab\uc5b4\ubee5"
+    icon: {fileID: 21300000, guid: 52ec7478d88c48f11cfd74cfd61b530f, type: 3}
+  - id: Grapple
+    displayName: "\uc785\uccb4\uae30\ub3d9\uc7a5\uce58"
+    icon: {fileID: 21300000, guid: 2e4dd3820623f3663216ef6044d793c5, type: 3}
+  - id: Suit
+    displayName: "\uc288\ud2b8"
+    icon: {fileID: 21300000, guid: 3aed752610e3830587ddc1a3e1970604, type: 3}
+  - id: GiantHand
+    displayName: "\uac70\ub300 \uc694\uc815\uc190"
+    icon: {fileID: 21300000, guid: 46b06aad949b6a772d34467f2b3bfa7d, type: 3}

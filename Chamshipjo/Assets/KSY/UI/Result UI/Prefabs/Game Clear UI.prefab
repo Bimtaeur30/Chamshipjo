@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 267138888954350747}
   - component: {fileID: 251522711753907977}
   - component: {fileID: 140524248074781357}
+  - component: {fileID: 801822686761573404}
   m_Layer: 5
   m_Name: Game Clear UI
   m_TagString: Untagged
@@ -137,6 +138,91 @@ MonoBehaviour:
   - {fileID: 307673294123289643}
   - {fileID: 277681224970135685}
   speed: 1
+--- !u!114 &801822686761573404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 735928261548737633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 724038e47dd00c03404ed26552a73f48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  volume: 1
+  output: {fileID: 0}
+  paperPeek:
+    clips:
+    - {fileID: 8300000, guid: 70c5f109c3557250f5ec620ce771b062, type: 3}
+    volume: 1
+    pitchSpread: 0.05
+  paperRise:
+    clips:
+    - {fileID: 8300000, guid: f8ada2d1b4d6795c0e4d493fbfe0b778, type: 3}
+    volume: 1
+    pitchSpread: 0.04
+  paperLand:
+    clips:
+    - {fileID: 8300000, guid: f982f12c93a3be7b46ac8a53444e6630, type: 3}
+    volume: 1
+    pitchSpread: 0.03
+  rollTick:
+    clips:
+    - {fileID: 8300000, guid: c7262ab2cbdcf67296735e64170d0b31, type: 3}
+    volume: 1
+    pitchSpread: 0.05
+  rollStop:
+    clips:
+    - {fileID: 8300000, guid: c5fee65f2f5118359d17dcf6b60ab98d, type: 3}
+    - {fileID: 8300000, guid: 3fe776680435bb37913e1300dc93b24c, type: 3}
+    - {fileID: 8300000, guid: 91a3933952df3e345e39a947688a0f61, type: 3}
+    volume: 1
+    pitchSpread: 0.02
+  stampFly:
+    clips:
+    - {fileID: 8300000, guid: 83728334c6a7136a8925f6988581c1ca, type: 3}
+    volume: 1
+    pitchSpread: 0.04
+  stampHit:
+    clips:
+    - {fileID: 8300000, guid: f2822d4f8c54d71e7f0342c08987f970, type: 3}
+    volume: 1
+    pitchSpread: 0.02
+  paperCrack:
+    clips: []
+    volume: 1
+    pitchSpread: 0.03
+  hover:
+    clips:
+    - {fileID: 8300000, guid: fd5bd2e6cc46eadd94ed8ad2e403a0cc, type: 3}
+    volume: 1
+    pitchSpread: 0.04
+  clickAnswer:
+    clips:
+    - {fileID: 8300000, guid: e11ad5d30f1560080f5dd98e50182244, type: 3}
+    volume: 1
+    pitchSpread: 0.02
+  clickGround:
+    clips:
+    - {fileID: 8300000, guid: 72e8527a00f2a00554003d2939cc956d, type: 3}
+    volume: 1
+    pitchSpread: 0.04
+  drawDown:
+    clips:
+    - {fileID: 8300000, guid: 50d0c4263c4fb90e264c88d226c4f481, type: 3}
+    volume: 1
+    pitchSpread: 0.05
+  drawUp:
+    clips:
+    - {fileID: 8300000, guid: e1b718ed7ffdccf22da48c280ef51fb7, type: 3}
+    volume: 1
+    pitchSpread: 0.05
+  checkPop:
+    clips:
+    - {fileID: 8300000, guid: 035684f8c3092e5cc8e96db74e18b5fb, type: 3}
+    volume: 1
+    pitchSpread: 0.03
 --- !u!1 &914360119725443562
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,6 +234,7 @@ GameObject:
   - component: {fileID: 774010278751163072}
   - component: {fileID: 1130560320346719027}
   - component: {fileID: 245707520410322271}
+  - component: {fileID: 503694508929412369}
   m_Layer: 5
   m_Name: Desk
   m_TagString: Untagged
@@ -212,6 +299,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &503694508929412369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914360119725443562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 705ce88c83e13af833594591059c1f3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &574562645601123336
 GameObject:
   m_ObjectHideFlags: 0
