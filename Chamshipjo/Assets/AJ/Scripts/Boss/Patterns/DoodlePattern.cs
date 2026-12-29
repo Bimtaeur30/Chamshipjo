@@ -6,7 +6,7 @@ namespace Chamshipjo.Boss
 {
     /// <summary>
     /// 낙서. 연필을 세게 그어 종이를 찢는다. 그은 자국은 지우지 않고 시험지에 남는다.
-    /// 긋는 연필 끝과 패턴 중의 찢김은 피해를 주고, 끝난 뒤 남은 자국은 장식이다.
+    /// 지금 긋고 있는 연필 끝만 피해를 준다. 이미 그은 자국은 언제나 장식이다.
     /// </summary>
     public class DoodlePattern : BossPattern
     {
@@ -18,9 +18,8 @@ namespace Chamshipjo.Boss
         [SerializeField] float warnTime = 0.6f;
         [SerializeField, Tooltip("긋는 연필 끝의 판정")] float tipRadius = 0.75f;
         [SerializeField] float tipKnockback = 9f;
-        [SerializeField, Tooltip("남은 찢김의 판정 폭")] float tearHitRadius = 0.28f;
 
-        [SerializeField, Tooltip("다 긋고 찢김이 위험한 채로 머무는 시간")] float lingerTime = 1f;
+        [SerializeField, Tooltip("다 긋고 손을 거두기까지 머무는 시간")] float lingerTime = 1f;
 
         [Header("연출")]
         [SerializeField] Material tearMaterial;
@@ -63,7 +62,7 @@ namespace Chamshipjo.Boss
             }
 
             // 한 박자 조용하다가 "쩍"
-            yield return Hold(ctx, 0.25f);
+            yield return ctx.Wait(0.25f);
             tear.Rip();
             ctx.Keep(tear.gameObject);    // 여기서부터는 페이즈가 끝나도 남는다.
             ctx.Shake(1f);
@@ -71,7 +70,7 @@ namespace Chamshipjo.Boss
             fx.Flash(0.35f);
             foreach (var path in paths)
                 for (int i = 1; i < path.Count; i += 2) fx.Scraps(path[i], Vector2.up, 4, 0.8f);
-            yield return Hold(ctx, lingerTime);
+            yield return ctx.Wait(lingerTime);
 
             fx.Dim(0f);
             fx.Zoom(1f);
@@ -101,7 +100,7 @@ namespace Chamshipjo.Boss
         {
             yield return ctx.RightHand.MoveTo(point, 0f, ctx.Scaled(0.07f));
             tear.Stamp(point, point);
-            ctx.HitCircle(point, tipRadius * 1.3f, damage, this);
+            ctx.HitCircle(point, tipRadius, damage, this);
             ctx.Shake(1.4f);
             ctx.Play(BossSound.PencilSlam);
             fx.Flash(0.6f);
@@ -143,7 +142,6 @@ namespace Chamshipjo.Boss
                     }
 
                     ctx.HitCircle(position, tipRadius, damage, this, alreadyHit, direction * tipKnockback);
-                    TouchTear(ctx);
                     yield return null;
                 }
                 // 꺾는 곳에서 조각이 한 번 더 튄다.
@@ -151,20 +149,6 @@ namespace Chamshipjo.Boss
                 ctx.Shake(0.4f);
             }
             ctx.StopSustained();
-        }
-
-        IEnumerator Hold(BossContext ctx, float seconds)
-        {
-            for (float t = 0f; t < ctx.Scaled(seconds); t += Time.deltaTime)
-            {
-                TouchTear(ctx);
-                yield return null;
-            }
-        }
-
-        void TouchTear(BossContext ctx)
-        {
-            if (tear.IsTorn(ctx.PlayerPosition, tearHitRadius)) ctx.HitPlayer(damage, this);
         }
     }
 }

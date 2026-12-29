@@ -34,7 +34,6 @@ namespace Chamshipjo.Game
         [Header("진행")]
         [SerializeField, Min(0f), Tooltip("문제가 뜨고 보스가 공격을 시작하기까지(초)")] float startDelay = 2.5f;
         Coroutine opening;
-        [SerializeField, Min(0f), Tooltip("학생이 ? 를 그리고 포기한 뒤 다음 문제까지(초)")] float giveUpDelay = 0.6f;
         [SerializeField, Min(0f), Tooltip("쓰러진 뒤 보스를 멈추기까지(초). 때린 손이 지나가는 것을 보여준다")] float deathDelay = 0.8f;
         Coroutine stopping;
 
@@ -71,7 +70,6 @@ namespace Chamshipjo.Game
             sheet.ExamStarted += ClearReward;
             sheet.AnswerConfirmed += OnAnswerConfirmed;
             boss.PhaseFinished += OnBossPhaseFinished;
-            boss.QuestionGivenUp += OnQuestionGivenUp;
             boss.AnsweringChanged += OnAnsweringChanged;
             weapons.Contact += OnWeaponContact;
         }
@@ -87,7 +85,6 @@ namespace Chamshipjo.Game
             sheet.ExamStarted -= ClearReward;
             sheet.AnswerConfirmed -= OnAnswerConfirmed;
             boss.PhaseFinished -= OnBossPhaseFinished;
-            boss.QuestionGivenUp -= OnQuestionGivenUp;
             boss.AnsweringChanged -= OnAnsweringChanged;
             weapons.Contact -= OnWeaponContact;
         }
@@ -105,9 +102,12 @@ namespace Chamshipjo.Game
             playerStart = player.transform.position;
         }
 
+        /// <summary>쓰러진 뒤 R 키로 다시 할 수 있는지. 게임 오버 씬으로 넘어가면 끈다.</summary>
+        public bool CanRetry { get; set; } = true;
+
         void Retry()
         {
-            if (!gameOver || rip.Playing) return;
+            if (!CanRetry || !gameOver || rip.Playing) return;
             rip.ClearTable();
             if (opening != null) StopCoroutine(opening);
             if (stopping != null) StopCoroutine(stopping);
@@ -188,7 +188,7 @@ namespace Chamshipjo.Game
             // 바로 멈추면 손이 제자리로 순간이동해서, 닿기도 전에 죽은 것처럼 보인다.
             sheet.EndAnswerPhase();
             stopping = StartCoroutine(StopBossLater());
-            Debug.Log("게임 오버: 요정이 쓰러졌습니다. R 키로 다시 시작");
+            Debug.Log("게임 오버: 요정이 쓰러졌습니다." + (CanRetry ? " R 키로 다시 시작" : ""));
         }
 
         System.Collections.IEnumerator StopBossLater()
@@ -278,50 +278,9 @@ namespace Chamshipjo.Game
             if (!gameOver) boss.StartKiller();
         }
 
-        /// <summary>디버그: 앞 문제를 틀린 것으로 세고 킬러문항으로 바로 간다.</summary>
-        public void SkipToKiller()
-        {
-            var go = typeof(Exam.ExamSheet).GetMethod("GoToQuestion", Hidden);
-            if (go == null || gameOver || !sheet.IsQuestionReady || InKiller || sheet.QuestionCount < killerQuestion) return;
-            if (opening != null) StopCoroutine(opening);
-            opening = null;
-            boss.StopPhase();
-            sheet.EndAnswerPhase();
-            relicPickup.Hide();
-            while (sheet.Score.Results.Count < killerQuestion - 1)
-                sheet.Score.Add(new Exam.AnswerResult(sheet.Score.Results.Count, -1, 0));
-            go.Invoke(sheet, new object[] { killerQuestion - 1 });
-        }
-
         void OnBossPhaseFinished()
         {
             if (!gameOver) boss.StartAnswerPhase(sheet.QuestionIndex + 1);
-        }
-
-        /// <summary>
-        /// 아무것도 칠하지 않고 다음 문제로 넘긴다. 점수는 틀린 것으로 센다.
-        /// 시험지(CHG)에 건너뛰기가 없어서, "답을 낸 뒤 기다리는 상태"로 직접 바꾼다.
-        /// </summary>
-        void OnQuestionGivenUp()
-        {
-            if (gameOver || !sheet.enabled || !sheet.IsQuestionReady) return;
-
-            var step = typeof(Exam.ExamSheet).GetField("step", Hidden);
-            var wait = typeof(Exam.ExamSheet).GetField("waitTimer", Hidden);
-            if (step == null || wait == null)
-            {
-                Debug.LogError("ExamSheet 내부 이름이 바뀌어 문제를 건너뛸 수 없습니다.", this);
-                return;
-            }
-
-            int index = sheet.QuestionIndex;
-            sheet.EndAnswerPhase();
-            sheet.Score.Add(new Exam.AnswerResult(index, -1, sheet.CurrentQuestion.CorrectIndex));   // 채점 순서가 밀리지 않게 기록
-            step.SetValue(sheet, System.Enum.Parse(step.FieldType, "Answered"));
-            wait.SetValue(sheet, giveUpDelay);
-            player.Relics.Answer(false);
-            relicPickup.Hide();
-            FinishQuestion(index);
         }
 
         void FinishQuestion(int index)

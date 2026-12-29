@@ -38,9 +38,6 @@ namespace Exam
         /// <summary>정답이면 동그라미, 오답이면 빗금을 긋는다. 그은 표시는 시험지에 남는다.</summary>
         public void Grade(bool correct) => gradeEffect.Play(correct);
 
-        /// <summary>동그라미·빗금의 진하기를 바꾼다 (0~1).</summary>
-        public void FadeGrade(float alpha) => gradeEffect.FadeMark(alpha);
-
         public void ResetHolds()
         {
             foreach (AnswerChoice choice in choices) choice.ResetHold();

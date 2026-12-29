@@ -143,7 +143,7 @@ namespace Chamshipjo.Boss
                 harassing = true;
                 yield return Palm.Slam(ctx, this, ctx.ClampToArena(ctx.PlayerPosition), harassWarnTime, damage, 0.8f);
                 yield return ctx.Wait(0.15f);
-                yield return Palm.Hide(ctx, this, damage);
+                yield return Palm.Hide(ctx);
                 harassing = false;
             }
         }

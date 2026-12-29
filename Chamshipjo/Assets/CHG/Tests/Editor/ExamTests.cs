@@ -105,7 +105,7 @@ namespace Exam.Tests
             tip.position = correctly ? sheet.CorrectPosition : sheet.StudentTargetPosition;
             Run(3.1f);
             tip.position = Outside;
-            Run(2.2f); // 마킹 + 화면 이동
+            Run(2.6f); // 마킹 + 채점 + 화면 이동
         }
 
         void RunUntil(System.Func<bool> condition)
@@ -215,8 +215,8 @@ namespace Exam.Tests
             Assert.AreEqual(75, sheet.Score.Score);
             Assert.AreEqual(2, sheet.QuestionIndex);
             Answer(true);
+            sheet.QuestionGraded += _ => Assert.AreEqual(-1, finalScore, "채점이 끝나기 전에 총점이 나오면 안 된다");
             Answer(true);
-            Assert.AreEqual(-1, finalScore, "채점이 끝나기 전에 총점이 나오면 안 된다");
 
             RunUntil(() => !sheet.IsRunning);
             Assert.AreEqual(75, finalScore);
@@ -231,10 +231,9 @@ namespace Exam.Tests
             Begin(new[] { Question(), Question() });
             sheet.BeginAnswerPhase();
             tip.position = sheet.CorrectPosition;
-            Run(3.1f + 2.1f);
+            RunUntil(() => sheet.QuestionIndex == 1);
             tip.position = sheet.CorrectPosition;
-            Run(3.1f);
-            Assert.AreEqual(2, results.Count);
+            RunUntil(() => results.Count == 2);
             Assert.AreEqual(1, results[1].QuestionIndex);
         }
 
@@ -676,7 +675,7 @@ namespace Exam.Tests
                 }
                 return events.Count == 6;
             });
-            CollectionAssert.AreEqual(new[] { "move 0", "shown 0", "move 1", "shown 1", "graded", "graded" }, events);
+            CollectionAssert.AreEqual(new[] { "move 0", "shown 0", "graded", "move 1", "shown 1", "graded" }, events);
         }
 
         [Test]
@@ -712,7 +711,9 @@ namespace Exam.Tests
             sheet.QuestionGraded += _ => graded++;
             sheet.ExamFinished += s => total = s;
             Begin(exam);
-            for (int i = 0; i < 10; i++) Answer(i != 1 && i != 9);
+            for (int i = 0; i < 9; i++) Answer(i != 1);
+            sheet.BeginAnswerPhase();
+            tip.position = sheet.StudentTargetPosition;
             RunUntil(() => { effects.Tick(Step); return graded == 10; });
             RunUntil(() =>
             {
@@ -939,94 +940,107 @@ namespace Exam.Tests
         }
 
         [Test]
-        public void Grades_AppearOneByOne_AfterEveryQuestionIsSolved()
+        public void Grade_AppearsRightAfterEachAnswer_AndStays()
         {
             Effects();
             int graded = 0;
+            float waited = 0f;
             bool finished = false;
-            sheet.QuestionGraded += _ => graded++;
+            sheet.AnswerConfirmed += _ =>
+            {
+                waited = 0f;
+                Assert.AreEqual(graded, sheet.QuestionIndex);
+            };
+            sheet.QuestionGraded += r =>
+            {
+                Assert.AreEqual(graded, r.QuestionIndex);
+                Assert.Less(waited, 0.6f, "답이 확정되면 바로 채점해야 한다");
+                graded++;
+            };
             sheet.ExamFinished += _ => finished = true;
             Begin(new[] { Question(), Question(), Question() });
 
-            Answer(true);
-            Answer(false);
-            Assert.AreEqual("---", Grades(), "다 풀기 전에 정답 여부가 보이면 안 된다");
-            sheet.BeginAnswerPhase();
-            tip.position = sheet.CorrectPosition;
-            Run(3.1f);
-            Assert.AreEqual("---", Grades());
-
-            RunUntil(() => graded == 1);
-            Assert.AreEqual("O--", Grades());
-            RunUntil(() => graded == 2);
-            Assert.AreEqual("OX-", Grades());
-            RunUntil(() => graded == 3);
-            Assert.AreEqual("OXO", Grades());
-            Assert.IsFalse(finished, "마지막 채점을 보여준 뒤에 끝나야 한다");
+            string[] expected = { "O--", "OX-", "OXO" };
+            for (int i = 0; i < 3; i++)
+            {
+                sheet.BeginAnswerPhase();
+                tip.position = i == 1 ? sheet.StudentTargetPosition : sheet.CorrectPosition;
+                RunUntil(() => { waited += Step; return graded == i + 1; });
+                Assert.AreEqual(expected[i], Grades());
+                Assert.IsFalse(sheet.IsQuestionReady);
+                Assert.IsFalse(finished, "마지막 채점을 보여준 뒤에 끝나야 한다");
+                tip.position = Outside;
+                if (i < 2) RunUntil(() => sheet.IsQuestionReady);
+            }
             RunUntil(() => finished);
+            Assert.AreEqual("OXO", Grades());
             Assert.IsTrue(Blocks[1].Choices[1].IsMarked, "고른 답이 남아 있어야 한다");
         }
 
         [Test]
-        public void Grading_ShowsEachQuestionUpClose_UntilItsMarkIsDrawn()
+        public void Grading_StaysOnTheQuestion_UntilItsMarkIsDrawn()
         {
             Effects();
             const float step = 0.02f;
-            int graded = -1;
+            int graded = 0;
             bool finished = false;
             float drawing = 0f;
-            var marks = new List<MarkAnimation>();
-            sheet.ExamFinished += _ => finished = true;
-            Begin(new[] { Question(), Question(), Question(), Question(), Question() });
-            for (int i = 0; i < 4; i++) Answer(i % 2 == 0);
+            void AssertDrawn()
+            {
+                if (graded > 0) Assert.Greater(drawing, 0.4f, "표시를 다 긋기 전에 넘어간다");
+            }
             sheet.QuestionGraded += r =>
             {
-                if (graded >= 0) Assert.Greater(drawing, 0.4f, "표시를 다 긋기 전에 넘어간다");
-                Assert.AreEqual(graded + 1, r.QuestionIndex);
-                graded = r.QuestionIndex;
+                graded++;
                 drawing = 0f;
                 Assert.AreEqual(5f, Eye.orthographicSize, 1e-3f, "풀 때와 같은 크기로 확대되어야 한다");
-                Assert.AreEqual(0f, Vector2.Distance(Blocks[graded].transform.position, eye.transform.position), 1e-3f);
-                marks.Add(Blocks[graded].transform.Find(r.IsCorrect ? "CorrectMark" : "WrongMark").GetComponent<MarkAnimation>());
+                Assert.AreEqual(0f, Vector2.Distance(Blocks[r.QuestionIndex].transform.position, eye.transform.position), 1e-3f);
+                tip.position = Outside;
             };
-            sheet.BeginAnswerPhase();
-            tip.position = sheet.CorrectPosition;
+            sheet.QuestionMoveStarted += (_, _) => AssertDrawn();
+            sheet.ExamFinished += _ =>
+            {
+                AssertDrawn();
+                finished = true;
+            };
+            Begin(new[] { Question(), Question(), Question() });
             for (int i = 0; i < 2000 && !finished; i++)
             {
+                if (sheet.IsQuestionReady)
+                {
+                    sheet.BeginAnswerPhase();
+                    tip.position = sheet.QuestionIndex == 1 ? sheet.StudentTargetPosition : sheet.CorrectPosition;
+                }
                 sheet.Tick(step);
-                foreach (MarkAnimation mark in marks) mark.Tick(step);
-                if (graded >= 0 && Vector2.Distance(Blocks[graded].transform.position, Eye.transform.position) < 1e-3f) drawing += step;
+                drawing += step;
             }
             Assert.IsTrue(finished);
-            Assert.AreEqual(4, graded);
-            Assert.Greater(drawing, 0.4f);
-            Assert.AreEqual(0f, Vector2.Distance(sheet.Blocks[4].transform.position, Eye.transform.position), 1e-3f, "마지막 문제를 보던 자리에서 끝나야 한다");
-            Assert.AreEqual("OXOXO", Grades());
+            Assert.AreEqual(3, graded);
+            Assert.AreEqual("OXO", Grades());
         }
 
+        // 보상을 고르는 동안에도 채점은 보여주고, 다 고른 뒤에 한 번만 넘어갈 준비를 알린다.
         [Test]
-        public void Grading_HidesNeighbourMarks_ButKeepsThem()
+        public void PausedTransition_StillGrades_AndGetsReadyOnce([Values(0.1f, 2f)] float pause)
         {
-            ExamEffects effects = Effects();
-            var exam = new List<QuestionData>();
-            for (int i = 0; i < 10; i++) exam.Add(Question());
-            int graded = -1;
-            bool finished = false;
-            float Alpha(int i) => Blocks[i].transform.Find("CorrectMark").GetComponent<SpriteRenderer>().color.a;
-            Begin(exam);
-            for (int i = 0; i < 9; i++) Answer(true);
-            sheet.QuestionGraded += r =>
-            {
-                graded = r.QuestionIndex;
-                effects.Tick(0f);
-                for (int i = 0; i < 10; i++) Assert.AreEqual(i == graded ? 1f : 0f, Alpha(i), 1e-3f, $"{graded + 1}번을 채점할 때 {i + 1}번 표시");
-            };
-            sheet.ExamFinished += _ => finished = true;
+            Effects();
+            int graded = 0, ready = 0;
+            sheet.AnswerConfirmed += _ => sheet.PauseTransition();
+            sheet.QuestionGraded += _ => graded++;
+            sheet.TransitionReady += () => ready++;
+            Begin(new[] { Question(), Question() });
             sheet.BeginAnswerPhase();
             tip.position = sheet.CorrectPosition;
-            RunUntil(() => { effects.Tick(Step); return graded == 9; });
-            RunUntil(() => { effects.Tick(Step); return finished; });
-            for (int i = 0; i < 10; i++) Assert.IsTrue(MarkVisible(Blocks[i], "CorrectMark"));
+            RunUntil(() => sheet.TransitionPaused);
+            tip.position = Outside;
+            Run(pause);
+            Assert.AreEqual(0, ready);
+            Assert.AreEqual(0, sheet.QuestionIndex, "멈춘 동안 다음 문제로 넘어간다");
+            sheet.ResumeTransition();
+            RunUntil(() => sheet.IsQuestionReady);
+            Assert.AreEqual(1, sheet.QuestionIndex);
+            Assert.AreEqual(1, graded);
+            Assert.AreEqual(1, ready);
         }
 
         [Test]
@@ -1226,7 +1240,7 @@ namespace Exam.Tests
             Answer(true);
             Answer(false);
             RunUntil(() => played.Count == 4);
-            Assert.AreEqual(new[] { "AnswerCheck", "AnswerCheck", "GradeCircle", "GradeSlash" }, played);
+            Assert.AreEqual(new[] { "AnswerCheck", "GradeCircle", "AnswerCheck", "GradeSlash" }, played);
             Assert.IsFalse(pen.playOnAwake);
             Assert.IsFalse(pen.loop);
             Assert.AreEqual(0f, pen.spatialBlend, "카메라 위치와 상관없이 같은 크기로 들려야 한다");
@@ -1283,9 +1297,11 @@ namespace Exam.Tests
             int graded = 0;
             sheet.QuestionGraded += _ => graded++;
             Begin(new[] { Question(), Question(), Question() });
-            for (int i = 0; i < 3; i++) Answer(true);
+            sheet.BeginAnswerPhase();
+            tip.position = sheet.CorrectPosition;
             RunUntil(() => graded > 0);
-            Assert.AreNotEqual("---", Grades());
+            Assert.AreEqual("O--", Grades());
+            tip.position = Outside;
 
             graded = 0;
             Begin(new[] { Question(), Question() });

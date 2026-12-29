@@ -14,7 +14,7 @@ namespace KSY.Tutorial
 
         int fullHealth, lastHealth;
         float healAt;
-        bool hurt, frozen;
+        bool hurt, frozen, held;
         TutorialAbility allowed;
 
         /// <summary>켜 두면 맞아도 하트가 다시 찬다.</summary>
@@ -62,10 +62,18 @@ namespace KSY.Tutorial
             Apply();
         }
 
+        /// <summary>종이가 바뀌는 연출이 요정을 데리고 가는 동안 잡아 둔다. Freeze와 따로 풀린다.</summary>
+        public void Hold(bool hold)
+        {
+            held = hold;
+            Apply();
+        }
+
         void Apply()
         {
-            player.SetMovementEnabled(!frozen);
-            player.SetAttackEnabled(!frozen && allowed == TutorialAbility.Attack);
+            bool free = !frozen && !held;
+            player.SetMovementEnabled(free);
+            player.SetAttackEnabled(free && allowed == TutorialAbility.Attack);
         }
 
         /// <summary>마지막 확인 뒤로 맞은 적이 있는지.</summary>

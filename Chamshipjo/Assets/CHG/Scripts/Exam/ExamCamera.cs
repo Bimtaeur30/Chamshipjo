@@ -25,8 +25,6 @@ namespace Exam
         [Header("이동")]
         [Tooltip("다가가거나 다음 문제로 내려가는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] float moveDuration = 1f;
-        [Tooltip("채점할 때 다음 문제로 옮겨 가는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.01f)] float gradeMoveDuration = 0.6f;
         [Tooltip("클수록 처음에 더 빨리 가고 끝에서 더 천천히 멈춘다. 1이면 일정한 속도.")]
         [SerializeField, Range(1f, 8f)] float slowdown = 4f;
 
@@ -50,10 +48,6 @@ namespace Exam
         /// <summary>문제를 풀 때보다 몇 배 넓게 보고 있는지</summary>
         public float Widening => rig.Lens.OrthographicSize / questionSize;
 
-        /// <summary>확대해서 볼 때 이 문제를 보고 있는 정도. 보는 중이면 1이고 다른 곳으로 옮겨 가면 0이 된다.</summary>
-        public float Focus(Vector2 center) =>
-            Mathf.Clamp01(2f - 2f * Vector2.Distance(center, rig.transform.position) / questionSize);
-
         /// <summary>이 문제를 풀 때 화면에 보이는 영역 (월드 좌표)</summary>
         public Rect QuestionArea(Vector2 center)
         {
@@ -63,15 +57,18 @@ namespace Exam
 
         public void MoveToQuestion(Vector2 center) => MoveTo(center, questionSize, moveDuration);
 
-        /// <summary>채점할 문제를 풀 때와 같은 크기로 비춘다.</summary>
-        public void MoveToGrade(Vector2 center) => MoveTo(center, questionSize, gradeMoveDuration);
-
         public void SnapToWhole(Rect area)
         {
             TakeOver();
-            MoveTo(area.center, Mathf.Max(area.height, area.width / Target.aspect) / 2f / overviewFill, moveDuration);
+            MoveToWhole(area, moveDuration);
             Tick(duration);
         }
+
+        /// <summary>시험지 전체가 보일 때까지 물러난다.</summary>
+        public void MoveToWhole(Rect area, float seconds) => MoveTo(area.center, WholeSize(area), seconds);
+
+        /// <summary>시험지 전체를 보여줄 때의 카메라 크기</summary>
+        public float WholeSize(Rect area) => Mathf.Max(area.height, area.width / Target.aspect) / 2f / overviewFill;
 
         /// <returns>도착했으면 true</returns>
         public bool Tick(float deltaTime)

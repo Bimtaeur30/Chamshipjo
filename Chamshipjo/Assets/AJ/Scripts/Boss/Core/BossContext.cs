@@ -37,7 +37,6 @@ namespace Chamshipjo.Boss
 
         public void SetAnswering(bool value) => controller.SetAnswering(value);
         public void SetBrowsing(bool value) => controller.Browsing = value;
-        public void GiveUpQuestion() => controller.GiveUpQuestion();
         public void DamageStudent(float amount) => controller.TakeDamage(amount);
 
         /// <summary>반격 성공. 2페이즈에서는 이것이 쌓이면 맞은 손이 쓰러진다.</summary>
@@ -47,6 +46,9 @@ namespace Chamshipjo.Boss
         public float Annoyance => controller.Mood.Normalized;
 
         public BossVfx Vfx => controller.Vfx;
+
+        /// <summary>학생이 말풍선으로 말한다. 말풍선이 없는 씬이면 false.</summary>
+        public bool Say(string line) => controller.Say(line);
 
         public void Play(BossSound sound)
         {
@@ -138,14 +140,17 @@ namespace Chamshipjo.Boss
             telegraphs.Clear();
         }
 
+        // 요정의 몸(반지름 0.32)이 예고에 살짝 걸친 정도로는 맞지 않게, 판정을 보이는 것보다 이만큼 안쪽으로 줄인다.
+        const float HitGrace = 0.2f;
+
         /// <param name="alreadyHit">지속 판정에서 같은 대상을 두 번 때리지 않게 넘긴다.</param>
         public void HitCircle(Vector2 center, float radius, float damage, BossPattern source,
             HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>
-            Apply(Physics2D.OverlapCircleAll(center, radius), center, damage, source, alreadyHit, knockback);
+            Apply(Physics2D.OverlapCircleAll(center, Mathf.Max(0.05f, radius - HitGrace)), center, damage, source, alreadyHit, knockback);
 
         public void HitBox(Vector2 center, Vector2 size, float damage, BossPattern source,
             HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>
-            Apply(Physics2D.OverlapBoxAll(center, size, 0f), center, damage, source, alreadyHit, knockback);
+            Apply(Physics2D.OverlapBoxAll(center, Vector2.Max(size - Vector2.one * (HitGrace * 2f), Vector2.one * 0.1f), 0f), center, damage, source, alreadyHit, knockback);
 
         /// <summary>범위와 상관없이 요정에게 바로 벌을 준다.</summary>
         public void HitPlayer(float damage, BossPattern source)
