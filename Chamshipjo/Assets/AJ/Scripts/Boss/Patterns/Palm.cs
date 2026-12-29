@@ -64,7 +64,7 @@ namespace Chamshipjo.Boss
         {
             var sprite = ctx.LeftHand.Sprite;
             float length = sprite ? -sprite.bounds.min.y : 0f;
-            float top = hand.y - Wrist, bottom = Mathf.Max(ctx.Arena.yMin - 1f, hand.y - length);
+            float top = hand.y - Wrist, bottom = Mathf.Max(ctx.PlayerArea.yMin - 1f, hand.y - length);
             center = new Vector2(hand.x + 0.06f, (top + bottom) * 0.5f);
             size = new Vector2(ArmWidth, top - bottom);
             return size.y > 0.3f;

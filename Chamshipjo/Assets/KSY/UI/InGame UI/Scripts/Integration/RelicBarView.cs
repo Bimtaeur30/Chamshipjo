@@ -14,6 +14,9 @@ namespace KSY.InGame
         [SerializeField] Color emptyTint = new(.68f, .68f, .68f, 1f);
         Image[] cards;
         Color[] cardColors;
+        RelicPulse[] pulses;
+        Image[] crests;
+        readonly System.Collections.Generic.Dictionary<KTJ.RelicTier, Sprite> ornaments = new();
         KTJ.PlayerRelics source;
         readonly System.Collections.Generic.List<PickupFlight> flights = new();
 
@@ -23,6 +26,8 @@ namespace KSY.InGame
         {
             cards = new Image[icons.Length];
             cardColors = new Color[icons.Length];
+            pulses = new RelicPulse[icons.Length];
+            crests = new Image[icons.Length];
             for (int i = 0; i < icons.Length; i++)
             {
                 cards[i] = icons[i].transform.parent.GetComponent<Image>();
@@ -36,7 +41,23 @@ namespace KSY.InGame
             source = inventory;
             source.Changed += Refresh;
             source.PickedUp += Launch;
+            source.Activated += Pulse;
             Refresh();
+        }
+
+        void Pulse(int slot, KTJ.Relic relic)
+        {
+            if (!isActiveAndEnabled || slot >= icons.Length || !icons[slot].enabled) return;
+            if (!pulses[slot])
+            {
+                var pulse = new GameObject("Relic pulse", typeof(RectTransform), typeof(CanvasRenderer),
+                    typeof(RelicPulse)).GetComponent<RelicPulse>();
+                pulse.rectTransform.SetParent(cards[slot].transform, false);
+                pulse.rectTransform.sizeDelta = icons[slot].rectTransform.sizeDelta;
+                pulse.raycastTarget = false;
+                pulses[slot] = pulse;
+            }
+            pulses[slot].Play(relic, source);
         }
 
         public void ShowPreview() => Draw(true);
@@ -66,7 +87,29 @@ namespace KSY.InGame
                 }
                 icons[i].enabled = filled;
                 cards[i].color = filled ? cardColors[i] : cardColors[i] * emptyTint;
+                SetCrest(i, filled && !preview ? KTJ.RelicStyle.Tier(source[i]) : KTJ.RelicTier.Common);
             }
+        }
+
+        void SetCrest(int i, KTJ.RelicTier tier)
+        {
+            if (tier == KTJ.RelicTier.Common)
+            {
+                if (crests[i]) crests[i].enabled = false;
+                return;
+            }
+            if (!ornaments.TryGetValue(tier, out var sprite))
+                ornaments[tier] = sprite = KTJ.RelicStyle.Crest(tier);
+            if (!crests[i])
+            {
+                var image = crests[i] = new GameObject("Relic crest", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                image.rectTransform.SetParent(cards[i].transform,false);
+                image.rectTransform.anchoredPosition = Vector2.up * 33;
+                image.raycastTarget = false;
+            }
+            crests[i].enabled = true;
+            crests[i].sprite = sprite;
+            crests[i].rectTransform.sizeDelta = sprite.rect.size * 3;
         }
 
         void Launch(int slot, Vector2 worldPoint)
@@ -115,6 +158,9 @@ namespace KSY.InGame
 
         void ClearFlights()
         {
+            if (pulses != null)
+                foreach (var pulse in pulses)
+                    if (pulse) pulse.Stop();
             foreach (var flight in flights) flight.Cancel();
             flights.Clear();
         }
@@ -134,6 +180,7 @@ namespace KSY.InGame
             {
                 source.Changed -= Refresh;
                 source.PickedUp -= Launch;
+                source.Activated -= Pulse;
             }
             source = null;
         }
@@ -142,6 +189,11 @@ namespace KSY.InGame
         {
             Unbind();
             tooltip?.Dispose();
+            foreach (var sprite in ornaments.Values)
+            {
+                Destroy(sprite.texture);
+                Destroy(sprite);
+            }
         }
     }
 }

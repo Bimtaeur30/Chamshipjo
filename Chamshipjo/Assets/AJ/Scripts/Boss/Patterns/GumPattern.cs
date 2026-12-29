@@ -76,7 +76,7 @@ namespace Chamshipjo.Boss
             {
                 if (i > 0) yield return ctx.Wait(spitGap);
                 flying++;
-                ctx.Run(Spit(ctx, ctx.ClampToArena(ctx.PlayerPosition)));
+                ctx.Run(Spit(ctx, ctx.ClampToPlayerArea(ctx.PlayerPosition)));
             }
             while (flying > 0) yield return null;
 
@@ -237,7 +237,7 @@ namespace Chamshipjo.Boss
             ctx.ShowCircle(land, spitRadius, spitTime);
             var shadow = View(ctx, "GumShadow", 9);
             shadow.color = new Color(0f, 0f, 0f, 0.3f);
-            var body = View(ctx, "GumSpit", 28);
+            var body = View(ctx, "GumSpit", 48);
             for (float t = 0f, duration = ctx.Scaled(spitTime); t < duration; t += Time.deltaTime)
             {
                 float k = t / duration, up = Mathf.Sin(k * Mathf.PI);
@@ -279,7 +279,7 @@ namespace Chamshipjo.Boss
                 yield return ctx.Wait(0.3f);
                 if (!more()) yield break;
                 jabbing = true;
-                yield return Palm.Slam(ctx, this, ctx.ClampToArena(ctx.PlayerPosition), jabWarnTime, damage, shake);
+                yield return Palm.Slam(ctx, this, ctx.ClampToPlayerArea(ctx.PlayerPosition), jabWarnTime, damage, shake);
                 yield return Palm.Hide(ctx);
                 jabbing = false;
             }

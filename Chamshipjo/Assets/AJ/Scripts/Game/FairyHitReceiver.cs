@@ -13,6 +13,7 @@ namespace Chamshipjo.Game
         KTJ.Player player;
         Rigidbody2D body;
         Vector2 knockback;
+        HitDirectionGlow glow;
 
         void Awake()
         {
@@ -34,10 +35,24 @@ namespace Chamshipjo.Game
             Debug.Log($"[피격] {(hit.Source ? hit.Source.DisplayName : "알 수 없음")} | 요정 {(Vector2)transform.position}, 공격 {hit.Origin}", hit.Source);
             knockback = hit.Knockback;
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
+            if (!glow) glow = HitDirectionGlow.Create();
+            if (glow) glow.Play(From(hit.Origin));
+        }
+
+        // 바로 위에서 내려친 공격은 방향이 없으니, 학생이 앉은 화면 아래쪽으로 본다.
+        Vector2 From(Vector2 origin)
+        {
+            var from = origin - (Vector2)transform.position;
+            return from.magnitude < 0.25f ? Vector2.down : from;
         }
 
         /// <summary>다치지 않고 밀려나기만 한다 (보스가 책상을 쾅 칠 때).</summary>
         public void Shove(Vector2 velocity) => knockback = velocity;
+
+        void OnDestroy()
+        {
+            if (glow) Destroy(glow.gameObject);
+        }
 
         void FixedUpdate()
         {

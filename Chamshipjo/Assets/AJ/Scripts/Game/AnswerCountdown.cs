@@ -7,7 +7,7 @@ namespace Chamshipjo.Game
     {
         const float PixelsPerUnit = 18f;
         const int Outline = 2;
-        const int SortingOrder = 40;      // 손·연필 위
+        const int SortingOrder = 60;      // 손·연필 위
         const float PopTime = 0.18f;
 
         // 10x14 도트 (위에서 아래로)

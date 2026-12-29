@@ -24,9 +24,16 @@ namespace Chamshipjo.Boss
 
         public Vector2 TipPosition => transform.position;
         KTJ.Player fairy;
+        KTJ.WeaponFeedback feedback;
+        float nextArc;
         public float StudentControl => fairy && fairy.Relics.Has(KTJ.Relic.Oil) ? .5f : 1f;
 
-        public void Bind(KTJ.Player owner) => fairy = owner;
+        public void Bind(KTJ.Player owner)
+        {
+            fairy = owner;
+            feedback = null;
+            nextArc = 0;
+        }
 
         /// <summary>고르기 패턴이 도는 동안에만 밀린다.</summary>
         public bool Movable { get; private set; }
@@ -53,6 +60,7 @@ namespace Chamshipjo.Boss
         {
             // 안 밀릴 때는 반응하지 않는다. 반응이 있으면 밀린 줄 알게 된다.
             if (!Movable) return;
+            if (fairy && push.sqrMagnitude > 0) fairy.Relics.Signal(KTJ.Relic.Oil);
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
             if (hint) hint.Bump();
             // A boosted hit can exceed the base cap. Small follow-up hits must not brake it.
@@ -74,8 +82,17 @@ namespace Chamshipjo.Boss
                 Vector2 away = TipPosition - (Vector2)fairy.transform.position;
                 float distance = away.magnitude;
                 if (distance < 2.5f)
+                {
                     move += (distance > .001f ? away / distance : Vector2.up)
                         * ((1 - distance / 2.5f) * 4f * deltaTime);
+                    if (deltaTime > 0 && Time.time >= nextArc)
+                    {
+                        nextArc = Time.time + .19f;
+                        fairy.Relics.Signal(KTJ.Relic.Static);
+                        if (!feedback) feedback = fairy.GetComponent<KTJ.WeaponFeedback>();
+                        if (feedback) feedback.StaticArc(fairy.transform.position, TipPosition);
+                    }
+                }
             }
             return move;
         }

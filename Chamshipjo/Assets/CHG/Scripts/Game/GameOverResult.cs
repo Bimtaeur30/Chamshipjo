@@ -7,7 +7,7 @@ public class GameOverResult : MonoBehaviour
     [Tooltip("Play On Start는 꺼 둔다.")]
     [SerializeField] ResultReport report;
     [SerializeField] string gameScene = "BuildInGameScene";
-    [SerializeField] string titleScene = "StartScene";
+    [SerializeField] string titleScene = "Start_OHY";
 
     IEnumerator Start()
     {

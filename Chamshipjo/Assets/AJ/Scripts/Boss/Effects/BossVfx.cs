@@ -111,7 +111,7 @@ namespace Chamshipjo.Boss
                     Vector2.one * 0.5f, TelegraphSkin.PixelsPerUnit);
             angerView = new GameObject("AngerMark").AddComponent<SpriteRenderer>();
             angerView.transform.SetParent(transform, false);
-            angerView.sortingOrder = 26; // 손과 연필 위
+            angerView.sortingOrder = 46; // 손과 연필 위
         }
 
         readonly List<GameObject> spawned = new();
@@ -331,6 +331,10 @@ namespace Chamshipjo.Boss
             block.SetFloat("_CutY", -1f);
             view.SetPropertyBlock(block);
         }
+
+        /// <summary>강한 무기로 연필을 친 순간 연필심 가루가 튄다.</summary>
+        public void HeavyBlow(Vector2 position, Vector2 direction, float power) =>
+            Fx.Lead(position, direction, Mathf.RoundToInt(20 * power), power);
 
         /// <summary>종이가 우지직하며 조각이 튄다.</summary>
         public void Crunch(Vector2 position)

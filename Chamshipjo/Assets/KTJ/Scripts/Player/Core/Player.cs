@@ -36,12 +36,17 @@ namespace KTJ
         }
 
         void LateUpdate() => vignette.Tick(Time.unscaledTime);
-        void OnDisable() => vignette?.Hide();
+        void OnDisable()
+        {
+            vignette?.Hide();
+            if (visual) visual.ShowDash(1);
+        }
         void OnDestroy() => vignette?.Dispose();
 
         void Update()
         {
             var pickup = weapons.HookPickup;
+            visual.ShowDash(canMove && State != PlayerState.Dead && !(pickup && pickup.Active) ? fsm.DashFill : 1);
             if (pickup && (pickup.Active || (fsm.CanAct && canMove && canAttack &&
                 !weapons.Current.Busy && input.Pull && pickup.TryStart())))
             {
@@ -50,11 +55,13 @@ namespace KTJ
             }
             if (fsm.CanAct)
             {
-                if (!weapons.Current.Busy) aim.TrackPointer();
+                // 일시정지 메뉴가 입력을 끄면 조준도 멈춘다.
+                if (input.enabled && !weapons.Current.Busy) aim.TrackPointer();
                 if (canMove && input.Dash &&
                     fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
                 {
                     if (weapons.Sounds) weapons.Sounds.Dash();
+                    visual.ShowDash(fsm.DashFill);
                     weapons.Cancel();
                 }
                 else if (canAttack) weapons.Read(input.Switch, input.Attack);
@@ -65,9 +72,11 @@ namespace KTJ
 
         void FixedUpdate()
         {
-            if (weapons.HookPickup && weapons.HookPickup.Active) return;
             float dt = Time.fixedDeltaTime;
-            Health.Tick(dt);
+            var pickup = weapons.HookPickup;
+            bool pulling = pickup && pickup.Active;
+            if (!pulling || pickup.Vulnerable) Health.Tick(dt);
+            if (pulling) return;
             Vector2 offset = fsm.Step(canMove ? input.Move : Vector2.zero, dt);
             Vector2 displacement = movement.Step(offset);
             visual.StepWalk(State, displacement, dt);
@@ -76,8 +85,11 @@ namespace KTJ
 
         public bool TakeDamage(int amount)
         {
-            if (weapons.HookPickup && weapons.HookPickup.Active) return false;
+            var pickup = weapons.HookPickup;
+            bool pulling = pickup && pickup.Active;
+            if (pulling && !pickup.Vulnerable) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
+            if (pulling) pickup.Drop();
             if (weapons.Sounds) weapons.Sounds.Hurt(Health.Current == 0);
             fsm.Hit(Health.Current == 0);
             weapons.Cancel();

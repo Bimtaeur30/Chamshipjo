@@ -75,6 +75,7 @@ namespace KTJ
             Elapsed = 0;
             Origin = transform.position;
             Forward = transform.parent.right;
+            if (Reach > data.reach) controller.Relics.Signal(Relic.Ruler);
             if (controller.Relics.Has(Relic.Fairy)) controller.Echo.Begin(Origin, Forward);
             struck.Clear();
             Begin();
@@ -160,10 +161,13 @@ namespace KTJ
                     HitPower = power * (extra ? 2 : 1);
                     Vector2 impulse = ImpactDirection * (HitImpulse * power);
                     tip.Push(impulse, HitPower);
+                    controller.Relics.Signal(Relic.Bag);
+                    if (controller.Relics.Streak > 0) controller.Relics.Signal(Relic.Badge);
                     if (extra)
                     {
+                        controller.Relics.Signal(Relic.Carbon);
                         tip.Push(impulse, HitPower);
-                        Fx.Burst(tip.TipPosition, -ImpactDirection, Color.cyan, .8f);
+                        Fx.CarbonCopy(tip.TipPosition, ImpactDirection);
                     }
                     OnPencil(tip);
                     if (Sounds) Sounds.Hit();

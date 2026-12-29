@@ -265,7 +265,7 @@ MonoBehaviour:
     AmplitudeGain: 1
     FrequencyGain: 1
     Duration: 1
-    m_NoiseOffsets: {x: 0, y: 0, z: 0}
+    m_NoiseOffsets: {x: -905.28467, y: -775.59827, z: 669.90186}
 --- !u!114 &53951350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,6 +528,8 @@ MonoBehaviour:
   player: {fileID: 40755721}
   gameOverScene: Game Over UI Scene
   delay: 1.2
+  clearScene: Game Clear UI Scene
+  clearDelay: 0.8
 --- !u!4 &425505033
 Transform:
   m_ObjectHideFlags: 0
@@ -597,8 +599,8 @@ MonoBehaviour:
   killerQuestion: 8
   ripOnDefeat: 0
   tiltAngle: 15
-  startDelay: 2.5
-  giveUpDelay: 0.6
+  startDelay: 0.5
+  lastStartDelay: 0.8
   deathDelay: 0.8
   hitStopTime: 0.06
 --- !u!4 &736096806
@@ -684,7 +686,7 @@ MonoBehaviour:
   flow: {fileID: 736096805}
   player: {fileID: 40755721}
   transition: {fileID: 1757595133}
-  delay: 0.3
+  gradeShowTime: 0.6
   voices:
   - {fileID: 881200344}
   - {fileID: 881200345}

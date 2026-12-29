@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05c907fb8825ab2438c4f2feb3ee20ad, type: 3}
+  m_Name: Bat02
+  m_EditorClassIdentifier: Exam::Exam.QuestionData
+  passage: "\u2018\uC9DD\uC9DD\uC9DD!\u2019 \uC190\uBF09\uC744 \uBA87 \uBC88 \uCCE4\uB294\uC9C0 \uACE0\uB974\uC138\uC694."
+  choices:
+  - "1\uBC88"
+  - "2\uBC88"
+  - "3\uBC88"
+  - "4\uBC88"
+  - "5\uBC88"
+  correctNumber: 3
+  studentNumber: 0
+  weaponLetter: '!'

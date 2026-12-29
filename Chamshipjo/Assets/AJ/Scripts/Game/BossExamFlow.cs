@@ -32,7 +32,8 @@ namespace Chamshipjo.Game
         [SerializeField, Range(0f, 25f), Tooltip("카메라를 눕히는 각도. 클수록 원근이 강하다. 0이면 정면")] float tiltAngle = 10f;
 
         [Header("진행")]
-        [SerializeField, Min(0f), Tooltip("문제가 뜨고 보스가 공격을 시작하기까지(초)")] float startDelay = 2.5f;
+        [SerializeField, Min(0f), Tooltip("첫 문제가 뜨고 보스가 공격을 시작하기까지(초)")] float startDelay = 2.5f;
+        [SerializeField, Min(0f), Tooltip("마지막 문제에서의 startDelay(초). 문제가 넘어갈 때마다 여기까지 고르게 줄어든다")] float lastStartDelay = 0.8f;
         Coroutine opening;
         [SerializeField, Min(0f), Tooltip("쓰러진 뒤 보스를 멈추기까지(초). 때린 손이 지나가는 것을 보여준다")] float deathDelay = 0.8f;
         Coroutine stopping;
@@ -58,6 +59,7 @@ namespace Chamshipjo.Game
             rip = gameObject.AddComponent<PaperRip>();
             rip.Setup(boss, player.transform);
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
+            gameObject.AddComponent<PlayerScreenBounds>().Setup(sheet, boss, player);
         }
 
         void OnEnable()
@@ -212,11 +214,17 @@ namespace Chamshipjo.Game
         /// <summary>문제를 읽고 자리를 잡을 시간을 준 뒤에 보스가 공격을 시작한다.</summary>
         System.Collections.IEnumerator StartBoss(int round)
         {
-            yield return new WaitForSeconds(startDelay);
+            yield return new WaitForSeconds(StartDelay(round));
             opening = null;
             if (gameOver) yield break;
             if (InKiller) boss.StartKiller();
             else boss.StartPhase(round);
+        }
+
+        float StartDelay(int round)
+        {
+            int last = killerQuestion > 0 ? killerQuestion : 10;
+            return Mathf.Lerp(startDelay, lastStartDelay, Mathf.InverseLerp(1f, last, round));
         }
 
         /// <summary>보스와 요정의 활동 범위를 지금 문제가 보이는 곳으로 옮긴다.</summary>
@@ -293,7 +301,13 @@ namespace Chamshipjo.Game
 
         void OnAnsweringChanged(bool answering)
         {
-            if (answering && !gameOver) sheet.BeginAnswerPhase();
+            if (answering && !gameOver)
+            {
+                sheet.BeginAnswerPhase();
+                // Signal the rule at phase start so the indicator cannot identify a wrong answer.
+                if (!InKiller)
+                    player.Relics.Signal(player.Relics.Has(KTJ.Relic.Marker) ? KTJ.Relic.Marker : KTJ.Relic.Tape);
+            }
             else sheet.EndAnswerPhase();
         }
 
@@ -322,8 +336,23 @@ namespace Chamshipjo.Game
             var tip = hit.GetComponentInParent<PencilTip>();   // 연필심, 껌
             if (!tip || !tip.Movable) return;
             boss.NotifyImpact(0.25f);
+            float heavy = Heaviness(weapons.Current);
+            if (heavy > 0f && tip == pencil && boss.Vfx)
+            {
+                Vector2 away = tip.TipPosition - (Vector2)weapons.transform.position;
+                boss.Vfx.HeavyBlow(tip.TipPosition, away == Vector2.zero ? Vector2.up : away.normalized, heavy);
+            }
             if (!hitStopping) StartCoroutine(HitStop());
         }
+
+        /// <summary>강타 연출의 세기. 0 이면 강한 무기가 아니다.</summary>
+        static float Heaviness(KTJ.WeaponBase weapon) => weapon switch
+        {
+            KTJ.BaseballBatWeapon => 1.25f,
+            KTJ.GiantHandWeapon => 1.1f,
+            KTJ.SuitWeapon => 1f,
+            _ => 0f
+        };
 
         /// <summary>연필을 친 순간 아주 잠깐 멈춰서 손맛을 낸다.</summary>
         System.Collections.IEnumerator HitStop()

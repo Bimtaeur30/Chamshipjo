@@ -24,6 +24,8 @@ namespace KTJ
         float kickedAt;
         readonly ImpactRipple ripple = new();
         readonly HandRecoil hand = new();
+        static readonly Color Mint = new Color32(106, 255, 192, 255);
+        float nextGlint;
 
         void Awake()
         {
@@ -102,6 +104,44 @@ namespace KTJ
             stroke.size = dimensions;
             stroke.tint = tint;
             Draw(ref stroke);
+        }
+
+        internal void BoostGlint(Vector2 grip)
+        {
+            if (Time.time < nextGlint) return;
+            nextGlint = Time.time + .065f;
+            Vector2 axis = new Vector2(Mathf.Cos(Time.time*36), Mathf.Sin(Time.time*36));
+            Vector2 point = grip + axis * .29f;
+            Mark(point, Vector2.up, new Vector2(.26f,.065f), Mint, .18f, .15f, order: 43);
+            Mark(point, Vector2.right, new Vector2(.16f,.06f), Color.white, .14f, order: 44);
+        }
+
+        internal void StaticArc(Vector2 from, Vector2 to)
+        {
+            Vector2 normal = Vector2.Perpendicular(to - from).normalized;
+            if ((to-from).sqrMagnitude < .16f) return;
+            Vector2 a = Vector2.Lerp(from, to, .14f);
+            float bend = Mathf.Sin(Time.time * 18) >= 0 ? .12f : -.12f;
+            for (int i = 1; i <= 4; i++)
+            {
+                Vector2 b = Vector2.Lerp(from, to, .14f + .21f*i);
+                if (i < 4) b += normal * (i % 2 == 0 ? -bend : bend);
+                Vector2 center = (a + b)*.5f, ray = b-a;
+                Mark(center, ray, new Vector2(ray.magnitude+.04f,.085f), new Color32(51,74,147,255), .12f, order: 38);
+                Mark(center, ray, new Vector2(ray.magnitude+.02f,.04f), Mint, .1f, order: 39);
+                a = b;
+            }
+        }
+
+        internal void CarbonCopy(Vector2 point, Vector2 direction)
+        {
+            Vector2 slash = Quaternion.Euler(0,0,55) * direction;
+            for (int i = 0; i < 2; i++)
+            {
+                Vector2 center = point + direction * (.25f + i*.26f);
+                Mark(center, slash, new Vector2(.94f,.15f), Color.black, .21f, .2f, order: 45);
+                Mark(center, slash, new Vector2(.85f,.055f), Color.cyan, .17f, .2f, order: 46);
+            }
         }
 
         public void Burst(Vector2 point, Vector2 direction, Color tint, float strength)
