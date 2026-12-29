@@ -7,11 +7,15 @@ namespace KSY.InGame
     {
         public readonly string Name;
         public readonly Sprite Icon;
+        public readonly Color Tint;
+        public readonly float IconScale;
 
-        public HudEntry(string name, Sprite icon)
+        public HudEntry(string name, Sprite icon, Color? tint = null, float iconScale = 1f)
         {
             Name = name;
             Icon = icon;
+            Tint = tint ?? Color.white;
+            IconScale = iconScale;
         }
     }
 }

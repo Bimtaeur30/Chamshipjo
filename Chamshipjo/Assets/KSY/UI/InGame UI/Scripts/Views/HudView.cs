@@ -29,6 +29,6 @@ namespace KSY.InGame
             source = null;
         }
 
-        void OnDestroy() => Unbind();
+        protected virtual void OnDestroy() => Unbind();
     }
 }

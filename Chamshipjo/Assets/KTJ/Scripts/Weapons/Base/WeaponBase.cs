@@ -43,6 +43,11 @@ namespace KTJ
 
         internal virtual Sprite PrizeSprite => shape.GetComponent<SpriteRenderer>().sprite;
         public string Label => data.label;
+        // SO에는 최대치만 두고 사용 횟수는 각 플레이어의 무기에 보관한다.
+        int uses;
+        public int MaxDurability => this is GloveWeapon ? 0 : Mathf.Max(1, data.maxDurability);
+        public int Durability => Mathf.Max(0, MaxDurability - uses);
+        public bool Broken => !Busy && MaxDurability > 0 && Durability == 0;
         public float Cooldown => Mathf.Max(0, readyAt - Time.time);
         public bool Busy { get; private set; }
         public float Reach => data.reach * (controller ? controller.Relics?.Reach ?? 1 : 1);
@@ -62,8 +67,9 @@ namespace KTJ
 
         public bool TryAttack()
         {
-            if (Busy || Time.time < readyAt) return false;
+            if (Busy || Broken || Time.time < readyAt) return false;
             Busy = true;
+            if (MaxDurability > 0) uses++;
             readyAt = Time.time + data.cooldown * controller.Relics.WeaponCooldown / SpeedMultiplier;
             Elapsed = 0;
             Origin = transform.position;
@@ -83,6 +89,7 @@ namespace KTJ
 
         public void ResetWeapon()
         {
+            uses = 0;
             readyAt = 0;
             Cancel();
         }
