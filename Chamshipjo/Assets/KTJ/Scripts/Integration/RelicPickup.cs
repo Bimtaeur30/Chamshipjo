@@ -10,12 +10,12 @@ namespace KTJ
     {
         static readonly (string name, string effect)[] Info =
         {
-            ("", ""),
+            ("하트", "체력 1칸 회복\n유물 슬롯 소모 없음"),
             ("실내화", "이동속도 +15%"),
             ("전자시계", "대시 쿨타임 -20%"),
             ("양호실 출입증", "즉시 체력 1 회복\n(최대 3)"),
             ("30cm 자", "무기 사거리 +20%"),
-            ("고무 골무", "잡기 유지 연타 -30%"),
+            default, // Reserved ID 5
             ("스프링 노트", "대시 후 1초간\n위력 +50%"),
             ("먹지", "적중 시 15% 확률로\n한 번 더 타격"),
             ("수정테이프", "오답 게이지\n충전 속도 -30%"),
@@ -31,11 +31,13 @@ namespace KTJ
         internal static (string name, string effect, string grade) Describe(Relic relic)
         {
             int id = (int)relic;
-            string grade = id<=5 ? "일반" : id<=9 ? "희귀" : id<=11 ? "전설" : "저주";
+            string grade = id==0 ? "회복" : id<=4 ? "일반" : id<=9 ? "희귀" : id<=11 ? "전설" : "저주";
             return (Info[id].name, Info[id].effect, grade);
         }
 
         readonly System.Random random = new();
+        const Relic Heart = 0; // Consumable offer only. Never added to the relic inventory.
+        int offerCount;
         readonly Relic[] offers = new Relic[3];
         readonly SpriteRenderer[] drawings = new SpriteRenderer[3];
         readonly Material[] inks = new Material[3];
@@ -57,28 +59,16 @@ namespace KTJ
         float focusedAt;
         bool choosing;
 
-        public void Begin(ExamSheet exam, BossController student, Player owner, Sprite[] icons)
+        public void Begin(ExamSheet exam, BossController student, Player owner, Sprite[] icons, Sprite heartIcon)
         {
-            if (owner.Relics.Full || owner.State == PlayerState.Dead) return;
+            if (owner.State == PlayerState.Dead) return;
             hook = owner.GetComponent<PlayerWeaponController>().HookPickup;
             if (!hook || !hook.isActiveAndEnabled || icons == null || icons.Length < Info.Length - 1)
             {
                 Debug.LogError("유물 그림 또는 무기 뽑기 연결을 확인하세요.", this);
                 return;
             }
-            for (int n = 0; n < offers.Length; n++)
-            {
-                int total = 0;
-                for (int i = 1; i < Info.Length; i++)
-                {
-                    var id = (Relic)i;
-                    if (!icons[i-1] || owner.Relics.Has(id) || System.Array.IndexOf(offers, id, 0, n) >= 0) continue;
-                    int weight = i <= 5 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
-                    total += weight;
-                    if (random.Next(total) < weight) offers[n] = id;
-                }
-                if (total == 0) return;
-            }
+            if (!SelectOffers(owner.Health, owner.Relics, icons, heartIcon)) return;
             sheet = exam;
             boss = student;
             player = owner;
@@ -86,7 +76,30 @@ namespace KTJ
             damageEnabled = player.DamageEnabled;
             sheet.PauseTransition();
             LockPlayer();
-            StartCoroutine(Draw(icons));
+            StartCoroutine(Draw(icons, heartIcon));
+        }
+
+        bool SelectOffers(PlayerHealth health, PlayerRelics inventory, Sprite[] icons, bool hasHeartIcon)
+        {
+            bool heal = hasHeartIcon && health.Current > 0 && health.Current < health.Max;
+            int relicCount = inventory.Full ? 0 : offers.Length - (heal ? 1 : 0);
+            offerCount = relicCount + (heal ? 1 : 0);
+            if (heal) offers[relicCount] = Heart;
+            for (int n = 0; n < relicCount; n++)
+            {
+                int total = 0;
+                foreach (var id in PlayerRelics.Available)
+                {
+                    int i = (int)id;
+                    if (id == Relic.Pass && (heal || health.Current == PlayerHealth.Limit)) continue;
+                    if (!icons[i-1] || inventory.Has(id) || System.Array.IndexOf(offers, id, 0, n) >= 0) continue;
+                    int weight = i <= 4 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
+                    total += weight;
+                    if (random.Next(total) < weight) offers[n] = id;
+                }
+                if (total == 0) return false;
+            }
+            return offerCount > 0;
         }
 
         void LockPlayer()
@@ -131,7 +144,7 @@ namespace KTJ
             return text;
         }
 
-        IEnumerator Draw(Sprite[] icons)
+        IEnumerator Draw(Sprite[] icons, Sprite heartIcon)
         {
             yield return new WaitForSeconds(.25f);
             yield return Turn(true);
@@ -145,13 +158,13 @@ namespace KTJ
             square = Sprite.Create(tex, new Rect(0,0,tex.width,tex.height), Vector2.one*.5f, tex.width);
             mask.sprite = square;
             var pen = boss.RightHand;
-            for (int i=0; i<3; i++)
+            for (int i=0; i<offerCount; i++)
             {
                 int id = (int)offers[i];
-                points[i] = center + new Vector3((i-1)*boss.Arena.width*.28f,.65f);
+                points[i] = center + new Vector3((i-(offerCount-1)*.5f)*boss.Arena.width*.28f,.65f);
                 var icon = drawings[i] = new GameObject(Info[id].name).AddComponent<SpriteRenderer>();
                 icon.transform.SetParent(board.transform,false);
-                icon.sprite = icons[id-1];
+                icon.sprite = offers[i] == Heart ? heartIcon : icons[id-1];
                 // 마스크 해제 후에도 각 그림이 자기 텍스처를 쓰도록 분리한다.
                 inks[i] = icon.material;
                 inks[i].mainTexture = icon.sprite.texture;
@@ -189,7 +202,7 @@ namespace KTJ
         {
             var icon = drawings[i];
             icon.transform.SetPositionAndRotation(points[i], Quaternion.identity);
-            icon.color = new Color32(45,60,90,255);
+            icon.color = offers[i] == Heart ? new Color32(255,125,148,255) : new Color32(45,60,90,255);
             icon.transform.localScale = Vector3.one * (1.55f / Mathf.Max(icon.sprite.bounds.size.x, icon.sprite.bounds.size.y));
             icon.sortingOrder = 6+i;
         }
@@ -199,10 +212,10 @@ namespace KTJ
             choosing = true;
             selected = -1;
             player.SetMovementEnabled(true);
-            hint.text = "그림에 다가가 유물 하나를 선택하세요";
+            hint.text = offerCount == 1 ? "하트에 다가가 체력을 회복하세요" : "그림에 다가가 하나를 선택하세요";
             hint.transform.position = (Vector3)boss.Arena.center + Vector3.down*2.65f;
             hint.enabled = true;
-            for (int i=0; i<3; i++)
+            for (int i=0; i<offerCount; i++)
             {
                 ResetDrawing(i);
                 descriptions[i].enabled = labels[i].enabled = drawings[i].enabled = true;
@@ -214,7 +227,7 @@ namespace KTJ
             if (!choosing || Time.timeScale == 0) return;
             int previous = selected;
             selected = -1;
-            for (int i=0; i<3; i++)
+            for (int i=0; i<offerCount; i++)
             {
                 bool close = Vector2.Distance(player.transform.position, points[i]) <= 1.35f;
                 descriptions[i].fontStyle = labels[i].fontStyle = close ? FontStyles.Bold : FontStyles.Normal;
@@ -227,12 +240,12 @@ namespace KTJ
             hint.enabled = selected < 0;
             if (selected != previous) focusedAt = Time.time;
             if (selected < 0) hook.ClearRelicFocus();
-            else hook.FocusRelic(points[selected],Time.time-focusedAt);
-            if (selected < 0 || !input.Grab || player.State is not (PlayerState.Move or PlayerState.Idle)) return;
+            else hook.FocusRelic(points[selected], Time.time - focusedAt, offers[selected] == Heart);
+            if (selected < 0 || !input.Pull || player.State is not (PlayerState.Move or PlayerState.Idle)) return;
             choosing = false;
             LockPlayer();
             hint.enabled = false;
-            for (int i=0; i<3; i++)
+            for (int i=0; i<offerCount; i++)
             {
                 descriptions[i].enabled = labels[i].enabled = false;
                 drawings[i].enabled = i == selected;
@@ -246,7 +259,12 @@ namespace KTJ
             var icon = drawings[selected];
             icon.enabled = false;
             var id = offers[selected];
-            if (player.Relics.AcquireAt(id, icon.transform.position))
+            if (id == Heart)
+            {
+                hint.enabled = player.Health.RecoverHeart(icon.transform.position);
+                hint.text = "체력 1칸 회복!";
+            }
+            else if (player.Relics.AcquireAt(id, icon.transform.position))
             {
                 var sounds = player.GetComponent<PlayerWeaponController>().Sounds;
                 if (sounds) sounds.Doodle();

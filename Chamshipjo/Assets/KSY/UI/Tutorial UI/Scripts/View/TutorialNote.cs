@@ -22,8 +22,6 @@ namespace KSY.Tutorial
         [Header("내용")]
         [SerializeField] TutorialCenteredText number;
         [SerializeField] TutorialPop numberPop;
-        [Tooltip("이야기 장면에서 번호 대신 나오는 별.")]
-        [SerializeField] GameObject star;
         [SerializeField] TutorialFace face;
         [SerializeField] Text title;
         [SerializeField] TutorialHop titleHop;
@@ -78,15 +76,6 @@ namespace KSY.Tutorial
             Change();
         }
 
-        /// <summary>요정이 말하는 종이로 바꾼다.</summary>
-        public void OpenStory(string speaker)
-        {
-            afterHit.Clear();
-            afterHit.Enqueue(() => Reveal(0));
-            nextPage = () => FillStory(speaker);
-            Change();
-        }
-
         /// <summary>자리에 닿았고 넘어가는 중도 아니어서 글을 바로 쓸 수 있는지.</summary>
         public bool Ready => slide.Landed && !flip.Playing;
 
@@ -98,8 +87,6 @@ namespace KSY.Tutorial
 
         /// <summary>급한 설명이 끼어들어도 될 만큼, 글이 다 나오고 훑어볼 시간이 지났는지.</summary>
         public bool Glanced => Finished && writtenFor >= glanceTime;
-
-        public void FinishText() => message.Finish();
 
         public void Show(bool show)
         {
@@ -137,15 +124,13 @@ namespace KSY.Tutorial
             sound.Retry();
         }));
 
-        /// <summary>눌러서 넘기는 설명. 기다리던 글은 버리고 바로 바꾼다.</summary>
-        public void Explain(string text)
+        /// <summary>대화 상자에서 이미 읽은 말을 다시 볼 수 있게 바로 적어 둔다. 다음 글은 기다리지 않는다.</summary>
+        public void Memo(string text)
         {
+            Write(text);
+            message.Finish();
             Forget();
-            Nod(text);
         }
-
-        /// <summary>플레이어가 다 읽고 넘겼다. 다음 글은 기다리지 않는다.</summary>
-        public void MarkRead() => readLeft = 0f;
 
         public void ShowKeys(TutorialKey key) => AfterHit(() => keys.Show(key));
 
@@ -264,17 +249,8 @@ namespace KSY.Tutorial
         void Fill(int step, string stepTitle)
         {
             number.Set((step + 1).ToString());
-            Clean(stepTitle, false);
-        }
-
-        void FillStory(string speaker) => Clean(speaker, true);
-
-        void Clean(string newTitle, bool story)
-        {
-            star.SetActive(story);
-            number.gameObject.SetActive(!story);
             face.Calm();
-            title.text = newTitle;
+            title.text = stepTitle;
             message.Clear();
             Forget();
             said = null;

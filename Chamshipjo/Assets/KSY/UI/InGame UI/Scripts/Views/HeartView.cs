@@ -26,10 +26,30 @@ namespace KSY.InGame
         const float ShakeRate = 30f;
 
         bool alive = true;
+        PickupFlight flight;
+
+        internal void FlyFrom(Vector3 origin)
+        {
+            flight?.Cancel();
+            flight = PickupFlight.Launch(color, body, origin, .85f, .44f, toss: true);
+        }
+
+        void LateUpdate()
+        {
+            if (flight != null && flight.Advance(Time.deltaTime)) flight = null;
+        }
+
+        void OnDisable()
+        {
+            flight?.Cancel();
+            flight = null;
+        }
 
         public void SetAlive(bool isAlive, bool instant)
         {
             if (alive == isAlive && !instant) return;
+            flight?.Cancel();
+            flight = null;
             alive = isAlive;
             StopAllCoroutines();
             body.anchoredPosition = Vector2.zero;

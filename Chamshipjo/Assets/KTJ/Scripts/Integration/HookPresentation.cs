@@ -66,8 +66,8 @@ namespace KTJ
             });
             prompt = PaperStrip(PromptWidth);
             bar = PaperStrip(BarWidth);
-            needle = Pixels("Timing cursor", 16, 28, 82, (x,y) =>
-                Abs(x) < (y > 8 ? 2 + 2 * Floor((y-8)/2) : 2)
+            needle = Pixels("Timing cursor", 20, 28, 82, (x,y) =>
+                Abs(x) < (y > 6 ? 4 + 2 * Floor((y-6)/2) : 4)
                     ? new Color32(255,16,16,255) : Color.clear, PaperPixel);
             for (int i=0; i<pips.Length; i++)
                 pips[i] = Pixels("Pull " + (i+1), 14, 14, 81, (x,y) =>
@@ -234,7 +234,6 @@ namespace KTJ
                 float d = Abs(x + width / 2 - TrackCenter);
                 if (d <= TrackRadius + 1)
                 {
-                    if (Abs(y) < 1) return Color.black;
                     float edge = Round(TrackRadius * QuestionHookPickup.HitRadius);
                     if (Abs(d - edge) < 1 && Abs(y) < 13) return Color.black;
                     if (d < edge && Abs(y) < 16) return FairyWing;
@@ -290,7 +289,7 @@ namespace KTJ
             return PixelSprite("Relic spotlight",tex,17,Unit);
         }
 
-        public void FocusRelic(Vector3 player, Vector3 point, float age)
+        public void FocusRelic(Vector3 player, Vector3 point, float age, bool isHeart)
         {
             if (!arrow)
             {
@@ -305,7 +304,7 @@ namespace KTJ
             spotlight.enabled = arrow.enabled = prompt.enabled = hint.enabled = key.enabled = true;
             spotlight.transform.position = point + Vector3.down*.82f;
             spotlight.color = new Color(1,1,1,SmoothStep(0,1,age/.12f));
-            hint.text = "유물 뽑기";
+            hint.text = isHeart ? "하트 뽑기" : "유물 뽑기";
             key.transform.localPosition = Vector3.left * ((PromptWidth/2-50)*PaperPixel);
             hint.transform.localPosition = Vector3.right * ((172-PromptWidth/2)*PaperPixel);
             float bob = .065f*Sin(6*age);

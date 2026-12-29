@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace KSY.Tutorial
 {
-    /// <summary>한결이의 말풍선. 화면 아래에 앉은 한결이 쪽에서 뽁 튀어나와, 다 읽을 만큼 떠 있다가 쏙 들어간다. 이야기 장면에서는 눌러서 넘길 때까지 떠 있다.</summary>
+    /// <summary>태준이의 말풍선. 화면 아래에 앉은 태준이 쪽에서 뽁 튀어나와, 다 읽을 만큼 떠 있다가 쏙 들어간다. 눌러서 넘기는 말이면 옆에 화살표가 뜬다.</summary>
     public sealed class TutorialBubble : MonoBehaviour
     {
         [SerializeField] GameObject root;
@@ -14,10 +14,14 @@ namespace KSY.Tutorial
         [SerializeField] RectTransform plate;
         [SerializeField] Text label;
         [SerializeField] TutorialTyping typing;
+        [Tooltip("눌러서 넘기는 말이 다 나오면 뜨는 화살표.")]
+        [SerializeField] TutorialNextArrow arrow;
         [Tooltip("글 양옆의 빈칸. 도트 단위다.")]
         [SerializeField] int padding = 8;
         [Tooltip("그림 오른쪽에 붙은 그림자의 폭. 도트 단위다.")]
         [SerializeField] int shadowDots = 2;
+        [Tooltip("화살표가 들어갈 자리의 폭. 도트 단위다.")]
+        [SerializeField] int arrowDots = 14;
         [Tooltip("글이 다 나온 뒤에 떠 있는 시간.")]
         [SerializeField, Min(0.1f)] float readTime = 1.1f;
         [Tooltip("한 글자마다 더하는 시간.")]
@@ -49,7 +53,7 @@ namespace KSY.Tutorial
             else Pop(text, false);
         }
 
-        /// <summary>Release를 부를 때까지 사라지지 않는다.</summary>
+        /// <summary>눌러서 넘기는 말. Release를 부를 때까지 사라지지 않는다.</summary>
         public void Hold(string text) => Pop(text, true);
 
         /// <summary>남은 글자를 한꺼번에 보여 준다.</summary>
@@ -65,11 +69,12 @@ namespace KSY.Tutorial
         void Pop(string text, bool hold)
         {
             held = hold;
+            arrow.Hide();
             root.SetActive(true);
             label.text = text;
 
             // 가운데가 어긋나지 않게 폭을 언제나 짝수 도트로 맞춘다.
-            int dots = Mathf.CeilToInt(label.preferredWidth / pixelSize) - 1 + padding * 2;
+            int dots = Mathf.CeilToInt(label.preferredWidth / pixelSize) - 1 + padding * 2 + (hold ? arrowDots : 0);
             plate.sizeDelta = new Vector2((dots + dots % 2 + shadowDots) * pixelSize, plate.sizeDelta.y);
             label.rectTransform.anchoredPosition = new Vector2(padding * pixelSize, label.rectTransform.anchoredPosition.y);
 
@@ -91,7 +96,12 @@ namespace KSY.Tutorial
             if (!root.activeSelf) return;
             float deltaTime = PixelUITimeline.LimitFrame(Time.unscaledDeltaTime);
             typing.Tick(deltaTime);
-            if (held || !typing.Finished) return;
+            if (!typing.Finished) return;
+            if (held)
+            {
+                arrow.Beckon(deltaTime);
+                return;
+            }
             left -= deltaTime;
             if (left <= -closeTime) Close();
             else if (left <= 0f) jelly.Pose(zoom: -PixelUIEase.In(-left / closeTime));

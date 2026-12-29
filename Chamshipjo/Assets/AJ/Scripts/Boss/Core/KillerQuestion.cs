@@ -70,7 +70,7 @@ namespace Chamshipjo.Boss
 
         public bool Owns(BossPattern pattern) => owned.Contains(pattern);
 
-        internal void Begin(BossContext context, bool entrance)
+        internal void Begin(BossContext context)
         {
             if (rounds.Length == 0)
             {
@@ -85,7 +85,7 @@ namespace Chamshipjo.Boss
             Dress();
             boss.HealthFloor = boss.MaxHealth;      // 이제 학생 체력은 없다. 되돌려 맞으면 지칠 뿐이다.
             Running = true;
-            StartCoroutine(Main(entrance));
+            StartCoroutine(Main());
         }
 
         /// <summary>팔까지 이어진 손을 쓰고, 쉬는 손은 화면 밖에 둔다.</summary>
@@ -127,10 +127,9 @@ namespace Chamshipjo.Boss
 
         // ───────── 진행 ─────────
 
-        IEnumerator Main(bool entrance)
+        IEnumerator Main()
         {
             Apply(rounds[0]);
-            if (entrance) yield return Slam(2.6f);
 
             while (true)
             {
@@ -170,8 +169,15 @@ namespace Chamshipjo.Boss
                         yield break;
                     }
 
-                    if (stab) outcome = stab.Result;
                     if (attack is GumPattern gum) trap = gum.Trap;
+                    if (stab)
+                    {
+                        outcome = stab.Result;
+                        if (trap) yield return trap.Release();
+                        trap = null;
+                        // 정답을 찍었으면 남은 공격은 건너뛰고 다음 라운드로 간다.
+                        if (outcome == KillerPencilPattern.Outcome.Correct) break;
+                    }
                     if (!trap) yield return ctx.Wait(gap);     // 손이 붙으면 쉬지 않고 바로 연필 차례
                 }
 
@@ -180,7 +186,6 @@ namespace Chamshipjo.Boss
 
                 RoundIndex++;
                 Apply(rounds[RoundIndex]);
-                yield return Slam(2.2f + 0.4f * RoundIndex);
             }
         }
 
@@ -204,7 +209,7 @@ namespace Chamshipjo.Boss
             return null;
         }
 
-        /// <summary>이번 라운드의 순서. 껌부터 연필까지는 이어져야 하므로 그 앞에만 섞는다.</summary>
+        /// <summary>이번 라운드의 순서. 껌부터 연필까지는 이어져야 하므로 그 앞에만 섞는다. 껌으로 시작하는 라운드는 연필 뒤에 섞는다.</summary>
         List<BossPattern> Lineup(Round round)
         {
             var lineup = round.attacks.Where(p => p).ToList();
@@ -215,8 +220,14 @@ namespace Chamshipjo.Boss
                 var picked = BossController.Weighted(bag);
                 if (!picked) break;
                 bag.Remove(picked);
-                int end = lineup.FindIndex(p => p is GumPattern or KillerPencilPattern);
-                lineup.Insert(UnityEngine.Random.Range(0, (end < 0 ? lineup.Count : end) + 1), picked);
+                int start = 0, end = lineup.FindIndex(p => p is GumPattern or KillerPencilPattern);
+                if (end < 0) end = lineup.Count;
+                else if (end == 0 && round.attacks[0] is GumPattern)
+                {
+                    start = lineup.FindIndex(p => p is KillerPencilPattern) + 1;
+                    end = lineup.Count;
+                }
+                lineup.Insert(UnityEngine.Random.Range(start, end + 1), picked);
             }
             return lineup;
         }
@@ -225,51 +236,6 @@ namespace Chamshipjo.Boss
         {
             ctx.SpeedScale = round.speed;
             boss.LeftHand.Skin = boss.RightHand.Skin = round.skin;
-        }
-
-        /// <summary>참다못해 두 손바닥으로 책상을 쾅! 다치지는 않고 밀려나기만 한다.</summary>
-        IEnumerator Slam(float shake)
-        {
-            var left = boss.LeftHand;
-            var right = boss.RightHand;
-            left.SetPose(HandPose.Back);
-            right.SetSprite(left.Sprite, true);
-            var center = ctx.Arena.center + new Vector2(0f, -0.8f);
-            Vector2 leftAt = center + Vector2.left * 4f, rightAt = center + Vector2.right * 4f, below = Vector2.down * 9f;
-            for (float t = 0f; t < 0.18f; t += Time.deltaTime)
-            {
-                float k = t / 0.18f;
-                left.Place(Vector2.Lerp(leftAt + below, leftAt, k), 0.8f * (1f - k));
-                right.Place(Vector2.Lerp(rightAt + below, rightAt, k), 0.8f * (1f - k));
-                yield return null;
-            }
-            left.Place(leftAt, 0f);
-            right.Place(rightAt, 0f);
-
-            ctx.Shake(shake);
-            if (ctx.Vfx)
-            {
-                ctx.Vfx.Slap(null, leftAt, 1.3f, false);
-                ctx.Vfx.Slap(null, rightAt, 1.3f, false);
-                ctx.Vfx.SlowMotion(0.3f, 0.3f);
-            }
-            var receiver = ctx.PlayerTransform ? ctx.PlayerTransform.GetComponentInParent<Game.FairyHitReceiver>() : null;
-            if (receiver)
-            {
-                var away = ctx.PlayerPosition - (ctx.Arena.center + Vector2.down * 2f);
-                receiver.Shove((away.sqrMagnitude > 0.01f ? away.normalized : Vector2.up) * 9f);
-            }
-
-            yield return new WaitForSeconds(0.45f);
-            for (float t = 0f; t < 0.22f; t += Time.deltaTime)
-            {
-                left.Place(leftAt + below * (t / 0.22f), 0f);
-                right.Place(rightAt + below * (t / 0.22f), 0f);
-                yield return null;
-            }
-            right.Restore();
-            right.Place(right.HomePosition, 0f);
-            left.Place(left.HomePosition, 0f);
         }
 
         // ───────── 지침, 소리 ─────────

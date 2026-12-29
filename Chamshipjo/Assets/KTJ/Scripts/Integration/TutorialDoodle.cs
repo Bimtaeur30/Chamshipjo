@@ -23,12 +23,13 @@ namespace KTJ
             player = owner;
             weapons = owner.GetComponent<PlayerWeaponController>();
             int total = 0;
-            for (int i = 1; i <= (int)Relic.Marker; i++)
+            foreach (var candidate in PlayerRelics.Available)
             {
-                if (owner.Relics.Has((Relic)i)) continue;
-                int weight = i <= 5 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
+                if (owner.Relics.Has(candidate)) continue;
+                int i = (int)candidate;
+                int weight = i <= 4 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
                 total += weight;
-                if (random.Next(total) < weight) offered = (Relic)i;
+                if (random.Next(total) < weight) offered = candidate;
             }
             if (total == 0) return;
             if (!star)
@@ -50,7 +51,7 @@ namespace KTJ
                 label.textWrappingMode = TextWrappingModes.NoWrap;
             }
             int id = (int)offered;
-            var (grade, color) = id <= 5 ? ("일반", "324761") : id <= 9 ? ("희귀", "1961BD")
+            var (grade, color) = id <= 4 ? ("일반", "324761") : id <= 9 ? ("희귀", "1961BD")
                 : id <= 11 ? ("전설", "AF6100") : ("저주", "B6223D");
             ColorUtility.TryParseHtmlString("#" + color, out Color ink);
             star.startColor = star.endColor = label.color = ink;
@@ -94,7 +95,7 @@ namespace KTJ
             bool close = Vector2.Distance(player.transform.position, point) < 1.45f;
             if (near != close) ShowHint(close);
             if (!close || Time.timeScale == 0 || player.State is not (PlayerState.Move or PlayerState.Idle)
-                || weapons.Current.Busy || player.Grip.Holding || (weapons.HookPickup && weapons.HookPickup.Active)
+                || weapons.Current.Busy || (weapons.HookPickup && weapons.HookPickup.Active)
                 || Keyboard.current?.fKey.wasPressedThisFrame != true || !player.Relics.AcquireAt(offered, point)) return;
             star.enabled = false;
             label.text = title + " 획득!";

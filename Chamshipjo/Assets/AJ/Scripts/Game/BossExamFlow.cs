@@ -16,6 +16,7 @@ namespace Chamshipjo.Game
         [SerializeField] BossController boss;
         [SerializeField] KTJ.Player player;
         [SerializeField] Sprite[] relicIcons;
+        [SerializeField] Sprite heartIcon;
 
         [Header("선택지")]
         [Tooltip("시험지 선택지 원의 반지름 (월드 단위)")]
@@ -274,7 +275,7 @@ namespace Chamshipjo.Game
         {
             yield return new WaitForSeconds(1f);
             opening = null;
-            if (!gameOver) boss.StartKiller(false);   // 다시 할 때는 책상 치는 연출을 건너뛴다
+            if (!gameOver) boss.StartKiller();
         }
 
         /// <summary>디버그: 앞 문제를 틀린 것으로 세고 킬러문항으로 바로 간다.</summary>
@@ -327,7 +328,8 @@ namespace Chamshipjo.Game
         {
             boss.StopPhase();
             foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
-            if (!gameOver && index + 1 < sheet.QuestionCount && (index + 1) % 2 == 0) relicPickup.Begin(sheet, boss, player, relicIcons);   // 두 문제마다 유물
+            if (!gameOver && index + 1 < sheet.QuestionCount && (index + 1) % 2 == 0)
+                relicPickup.Begin(sheet, boss, player, relicIcons, heartIcon);
         }
 
         void OnAnsweringChanged(bool answering)

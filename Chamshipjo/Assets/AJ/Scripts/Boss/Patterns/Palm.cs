@@ -88,7 +88,8 @@ namespace Chamshipjo.Boss
             StrikeArm(ctx, source, hand, damage, hit);
         }
 
-        static Vector2 Hidden(BossContext ctx, float x) => new(x, ctx.Arena.yMin - 6.5f);
+        /// <summary>손이 완전히 안 보이는 화면 아래 자리.</summary>
+        public static Vector2 Hidden(BossContext ctx, float x) => new(x, ctx.Arena.yMin - 6.5f);
 
         /// <summary>예고부터 타격까지. 앞서 내려친 손은 그동안 빠진다.</summary>
         public static IEnumerator Slam(BossContext ctx, BossPattern source, Vector2 spot, float warnTime, float damage, float shake)

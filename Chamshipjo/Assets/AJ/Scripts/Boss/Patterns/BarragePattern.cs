@@ -92,6 +92,10 @@ namespace Chamshipjo.Boss
                 shots.Add(Spawn(ctx, muzzle, Quaternion.Euler(0f, 0f, turn) * toward));
             }
 
+            // 부채꼴 가운데 조각을 가리킨다.
+            var middle = shots[shots.Count / 2].view;
+            var hint = DrawnHint.Show(ctx, "parry", () => "날아오는 지우개를 때려!",
+                () => ctx.PlayerPosition, () => middle ? (Vector2)middle.transform.position : ctx.PlayerPosition);
             int returned = 0;
             float length = ctx.Arena.width + 4f;
             var home = ctx.LeftHand.Position;
@@ -116,6 +120,7 @@ namespace Chamshipjo.Boss
                     if (!shot.returning && shot.parry.Parried)
                     {
                         shot.returning = true;
+                        if (hint) hint.Success();
                         shot.area.enabled = false;
                         shot.view.color = new Color(1f, 0.9f, 0.35f);
                         ctx.Shake(0.8f);
@@ -147,6 +152,7 @@ namespace Chamshipjo.Boss
                 yield return null;
             }
 
+            if (hint) hint.Dismiss();
             ctx.LeftHand.Jitter = Vector2.zero;
             ctx.LeftHand.Refresh();
             ctx.LeftHand.ClearTint();

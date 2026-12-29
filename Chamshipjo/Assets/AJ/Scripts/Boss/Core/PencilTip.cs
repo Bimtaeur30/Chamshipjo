@@ -24,15 +24,9 @@ namespace Chamshipjo.Boss
 
         public Vector2 TipPosition => transform.position;
         KTJ.Player fairy;
-        public bool Pinned => fairy && Movable && fairy.Grip.Holding;
         public float StudentControl => fairy && fairy.Relics.Has(KTJ.Relic.Oil) ? .5f : 1f;
 
-        public void Bind(KTJ.Player owner)
-        {
-            if (fairy) fairy.Grip.SetTarget(null);
-            fairy = owner;
-            if (fairy && Movable) fairy.Grip.SetTarget(GetComponent<CircleCollider2D>());
-        }
+        public void Bind(KTJ.Player owner) => fairy = owner;
 
         /// <summary>고르기 패턴이 도는 동안에만 밀린다.</summary>
         public bool Movable { get; private set; }
@@ -40,7 +34,6 @@ namespace Chamshipjo.Boss
         public void SetMovable(bool value)
         {
             Movable = value;
-            if (fairy) fairy.Grip.SetTarget(value ? GetComponent<CircleCollider2D>() : null);
             velocity = Vector2.zero;
             pushed = Vector2.zero;
             ShowHint(value);
