@@ -5,11 +5,15 @@ using Exam;
 using KTJ;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.UI;
 
 /// <summary>
 /// 게임을 시작할 때마다 나오는 약 7초짜리 컷신.
 /// 시험지 위쪽으로 다가가 이름을 쓰고, 1번 문제로 내려와 Ready?와 GO!가 차례로 찍히면 시험을 시작한다.
-/// 그동안 미뉴에트가 게임 배경음으로 바뀐다. 건너뛸 수 없다.
+/// 그동안 미뉴에트가 게임 배경음으로 바뀐다. ESC를 뺀 아무 키나 클릭으로 건너뛴다.
 /// </summary>
 public class OpeningCutscene : MonoBehaviour
 {
@@ -48,8 +52,11 @@ public class OpeningCutscene : MonoBehaviour
     [SerializeField] AudioSource battle;
     [Tooltip("배경음이 시작하고 Ready가 찍힐 박자까지의 시간(초). 두 마디의 길이다.")]
     [SerializeField, Min(0.1f)] float battleLeadIn = 2.727f;
+    [Tooltip("건너뛰었을 때 음악이 바뀌는 시간(초)")]
+    [SerializeField, Min(0.1f)] float skipFadeTime = 0.8f;
 
     const float OpenCutoff = 22000f, MuffledCutoff = 500f;
+    const string SkipLabel = "아무 키나 눌러 건너뛰기";
 
     PlayerInputReader input;
     BossSounds sounds;
@@ -57,8 +64,9 @@ public class OpeningCutscene : MonoBehaviour
     ReadyText ready;
     DeskPerspective perspective;
     Coroutine scene;
+    GameObject skipHint;
     float openingVolume, battleVolume, clock;
-    bool played;
+    bool played, atQuestion;
 
     void Awake()
     {
@@ -91,6 +99,68 @@ public class OpeningCutscene : MonoBehaviour
         // 일시정지를 풀면 조작이 다시 켜지므로 매 프레임 끈다.
         input.enabled = false;
         clock += Time.deltaTime;
+        if (SkipPressed()) Skip();
+    }
+
+    // 일시정지를 여는 ESC는 뺀다. 누르고 있던 키는 세지 않는다.
+    static bool SkipPressed()
+    {
+        // 오른쪽 판을 끌거나 버튼을 누르는 것은 건너뛰기가 아니다.
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame
+            && !(EventSystem.current && EventSystem.current.IsPointerOverGameObject())) return true;
+        if (Keyboard.current == null) return false;
+        foreach (KeyControl key in Keyboard.current.allKeys)
+        {
+            // 진짜 키가 아닌 것(한글 입력 상태)도 이 목록에 들어 있다.
+            if (key.synthetic || key.keyCode == Key.Escape) continue;
+            if (key.wasPressedThisFrame) return true;
+        }
+        return false;
+    }
+
+    void Skip()
+    {
+        StopAllCoroutines();
+        writing.Write(1f);
+        sounds.StopSustained();
+        voice.Stop();
+        if (ready) Destroy(ready.gameObject);
+        StartCoroutine(boss.RightHand.ReturnHome(0.4f));
+        StartCoroutine(Fade(skipFadeTime));
+        End();
+    }
+
+    /// <summary>화면 왼쪽 아래의 건너뛰기 안내. 오른쪽 판과 겹치지 않는다.</summary>
+    GameObject ShowSkipHint()
+    {
+        var canvas = new GameObject("Skip Hint", typeof(Canvas), typeof(CanvasScaler)).GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 21; // Ready(20)의 어두운 막 위
+        var scaler = canvas.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+
+        var plate = new GameObject("Plate").AddComponent<Image>();
+        plate.color = new Color(0f, 0f, 0f, 0.6f);
+        plate.raycastTarget = false;
+        RectTransform area = plate.rectTransform;
+        area.SetParent(canvas.transform, false);
+        area.anchorMin = area.anchorMax = area.pivot = Vector2.zero;
+        area.anchoredPosition = new Vector2(32f, 32f);
+        area.sizeDelta = new Vector2(330f, 48f);
+
+        var label = new GameObject("Label").AddComponent<TextMeshProUGUI>();
+        label.rectTransform.SetParent(area, false);
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.sizeDelta = Vector2.zero;
+        label.font = sheet.Blocks[0].Passage.font;
+        label.fontSize = 24f;
+        label.alignment = TextAlignmentOptions.Center;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.raycastTarget = false;
+        label.text = SkipLabel;
+        return canvas.gameObject;
     }
 
     IEnumerator Play()
@@ -102,6 +172,7 @@ public class OpeningCutscene : MonoBehaviour
         writing = NameWriting.Create(sheet.Page.transform.Find("Header"), nameCorner, 2);
         while (Time.timeScale == 0f) yield return null;
         clock = 0f;
+        skipHint = ShowSkipHint();
         float writeAt = approachTime, leaveAt = writeAt + writeTime + admireTime;
         float readyAt = leaveAt + view.MoveDuration + ReadyText.SlamTime;
         StartCoroutine(ChangeMusic(readyAt));
@@ -137,6 +208,7 @@ public class OpeningCutscene : MonoBehaviour
         view.MoveToQuestion(sheet.Blocks[0].transform.position);
         StartCoroutine(hand.ReturnHome(view.MoveDuration * 0.8f));
         while (!view.Tick(Time.deltaTime)) yield return null;
+        atQuestion = true;
 
         // 화면의 시계가 아니라 배경음의 박자에 맞춰 찍는다.
         while (Time.timeScale == 0f || (battle.isPlaying && battle.time < battleLeadIn - ReadyText.SlamTime)) yield return null;
@@ -197,8 +269,10 @@ public class OpeningCutscene : MonoBehaviour
     void End()
     {
         scene = null;
+        if (skipHint) Destroy(skipHint);
         if (perspective) perspective.Punch = 0f;
         input.enabled = true;
-        sheet.EndIntro(true);
+        // 1번 문제에 닿기 전에 건너뛰면 그 자리에서 1번 문제로 간다.
+        sheet.EndIntro(atQuestion);
     }
 }
