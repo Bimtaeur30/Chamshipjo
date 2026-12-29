@@ -9,6 +9,8 @@ namespace KSY.InGame.Editor
     {
         const string Folder = "Assets/KSY/UI/InGame UI/Sprites/";
 
+        public override uint GetVersion() => 4;
+
         void OnPostprocessTexture(Texture2D texture)
         {
             if (!assetPath.StartsWith(Folder, StringComparison.Ordinal) ||
@@ -17,6 +19,8 @@ namespace KSY.InGame.Editor
                 return;
 
             var pixels = texture.GetPixels32();
+            if (texture.width == 256 && texture.height == 256)
+                PortraitExpression.Animate(System.IO.Path.GetFileNameWithoutExtension(assetPath), pixels);
             for (int i = 0; i < pixels.Length; i++)
                 pixels[i] = Adjust(pixels[i]);
             texture.SetPixels32(pixels);

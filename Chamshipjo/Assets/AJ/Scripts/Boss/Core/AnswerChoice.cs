@@ -28,6 +28,8 @@ namespace Chamshipjo.Boss
         public bool StudentPick { get; private set; }
         /// <summary>학생이 X표를 친 선택지. 다음 문제로 넘어갈 때까지 다시 체크할 수 없다.</summary>
         public bool Crossed { get; set; }
+        /// <summary>빨간 색연필로 X가 다 그어진 선택지. 자국만 남고 답으로는 계속 고를 수 있다.</summary>
+        public bool Marked { get; set; }
         /// <summary>학생이 고를 수 있는 오답인지.</summary>
         public bool OpenWrong => !correct && !Crossed;
 
@@ -39,6 +41,7 @@ namespace Chamshipjo.Boss
             correct = isCorrect;
             StudentPick = isStudentPick;
             Crossed = false;
+            Marked = false;
             ResetVisual();
         }
 

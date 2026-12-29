@@ -9,7 +9,7 @@ namespace KSY.Tutorial
     {
         [Header("시험지")]
         [SerializeField] QuestionData[] exam = new QuestionData[0];
-        [Tooltip("앞 문제에 동그라미를 친 뒤 새 시험지를 펴기까지의 시간.")]
+        [Tooltip("앞 문제에 동그라미를 친 뒤 새 시험지로 뒤집기까지의 시간.")]
         [SerializeField, Min(0f)] float turnDelay = 1.2f;
 
         [Header("글자 뽑기")]
@@ -35,7 +35,7 @@ namespace KSY.Tutorial
         {
             yield return Stage.WaitFinished();
             yield return Wait(turnDelay);
-            yield return Stage.StartExam(exam, true, true);
+            yield return Stage.TurnToExam(exam, true, true);
         }
 
         protected override IEnumerator Run()

@@ -1,3 +1,4 @@
+using System;
 using Chamshipjo.Boss;
 using Exam;
 using KTJ;
@@ -31,6 +32,9 @@ public class QuestionTransition : MonoBehaviour
     [Header("요정")]
     [Tooltip("종이에 실려 올라갈 때 화면 위쪽 끝에 남겨 두는 여백")]
     [SerializeField, Min(0f)] float topMargin = 0.8f;
+
+    /// <summary>요정이 뛰어가느라 조작을 막으면 true, 다 풀면 false.</summary>
+    public event Action<bool> PlayerHeld;
 
     CinemachineCamera rig;
     Rigidbody2D body;
@@ -71,7 +75,7 @@ public class QuestionTransition : MonoBehaviour
 
     void OnTransitionReady()
     {
-        // 마지막 문제 뒤에는 채점하러 가므로 종이를 밀지 않는다.
+        // 마지막 문제 뒤에는 시험이 끝나므로 종이를 밀지 않는다.
         if (sheet.QuestionIndex + 1 >= sheet.QuestionCount || player.State == PlayerState.Dead) return;
         leftRest = boss.LeftHand.HomePosition - boss.Offset;
         rightRest = boss.RightHand.HomePosition - boss.Offset;
@@ -159,6 +163,7 @@ public class QuestionTransition : MonoBehaviour
         weapons.ShowRange(false);
         visual.Show(PlayerState.Move, false);
         player.enabled = false;
+        PlayerHeld?.Invoke(true);
     }
 
     void Stop()
@@ -170,5 +175,6 @@ public class QuestionTransition : MonoBehaviour
         player.enabled = true;
         player.SetMovementEnabled(true);
         player.SetAttackEnabled(true);
+        PlayerHeld?.Invoke(false);
     }
 }

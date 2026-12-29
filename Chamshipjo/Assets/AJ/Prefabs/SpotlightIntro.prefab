@@ -439,7 +439,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 660163027934903577, guid: 4c465ca00053cc14785c89f4b139f3ef, type: 3}
       propertyPath: bodyPointSize
-      value: 12
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2615524168665044298, guid: 4c465ca00053cc14785c89f4b139f3ef, type: 3}
       propertyPath: m_Name

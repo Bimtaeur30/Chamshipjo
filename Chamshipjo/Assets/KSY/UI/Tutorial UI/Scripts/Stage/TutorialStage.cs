@@ -20,6 +20,9 @@ namespace KSY.Tutorial
         [SerializeField] KTJ.Player player;
         [SerializeField] TutorialMarker marker;
         [SerializeField] TutorialDoze doze;
+        [Tooltip("다음 문제로 넘어갈 때 손이 종이를 밀어 올리는 연출. 게임 씬과 같은 것을 쓴다.")]
+        [SerializeField] QuestionTransition transition;
+        [SerializeField] TutorialPaperTurn paperTurn;
 
         [Header("화면")]
         [Tooltip("카메라를 눕히는 각도. 실제 게임의 BossExamFlow와 같게 둔다.")]
@@ -70,6 +73,7 @@ namespace KSY.Tutorial
             sheet.QuestionGraded += OnQuestionGraded;
             sheet.ExamFinished += OnExamFinished;
             boss.AnsweringChanged += OnAnsweringChanged;
+            transition.PlayerHeld += Controls.Hold;
         }
 
         void OnDisable()
@@ -79,6 +83,7 @@ namespace KSY.Tutorial
             sheet.QuestionGraded -= OnQuestionGraded;
             sheet.ExamFinished -= OnExamFinished;
             boss.AnsweringChanged -= OnAnsweringChanged;
+            transition.PlayerHeld -= Controls.Hold;
         }
 
         // 보스 연출이 잠깐 늦춘 시간을 되돌리면서 멈춘 게임을 다시 움직이게 할 수 있다.
@@ -135,6 +140,22 @@ namespace KSY.Tutorial
         /// <param name="score">다 풀면 점수까지 낼지. 끄면 마지막 문제를 채점한 자리에서 멈춘다.</param>
         public IEnumerator StartExam(QuestionData[] questions, bool letters, bool score)
         {
+            OpenExam(questions, score);
+            yield return WaitQuestion(0);
+            Panels.HideStartMarker();
+            if (!letters) Weapons.HideLetter();
+        }
+
+        /// <summary>펴 둔 시험지를 뒤집어 새 시험지로 바꾸고, 비켜 있던 요정이 첫 문제에 돌아올 때까지 기다린다.</summary>
+        public IEnumerator TurnToExam(QuestionData[] questions, bool letters, bool score)
+        {
+            yield return paperTurn.Play(playerStart, () => OpenExam(questions, score));
+            Panels.HideStartMarker();
+            if (!letters) Weapons.HideLetter();
+        }
+
+        void OpenExam(QuestionData[] questions, bool score)
+        {
             Attacks.Stop();
             Choices.Hide();
             finished = false;
@@ -142,9 +163,6 @@ namespace KSY.Tutorial
             sheet.enabled = true;
             sheet.PencilTip = boss.RightHand.transform;
             sheet.StartExam(questions);
-            yield return WaitQuestion(0);
-            Panels.HideStartMarker();
-            if (!letters) Weapons.HideLetter();
         }
 
         public IEnumerator WaitQuestion(int index)
@@ -177,6 +195,7 @@ namespace KSY.Tutorial
         /// <summary>하던 것을 모두 멈춘다. 멈칫하거나 멈춘 시간도 되돌린다.</summary>
         public void Halt()
         {
+            paperTurn.Stop();
             CleanUp();
             Attacks.Stop();
             Choices.Hide();
@@ -226,8 +245,7 @@ namespace KSY.Tutorial
             Confirmed = true;
         }
 
-        // 연습 문제 하나만 있는 시험지는 채점 동그라미까지만 보여 준다.
-        // 그대로 두면 시험지가 맨 위로 올라가 아직 끝나지도 않았는데 100점이 나온다.
+        // 점수를 내지 않는 시험지는 채점 동그라미까지만 보여 주고 그 자리에서 멈춘다.
         void OnQuestionGraded(AnswerResult result)
         {
             if (scored || result.QuestionIndex < sheet.QuestionCount - 1) return;

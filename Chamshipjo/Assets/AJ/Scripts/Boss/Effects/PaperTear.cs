@@ -114,14 +114,6 @@ namespace Chamshipjo.Boss
             dirty = true;
         }
 
-        /// <summary>그 자리가 찢겨 있는지. 보이는 그대로 판정한다.</summary>
-        public bool IsTorn(Vector2 point, float radius)
-        {
-            int x = (int)((point.x - area.xMin) * TexelsPerUnit), y = (int)((point.y - area.yMin) * TexelsPerUnit);
-            if (x < 0 || y < 0 || x >= width || y >= height) return false;
-            return field[y * width + x].r * range <= radius;
-        }
-
         /// <summary>다 긋고 난 뒤 틈이 한 번 더 크게 벌어진다.</summary>
         public void Rip() => widenTime = Time.time;
 

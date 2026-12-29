@@ -376,8 +376,8 @@ MonoBehaviour:
   holdDuration: 3
   drainRate: 1
   introDuration: 1
-  nextQuestionDelay: 0.6
-  gradeDuration: 0.9
+  gradeDelay: 0.35
+  nextQuestionDelay: 0.7
   page: {fileID: 7338314304194092687}
   view: {fileID: 7199093720356852937}
 --- !u!114 &2983365591722855251
@@ -393,7 +393,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Exam::Exam.ExamEffects
   sheet: {fileID: 8228679132595578440}
-  view: {fileID: 7199093720356852937}
   cameraShake: {fileID: 2163651621095025239}
   wrongShakeWidth: 0.15
   wrongShakeDuration: 0.35
@@ -444,7 +443,6 @@ MonoBehaviour:
   questionSize: 5
   overviewFill: 0.94
   moveDuration: 1.2
-  gradeMoveDuration: 0.6
   slowdown: 2.5
 --- !u!114 &2622580176905645748
 MonoBehaviour:

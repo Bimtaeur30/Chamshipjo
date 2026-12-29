@@ -230,7 +230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.ColorChangePattern
   displayName: "\uBE68\uAC04 X\uD45C (\uC815\uB2F5 \uC9C0\uD0A4\uAE30)"
   moods: 1
-  weight: 0
+  weight: 1
   minRound: 1
   inRush: 0
   rushIntro: 0
@@ -262,7 +262,7 @@ MonoBehaviour:
   fetchDepth: 7
   approachSpeed: 7
   drawTime: 1.1
-  questionTime: 1
+  maxMarks: 4
   giveUpScale: 1.5
   pushScale: 2
 --- !u!1 &850097777725163308
