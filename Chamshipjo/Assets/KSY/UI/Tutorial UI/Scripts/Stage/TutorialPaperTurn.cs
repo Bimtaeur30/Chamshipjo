@@ -85,7 +85,7 @@ namespace KSY.Tutorial
             page.localRotation = Quaternion.Euler(0f, -90f, 0f);
             Carry(left, page, grab, center);
 
-            // 새 시험지는 길이가 달라서 화면도 그만큼 더 물러난다. 요정과 손은 화면에서 같은 자리, 같은 크기로 남긴다.
+            // 새 시험지는 길이가 달라서 화면도 그만큼 더 물러난다. 요정과 손, 책상은 화면에서 같은 자리, 같은 크기로 남긴다.
             Vector3 heldAt = left.transform.position;
             Vector2 rightAt = right.Position, leftHome = left.HomePosition;
             float size = view.WholeSize(paper);
@@ -166,6 +166,7 @@ namespace KSY.Tutorial
             player.transform.localScale = playerScale * ratio;
             boss.LeftHand.transform.localScale = leftScale * ratio;
             boss.RightHand.transform.localScale = rightScale * ratio;
+            view.ScaleTable(ratio);
         }
 
         void Run(Vector2 position)

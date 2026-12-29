@@ -8,6 +8,12 @@ TextureImporter:
   - first:
       213: -6208515505549924280
     second: Desk_Background-Sheet_1
+  - first:
+      213: 4127730918264550913
+    second: Desk_Background-Sheet_FloorTile
+  - first:
+      213: 7350218846611093127
+    second: Desk_Background-Sheet_DeskTile
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -148,6 +154,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Desk_Background-Sheet_FloorTile
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 29
+        width: 432
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c5e0a7b93d24f680800000000000000
+      internalID: 4127730918264550913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desk_Background-Sheet_DeskTile
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 39
+        width: 326
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 6, y: 0, z: 6, w: 60}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e42b91f06ac5d380800000000000000
+      internalID: 7350218846611093127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -164,6 +214,8 @@ TextureImporter:
     nameFileIdTable:
       Desk_Background-Sheet_0: 3270854432854669062
       Desk_Background-Sheet_1: -6208515505549924280
+      Desk_Background-Sheet_DeskTile: 7350218846611093127
+      Desk_Background-Sheet_FloorTile: 4127730918264550913
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

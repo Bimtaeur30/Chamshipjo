@@ -1392,6 +1392,49 @@ namespace Exam.Tests
         }
 
         [Test]
+        public void Table_StaysInPlaceUnderThePaper_WhileTheCameraMoves()
+        {
+            var view = new SerializedObject(sheet.GetComponent<ExamCamera>());
+            foreach (Object o in AssetDatabase.LoadAllAssetsAtPath("Assets/OHY/Art_OHY/Desk_Background-Sheet.png"))
+            {
+                if (o.name.EndsWith("_DeskTile")) view.FindProperty("tableSprite").objectReferenceValue = o;
+                if (o.name.EndsWith("_FloorTile")) view.FindProperty("floorSprite").objectReferenceValue = o;
+            }
+            view.ApplyModifiedPropertiesWithoutUndo();
+
+            sheet.StartExam(new[] { Question(), Question(), Question() });
+            var desk = sheet.transform.Find("Desk").GetComponent<SpriteRenderer>();
+            var floor = desk.transform.Find("Floor").GetComponent<SpriteRenderer>();
+            Rect paper = sheet.Page.Area;
+            Bounds table = desk.bounds, ground = floor.bounds;
+            Assert.AreEqual(60f, table.size.x, 0.01f);
+            Assert.AreEqual(paper.yMax + 2f, table.max.y, 0.01f);
+            Assert.Less(table.min.y, Eye.transform.position.y - Eye.orthographicSize, "물러났을 때 책상의 아래쪽 끝이 보인다");
+            Assert.Greater(ground.size.x, Eye.orthographicSize * Eye.aspect * 2f, "물러났을 때 바닥이 모자란다");
+            Assert.Less(floor.sortingOrder, desk.sortingOrder);
+
+            Run(2.5f);
+            Assert.AreEqual(table, desk.bounds, "카메라가 움직여도 책상은 그대로 있어야 한다");
+            Assert.AreEqual(ground, floor.bounds);
+
+            sheet.StartExam(new[] { Question() });
+            Assert.AreEqual(60f, desk.bounds.size.x, 0.01f, "시험을 다시 시작해도 책상의 폭은 같아야 한다");
+            Assert.AreEqual(sheet.Page.Area.yMax + 2f, desk.bounds.max.y, 0.01f);
+
+            // 긴 시험지로 바꾸고 물러난 만큼 키우면 화면에서는 바꾸기 전과 같은 자리, 같은 크기여야 한다.
+            var camera = sheet.GetComponent<ExamCamera>();
+            float before = camera.WholeSize(sheet.Page.Area);
+            Vector2 topBefore = ((Vector2)desk.bounds.max - sheet.Page.Area.center) / before;
+            sheet.StartExam(new[] { Question(), Question(), Question() });
+            float after = camera.WholeSize(sheet.Page.Area);
+            camera.ScaleTable(after / before);
+            Vector2 topAfter = ((Vector2)desk.bounds.max - sheet.Page.Area.center) / after;
+            Assert.AreEqual(0f, Vector2.Distance(topBefore, topAfter), 1e-3f);
+            camera.ScaleTable(1f);
+            Assert.AreEqual(60f, desk.bounds.size.x, 0.01f);
+        }
+
+        [Test]
         public void InvalidQuestions_AreSkipped()
         {
             LogAssert.Expect(LogType.Error, new Regex("건너뜁니다"));

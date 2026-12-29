@@ -15,12 +15,25 @@ namespace Exam
         [SerializeField] Camera target;
         [Tooltip("시험지를 비추는 시네머신 카메라. 시험을 시작할 때 켜진다.")]
         [SerializeField] CinemachineCamera rig;
+        [Tooltip("화면에 늘 꽉 차게 따라다니는 책상 그림. 아래의 책상과 바닥을 넣으면 쓰지 않는다.")]
         [SerializeField] Sprite deskSprite;
         SpriteRenderer desk;
         [Tooltip("문제를 풀 때의 카메라 크기 (Orthographic Size)")]
         [SerializeField, Min(0.1f)] float questionSize = 5f;
         [Tooltip("전체를 보여줄 때 시험지가 화면에서 차지하는 비율")]
         [SerializeField, Range(0.1f, 1f)] float overviewFill = 0.94f;
+
+        [Header("제자리에 있는 책상과 바닥")]
+        [Tooltip("시험지 밑에 놓는 책상. 가운데를 세로로 반복해 시험지보다 길게 늘린다. 바닥과 함께 넣어야 쓴다.")]
+        [SerializeField] Sprite tableSprite;
+        [Tooltip("책상 밑에 반복해서 까는 바닥 무늬")]
+        [SerializeField] Sprite floorSprite;
+        [Tooltip("책상의 폭. 시험지의 폭은 18이다.")]
+        [SerializeField, Min(1f)] float tableWidth = 60f;
+        [Tooltip("시험지 위로 보이는 책상의 길이")]
+        [SerializeField, Min(0f)] float tableTop = 2f;
+        SpriteRenderer floor;
+        Rect tablePaper;
 
         [Header("이동")]
         [Tooltip("다가가거나 다음 문제로 내려가는 데 걸리는 시간(초)")]
@@ -60,6 +73,7 @@ namespace Exam
         public void SnapToWhole(Rect area)
         {
             TakeOver();
+            if (HasTable) SetTable(area, 1f);
             MoveToWhole(area, moveDuration);
             Tick(duration);
         }
@@ -89,13 +103,9 @@ namespace Exam
         // 메인 카메라가 시네머신 카메라를 따라가게 한다.
         void TakeOver()
         {
-            if (!desk && deskSprite)
-            {
-                desk = new GameObject("Desk").AddComponent<SpriteRenderer>();
-                desk.transform.SetParent(transform, false);
-                desk.sprite = deskSprite;
-                desk.sortingOrder = -10;
-            }
+            // 그림을 나중에 갈아 끼우면 반복해 그리는 크기가 어긋나므로 처음부터 쓸 그림으로 만든다.
+            Sprite backdrop = HasTable ? tableSprite : deskSprite;
+            if (!desk && backdrop) desk = NewBackdrop("Desk", transform, backdrop, -10);
             if (rig.gameObject.activeSelf) return;
 
             if (!Target.TryGetComponent(out CinemachineBrain _))
@@ -107,9 +117,59 @@ namespace Exam
             rig.gameObject.SetActive(true);
         }
 
+        bool HasTable => tableSprite && floorSprite;
+
+        static SpriteRenderer NewBackdrop(string name, Transform parent, Sprite sprite, int order)
+        {
+            var backdrop = new GameObject(name).AddComponent<SpriteRenderer>();
+            backdrop.transform.SetParent(parent, false);
+            backdrop.sprite = sprite;
+            backdrop.sortingOrder = order;
+            return backdrop;
+        }
+
+        /// <summary>
+        /// 책상과 바닥을 원래의 몇 배로 보일지. 길이가 다른 시험지로 바꾸면서 화면도 그만큼 더 물러날 때 쓴다.
+        /// 물러난 배율을 넣으면 바꾸기 전과 똑같아 보인다.
+        /// </summary>
+        public void ScaleTable(float ratio)
+        {
+            if (HasTable && desk) SetTable(tablePaper, ratio);
+        }
+
+        // 책상과 바닥을 시험지와 같은 공간에 놓는다. 카메라가 물러나면 시험지와 똑같이 작아진다.
+        // 시험지의 길이나 배율이 달라져도 무늬가 밀리지 않게 크기를 무늬 한 장 단위로 맞춘다.
+        void SetTable(Rect paper, float ratio)
+        {
+            tablePaper = paper;
+            // 바닥은 책상의 자식이라 도트 크기가 책상과 같다.
+            if (!floor) floor = NewBackdrop("Floor", desk.transform, floorSprite, -11);
+            Vector2 table = tableSprite.bounds.size, tile = floorSprite.bounds.size;
+            float scale = tableWidth / table.x, whole = WholeSize(paper);
+            desk.transform.localScale = Vector3.one * (scale * ratio);
+
+            // 책상의 아래쪽 끝은 전체를 볼 때도 화면 밖에 있다. 위쪽 테두리는 반복하지 않는다.
+            float edge = tableSprite.border.w / tableSprite.pixelsPerUnit, plank = table.y - edge;
+            float length = (paper.height / 2f + tableTop + whole * 2.2f) / scale;
+            length = edge + Mathf.Ceil((length - edge) / plank) * plank;
+            float top = paper.yMax + tableTop * ratio;
+            Spread(desk, new Vector2(table.x, length), new Vector2(paper.center.x, top - length * scale * ratio / 2f));
+
+            // 짝수 장을 깔면 시험지의 가운데가 언제나 무늬의 경계에 온다.
+            float half = whole * 4f / scale;
+            Spread(floor, new Vector2(Mathf.Ceil(half / tile.x) * tile.x, Mathf.Ceil(half / tile.y) * tile.y) * 2f, paper.center);
+        }
+
+        void Spread(SpriteRenderer backdrop, Vector2 size, Vector2 center)
+        {
+            backdrop.drawMode = SpriteDrawMode.Tiled;
+            backdrop.size = size;
+            backdrop.transform.position = new Vector3(center.x, center.y, transform.position.z);
+        }
+
         void LateUpdate()
         {
-            if (!desk || !rig.gameObject.activeInHierarchy || !Target) return;
+            if (HasTable || !desk || !rig.gameObject.activeInHierarchy || !Target) return;
             var plane = new Plane(Vector3.forward, transform.position);
             Vector3 Corner(float x, float y)
             {
