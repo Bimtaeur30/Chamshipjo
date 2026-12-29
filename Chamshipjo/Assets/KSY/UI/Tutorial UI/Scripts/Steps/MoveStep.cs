@@ -11,7 +11,7 @@ namespace KSY.Tutorial
         [SerializeField, TextArea] string intro = "[나]는 여기 있어!\n살금살금 날아 보자.";
         [SerializeField, TextArea] string move = "[W A S D]로\n노란 표시까지 날아가자.";
         [Tooltip("두 번째 표시부터 차례로 나오는 글.")]
-        [SerializeField, TextArea] string[] next = { "잘했어! 이번엔 [위로]!", "하나만 더!\n[오른쪽 아래]로 가자." };
+        [SerializeField, TextArea] string[] next = { "잘했어! 이번엔 위로!", "하나만 더!\n오른쪽 아래로 가자." };
 
         protected override IEnumerator Run()
         {
