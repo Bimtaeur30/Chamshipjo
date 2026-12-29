@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f845ebfc26729aa46820b0bf5029fdc2, type: 3}
   m_Name: GiantHand
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.WeaponDataSO
-  label: "\uAC70\uB300 \uC694\uC815\uC190  /  \uC9C0\uC18D \uBC00\uAE30"
+  label: "\uC644\uB2E4\uC758 \uD314  /  \uB04C\uACE0 \uB2E4\uB2C8\uAE30"
+  maxDurability: 4
   impulse: 1
-  reach: 2.5
+  reach: 5
   attackSpeed: 12
   holdTime: 0.06
   recovery: 0.14

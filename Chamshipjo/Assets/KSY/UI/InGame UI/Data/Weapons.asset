@@ -17,7 +17,7 @@ MonoBehaviour:
     displayName: "\ub9e8\uc190"
     icon: {fileID: 21300000, guid: 80e5be4fa21c8cad5c204f85e81a01d1, type: 3}
   - id: BaseballBat
-    displayName: "\ub098\ubb34\ubabd\ub465\uc774"
+    displayName: "\uc774\uc464\uc2dc\uac1c"
     icon: {fileID: 21300000, guid: f2f0eaa774b2ef8afc8f5a2cb08eb3a1, type: 3}
   - id: Clone
     displayName: "\ubd84\uc2e0"
@@ -32,5 +32,5 @@ MonoBehaviour:
     displayName: "\uc288\ud2b8"
     icon: {fileID: 21300000, guid: 3aed752610e3830587ddc1a3e1970604, type: 3}
   - id: GiantHand
-    displayName: "\uac70\ub300 \uc694\uc815\uc190"
+    displayName: "\uc644\ub2e4\uc758 \ud314"
     icon: {fileID: 21300000, guid: 46b06aad949b6a772d34467f2b3bfa7d, type: 3}

@@ -236,6 +236,7 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.5
+  openLines: []
   moveSpeed: 2.5
   glancesBeforeConvinced: 1
   glanceTime: 0.25
@@ -254,6 +255,19 @@ MonoBehaviour:
   harassRadius: 1.2
   doubtAfter: 2
   doubtTime: 0.7
+  decideLines:
+  - "\uC774\uAC70\uB2E4!"
+  - "\uB2F5\uC740 \uC774\uAC70\uC57C!"
+  - "\uC624, \uC774\uAC70\uB124!"
+  pushedLines:
+  - "\uC5B4? \uC190\uC774 \uBBF8\uB044\uB7EC\uC84C\uB098?"
+  - "\uC65C \uC790\uAFB8 \uBC00\uB9AC\uC9C0?"
+  - "\uC544, \uAC70\uAE30 \uC544\uB2C8\uB77C\uB2C8\uAE4C!"
+  - "\uC5F0\uD544\uC544, \uB9D0 \uC880 \uB4E4\uC5B4!"
+  doubtLines:
+  - "\uC5B4? \uC774\uAC8C \uC544\uB2CC\uAC00?"
+  - "\uC7A0\uAE50, \uB2E4\uC2DC \uC0DD\uAC01\uD574 \uBCF4\uC790."
+  - "\uC74C... \uB2E4\uB978 \uAC74\uAC00?"
   confirmTime: 3
   duration: 6
   maxOvertime: 4
@@ -262,12 +276,17 @@ MonoBehaviour:
   fetchDepth: 7
   pencilFlash: {fileID: 21300000, guid: 260597bf3cb424e41abbba7c902e240c, type: 3}
   showTime: 1
+  fetchLine: "\uD2C0\uB9B0 \uAC74 X \uCCD0\uC57C\uACA0\uB2E4!"
   approachSpeed: 7
   drawTime: 1.1
   maxMarks: 4
   giveUpScale: 1.5
   pushScale: 2
   crossedLine: "{0}\uBC88\uC740 \uC808\uB300 \uB2F5\uC774 \uC544\uB2C8\uC57C!"
+  blockedLines:
+  - "\uC5B4? \uC65C \uC548 \uADF8\uC5B4\uC838?"
+  - "\uC0C9\uC5F0\uD544\uC774 \uC65C \uC774\uB798?"
+  - "\uC5D0\uC774, \uC090\uB6A4\uC5B4\uC84C\uB124."
 --- !u!1 &850097777725163308
 GameObject:
   m_ObjectHideFlags: 0
@@ -320,6 +339,7 @@ MonoBehaviour:
   rushIntro: 5
   damage: 1
   shake: 2
+  openLines: []
   fist: {fileID: 21300000, guid: 4463b589d3e1b2c4388d4cd4017be17d, type: 3}
   count: 2
   squeezeTime: 4.5
@@ -380,6 +400,10 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.5
+  openLines:
+  - "\uB458 \uC911 \uD558\uB098\uC778\uB370..."
+  - "\uC774\uAC70 \uC544\uB2C8\uBA74 \uC800\uAC74\uB370..."
+  - "\uC544, \uD5F7\uAC08\uB824!"
   moveSpeed: 2.5
   glancesBeforeConvinced: 1
   glanceTime: 0.25
@@ -398,6 +422,19 @@ MonoBehaviour:
   harassRadius: 1.2
   doubtAfter: 2
   doubtTime: 0.7
+  decideLines:
+  - "\uC774\uAC70\uB2E4!"
+  - "\uB2F5\uC740 \uC774\uAC70\uC57C!"
+  - "\uC624, \uC774\uAC70\uB124!"
+  pushedLines:
+  - "\uC5B4? \uC190\uC774 \uBBF8\uB044\uB7EC\uC84C\uB098?"
+  - "\uC65C \uC790\uAFB8 \uBC00\uB9AC\uC9C0?"
+  - "\uC544, \uAC70\uAE30 \uC544\uB2C8\uB77C\uB2C8\uAE4C!"
+  - "\uC5F0\uD544\uC544, \uB9D0 \uC880 \uB4E4\uC5B4!"
+  doubtLines:
+  - "\uC5B4? \uC774\uAC8C \uC544\uB2CC\uAC00?"
+  - "\uC7A0\uAE50, \uB2E4\uC2DC \uC0DD\uAC01\uD574 \uBCF4\uC790."
+  - "\uC74C... \uB2E4\uB978 \uAC74\uAC00?"
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -456,6 +493,7 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1.2
+  openLines: []
   count: 1
   spitGap: 0.45
   ball: {fileID: 21300000, guid: cde1b81066f829e4db506131b22244cf, type: 3}
@@ -524,6 +562,7 @@ MonoBehaviour:
   rushIntro: 2
   damage: 1
   shake: 0.5
+  openLines: []
   ready: {fileID: 21300000, guid: 02516935bb9350d40be4ab134617f4c9, type: 3}
   release: {fileID: 21300000, guid: 3c59444e8397a534eb9b95e1048978d1, type: 3}
   shots: 1
@@ -687,6 +726,11 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1
+  openLines:
+  - "\uC544, \uBAA8\uAE30 \uC9C4\uC9DC \uC5F4\uBC1B\uB124!"
+  - "\uC774 \uBAA8\uAE30\uAC00 \uC9C4\uC9DC!"
+  - "\uBAA8\uAE30\uC57C.. \uAC00\uB9CC\uD788 \uC880 \uC788\uC5B4"
+  - "\uC7A1\uD788\uAE30\uB9CC \uD574\uBD10 \uC774 \uBAA8\uAE30!"
   aimAtPlayer: 1
   count: 2
   radius: 1.6
@@ -745,6 +789,7 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.5
+  openLines: []
   moveSpeed: 2.5
   glancesBeforeConvinced: 1
   glanceTime: 0.25
@@ -763,6 +808,19 @@ MonoBehaviour:
   harassRadius: 1.2
   doubtAfter: 2
   doubtTime: 0.7
+  decideLines:
+  - "\uC774\uAC70\uB2E4!"
+  - "\uB2F5\uC740 \uC774\uAC70\uC57C!"
+  - "\uC624, \uC774\uAC70\uB124!"
+  pushedLines:
+  - "\uC5B4? \uC190\uC774 \uBBF8\uB044\uB7EC\uC84C\uB098?"
+  - "\uC65C \uC790\uAFB8 \uBC00\uB9AC\uC9C0?"
+  - "\uC544, \uAC70\uAE30 \uC544\uB2C8\uB77C\uB2C8\uAE4C!"
+  - "\uC5F0\uD544\uC544, \uB9D0 \uC880 \uB4E4\uC5B4!"
+  doubtLines:
+  - "\uC5B4? \uC774\uAC8C \uC544\uB2CC\uAC00?"
+  - "\uC7A0\uAE50, \uB2E4\uC2DC \uC0DD\uAC01\uD574 \uBCF4\uC790."
+  - "\uC74C... \uB2E4\uB978 \uAC74\uAC00?"
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -772,6 +830,9 @@ MonoBehaviour:
   firstBeat: 0.08
   lastBeat: 0.5
   hopSpeed: 4
+  song:
+  - "\uC5B4\uB290 \uAC83\uC744 \uACE0\uB97C\uAE4C\uC694~"
+  - "\uC54C\uC544\uB9DE\uD600 \uBCF4\uC138\uC694~"
 --- !u!1 &2263792909009682851
 GameObject:
   m_ObjectHideFlags: 0
@@ -824,6 +885,7 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.5
+  openLines: []
   moveSpeed: 2.5
   glancesBeforeConvinced: 1
   glanceTime: 0.25
@@ -842,6 +904,19 @@ MonoBehaviour:
   harassRadius: 1.2
   doubtAfter: 2
   doubtTime: 0.7
+  decideLines:
+  - "\uC774\uAC74 \uD655\uC2E4\uD574!"
+  - "\uC774\uAC70 \uC5B4\uC81C \uACF5\uBD80\uD588\uC5B4!"
+  - "\uB108\uBB34 \uC26C\uC6B4\uB370?"
+  pushedLines:
+  - "\uC5B4? \uC190\uC774 \uBBF8\uB044\uB7EC\uC84C\uB098?"
+  - "\uC65C \uC790\uAFB8 \uBC00\uB9AC\uC9C0?"
+  - "\uC544, \uAC70\uAE30 \uC544\uB2C8\uB77C\uB2C8\uAE4C!"
+  - "\uC5F0\uD544\uC544, \uB9D0 \uC880 \uB4E4\uC5B4!"
+  doubtLines:
+  - "\uC5B4? \uC774\uAC8C \uC544\uB2CC\uAC00?"
+  - "\uC7A0\uAE50, \uB2E4\uC2DC \uC0DD\uAC01\uD574 \uBCF4\uC790."
+  - "\uC74C... \uB2E4\uB978 \uAC74\uAC00?"
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -893,13 +968,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PencilStabPattern
   displayName: "\uC5F0\uD544 \uCF55\uCF55 \u2192 \uBC15\uD798"
-  moods: 3
+  moods: -1
   weight: 1
   minRound: 1
   inRush: 0
   rushIntro: 0
   damage: 1
   shake: 0.3
+  openLines:
+  - "\uC774 \uBAA8\uAE30, \uCF55 \uCC0D\uC5B4 \uC8FC\uB9C8!"
+  - "\uBAA8\uAE30\uB188. \uCF55\uCF55 \uCC14\uB7EC \uC8FC\uB9C8!"
+  - "\uAC81\uB098 \uAC70\uC2AC\uB9AC\uB124. \uBAA8\uAE30"
+  - "\uC5D0\uC787 \uC65C \uC548\uC8FD\uC5B4!"
   aimAtPlayer: 1
   count: 2
   radius: 0.6
@@ -965,6 +1045,9 @@ MonoBehaviour:
   rushIntro: 10
   damage: 1
   shake: 2.8
+  openLines:
+  - "\uB450 \uC190\uC774\uBA74 \uBABB \uD53C\uD558\uC9C0!"
+  - "\uC5B4\uB514 \uD55C\uBC88 \uB9C9\uC544\uBD10\uB77C"
   fist: {fileID: 21300000, guid: 4463b589d3e1b2c4388d4cd4017be17d, type: 3}
   print: {fileID: 21300000, guid: d03e4800c8a18f146955cde3d899cfcb, type: 3}
   count: 1
@@ -1379,6 +1462,10 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.3
+  openLines:
+  - "\uC774\uAC83\uB9CC \uB9DE\uD788\uBA74 100\uC810!"
+  - "\uB9C8\uC9C0\uB9C9\uC774\uC57C, \uC9D1\uC911!"
+  - "\uC81C\uBC1C \uB9DE\uC544\uB77C!"
   aimAtPlayer: 1
   count: 2
   radius: 0.6
@@ -1451,6 +1538,7 @@ MonoBehaviour:
   rushIntro: 3
   damage: 1
   shake: 1
+  openLines: []
   ready: {fileID: 21300000, guid: 02516935bb9350d40be4ab134617f4c9, type: 3}
   release: {fileID: 21300000, guid: 3c59444e8397a534eb9b95e1048978d1, type: 3}
   volleys: 2
@@ -1514,7 +1602,12 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1
-  aimAtPlayer: 0
+  openLines:
+  - "\uC790\uAFB8 \uBAA8\uAE30\uAC00 \uAF2C\uC774\uB124!"
+  - "\uC6EC \uBAA8\uAE30\uC57C?"
+  - "\uC800\uB9AC \uAC00!"
+  - "\uC5D0\uC787!"
+  aimAtPlayer: 1
   count: 1
   radius: 1.6
   warnTime: 1.2
@@ -1572,6 +1665,7 @@ MonoBehaviour:
   rushIntro: 4
   damage: 1
   shake: 1.2
+  openLines: []
   count: 2
   radius: 1.8
   warnTime: 4
@@ -1693,6 +1787,10 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1.2
+  openLines:
+  - "\uBAA8\uAE30\uAC00 \uC544\uC9C1\uB3C4 \uC788\uC5B4?!"
+  - "\uB0A9\uC791\uD558\uAC8C \uD574 \uC8FC\uB9C8!"
+  - "\uC800\uB9AC \uAC00\uB77C\uB2C8\uAE4C!"
   count: 1
   warnTime: 1
   comboWarnTime: 0.8
@@ -1741,13 +1839,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.SweepPattern
   displayName: "\uC190 \uD729\uC4F8\uAE30 \u2192 \uB55C\uC9C8"
-  moods: 3
+  moods: -1
   weight: 1.2
   minRound: 1
   inRush: 0
   rushIntro: 0
   damage: 1
   shake: 0.6
+  openLines:
+  - "\uC800\uB9AC \uBE44\uCF1C!"
+  - "\uBAA8\uAE30 \uB54C\uBB38\uC5D0 \uBABB\uCC38\uACA0\uB2E4. \uC2F9 \uC4F8\uC5B4 \uBC84\uB824\uC57C\uC9C0!"
+  - "\uBAA8\uAE30 \uC4F8\uC5B4\uBC84\uB9AC\uACA0\uC5B4!"
   reach: 0.75
   laneHeight: 1.6
   hitWidth: 2.6
@@ -1817,6 +1919,7 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.3
+  openLines: []
   aimAtPlayer: 1
   count: 2
   radius: 0.6
@@ -1882,6 +1985,7 @@ MonoBehaviour:
   rushIntro: 9
   damage: 1
   shake: 0.5
+  openLines: []
   ready: {fileID: 21300000, guid: 02516935bb9350d40be4ab134617f4c9, type: 3}
   release: {fileID: 21300000, guid: 3c59444e8397a534eb9b95e1048978d1, type: 3}
   shots: 3
@@ -1951,6 +2055,9 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1.2
+  openLines:
+  - "\uD55C \uBC88 \uB354!"
+  - "\uC544\uC9C1\uB3C4 \uC788\uC5B4?!"
   count: 2
   warnTime: 1
   comboWarnTime: 0.8
@@ -2006,6 +2113,7 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1.2
+  openLines: []
   count: 2
   spitGap: 0.45
   ball: {fileID: 21300000, guid: cde1b81066f829e4db506131b22244cf, type: 3}
@@ -2074,6 +2182,9 @@ MonoBehaviour:
   rushIntro: 8
   damage: 1
   shake: 2.8
+  openLines:
+  - "\uD558\uB098, \uB458, \uC14B!"
+  - "\uC73C\uC544\uC544\uC544!"
   fist: {fileID: 21300000, guid: 4463b589d3e1b2c4388d4cd4017be17d, type: 3}
   print: {fileID: 21300000, guid: d03e4800c8a18f146955cde3d899cfcb, type: 3}
   count: 3
@@ -2229,6 +2340,10 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.8
+  openLines:
+  - "\uBAA8\uAE30 \uB54C\uBB38\uC5D0 \uC9D1\uC911\uC774 \uC548 \uB3FC!"
+  - "\uC5B4\uB51C \uB3C4\uB9DD\uAC00!"
+  - "\uBB38\uC81C \uD478\uB294\uB370 \uBC29\uD574\uD558\uC9C0 \uB9C8!"
   liftedPosition: {x: 5.5, y: -1}
   liftTime: 0.35
   radius: 1.4
@@ -2286,6 +2401,7 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1.2
+  openLines: []
   count: 3
   spitGap: 0.45
   ball: {fileID: 21300000, guid: cde1b81066f829e4db506131b22244cf, type: 3}
@@ -2354,6 +2470,10 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.3
+  openLines:
+  - "\uC544 \uC2DC\uD5D8 \uB108\uBB34 \uC9C0\uB8E8\uD574. \uCC22\uC5B4\uBC84\uB824\uC57C\uACA0\uC5B4."
+  - "\uC774 \uBC8C\uB808 \uB54C\uBB38\uC5D0 \uB108\uBB34 \uAC70\uC2AC\uB9AC\uB124"
+  - "\uC2EC\uC2EC\uD558\uB2E4."
   scribbles: 2
   shapes: 000000000100000002000000030000000400000005000000i
   drawSpeed: 15
@@ -2415,6 +2535,10 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.5
+  openLines:
+  - "\uD760... \uBB50\uAC00 \uB2F5\uC774\uC9C0?"
+  - "\uC5B4\uB514 \uBCF4\uC790..."
+  - "\uC774\uAC74 \uC54C \uAC83 \uAC19\uC740\uB370..."
   moveSpeed: 2.5
   glancesBeforeConvinced: 1
   glanceTime: 0.25
@@ -2433,6 +2557,19 @@ MonoBehaviour:
   harassRadius: 1.2
   doubtAfter: 2
   doubtTime: 0.7
+  decideLines:
+  - "\uC774\uAC70\uB2E4!"
+  - "\uB2F5\uC740 \uC774\uAC70\uC57C!"
+  - "\uC624, \uC774\uAC70\uB124!"
+  pushedLines:
+  - "\uC5B4? \uC190\uC774 \uBBF8\uB044\uB7EC\uC84C\uB098?"
+  - "\uC65C \uC790\uAFB8 \uBC00\uB9AC\uC9C0?"
+  - "\uC544, \uAC70\uAE30 \uC544\uB2C8\uB77C\uB2C8\uAE4C!"
+  - "\uC5F0\uD544\uC544, \uB9D0 \uC880 \uB4E4\uC5B4!"
+  doubtLines:
+  - "\uC5B4? \uC774\uAC8C \uC544\uB2CC\uAC00?"
+  - "\uC7A0\uAE50, \uB2E4\uC2DC \uC0DD\uAC01\uD574 \uBCF4\uC790."
+  - "\uC74C... \uB2E4\uB978 \uAC74\uAC00?"
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -2489,6 +2626,10 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 0.5
+  openLines:
+  - "\uC5D0\uB77C, \uBAA8\uB974\uACA0\uB2E4!"
+  - "\uB208 \uAC10\uACE0 \uCC0D\uC790!"
+  - "\uCC0D\uB294 \uAC83\uB3C4 \uC2E4\uB825\uC774\uC9C0!"
   moveSpeed: 2.5
   glancesBeforeConvinced: 1
   glanceTime: 0.25
@@ -2507,6 +2648,19 @@ MonoBehaviour:
   harassRadius: 1.2
   doubtAfter: 2
   doubtTime: 0.7
+  decideLines:
+  - "\uC774\uAC70\uB2E4!"
+  - "\uB2F5\uC740 \uC774\uAC70\uC57C!"
+  - "\uC624, \uC774\uAC70\uB124!"
+  pushedLines:
+  - "\uC5B4? \uC190\uC774 \uBBF8\uB044\uB7EC\uC84C\uB098?"
+  - "\uC65C \uC790\uAFB8 \uBC00\uB9AC\uC9C0?"
+  - "\uC544, \uAC70\uAE30 \uC544\uB2C8\uB77C\uB2C8\uAE4C!"
+  - "\uC5F0\uD544\uC544, \uB9D0 \uC880 \uB4E4\uC5B4!"
+  doubtLines:
+  - "\uC5B4? \uC774\uAC8C \uC544\uB2CC\uAC00?"
+  - "\uC7A0\uAE50, \uB2E4\uC2DC \uC0DD\uAC01\uD574 \uBCF4\uC790."
+  - "\uC74C... \uB2E4\uB978 \uAC74\uAC00?"
   confirmTime: 3
   duration: 7
   maxOvertime: 4
@@ -2567,6 +2721,7 @@ MonoBehaviour:
   rushIntro: 7
   damage: 1
   shake: 1.2
+  openLines: []
   ready: {fileID: 21300000, guid: 02516935bb9350d40be4ab134617f4c9, type: 3}
   release: {fileID: 21300000, guid: 3c59444e8397a534eb9b95e1048978d1, type: 3}
   shots: 2
@@ -2685,6 +2840,12 @@ MonoBehaviour:
   mood:
     calmBeforeAnnoyed: 2
     threshold: 100
+  chatGap: 3
+  caughtLines:
+  - "\uC7A1\uC558\uB2E4!"
+  - "\uB9DE\uC558\uC9C0?"
+  - "\uBA85\uC911!"
+  - "\uBAA8\uAE30 \uC8FC\uC81C\uC5D0!"
   maxHealth: 250
 --- !u!114 &8683241514567042764
 MonoBehaviour:
@@ -3253,6 +3414,9 @@ MonoBehaviour:
   rushIntro: 0
   damage: 1
   shake: 1.2
+  openLines:
+  - "\uC774 \uBAA8\uAE30\uAC00 \uB05D\uAE4C\uC9C0!"
+  - "\uC880 \uB9DE\uC544\uB77C!"
   count: 3
   warnTime: 1
   comboWarnTime: 0.8
@@ -3308,6 +3472,7 @@ MonoBehaviour:
   rushIntro: 6
   damage: 1
   shake: 1.5
+  openLines: []
   fist: {fileID: 21300000, guid: 4463b589d3e1b2c4388d4cd4017be17d, type: 3}
   count: 2
   warnTime: 1.6
@@ -3369,6 +3534,9 @@ MonoBehaviour:
   rushIntro: 1
   damage: 1
   shake: 2.8
+  openLines:
+  - "\uC8FC\uBA39 \uB9DB \uC880 \uBD10\uB77C!"
+  - "\uC774\uC58D!"
   fist: {fileID: 21300000, guid: 4463b589d3e1b2c4388d4cd4017be17d, type: 3}
   print: {fileID: 21300000, guid: d03e4800c8a18f146955cde3d899cfcb, type: 3}
   count: 1

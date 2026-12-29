@@ -28,6 +28,9 @@ namespace Chamshipjo.Boss
         [SerializeField, Min(0f)] protected float damage = 1f;
         [SerializeField, Min(0f), Tooltip("타격 때 카메라 흔들림. 0이면 안 흔들림")] protected float shake = 0.5f;
 
+        [Header("대사")]
+        [SerializeField, Tooltip("패턴을 시작하며 이 중 하나를 말한다. 비우면 안 한다")] string[] openLines;
+
         public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;
         public BossMood Moods => moods;
         public float Weight => weight;
@@ -45,10 +48,16 @@ namespace Chamshipjo.Boss
 
         public IEnumerator Run(BossContext ctx)
         {
+            OpenTalk(ctx);
             yield return Telegraph(ctx);
             yield return Strike(ctx);
             yield return Recover(ctx);
         }
+
+        protected bool HasOpenLines => openLines != null && openLines.Length > 0;
+
+        /// <summary>시작하며 하는 말.</summary>
+        protected virtual void OpenTalk(BossContext ctx) => ctx.Chat(openLines);
 
         /// <summary>요정의 무기로 밀고 당길 수 있는 물건. 움직이는 것은 패턴이 매 프레임 Step 으로 해야 한다.</summary>
         protected internal static PencilTip Pushable(BossContext ctx, string name, Vector2 position, float radius)

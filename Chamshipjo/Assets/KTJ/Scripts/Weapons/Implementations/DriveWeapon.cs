@@ -17,6 +17,7 @@ namespace KTJ
         Color tint;
         LineRenderer cable;
         const int Sections = 16;
+        const float PullSpeed = 10;
 
         protected override void Awake()
         {
@@ -86,6 +87,18 @@ namespace KTJ
             float back = (Elapsed - duration) / (Data.recovery + .065f);
             if (back >= 1) Cancel();
             else Follow(Vector2.Lerp(Origin + Forward * Reach, Owner.position, Mathf.SmoothStep(0, 1, back)));
+        }
+
+        protected override void Carry(Vector2 position, float dt)
+        {
+            Vector2 toOwner = (Vector2)Owner.position - position;
+            if (TravelDone || toOwner.magnitude <= .65f)
+            {
+                Finish(position);
+                return;
+            }
+            // 요정 바로 앞을 목표로 잡아서 뒤로 넘어가지 않는다.
+            Move(position, (Vector2)Owner.position - toOwner.normalized * .5f, PullSpeed, 8, dt);
         }
 
         protected override void Follow(Vector2 end)
