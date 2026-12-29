@@ -113,7 +113,7 @@ namespace Chamshipjo.Boss
             ctx.Shake(1.4f);
             fx.Flash(0.6f);
             fx.HitStop(0.09f);
-            fx.Shockwave(point, 2.6f, new Color(1f, 0.6f, 0.1f, 1f));
+            fx.Smoke(point, 9, 1.4f);
             fx.Scraps(point, Vector2.up, 16, 1.3f);
             yield return null;
         }

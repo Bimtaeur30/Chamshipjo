@@ -118,13 +118,23 @@ namespace Chamshipjo.Boss
         public void Shockwave(Vector2 position, float radius, Color color) =>
             Emit(shockwave, position, Vector2.zero, radius * 2f, 0.25f, color, 0f, 0f);
 
-        /// <summary>손바닥이 닿을 때 바닥을 따라 퍼지는 연기. 그림이 퍼지는 동작을 가지고 있어 한 장을 제자리에 튼다.</summary>
-        public void Smoke(Vector2 position, float power)
+        /// <summary>
+        /// 연기가 팍 터진다. 도트 크기(18PPU)가 어긋나지 않게 확대하지 않고,
+        /// 원본 크기(32px) 여러 덩이를 둘레에 흩어 터뜨린다.
+        /// </summary>
+        public void Smoke(Vector2 position, int count, float radius)
         {
-            // 손 밑에 깔리므로 손 밖으로 삐져나오게 3배(정수배)로 키운다. 접지점은 그림 아래에서 1/4.
-            float size = 32f / 18f * 3f;
-            Emit(smoke, position + Vector2.up * (size * 0.25f), Vector2.zero, size * power, 0.33f,
-                new Color(0.62f, 0.6f, 0.58f, 1f), 0f, 0f);
+            const float size = 32f / 18f;
+            for (int i = 0; i < count; i++)
+            {
+                float angle = (i + Random.Range(-0.3f, 0.3f)) * Mathf.PI * 2f / count;
+                var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * 0.7f);
+                var at = position + direction * (radius * Random.Range(0.5f, 1f));
+                // 도트 격자에 맞춰 놓는다.
+                at = new Vector2(Mathf.Round(at.x * 18f), Mathf.Round(at.y * 18f)) / 18f;
+                Emit(smoke, at, direction * 1.2f, size, Random.Range(0.28f, 0.42f),
+                    new Color(0.56f, 0.53f, 0.52f, 1f), 0f, 0f);
+            }
         }
 
         ParticleSystem Spawn(ParticleSystem prefab) => prefab ? Instantiate(prefab, transform) : null;

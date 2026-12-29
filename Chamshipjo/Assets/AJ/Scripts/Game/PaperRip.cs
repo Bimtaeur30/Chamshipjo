@@ -9,7 +9,7 @@ namespace Chamshipjo.Game
     /// <summary>
     /// 화가 폭발한 학생이 왼손으로 시험지 윗부분을 붙잡고, 오른손으로 끌어내려 부우욱 찢는다.
     /// 시험지(CHG)는 건드리지 않고, 그 순간의 화면을 찍어 두 조각으로 나눠 벌린다. 연출 동안 시간은 멈춘다.
-    /// 찢은 조각은 쓸어 모아 구겨서 화면 밖으로 던진다. 그 뒤 게임을 잇기 위해 새 시험지가 올라온다.
+    /// 찢은 조각은 쓸어 모아 구겨서 책상 밖으로 치운다. 끝나면 시험지 없는 빈 책상이 남는다(보스 러시 자리).
     /// </summary>
     public class PaperRip : MonoBehaviour
     {
@@ -48,6 +48,9 @@ namespace Chamshipjo.Game
         readonly Sprite[] balls = new Sprite[3];
 
         public bool Playing { get; private set; }
+        /// <summary>시험지를 다 치운 뒤. 빈 책상 위에서 다음 단계를 시작하면 된다.</summary>
+        public event System.Action Finished;
+        readonly List<Object> table = new();   // 끝난 뒤에도 남는 책상
 
         public void Setup(BossController bossController, Transform fairy)
         {
@@ -112,9 +115,10 @@ namespace Chamshipjo.Game
 
             yield return Crumple();
             yield return Throw();
-            yield return NewSheet();
+            yield return Animate(0.4f, k => { });
 
-            Finish();
+            Finish(true);
+            Finished?.Invoke();
         }
 
         /// <summary>손날로 두 조각을 가운데로 쓸어 모은 뒤, 위아래로 감싸 쥐고 점점 꽉 구긴다.</summary>
@@ -133,17 +137,16 @@ namespace Chamshipjo.Game
                     Fist(i, from[i] + new Vector2(Side(i) * 3f, -2f) * (k * k), Lean(i, 30f + 30f * k), 1f, 0f);
             });
             var sweeping = new SpriteRenderer[2];
-            var sweepSprite = boss.Vfx ? boss.Vfx.Sweep : null;
+            var sweepSprite = boss.Vfx ? boss.Vfx.OpenHand : null;   // left_hand_back_long: 손등이 보인다
             for (int i = 0; i < 2; i++)
             {
                 if (fists[i]) fists[i].enabled = false;
                 sweeping[i] = Hand("Sweep", sweepSprite, 30);
                 sweeping[i].flipX = i == 1;    // 반대쪽 손
-                sweeping[i].flipY = true;      // 엄지가 아래로
             }
 
             // 2. 두 번에 걸쳐 쓸어 모은다.
-            float[] reach = { 7.5f, 4.2f, 5.2f, 1.4f };     // 가운데에서 손까지 거리
+            float[] reach = { 8.3f, 5f, 6f, 2.2f };     // 가운데에서 손까지 거리
             float[] gathered = { 0f, 0.5f, 0.5f, 0.95f };
             for (int step = 0; step < 3; step++)
             {
@@ -157,7 +160,7 @@ namespace Chamshipjo.Game
                     for (int i = 0; i < 2; i++)
                     {
                         sweeping[i].transform.position = ballAt + new Vector2(Side(i) * distance, -0.3f);
-                        sweeping[i].transform.rotation = Quaternion.Euler(0f, 0f, -Side(i) * (push ? 6f - 16f * move : -8f));
+                        sweeping[i].transform.rotation = Quaternion.Euler(0f, 0f, Side(i) * (90f - (push ? 6f - 16f * move : -8f)));
                     }
                 });
                 if (!push) continue;
@@ -179,77 +182,123 @@ namespace Chamshipjo.Game
                 Cup(ballAt, Mathf.Lerp(5f, 1.5f, 1f - (1f - k) * (1f - k)), 1.1f, 0f, 0f);
             });
 
-            // 4. 점점 더 꽉. 두 손이 조여 들고 뭉치가 작아지며 화면이 다가간다.
-            float nextScrap = 0f;
-            yield return Animate(1.6f, k =>
-            {
-                float tight = Mathf.SmoothStep(0f, 1f, k);
-                var shiver = Random.insideUnitCircle * (0.02f + 0.08f * tight);
-                float size = Mathf.Lerp(2.1f, 1.15f, tight);
-                paperBall.sprite = balls[Mathf.Min(2, (int)((1f - k) * 3f))];
-                paperBall.transform.position = ballAt + shiver;
-                paperBall.transform.localScale = new Vector3(size * (1f + 0.08f * tight), size * (1f - 0.1f * tight), 1f);
-                // 위아래 손이 서로 엇갈리게 비비며 조인다.
-                float rub = Mathf.Sin(k * Mathf.PI * 5f) * (1f - 0.6f * k);
-                Cup(ballAt + shiver, Mathf.Lerp(1.5f, 0.25f, tight), Mathf.Lerp(1.1f, 0.95f, tight), rub, 0.02f + 0.08f * tight);
-                if (desk) desk.Zoom = Mathf.Lerp(0.98f, 0.66f, tight);
-                shake = Mathf.Max(shake, 0.14f * tight);
-                if ((nextScrap -= Time.unscaledDeltaTime) > 0f) return;
-                nextScrap = Mathf.Lerp(0.22f, 0.07f, k);
-                Burst(0.5f, 1);
-            });
-            Hit(0.9f, 0.3f);
-            yield return Animate(0.15f, k => { });
+            // 4. 세 단계로 구긴다: 손바닥으로 두 번 조이고, 마지막엔 주먹을 쥐고 누른다.
+            for (int stage = 0; stage < 3; stage++)
+                yield return Squeeze(stage);
+            Hit(1f, 0.35f);
+            yield return Animate(0.18f, k => { });
         }
 
-        /// <summary>받친 손이 뭉치를 당겼다가 옆으로 던진다. 놓는 순간 손이 펴진다.</summary>
+        IEnumerator Squeeze(int stage)
+        {
+            float[] size = { 2.1f, 1.75f, 1.45f, 1.1f };
+            float[] zoom = { 0.98f, 0.88f, 0.78f, 0.66f };
+            float[] gap = { 1.5f, 1f, 0.5f };
+            bool fist = stage == 2;
+            if (fist)
+            {
+                cupTop.enabled = cupBottom.enabled = false;
+                if (fists[0]) fists[0].enabled = true;
+                if (fists[1]) fists[1].enabled = true;
+            }
+            Hit(0.45f + 0.25f * stage, 0.15f + 0.1f * stage);
+            Burst(0.5f, 4 + 3 * stage);
+            paperBall.sprite = balls[2 - stage];
+
+            float nextScrap = 0f;
+            yield return Animate(fist ? 0.6f : 0.5f, k =>
+            {
+                // 콱 조였다가 잠깐 버틴다.
+                float squeeze = 1f - Mathf.Pow(1f - Mathf.Clamp01(k * 1.8f), 3f);
+                var shiver = Random.insideUnitCircle * (0.03f + 0.04f * stage);
+                float ball = Mathf.Lerp(size[stage], size[stage + 1], squeeze);
+                paperBall.transform.position = ballAt + shiver;
+                paperBall.transform.localScale = new Vector3(ball * (1f + 0.07f * squeeze), ball * (1f - 0.08f * squeeze), 1f);
+                if (fist)
+                {
+                    // 왼 주먹은 위에서, 오른 주먹은 아래에서 비스듬히 맞물린다.
+                    float distance = Mathf.Lerp(2.6f, 0.75f, squeeze);
+                    var diagonal = new Vector2(-0.7f, 0.7f) * distance;
+                    Fist(0, ballAt + shiver + diagonal, -135f, 1f, 0.04f);
+                    Fist(1, ballAt + shiver - diagonal, 45f, 1f, 0.04f);
+                }
+                else
+                {
+                    Cup(ballAt + shiver, Mathf.Lerp(gap[stage], gap[stage + 1], squeeze),
+                        Mathf.Lerp(1.1f, 1f, squeeze), Mathf.Sin(k * Mathf.PI * 3f) * (1f - k), 0.03f);
+                }
+                if (desk) desk.Zoom = Mathf.Lerp(zoom[stage], zoom[stage + 1], squeeze);
+                if ((nextScrap -= Time.unscaledDeltaTime) > 0f) return;
+                nextScrap = 0.09f;
+                Burst(0.5f, 1);
+            });
+        }
+
+        /// <summary>오른 주먹을 크게 당겼다가 질러 뭉치를 왼쪽 책상 밖으로 날려버린다.</summary>
         IEnumerator Throw()
         {
             var start = ballAt;
-            var windup = ballAt + new Vector2(2.4f, -0.5f);
-            var release = ballAt + new Vector2(-1.6f, 0.6f);
-            var topFrom = (Vector2)cupTop.transform.position;
+            var fistFrom = new[] { (Vector2)fists[0].transform.position, (Vector2)fists[1].transform.position };
 
-            yield return Animate(0.36f, k =>
+            var wait = start + new Vector2(4.4f, 0.3f);       // 옆에서 잠깐 겨눈 자리
+            var back = start + new Vector2(7.2f, 0.5f);       // 뒤로 크게 당긴 자리
+            var impact = start + new Vector2(1.1f, 0f);       // 주먹이 뭉치에 박히는 자리
+            var through = start + new Vector2(-1.4f, -0.1f);  // 밀고 나간 자리
+            var enter = start + new Vector2(14f, 0.5f);
+
+            // 왼 주먹은 빠지고, 오른 주먹이 뭉치 오른쪽에서 겨눈다 (90도 = 팔이 오른쪽).
+            yield return Animate(0.34f, k =>
             {
-                float pull = Mathf.SmoothStep(0f, 1f, k);
-                var at = Vector2.Lerp(start, windup, pull);
-                paperBall.transform.position = at + Random.insideUnitCircle * 0.05f;
-                paperBall.transform.localScale = Vector3.one * 1.15f;
-                cupBottom.transform.position = at + new Vector2(-0.45f, -0.25f);
-                cupBottom.transform.rotation = Quaternion.Euler(0f, 0f, -18f * pull);
-                // 덮던 손은 놓고 빠진다.
-                cupTop.transform.position = topFrom + new Vector2(-6f, 2f) * pull;
-                if (desk) desk.Zoom = Mathf.Lerp(0.66f, 0.95f, pull);
+                float ease = Mathf.SmoothStep(0f, 1f, k);
+                Fist(0, fistFrom[0] + new Vector2(-5f, 4f) * ease, -135f, 1f, 0f);
+                Fist(1, Vector2.Lerp(fistFrom[1], wait, ease), Mathf.Lerp(45f, 90f, ease), 1f, 0f);
+                if (desk) desk.Zoom = Mathf.Lerp(0.66f, 1f, ease);
+            });
+            if (fists[0]) fists[0].enabled = false;
+
+            // 부들부들 당겼다가
+            yield return Animate(0.3f, k =>
+            {
+                float ease = 1f - (1f - k) * (1f - k);
+                Fist(1, Vector2.Lerp(wait, back, ease), 90f - 8f * ease, 1f + 0.1f * ease, 0.08f * ease);
             });
 
-            yield return Animate(0.12f, k =>
+            // 퍽!
+            yield return Animate(0.07f, k =>
             {
-                float whip = k * k;
-                var at = Vector2.Lerp(windup, release, whip);
-                paperBall.transform.position = at;
-                cupBottom.transform.position = at + new Vector2(-0.45f, -0.25f);
-                cupBottom.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-18f, 25f, whip));
+                float punch = k * k;
+                Fist(1, Vector2.Lerp(back, impact, punch), Mathf.Lerp(82f, 90f, punch), 1.1f + 0.1f * punch, 0f);
             });
 
-            cupTop.enabled = cupBottom.enabled = false;
-            openHand = Hand("OpenHand", boss.Vfx ? boss.Vfx.OpenHand : null, 26);
+            // 맞는 순간 멈칫: 뭉치가 납작하게 찌그러진다.
+            Hit(1.3f, 0.75f);
+            Burst(0.5f, 20);
+            paperBall.transform.localScale = new Vector3(0.65f, 1.45f, 1f);
+            yield return Animate(0.14f, k => Fist(1, impact, 90f, 1.2f, 0.05f));
 
-            Hit(1f, 0.5f);
-            var velocity = new Vector2(-24f, 7f);
-            yield return Animate(0.75f, k =>
+            // 뭉치는 책상 위를 튕기며 왼쪽 밖으로, 주먹은 밀고 나간다.
+            var at = start;
+            float speed = 42f;
+            float nextScrap = 0f;
+            yield return Animate(0.45f, k =>
             {
                 float dt = Time.unscaledDeltaTime;
-                velocity += Vector2.down * (20f * dt);
-                paperBall.transform.position += (Vector3)(velocity * dt);
-                paperBall.transform.Rotate(0f, 0f, 1100f * dt);
-                paperBall.transform.localScale = Vector3.one * Mathf.Lerp(1.15f, 0.85f, k);
+                at.x -= speed * dt;
+                float hop = Mathf.Abs(Mathf.Sin(k * Mathf.PI * 3f)) * 0.9f * (1f - k);
+                paperBall.transform.position = at + new Vector2(0f, hop - 1.2f * k);
+                paperBall.transform.localScale = Vector3.one * 1.1f;
+                paperBall.transform.Rotate(0f, 0f, 1400f * dt);
 
-                float follow = 1f - Mathf.Pow(1f - Mathf.Clamp01(k * 2.2f), 3f);
-                openHand.transform.position = release + new Vector2(0.6f - 1.8f * follow, -1.6f - 0.4f * follow);
-                openHand.transform.rotation = Quaternion.Euler(0f, 0f, 20f + 45f * follow);
-                if (desk) desk.Zoom = Mathf.Lerp(0.95f, 1f, follow);
+                float follow = 1f - Mathf.Pow(1f - Mathf.Clamp01(k * 3f), 3f);
+                Fist(1, Vector2.Lerp(impact, through, follow), 90f, Mathf.Lerp(1.2f, 1f, follow), 0f);
+                if ((nextScrap -= dt) > 0f || k > 0.35f) return;
+                nextScrap = 0.05f;
+                Burst(0.5f, 1);
             });
+
+            // 주먹을 거둔다.
+            yield return Animate(0.35f, k => Fist(1, Vector2.Lerp(through, enter, k * k), 90f, 1f, 0f));
+            if (fists[1]) fists[1].enabled = false;
         }
 
         SpriteRenderer Hand(string name, Sprite sprite, int order)
@@ -266,27 +315,13 @@ namespace Chamshipjo.Game
         void Cup(Vector2 ball, float gap, float scale, float rub, float tremble)
         {
             cupTop.transform.position = ball + new Vector2(0.45f + 0.5f * rub, gap) + Random.insideUnitCircle * tremble;
-            cupBottom.transform.position = ball + new Vector2(-0.45f - 0.5f * rub, -gap) + Random.insideUnitCircle * tremble;
+            // 받치는 손은 조일 때 (-0.21, -0.72) 근처에 머문다. 처음 들어올 때만 아래에서 올라온다.
+            float below = 0.72f + 0.2f * (Mathf.Min(gap, 1.5f) - 1f) + 1.2f * Mathf.Max(0f, gap - 1.5f);
+            cupBottom.transform.position = ball + new Vector2(-0.21f - 0.5f * rub, -below) + Random.insideUnitCircle * tremble;
             cupTop.transform.rotation = Quaternion.Euler(0f, 0f, -8f + 7f * rub);
             cupBottom.transform.rotation = Quaternion.Euler(0f, 0f, 8f + 7f * rub);
-            cupTop.transform.localScale = cupBottom.transform.localScale = Vector3.one * scale;
-        }
-
-        /// <summary>빈 책상을 잠깐 보여주고, 손이 빠진 뒤 새 시험지가 아래에서 올라온다.</summary>
-        IEnumerator NewSheet()
-        {
-            var at = (Vector2)openHand.transform.position;
-            yield return Animate(0.45f, k => openHand.transform.position = at + Vector2.down * (11f * k * k));
-
-            var sheet = Piece("NewSheet", shot, Color.white, 17);
-            yield return Animate(0.4f, k =>
-            {
-                float up = 1f - Mathf.Pow(1f - k, 3f);
-                Build(sheet, r => 0f, r => 1f, 0, r => new Vector2(0f, up - 1f));
-                if (desk) desk.Zoom = 1f;
-            });
-            Hit(0.45f, 0.1f);
-            yield return Animate(0.2f, k => { });
+            cupTop.transform.localScale = Vector3.one * scale;
+            cupBottom.transform.localScale = Vector3.one * 0.89f;   // 눈에 보이는 크기를 덮는 손에 맞춘다
         }
 
         static float Side(int hand) => hand == 0 ? -1f : 1f;
@@ -490,8 +525,17 @@ namespace Chamshipjo.Game
             flashAlpha = Mathf.MoveTowards(flashAlpha, 0f, dt * 4f);
             pieceColors[flash] = new Color(1f, 1f, 1f, flashAlpha);
             Build(flash, r => -0.3f, r => 1.3f);
-            shake = Mathf.MoveTowards(shake, 0f, dt * 3.5f);
-            if (desk) desk.Shake = Random.insideUnitCircle * (shake * 0.35f);
+            // 찰지게: 처음엔 크게 튀고 빠르게 잦아든다. 떨림에 기울임과 순간 확대를 함께 준다.
+            shake = Mathf.MoveTowards(shake, 0f, dt * 2.6f);
+            if (desk)
+            {
+                float t = Time.unscaledTime;
+                float amount = shake * shake * 0.75f + shake * 0.3f;
+                desk.Shake = new Vector2(Mathf.Sin(t * 72f), Mathf.Sin(t * 55f + 1.7f) * 0.75f) * amount
+                             + Random.insideUnitCircle * (amount * 0.35f);
+                desk.Roll = Mathf.Sin(t * 46f) * shake * shake * 3.2f;
+                desk.Punch = shake * shake * 0.07f;
+            }
         }
 
         void Burst(float height, int count)
@@ -526,7 +570,6 @@ namespace Chamshipjo.Game
         static float SnapY(float y) => Mathf.Round(y * PixelsY) / PixelsY;
 
         RenderTexture shot;
-        SpriteRenderer openHand;            // 던지는 순간의 편 손
         SpriteRenderer paperBall;
         SpriteRenderer cupTop, cupBottom;
         Vector2 ballAt;
@@ -548,6 +591,9 @@ namespace Chamshipjo.Game
 
             var back = Piece("Desk", Texture2D.whiteTexture, Desk, 11);
             Build(back, r => -0.3f, r => 1.3f);
+            table.Add(back.gameObject);
+            table.Add(back.GetComponent<MeshFilter>().sharedMesh);
+            table.Add(back.sharedMaterial);
             papers = new MeshRenderer[2];
             rims = new MeshRenderer[2];
             lines = new MeshRenderer[2];
@@ -680,10 +726,11 @@ namespace Chamshipjo.Game
 
         readonly Dictionary<MeshRenderer, Color> pieceColors = new();
 
-        void Finish()
+        void Finish(bool keepTable)
         {
             foreach (var item in spawned)
-                if (item) Destroy(item);
+                if (item && !(keepTable && table.Contains(item))) Destroy(item);
+            if (!keepTable) table.Clear();
             spawned.Clear();
             scraps.Clear();
             pieceColors.Clear();
@@ -694,6 +741,7 @@ namespace Chamshipjo.Game
             {
                 desk.Zoom = 1f;
                 desk.Shake = Vector2.zero;
+                desk.Roll = desk.Punch = 0f;
             }
             // Play 를 끄는 중이면 손이 먼저 사라졌을 수 있다.
             if (boss && boss.LeftHand) boss.LeftHand.ResetToHome();
@@ -704,7 +752,7 @@ namespace Chamshipjo.Game
 
         void OnDisable()
         {
-            if (Playing) Finish();
+            if (Playing) Finish(false);
         }
     }
 }

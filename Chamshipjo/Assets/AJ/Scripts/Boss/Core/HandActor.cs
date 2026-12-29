@@ -32,18 +32,71 @@ namespace Chamshipjo.Boss
         [SerializeField] float liftScale = 0.25f;
 
         float height;
+        Color? normalColor;
 
         public Vector2 Position => transform.position;
         /// <summary>그림만 떠는 정도. 책상 위 지점(판정)은 움직이지 않는다.</summary>
         public Vector2 Jitter { get; set; }
         public Sprite Sprite => visual.sprite;
+        public bool Flipped => visual.flipX;
         public Vector2 HomePosition => homePosition + Offset;
         public Vector2 Offset { get; set; }
 
         void Awake() => ResetToHome();
 
+        bool custom, savedFlip;
+        Sprite savedSprite, savedPencil, savedOver;
+        Quaternion savedRotation, savedShadowRotation;
+
+        /// <summary>포즈 목록에 없는 그림을 잠깐 끼운다. SetPose / ResetToHome / Restore 로 되돌아간다.</summary>
+        public void SetSprite(Sprite sprite, bool flip = false, float angle = 0f)
+        {
+            if (!custom)
+            {
+                custom = true;
+                savedSprite = visual.sprite;
+                savedFlip = visual.flipX;
+                savedRotation = visual.transform.localRotation;
+                savedShadowRotation = shadow.transform.localRotation;
+                savedPencil = pencil ? pencil.sprite : null;
+                savedOver = overlay ? overlay.sprite : null;
+            }
+            visual.sprite = shadow.sprite = sprite;
+            visual.flipX = shadow.flipX = flip;
+            visual.transform.localRotation = shadow.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+            if (pencil) pencil.sprite = null;
+            if (pencilShadow) pencilShadow.sprite = null;
+            if (overlay) overlay.sprite = null;
+        }
+
+        /// <summary>손 그림에 색을 입힌다 (아플 때 번쩍임). ResetToHome 에서 원래대로.</summary>
+        public void Tint(Color color)
+        {
+            normalColor ??= visual.color;
+            visual.color = color;
+        }
+
+        public void ClearTint()
+        {
+            if (normalColor.HasValue) visual.color = normalColor.Value;
+        }
+
+        public void Restore()
+        {
+            if (!custom) return;
+            custom = false;
+            visual.sprite = shadow.sprite = savedSprite;
+            visual.flipX = shadow.flipX = savedFlip;
+            visual.transform.localRotation = savedRotation;
+            shadow.transform.localRotation = savedShadowRotation;
+            if (pencil) pencil.sprite = savedPencil;
+            if (pencilShadow) pencilShadow.sprite = savedPencil;
+            if (overlay) overlay.sprite = savedOver;
+        }
+
         public void SetPose(HandPose pose)
         {
+            Restore();
             foreach (var p in poses)
             {
                 if (p.pose != pose) continue;
@@ -86,6 +139,8 @@ namespace Chamshipjo.Boss
 
         public void ResetToHome()
         {
+            Restore();
+            ClearTint();
             Jitter = Vector2.zero;
             Place(HomePosition, 0f);
         }

@@ -29,6 +29,9 @@ namespace Chamshipjo.Boss
         public bool ExternalJudge => controller.ExternalJudge;
 
         public void SetAnswering(bool value) => controller.SetAnswering(value);
+        public void SetBrowsing(bool value) => controller.Browsing = value;
+        public void GiveUpQuestion() => controller.GiveUpQuestion();
+        public void DamageStudent(float amount) => controller.TakeDamage(amount);
 
         /// <summary>짜증 게이지 0~1.</summary>
         public float Annoyance => controller.Mood.Normalized;
@@ -65,8 +68,8 @@ namespace Chamshipjo.Boss
         public Telegraph ShowCircle(Vector2 center, float radius, float duration) =>
             Track(Telegraph.Circle(center, radius, Scaled(duration)));
 
-        public Telegraph ShowBox(Vector2 center, Vector2 size, float duration) =>
-            Track(Telegraph.Box(center, size, Scaled(duration)));
+        public Telegraph ShowBox(Vector2 center, Vector2 size, float duration, bool fromRight = false) =>
+            Track(Telegraph.Box(center, size, Scaled(duration), fromRight));
 
         Telegraph Track(Telegraph t)
         {

@@ -19,8 +19,6 @@ namespace Chamshipjo.Game
         [Header("선택지")]
         [Tooltip("시험지 선택지 원의 반지름 (월드 단위)")]
         [SerializeField, Min(0.1f)] float choiceRadius = 0.85f;
-        [SerializeField] Sprite highlightSprite;
-        [SerializeField] Material highlightMaterial;
 
         [Header("폭발")]
         [SerializeField, Min(0), Tooltip("이 번호의 답이 확정되면 시험지를 찢는다. 0이면 안 함")] int ripAfterQuestion = 5;
@@ -29,10 +27,18 @@ namespace Chamshipjo.Game
         [Header("화면")]
         [SerializeField, Range(0f, 25f), Tooltip("카메라를 눕히는 각도. 클수록 원근이 강하다. 0이면 정면")] float tiltAngle = 10f;
 
+        [Header("진행")]
+        [SerializeField, Min(0f), Tooltip("문제가 뜨고 보스가 공격을 시작하기까지(초)")] float startDelay = 2.5f;
+        Coroutine opening;
+        [SerializeField, Min(0f), Tooltip("학생이 ? 를 그리고 포기한 뒤 다음 문제까지(초)")] float giveUpDelay = 0.6f;
+        [SerializeField, Min(0f), Tooltip("쓰러진 뒤 보스를 멈추기까지(초). 때린 손이 지나가는 것을 보여준다")] float deathDelay = 0.8f;
+        Coroutine stopping;
+
         [Header("타격감")]
         [SerializeField, Min(0f), Tooltip("연필을 친 순간 멈칫하는 시간(초)")] float hitStopTime = 0.06f;
 
         readonly List<AnswerChoice> proxies = new();
+        AnswerCountdown countdown;
         KTJ.PlayerWeaponController weapons;
         bool gameOver, hitStopping;
         Vector3 playerStart;
@@ -42,8 +48,11 @@ namespace Chamshipjo.Game
             weapons = player.GetComponent<KTJ.PlayerWeaponController>();
             boss.Player = player.transform;
             boss.ExternalJudge = true;
+            Telegraph.Order = 7;   // Play 사이에 static 이 남을 수 있다
+            countdown = gameObject.AddComponent<AnswerCountdown>();
             rip = gameObject.AddComponent<PaperRip>();
             rip.Setup(boss, player.transform);
+            rip.Finished += OnPaperGone;
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
         }
 
@@ -52,6 +61,7 @@ namespace Chamshipjo.Game
             sheet.QuestionShown += OnQuestionShown;
             sheet.AnswerConfirmed += OnAnswerConfirmed;
             boss.PhaseFinished += OnBossPhaseFinished;
+            boss.QuestionGivenUp += OnQuestionGivenUp;
             boss.AnsweringChanged += OnAnsweringChanged;
             weapons.Contact += OnWeaponContact;
         }
@@ -61,6 +71,7 @@ namespace Chamshipjo.Game
             sheet.QuestionShown -= OnQuestionShown;
             sheet.AnswerConfirmed -= OnAnswerConfirmed;
             boss.PhaseFinished -= OnBossPhaseFinished;
+            boss.QuestionGivenUp -= OnQuestionGivenUp;
             boss.AnsweringChanged -= OnAnsweringChanged;
             weapons.Contact -= OnWeaponContact;
         }
@@ -77,8 +88,11 @@ namespace Chamshipjo.Game
         void Retry()
         {
             if (!gameOver) return;
+            if (opening != null) StopCoroutine(opening);
+            if (stopping != null) StopCoroutine(stopping);
             boss.StopPhase();
             boss.Mood.Reset();
+            boss.ResetHealth();
             if (boss.Vfx) boss.Vfx.ClearMarks();
             boss.MoveArea(Vector2.zero);
             player.GetComponent<KTJ.PlayerMovement>().SetBounds(boss.Arena);
@@ -94,10 +108,26 @@ namespace Chamshipjo.Game
         /// <summary>X 친 선택지는 시험지에서도 차오르지 않게 한다. ExamSheet 는 건드리지 않고 진행도만 되돌린다.</summary>
         void LateUpdate()
         {
-            if (!sheet.IsRunning) return;
+            if (!sheet.IsRunning) { countdown.Show(0, default); return; }
             var choices = sheet.CurrentBlock.Choices;
             for (int i = 0; i < proxies.Count && i < choices.Count; i++)
                 if (proxies[i].gameObject.activeSelf && proxies[i].Crossed) choices[i].ResetHold();
+            ShowCountdown(choices);
+        }
+
+        /// <summary>연필이 답에 머무는 동안 그 답 위에 남은 초를 띄운다. 시간은 시험지가 센다.</summary>
+        void ShowCountdown(IReadOnlyList<ExamChoice> choices)
+        {
+            float progress = sheet.HoldProgress;
+            if (progress > 0f && !boss.Browsing)
+                for (int i = 0; i < proxies.Count && i < choices.Count; i++)
+                {
+                    if (proxies[i].Crossed || !choices[i].Contains(sheet.PencilTip.position)) continue;
+                    int number = Mathf.Clamp(Mathf.CeilToInt((1f - progress) * 3f), 1, 3);
+                    countdown.Show(number, choices[i].Center + Vector2.up * (choiceRadius + 0.55f));
+                    return;
+                }
+            countdown.Show(0, default);
         }
 
         void Update()
@@ -110,8 +140,17 @@ namespace Chamshipjo.Game
             }
             if (player.State != KTJ.PlayerState.Dead) return;
             gameOver = true;
-            boss.StopPhase();
+            // 바로 멈추면 손이 제자리로 순간이동해서, 닿기도 전에 죽은 것처럼 보인다.
+            sheet.EndAnswerPhase();
+            stopping = StartCoroutine(StopBossLater());
             Debug.Log("게임 오버: 요정이 쓰러졌습니다. R 키로 다시 시작");
+        }
+
+        System.Collections.IEnumerator StopBossLater()
+        {
+            yield return new WaitForSeconds(deathDelay);
+            stopping = null;
+            boss.StopPhase();
         }
 
         void OnQuestionShown(int index)
@@ -119,7 +158,16 @@ namespace Chamshipjo.Game
             if (gameOver) return;
             MoveToQuestion();
             PlaceProxies();
-            boss.StartPhase(index + 1);
+            if (opening != null) StopCoroutine(opening);
+            opening = StartCoroutine(StartBoss(index + 1));
+        }
+
+        /// <summary>문제를 읽고 자리를 잡을 시간을 준 뒤에 보스가 공격을 시작한다.</summary>
+        System.Collections.IEnumerator StartBoss(int round)
+        {
+            yield return new WaitForSeconds(startDelay);
+            opening = null;
+            if (!gameOver) boss.StartPhase(round);
         }
 
         /// <summary>보스와 요정의 활동 범위를 지금 문제가 보이는 곳으로 옮긴다.</summary>
@@ -134,24 +182,77 @@ namespace Chamshipjo.Game
             player.transform.position = body.position;
         }
 
-        void OnBossPhaseFinished() => boss.StartAnswerPhase(sheet.QuestionIndex + 1);
+        /// <summary>시험지를 찢어 치운 뒤: 시험은 여기서 끝. 빈 책상을 그대로 둔다.</summary>
+        void OnPaperGone()
+        {
+            if (opening != null) StopCoroutine(opening);
+            opening = null;
+            boss.StopPhase();
+            Telegraph.Order = 12;
+            if (boss.Vfx) boss.Vfx.BareDesk = true;
+            // CHG 의 시험 진행을 멈춰 다음 문제로 넘어가지 않게 한다. 보스 러시가 여기서 이어받는다.
+            sheet.enabled = false;
+        }
+
+        void OnBossPhaseFinished()
+        {
+            if (!gameOver) boss.StartAnswerPhase(sheet.QuestionIndex + 1);
+        }
+
+        /// <summary>
+        /// 아무것도 칠하지 않고 다음 문제로 넘긴다. 점수는 틀린 것으로 센다.
+        /// 시험지(CHG)에 건너뛰기가 없어서, "답을 낸 뒤 기다리는 상태"로 직접 바꾼다.
+        /// </summary>
+        void OnQuestionGivenUp()
+        {
+            if (gameOver || !sheet.enabled || !sheet.IsQuestionReady) return;
+
+            const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var step = typeof(Exam.ExamSheet).GetField("step", hidden);
+            var wait = typeof(Exam.ExamSheet).GetField("waitTimer", hidden);
+            if (step == null || wait == null)
+            {
+                Debug.LogError("ExamSheet 내부 이름이 바뀌어 문제를 건너뛸 수 없습니다.", this);
+                return;
+            }
+
+            int index = sheet.QuestionIndex;
+            sheet.EndAnswerPhase();
+            sheet.Score.Add(new Exam.AnswerResult(index, -1, sheet.CurrentQuestion.CorrectIndex));   // 채점 순서가 밀리지 않게 기록
+            step.SetValue(sheet, System.Enum.Parse(step.FieldType, "Answered"));
+            wait.SetValue(sheet, giveUpDelay);
+            FinishQuestion(index);
+        }
+
+        void FinishQuestion(int index)
+        {
+            boss.StopPhase();
+            foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
+            if (ripAfterQuestion > 0 && index == ripAfterQuestion - 1) rip.Play();
+        }
 
         void OnAnsweringChanged(bool answering)
         {
-            if (answering) sheet.BeginAnswerPhase();
+            if (answering && !gameOver) sheet.BeginAnswerPhase();
             else sheet.EndAnswerPhase();
         }
 
         void OnAnswerConfirmed(Exam.AnswerResult result)
         {
             boss.NotifyImpact(0.5f);
-            boss.StopPhase();
-            foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
-            if (ripAfterQuestion > 0 && result.QuestionIndex == ripAfterQuestion - 1) rip.Play();
+            FinishQuestion(result.QuestionIndex);
         }
 
         void OnWeaponContact(Collider2D hit)
         {
+            // 날아오는 지우개를 치면 되돌아간다. 되돌리는 연출은 패턴이 한다.
+            var parry = hit.GetComponentInParent<Parryable>();
+            if (parry)
+            {
+                parry.Parry();
+                return;
+            }
+
             // 연필을 미는 것은 무기(KTJ)가 직접 한다. 여기서는 타격감만 더한다.
             if (hit.GetComponentInParent<IPencilMovable>() == null) return;
             if (!boss.RightHand.TryGetComponent(out PencilTip tip) || !tip.Movable) return;
@@ -195,18 +296,8 @@ namespace Chamshipjo.Game
             var go = new GameObject("BossChoice");
             go.transform.SetParent(transform, false);
 
-            var frames = boss.Vfx ? boss.Vfx.ConfidenceFrames : null;
-            var shape = frames != null && frames.Length > 0 ? frames[0] : highlightSprite;
-
-            var ring = new GameObject("Highlight").AddComponent<SpriteRenderer>();
-            ring.transform.SetParent(go.transform, false);
-            ring.transform.localScale = Vector3.one * (choiceRadius * 2f / shape.bounds.size.x);
-            ring.sprite = shape;
-            ring.sharedMaterial = highlightMaterial;
-            ring.sortingOrder = 2;
-
             var proxy = go.AddComponent<AnswerChoice>();
-            proxy.UseHighlightOnly(ring, frames);
+            proxy.UseHighlightOnly(null);   // 깜빡이는 원 대신 숫자(AnswerCountdown)로 알린다
             return proxy;
         }
     }

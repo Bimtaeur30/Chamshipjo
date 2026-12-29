@@ -64,10 +64,42 @@ namespace Chamshipjo.Boss
 
         bool answering;
 
+        [Header("학생 체력")]
+        [SerializeField, Min(1f)] float maxHealth = 100f;
+        float taken;
+
+        public float MaxHealth => maxHealth;
+        public float Health => Mathf.Max(0f, maxHealth - taken);
+        public bool Defeated => Health <= 0f;
+        /// <summary>학생 체력이 바뀔 때.</summary>
+        public event Action HealthChanged;
+        /// <summary>체력이 다 떨어졌을 때 한 번. 그 뒤에 무엇을 할지는 받는 쪽이 정한다.</summary>
+        public event Action Died;
+
+        public void TakeDamage(float amount)
+        {
+            if (Defeated || amount <= 0f) return;
+            taken += amount;
+            HealthChanged?.Invoke();
+            Debug.Log($"[보스] 학생 체력 {Health:0} / {maxHealth:0}");
+            if (Defeated) Died?.Invoke();
+        }
+
+        public void ResetHealth()
+        {
+            taken = 0f;
+            HealthChanged?.Invoke();
+        }
+
+
+        /// <summary>연필이 아직 고르는 중이라 남은 시간 숫자를 감춰야 하는지.</summary>
+        public bool Browsing { get; set; }
+
         public void SetAnswering(bool value)
         {
             if (answering == value) return;
             answering = value;
+            Browsing = false;
             AnsweringChanged?.Invoke(value);
         }
 
@@ -116,6 +148,11 @@ namespace Chamshipjo.Boss
         }
         /// <summary>연필이 한 원에 충분히 머물러 답이 확정됨.</summary>
         public event Action<AnswerChoice> AnswerConfirmed;
+
+        /// <summary>학생이 답을 못 정하고 다음 문제로 넘기려 할 때. 처리는 시험 진행 쪽(BossExamFlow)이 한다.</summary>
+        public event Action QuestionGivenUp;
+
+        public void GiveUpQuestion() => QuestionGivenUp?.Invoke();
 
         public void NotifyAnswerConfirmed(AnswerChoice choice)
         {

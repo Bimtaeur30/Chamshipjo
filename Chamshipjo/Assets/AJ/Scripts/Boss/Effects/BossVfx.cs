@@ -122,12 +122,15 @@ namespace Chamshipjo.Boss
         DoodleFx Fx => fx ? fx : fx = DoodleFx.Create(effectMaterial, particles);
 
         public bool HasRed => red.Count > 0;
+
+        /// <summary>시험지를 치워 맨 책상이 됐는지. 책상에는 자국이 남지 않는다.</summary>
+        public bool BareDesk { get; set; }
         public FxPrefabs Particles => particles;
 
         /// <summary>손바닥으로 내려친 자리: 손 모양 자국, 충격파, 종잇조각.</summary>
         public void Slap(Sprite hand, Vector2 position, float power, bool stop)
         {
-            if (hand && printMaterial)
+            if (hand && printMaterial && !BareDesk)
             {
                 var print = new GameObject("Handprint").AddComponent<SpriteRenderer>();
                 marks.Add(print.gameObject);
@@ -135,14 +138,48 @@ namespace Chamshipjo.Boss
                 print.sprite = hand;
                 print.sharedMaterial = printMaterial;
                 print.sortingOrder = MarkOrder;
+                FitPrint(print);
                 StartCoroutine(SettlePrint(print));
             }
             Fx.Shockwave(position, 3f * power, new Color(0.35f, 0.3f, 0.3f, 0.8f));
-            Fx.Scraps(position, Vector2.up, Mathf.RoundToInt(12 * power), 1.2f * power);
+            if (!BareDesk) Fx.Scraps(position, Vector2.up, Mathf.RoundToInt(12 * power), 1.2f * power);
             Fx.Crumbs(position, Mathf.RoundToInt(8 * power));
-            Fx.Smoke(position, power);
+            Fx.Smoke(position, Mathf.RoundToInt(9 * power), 2.6f * power);
             if (stop) Fx.HitStop(0.07f);
         }
+
+        // 셰이더의 파임 깊이·일그러짐은 도트 수라서, 손 그림의 PPU 에 맞춰 환산한다.
+        static void FitPrint(SpriteRenderer print)
+        {
+            var sprite = print.sprite;
+            float ppu = sprite.pixelsPerUnit;
+            var block = new MaterialPropertyBlock();
+            print.GetPropertyBlock(block);
+            block.SetFloat("_Depth", 0.21f * ppu);
+            block.SetFloat("_Jag", 0.09f * ppu);
+            block.SetFloat("_Edge", Mathf.Max(1.2f, 0.045f * ppu));
+            // 손바닥 가운데(피벗)에서 한 칸쯤 아래가 손목이다.
+            block.SetFloat("_CutY", Mathf.Max(0f, (sprite.pivot.y - ppu) / sprite.rect.height));
+            print.SetPropertyBlock(block);
+        }
+
+        /// <summary>주먹으로 내리친 자리: 주먹 그림 모양 그대로 파인다. 남는다.</summary>
+        public void FistPrint(Sprite fist, bool flip, Vector2 position)
+        {
+            if (!fist || !printMaterial || BareDesk) return;
+            var print = new GameObject("FistPrint").AddComponent<SpriteRenderer>();
+            marks.Add(print.gameObject);
+            print.transform.position = new Vector3(position.x, position.y, NextDepth());
+            print.sprite = fist;
+            print.flipX = flip;
+            print.sharedMaterial = printMaterial;
+            print.sortingOrder = MarkOrder;
+            FitPrint(print);
+            StartCoroutine(SettlePrint(print));
+        }
+
+        /// <summary>아주 잠깐 멈칫한다.</summary>
+        public void Freeze(float seconds) => Fx.HitStop(seconds);
 
         /// <summary>종이가 찢기는 순간 튀는 조각.</summary>
         public void Rip(Vector2 position, Vector2 direction)
@@ -237,7 +274,8 @@ namespace Chamshipjo.Boss
         /// <summary>연필로 세게 찍은 자리가 움푹 파이고 가장자리가 일그러진다. 남는다.</summary>
         public void Dent(Vector2 position, float size)
         {
-            if (!printMaterial) return;
+            Fx.Smoke(position, 4, 0.5f);
+            if (!printMaterial || BareDesk) return;
             if (!dentSprite) dentSprite = MakeDisk();
             var view = new GameObject("Dent").AddComponent<SpriteRenderer>();
             marks.Add(view.gameObject);
@@ -262,13 +300,14 @@ namespace Chamshipjo.Boss
         {
             Fx.Scraps(position, Vector2.up, 14, 1.2f);
             Fx.Crumbs(position, 8);
-            Fx.Shockwave(position, 1.4f, new Color(0.3f, 0.26f, 0.26f, 0.8f));
+            Fx.Smoke(position, 8, 1.3f);
             Fx.HitStop(0.05f);
         }
 
         /// <summary>박힌 연필이 끌려가며 긁은 흑연 자국. 남는다.</summary>
         public void Scratch(Vector2 point)
         {
+            if (BareDesk) return;
             if (!scratch || Vector2.Distance(point, scratchLast) > 1f)
             {
                 scratch = Crayon("Scratch", Graphite, 0.16f, MarkOrder);
@@ -309,66 +348,34 @@ namespace Chamshipjo.Boss
             Fx.Sparkles(position, 2, 0.2f, new Color(0.35f, 0.35f, 0.4f));
         }
 
-        /// <summary>X표의 두 획을 준비한다.</summary>
-        public List<LineRenderer> BeginCross()
+        /// <summary>X표 하나를 준비한다. 긋는 것은 CrossMark.Draw.</summary>
+        public CrossMark BeginCross(Vector2 center, float half, bool mirrored)
         {
-            var strokes = new List<LineRenderer> { PixelLine("Cross", MarkOrder), PixelLine("Cross", MarkOrder) };
-            foreach (var stroke in strokes)
-            {
-                stroke.positionCount = 0;
-                // 필기체처럼: 살짝 눌러 시작해서 끝은 가늘게 빠진다.
-                stroke.widthCurve = new AnimationCurve(new Keyframe(0f, 0.7f), new Keyframe(0.3f, 1.15f), new Keyframe(1f, 0.45f));
-            }
-            return strokes;
+            var mark = CrossMark.Create(new Vector3(center.x, center.y, NextDepth()), half, null, MarkOrder, mirrored: mirrored);
+            spawned.Add(mark.gameObject);
+            return mark;
         }
 
-        /// <summary>X를 progress(0~1)만큼 긋고, 지금 색연필 끝이 있을 자리를 돌려준다.</summary>
-        public Vector2 DrawCross(List<LineRenderer> strokes, Vector2 center, float half, float progress)
+        /// <summary>학생이 갸우뚱하며 그리는 ?.</summary>
+        public CrossMark BeginQuestion(Vector2 center, float half)
         {
-            // 손으로 흘려 쓴 X: 첫 획은 살짝 올렸다가 내려와 끝을 삐치고, 둘째 획은 둥글게 쓸어내린다.
-            Vector2 P(float x, float y) => center + new Vector2(x, y) * half;
-            Vector2 a0 = P(-1.05f, 0.85f), a1 = P(-0.55f, 1.15f), a2 = P(0.2f, -1f), a3 = P(1.15f, -0.8f);
-            Vector2 b0 = P(1.05f, 1f), b1 = P(0.2f, 0.55f), b2 = P(-0.25f, -0.75f), b3 = P(-1.15f, -0.9f);
-
-            // 0~0.4 첫 획, 0.4~0.6 옮기기, 0.6~1 둘째 획
-            var first = Curve(strokes[0], a0, a1, a2, a3, Mathf.Clamp01(progress / 0.4f));
-            if (progress < 0.4f) return first;
-            if (progress < 0.6f) return Vector2.Lerp(a3, b0, (progress - 0.4f) / 0.2f);
-            return Curve(strokes[1], b0, b1, b2, b3, (progress - 0.6f) / 0.4f);
+            var mark = CrossMark.Create(new Vector3(center.x, center.y, NextDepth()), half, null, MarkOrder, true);
+            spawned.Add(mark.gameObject);
+            return mark;
         }
 
-        // 베지어 곡선을 t 까지만 그리고 그 끝점을 돌려준다.
-        static Vector2 Curve(LineRenderer line, Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float t)
+        /// <summary>다 그은 것은 시험지에 남긴다.</summary>
+        public void KeepCross(CrossMark mark)
         {
-            const int count = 24;
-            line.positionCount = count;
-            Vector2 point = p0;
-            for (int i = 0; i < count; i++)
-            {
-                float k = t * i / (count - 1), u = 1f - k;
-                point = u * u * u * p0 + 3f * u * u * k * p1 + 3f * u * k * k * p2 + k * k * k * p3;
-                line.SetPosition(i, point);
-            }
-            return point;
+            if (mark) Keep(mark.gameObject);
         }
 
-        /// <summary>다 그은 X는 시험지에 남긴다.</summary>
-        public void KeepCross(List<LineRenderer> strokes)
+        /// <summary>X나 ?를 가루로 흩어 지운다.</summary>
+        public void BreakCross(CrossMark mark)
         {
-            foreach (var stroke in strokes)
-                if (stroke) Keep(stroke.gameObject);
-        }
-
-        /// <summary>긋다가 막힌 X는 가루로 흩어진다.</summary>
-        public void BreakCross(List<LineRenderer> strokes)
-        {
-            foreach (var stroke in strokes)
-            {
-                if (!stroke) continue;
-                if (stroke.positionCount > 0) RedBurst(stroke.GetPosition(stroke.positionCount / 2));
-                Destroy(stroke.gameObject);
-            }
-            strokes.Clear();
+            if (!mark) return;
+            RedBurst(mark.Center);
+            Destroy(mark.gameObject);
         }
 
         /// <summary>색연필 끝이 지나간 자리를 잇는다. 지우기 쉽게 짧은 토막으로 나눈다.</summary>

@@ -2,134 +2,109 @@ using UnityEngine;
 
 namespace Chamshipjo.Boss
 {
-    /// <summary>공격 예고 장판. 옅은 바깥 영역 안에서 진한 영역이 차오르면 타격.</summary>
+    /// <summary>
+    /// 공격 예고. 빨간 테두리 안에서 도트 디더가 가장자리(원) / 왼쪽(네모)부터 차오르고, 꽉 차면 타격.
+    /// 반투명 없이 픽셀을 찍거나 비워서 그린다.
+    /// </summary>
     public class Telegraph : MonoBehaviour
     {
-        const int SortingOrder = 7;   // 자국(5)보다 위
-        static Sprite circle, square;
+        /// <summary>그리는 순서. 평소에는 자국(5) 위. 시험지를 치운 뒤에는 남은 책상 그림(11) 위로 올린다.</summary>
+        public static int Order { get; set; } = 7;
+        const int Outline = 2;        // 테두리 두께 (도트)
 
-        /// <summary>픽셀 그림. BossVfx 가 넣어 준다.</summary>
+        // 4x4 Bayer 순서: 진하기가 올라갈수록 이 순서대로 도트가 켜진다.
+        static readonly int[] Bayer = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+        static readonly Color32 Red = new Color32(222, 32, 36, 255);
+
+        /// <summary>예전 빨간 판 그림. 지금은 쓰지 않지만 BossVfx 가 넣어 준다.</summary>
         public static TelegraphSkin Skin { get; set; }
 
-        Transform fill;
-        SpriteRenderer slicedFill;
-        Vector2 size;
+        Texture2D texture;
+        Sprite sprite;
+        Color32[] pixels;
+        int width, height;
+        bool round, reverse;
         float duration, elapsed;
 
-        public static Telegraph Circle(Vector2 center, float radius, float duration)
+        public static Telegraph Circle(Vector2 center, float radius, float duration) =>
+            Build(center, Vector2.one * radius * 2f, true, duration);
+
+        /// <param name="fromRight">오른쪽에서 왼쪽으로 차오른다.</param>
+        public static Telegraph Box(Vector2 center, Vector2 size, float duration, bool fromRight = false)
         {
-            if (Skin == null || !Skin.HasCircles)
-                return Create(circle ? circle : circle = MakeSprite(128, true), center, Vector2.one * radius * 2f, duration);
-
-            // 지름에 맞는 원본을 골라야 외곽선 두께가 일정하다. 범위를 넘으면 가장 큰 것을 늘린다.
-            float pixels = radius * 2f * TelegraphSkin.PixelsPerUnit;
-            int index = Mathf.Clamp(Mathf.RoundToInt(pixels) - TelegraphSkin.MinDiameter, 0, Skin.circles.Length - 1);
-            float scale = pixels / (TelegraphSkin.MinDiameter + index);
-            if (Mathf.Abs(scale - 1f) < 0.05f) scale = 1f;
-
-            var telegraph = Build(center, duration);
-            telegraph.transform.localScale = new Vector3(scale, scale, 1f);
-            Paint(telegraph.gameObject, Skin.circles[index], Color.white, SortingOrder);
-            var inner = Child(telegraph, Vector3.zero);
-            Paint(inner, Skin.circleFills[index], Color.white, SortingOrder + 1);
-            inner.transform.localScale = Vector3.zero;
-            telegraph.fill = inner.transform;
-            return telegraph;
+            var box = Build(center, size, false, duration);
+            box.reverse = fromRight;
+            return box;
         }
 
-        public static Telegraph Box(Vector2 center, Vector2 size, float duration)
-        {
-            if (Skin == null || !Skin.HasRect)
-                return Create(square ? square : square = MakeSprite(4, false), center, size, duration);
-
-            var telegraph = Build(center, duration);
-            var outline = Paint(telegraph.gameObject, Skin.rect, Color.white, SortingOrder);
-            outline.drawMode = SpriteDrawMode.Sliced;
-            outline.size = size;
-
-            // 채움은 손이 지나가는 방향대로 왼쪽에서 오른쪽으로 드러난다.
-            var inner = Child(telegraph, Vector3.zero);
-            telegraph.slicedFill = Paint(inner, Skin.rectFill, Color.white, SortingOrder + 1);
-            telegraph.slicedFill.drawMode = SpriteDrawMode.Sliced;
-            telegraph.fill = inner.transform;
-            telegraph.size = size;
-            telegraph.Grow(0f);
-            return telegraph;
-        }
-
-        static Telegraph Build(Vector2 center, float duration)
+        static Telegraph Build(Vector2 center, Vector2 size, bool round, float duration)
         {
             var go = new GameObject("Telegraph");
             go.transform.position = center;
             var telegraph = go.AddComponent<Telegraph>();
             telegraph.duration = Mathf.Max(0.01f, duration);
+            telegraph.round = round;
+
+            int width = telegraph.width = Mathf.Max(1, Mathf.RoundToInt(size.x * TelegraphSkin.PixelsPerUnit));
+            int height = telegraph.height = Mathf.Max(1, Mathf.RoundToInt(size.y * TelegraphSkin.PixelsPerUnit));
+            telegraph.pixels = new Color32[width * height];
+            telegraph.texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            telegraph.sprite = Sprite.Create(telegraph.texture, new Rect(0, 0, width, height), Vector2.one * 0.5f,
+                TelegraphSkin.PixelsPerUnit, 0, SpriteMeshType.FullRect);
+
+            var view = go.AddComponent<SpriteRenderer>();
+            view.sprite = telegraph.sprite;
+            view.sortingOrder = Order;
+            telegraph.Draw(0f);
             return telegraph;
         }
 
-        static GameObject Child(Telegraph parent, Vector3 position)
+        void Draw(float t)
         {
-            var go = new GameObject("Fill");
-            go.transform.SetParent(parent.transform, false);
-            go.transform.localPosition = position;
-            return go;
-        }
+            float radius = width * 0.5f;
+            // 채움 경계의 부드러운 폭 (도트). 원은 반지름의 1/3, 네모는 긴 쪽 기준.
+            float fade = round ? radius * 0.35f : Mathf.Clamp(width * 0.3f, 6f, 36f);
+            float density = 0.35f + 0.65f * t;
 
-        static Telegraph Create(Sprite sprite, Vector2 center, Vector2 size, float duration)
-        {
-            var telegraph = Build(center, duration);
-            telegraph.transform.localScale = new Vector3(size.x, size.y, 1f);
-            var red = new Color(1f, 0.15f, 0.1f, 0.18f);
-            Paint(telegraph.gameObject, sprite, red, SortingOrder);
-
-            var inner = Child(telegraph, Vector3.zero);
-            inner.transform.localScale = Vector3.zero;
-            red.a = 0.35f;
-            Paint(inner, sprite, red, SortingOrder + 1);
-            telegraph.fill = inner.transform;
-            return telegraph;
-        }
-
-        static SpriteRenderer Paint(GameObject go, Sprite sprite, Color color, int order)
-        {
-            var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = sprite;
-            renderer.color = color;
-            renderer.sortingOrder = order;
-            return renderer;
-        }
-
-        static Sprite MakeSprite(int size, bool round)
-        {
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            float half = size / 2f;
-            for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
                 {
-                    float dx = x + 0.5f - half, dy = y + 0.5f - half;
-                    bool inside = !round || dx * dx + dy * dy <= half * half;
-                    texture.SetPixel(x, y, inside ? Color.white : Color.clear);
-                }
-            texture.Apply();
-            return Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * 0.5f, size);
-        }
+                    bool edge;
+                    float fill;
+                    if (round)
+                    {
+                        float dx = x + 0.5f - radius, dy = y + 0.5f - height * 0.5f;
+                        float depth = radius - Mathf.Sqrt(dx * dx + dy * dy);   // 안쪽일수록 크다
+                        if (depth < 0f) { pixels[y * width + x] = default; continue; }
+                        edge = depth < Outline;
+                        fill = ((radius + fade) * t - depth) / fade;            // 가장자리에서 가운데로
+                    }
+                    else
+                    {
+                        edge = x < Outline || y < Outline || x >= width - Outline || y >= height - Outline;
+                        fill = ((width + fade) * t - (reverse ? width - 1 - x : x)) / fade;   // 공격이 오는 쪽부터
+                    }
 
-        void Grow(float k)
-        {
-            if (slicedFill)
-            {
-                float width = size.x * k;
-                slicedFill.enabled = width > 0.05f;
-                slicedFill.size = new Vector2(width, size.y);
-                fill.localPosition = new Vector3((width - size.x) * 0.5f, 0f, 0f);
-            }
-            else fill.localScale = Vector3.one * k;
+                    bool on = edge || Mathf.Clamp01(fill) * density * 16f > Bayer[(y & 3) * 4 + (x & 3)] + 0.5f;
+                    pixels[y * width + x] = on ? Red : default;
+                }
+
+            texture.SetPixels32(pixels);
+            texture.Apply(false);
         }
 
         void Update()
         {
             elapsed += Time.deltaTime;
-            Grow(Mathf.Clamp01(elapsed / duration));
+            Draw(Mathf.Clamp01(elapsed / duration));
             if (elapsed >= duration) Destroy(gameObject);
+        }
+
+        void OnDestroy()
+        {
+            Destroy(sprite);
+            Destroy(texture);
         }
     }
 }
