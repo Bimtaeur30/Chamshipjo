@@ -77,7 +77,11 @@ namespace Chamshipjo.Boss
 
         public override bool CanRun(BossContext ctx) =>
             ctx.RightHand.TryGetComponent<PencilTip>(out _) &&
-            FindObjectsByType<AnswerChoice>().Any(c => c.OpenWrong);
+            (FindObjectsByType<AnswerChoice>().Any(c => c.OpenWrong) || OnlyCorrectLeft);
+
+        // 오답에 모두 X가 쳐지면 학생도 남은 정답을 고를 수밖에 없다. 기본 고르기만 맡는다.
+        bool OnlyCorrectLeft => GetType() == typeof(PencilChoosePattern) &&
+            FindObjectsByType<AnswerChoice>().Any(c => c.Correct && !c.Crossed);
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
@@ -93,10 +97,10 @@ namespace Chamshipjo.Boss
             var tip = hand.GetComponent<PencilTip>();
             tip.SetMovable(true);
 
-            // 학생은 오답 하나를 정답이라고 믿는다.
+            // 학생은 오답 하나를 정답이라고 믿는다. 고를 오답이 없으면 남은 정답으로 간다.
             var wrong = choices.Where(c => c.OpenWrong).ToArray();
             Favorite = wrong.FirstOrDefault(c => c.StudentPick);
-            if (!Favorite) Favorite = wrong[Random.Range(0, wrong.Length)];
+            if (!Favorite) Favorite = wrong.Length > 0 ? wrong[Random.Range(0, wrong.Length)] : choices.First(c => !c.Crossed);
             Highlighted = null;
             Begin(ctx);
 
@@ -311,7 +315,7 @@ namespace Chamshipjo.Boss
 
         AnswerChoice NextGlance(AnswerChoice current)
         {
-            // 학생은 정답을 절대 고르지 않는다. 기웃거리는 것도 오답뿐.
+            // 기웃거리는 것은 오답뿐이다.
             var others = choices.Where(c => c.OpenWrong && c != Favorite && c != current).ToArray();
             return others.Length > 0 ? others[Random.Range(0, others.Length)] : Favorite;
         }

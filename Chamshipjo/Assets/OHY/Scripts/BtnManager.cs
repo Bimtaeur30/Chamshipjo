@@ -1,20 +1,26 @@
+using KSY.Tutorial;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace OHY.Scripts
 {
     public class BtnManager : MonoBehaviour
     {
-        private void StartGame()
-        {
-            // SceneManager.LoadScene(); 씬번호 입력해서 메인씬으로ㄱㄱ
-            Debug.Log("다음 씬으로 이동");
-        }
+        [Tooltip("처음 시작하면 여는 컷씬. 끝나면 튜토리얼로 이어진다.")]
+        [SerializeField] private string cutsceneScene = "StartScene";
+        [Tooltip("튜토리얼을 이미 끝냈거나 건너뛰었으면 바로 여는 씬.")]
+        [SerializeField] private string gameScene = "BuildInGameScene";
 
-        private void ExitGame()
+        /// <summary>"시작하기"에 연결한다.</summary>
+        public void StartGame() => SceneLoader.Load(TutorialRecord.Done ? gameScene : cutsceneScene);
+
+        /// <summary>"게임 종료"에 연결한다.</summary>
+        public void ExitGame()
         {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
             Application.Quit();
-            Debug.Log("게임 창 종료");
+#endif
         }
     }
 }

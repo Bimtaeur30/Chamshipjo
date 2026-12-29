@@ -55,6 +55,14 @@ namespace KTJ
         GameObject board;
         PaperTurn paper;
         bool damageEnabled;
+
+        // 종이를 뒤집는 동안 요정이 비켜서는 책상. 종이 오른쪽 끝에서 바깥으로, 문제 칸 위쪽 끝에서 위로 떨어진 거리.
+        static readonly Vector2 AsideMargin = new(1f, .4f);
+        const float RunTime = .45f;
+        PlayerVisual visual;
+        Rigidbody2D body;
+        Vector2 home;
+        bool aside, running;
         int selected;
         float focusedAt;
         bool choosing;
@@ -73,6 +81,8 @@ namespace KTJ
             boss = student;
             player = owner;
             input = owner.GetComponent<PlayerInputReader>();
+            visual = owner.GetComponent<PlayerVisual>();
+            body = owner.GetComponent<Rigidbody2D>();
             damageEnabled = player.DamageEnabled;
             sheet.PauseTransition();
             LockPlayer();
@@ -109,12 +119,64 @@ namespace KTJ
             player.SetDamageEnabled(false);
         }
 
+        /// <summary>요정이 종이를 피해 오른쪽 위 책상으로 달려간다.</summary>
+        IEnumerator StepAside()
+        {
+            home = body.position;
+            aside = true;
+            player.GetComponent<PlayerWeaponController>().ShowRange(false);
+            visual.Show(PlayerState.Move, false);
+            // Player가 켜져 있으면 서 있는 그림으로 되돌리므로 잠시 끈다.
+            player.enabled = false;
+            yield return Run(new Vector2(sheet.Page.Area.xMax + AsideMargin.x,
+                boss.Offset.y + sheet.QuestionArea.height*.5f + AsideMargin.y));
+        }
+
+        IEnumerator ComeBack()
+        {
+            yield return Run(home);
+            EndAside();
+        }
+
+        void EndAside()
+        {
+            if (!aside) return;
+            aside = running = false;
+            if (!player) return;
+            PlacePlayer(home);
+            player.enabled = true;
+        }
+
+        IEnumerator Run(Vector2 to)
+        {
+            running = true;
+            Vector2 from = body.position;
+            for (float t = 0; t < 1; t += Time.deltaTime/RunTime)
+            {
+                Vector2 spot = Vector2.Lerp(from, to, t), moved = spot - body.position;
+                PlacePlayer(spot);
+                visual.StepWalk(PlayerState.Move, moved, Time.deltaTime);
+                yield return null;
+            }
+            PlacePlayer(to);
+            visual.StepWalk(PlayerState.Idle, Vector2.zero, 0);
+            running = false;
+        }
+
+        void PlacePlayer(Vector2 position)
+        {
+            body.position = position;
+            player.transform.position = position;
+        }
+
         IEnumerator Turn(bool back)
         {
+            StartCoroutine(StepAside());
             var hand = boss.LeftHand;
             hand.SetPose(HandPose.Back);
             Vector2 edge = boss.Offset + new Vector2(-sheet.Page.Area.width*.46f, -2.6f);
             yield return hand.MoveTo(edge, 0, .2f);
+            while (running) yield return null;
             paper ??= new PaperTurn(sheet, boss);
             paper.StartTurn();
             for (float t = 0; t < 1; t += Time.deltaTime/.84f)
@@ -127,7 +189,9 @@ namespace KTJ
                 yield return null;
             }
             paper.Finish(back);
+            StartCoroutine(ComeBack());
             yield return hand.ReturnHome(.22f);
+            while (running) yield return null;
         }
 
         TextMeshPro Caption(Vector3 pos, float size)
@@ -289,6 +353,7 @@ namespace KTJ
             if (!sheet) return;
             StopAllCoroutines();
             choosing = false;
+            EndAside();
             if (hook) hook.CancelRelic();
             if (board) Destroy(board);
             foreach (var ink in inks)

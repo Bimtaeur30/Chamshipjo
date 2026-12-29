@@ -42,6 +42,8 @@ namespace KTJ
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
+        /// <summary>글자를 뽑으려고 타이밍을 맞추는 동안에는 맞을 수 있다. 유물을 뽑거나 보상을 보여 주는 동안에는 맞지 않는다.</summary>
+        internal bool Vulnerable => phase == Phase.Pull && !relic;
         bool InReach => sheet.IsQuestionReady && Vector2.Distance(player.transform.position,mark) <= 1.35f;
 
         void Awake()
@@ -206,6 +208,14 @@ namespace KTJ
             }
         }
 
+        /// <summary>뽑던 글자를 놓친다. 글자는 그대로 남아 처음부터 다시 뽑을 수 있다.</summary>
+        internal void Drop()
+        {
+            Restore();
+            if (glyphIndex < 0) passage.enabled = true;
+            Enter(Phase.Ready);
+        }
+
         void Pull()
         {
             if (age >= 5f)
@@ -217,9 +227,7 @@ namespace KTJ
                     retry(false);
                     return;
                 }
-                Restore();
-                if (glyphIndex < 0) passage.enabled = true;
-                Enter(Phase.Ready);
+                Drop();
                 return;
             }
             int beat = FloorToInt(age/Beat);
@@ -266,6 +274,12 @@ namespace KTJ
             var grip = mark + offset + Vector3.down*.08f;
             Vector3 lean = new Vector3(side*(.42f+tug*.63f-.12f*brace),-.32f-.10f*brace);
             Vector3 pose = Vector3.Lerp(stance,grip+lean,SmoothStep(0,1,age/.14f));
+            if (!relic)
+            {
+                // 맞을 수 있으므로 몸도 보이는 자리에 둔다.
+                body.position = pose;
+                player.transform.position = new Vector3(pose.x,pose.y,stance.z);
+            }
             Pose(pose,-side*(9+74*tug-16*brace),1-.21f*brace+.19f*snap,
                 grip+Vector3.left*.115f,grip+Vector3.right*.115f);
             fx.Timing(mark,sheet.QuestionArea,cursor,hits,age);
