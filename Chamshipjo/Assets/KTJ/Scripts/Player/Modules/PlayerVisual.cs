@@ -14,6 +14,7 @@ namespace KTJ
         readonly (SpriteRenderer image, Vector3 position, float start)[] echoes = new (SpriteRenderer, Vector3, float)[6];
         float nextEchoDistance;
         int nextEcho;
+        SpriteRenderer dashTrack, dashFill;
         public Sprite EffectCircle => effectCircle;
         public int WalkFrameIndex => facing * FramesPerRow + frame;
         // Each half of the eight-frame cycle has the same timing.
@@ -55,6 +56,39 @@ namespace KTJ
             }
         }
 
+        internal void ShowDash(float progress)
+        {
+            if (progress >= 1)
+            {
+                if (dashTrack) dashTrack.enabled = dashFill.enabled = false;
+                return;
+            }
+            if (!dashTrack)
+            {
+                dashTrack = Bar("Dash track", new Color32(32,22,31,215), 0);
+                dashFill = Bar("Dash ready", Color.white, 1);
+            }
+            const float pixel = .04f;
+            int filled = Mathf.RoundToInt(progress * 18);
+            dashTrack.enabled = true;
+            dashFill.enabled = filled > 0;
+            dashTrack.transform.localPosition = new Vector3(0,-.68f);
+            dashTrack.transform.localScale = new Vector3(20,4,1) * pixel;
+            dashFill.transform.localPosition = new Vector3((filled-18)*pixel*.5f,-.68f);
+            dashFill.transform.localScale = new Vector3(filled,2,1) * pixel;
+        }
+
+        SpriteRenderer Bar(string label, Color color, int layer)
+        {
+            var image = new GameObject(label).AddComponent<SpriteRenderer>();
+            image.transform.SetParent(transform, false);
+            image.sprite = direction.sprite;
+            image.color = color;
+            image.sortingLayerID = body.sortingLayerID;
+            image.sortingOrder = body.sortingOrder + 12 + layer;
+            return image;
+        }
+
         void Trail(Vector2 offset)
         {
             // MovePosition takes effect after this physics step. Sample the path from its start.
@@ -93,6 +127,7 @@ namespace KTJ
 
         void ClearEffects()
         {
+            ShowDash(1);
             dust?.Clear();
             nextEchoDistance = 0;
             foreach (var echo in echoes)

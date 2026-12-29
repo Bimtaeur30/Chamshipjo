@@ -334,7 +334,13 @@ namespace Chamshipjo.Game
 
         void OnAnsweringChanged(bool answering)
         {
-            if (answering && !gameOver) sheet.BeginAnswerPhase();
+            if (answering && !gameOver)
+            {
+                sheet.BeginAnswerPhase();
+                // Signal the rule at phase start so the indicator cannot identify a wrong answer.
+                if (!InKiller)
+                    player.Relics.Signal(player.Relics.Has(KTJ.Relic.Marker) ? KTJ.Relic.Marker : KTJ.Relic.Tape);
+            }
             else sheet.EndAnswerPhase();
         }
 

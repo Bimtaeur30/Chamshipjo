@@ -321,6 +321,15 @@ namespace KTJ
             hint.text = "무기 뽑기";
         }
 
+        static bool SwordPixel(int u, int v)
+        {
+            int along = u+v, across = Abs(u-v);
+            bool handle = along>=-16 && along<=-7 && across<=3;
+            bool blade = along>=-7 && across<=5 && Max(u,v)<=8;
+            bool guard = Abs(along+7)<=3 && across<=9;
+            return handle || blade || guard;
+        }
+
         // 검 아래 꼬리를 피벗으로 사용한다. 반대쪽으로 펼칠 때는 그림만 뒤집는다.
         Sprite BubbleFrame(int extra)
         {
@@ -328,8 +337,7 @@ namespace KTJ
             var tex = new Texture2D(w,31,TextureFormat.RGBA32,false)
                 { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             Color32 edge = new(41,41,41,255), red = new(231,51,17,255), shade = new(152,23,17,255);
-            Color32 shine = new(255,116,53,255), cream = new(255,244,197,255);
-            Color light = new Color32(215,247,192,255);
+            Color32 shine = new(255,116,53,255);
             for (int y=0;y<31;y++)
             for (int x=0;x<w;x++)
             {
@@ -343,15 +351,16 @@ namespace KTJ
                     col = border<2 || corner<6 ? edge : y<11 ? shade : y>=27 ? shine : red;
 
                 if (extra>4 && x>=4 && x<extra+2 && y>=11 && y<=25)
-                    col = x==4 || x==extra+1 || y==11 || y==25 ? edge : cream;
+                    col = x==4 || x==extra+1 || y==11 || y==25 ? edge : Color.white;
 
-                // 대각선 날, 금빛 가드, 손잡이. 모든 무기에 같은 실루엣을 쓴다.
-                int u=x-extra-15, v=y-18, along=u+v, across=Abs(u-v);
-                if (along>=-16 && along<=-7 && across<=3) col=across<=1 ? cream : edge;
-                if (along>=-7 && across<=5 && Max(u,v)<=8)
-                    col = across>=4 || Max(u,v)==8 ? edge : u>v ? FairyWing : light;
-                if (Abs(along+7)<=3 && across<=9)
-                    col = Abs(along+7)>=2 || across>=8 ? edge : Gold;
+                int u=x-extra-15, v=y-18;
+                if (SwordPixel(u,v))
+                {
+                    col = Color.black;
+                    for (int j=-1; j<=1; j++)
+                    for (int i=-1; i<=1; i++)
+                        if (!SwordPixel(u+i,v+j)) col = Color.white;
+                }
                 tex.SetPixel(x,y,col);
             }
             tex.Apply(false,true);

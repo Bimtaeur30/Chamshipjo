@@ -8,7 +8,8 @@ namespace KTJ
     {
         readonly PlayerDataSO data;
         Vector2 dashDirection;
-        float remaining, cooldown;
+        float remaining, cooldown, dashInterval;
+        internal float DashFill => cooldown > 0 ? 1f - cooldown / dashInterval : 1f;
         public PlayerState State { get; private set; }
         public bool CanAct => State == PlayerState.Idle || State == PlayerState.Move;
 
@@ -43,14 +44,16 @@ namespace KTJ
             State = PlayerState.Dash;
             dashDirection = direction.normalized;
             remaining = data.dashDuration;
-            cooldown = data.dashCooldown * (relics?.DashCooldown ?? 1);
+            cooldown = dashInterval = data.dashCooldown * (relics?.DashCooldown ?? 1);
             return true;
         }
 
         public Vector2 Step(Vector2 move, float dt)
         {
+            bool cooling = cooldown > 0;
             cooldown = Mathf.Max(0, cooldown - dt);
             if (State == PlayerState.Dead) return Vector2.zero;
+            if (cooling && cooldown == 0) relics?.Signal(Relic.Watch);
             if (State == PlayerState.Hit || State == PlayerState.Dash)
             {
                 if (remaining > 0)
@@ -65,6 +68,7 @@ namespace KTJ
                 if (State == PlayerState.Dash) relics?.AfterDash();
                 State = PlayerState.Idle;
             }
+            if (move != Vector2.zero && State != PlayerState.Move) relics?.Signal(Relic.Slippers);
             State = move == Vector2.zero ? PlayerState.Idle : PlayerState.Move;
             return move * (data.speed * (relics?.Speed ?? 1) * dt);
         }

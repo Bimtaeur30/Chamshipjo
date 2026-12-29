@@ -7,13 +7,13 @@ namespace KSY.InGame
     // 슬롯 레이아웃과 획득 연출은 그대로 두고 별도 레이어에 한 장만 띄운다.
     sealed class RelicTooltip
     {
-        const float Width = 400;
+        const int Width = 400, Height = 164;
         readonly RectTransform canvas, root, pointer;
         readonly CanvasGroup group;
         readonly Image picture, badge;
         readonly Text title, effect, grade;
         readonly Color32 ink = new(48,22,32,255);
-        readonly Color32 paper = new(255,242,211,255);
+        readonly Sprite panel;
         Image target;
         Vector3 restScale;
         float age, closing, startScale;
@@ -25,7 +25,7 @@ namespace KSY.InGame
             root = new GameObject("Relic tooltip",typeof(RectTransform),typeof(CanvasGroup)).GetComponent<RectTransform>();
             root.SetParent(canvas,false);
             root.pivot = new Vector2(.5f,0);
-            root.sizeDelta = new Vector2(Width,164);
+            root.sizeDelta = new Vector2(Width,Height);
             group = root.GetComponent<CanvasGroup>();
             group.blocksRaycasts = group.interactable = false;
 
@@ -61,19 +61,40 @@ namespace KSY.InGame
                 return text;
             }
 
-            Box("Shadow",6,75,Width,164,new Color(0,0,0,.4f));
+            panel = CreatePanel();
+            Box("Shadow",6,75,Width,Height,new Color(0,0,0,.4f)).sprite = panel;
             pointer = Box("Pointer",0,1,26,26,ink).rectTransform;
             pointer.localRotation = Quaternion.Euler(0,0,45);
-            Box("Edge",0,82,Width,164,ink);
-            Box("Paper",0,82,Width-10,154,paper);
-            Box("Header",0,128,Width-10,62,new Color32(103,35,45,255));
+            Box("Panel",0,Height/2,Width,Height,Color.white).sprite = panel;
             picture = Box("Relic",-159,128,44,44,Color.white);
             picture.preserveAspect = true;
-            badge = Box("Rarity",144,128,76,38,paper);
-            title = Label("Name",-13,128,228,54,32,paper,TextAnchor.MiddleLeft);
+            badge = Box("Rarity",144,128,76,38,Color.white);
+            title = Label("Name",-13,128,228,54,32,Color.white,TextAnchor.MiddleLeft);
             grade = Label("Grade",144,128,76,40,24,ink,TextAnchor.MiddleCenter);
             effect = Label("Effect",0,51,366,86,28,ink,TextAnchor.MiddleCenter);
             root.gameObject.SetActive(false);
+        }
+
+        Sprite CreatePanel()
+        {
+            var texture = new Texture2D(Width, Height, TextureFormat.RGBA32, false)
+            {
+                name = "Relic tooltip panel", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color32[Width * Height];
+            Color32 header = new(103,35,45,255), white = Color.white;
+            for (int y = 0; y < Height; y++)
+            {
+                int edge = Min(y, Height - 1 - y);
+                int cut = edge < 4 ? 16 : edge < 8 ? 8 : edge < 16 ? 4 : 0;
+                int inner = edge < 5 ? Width : edge < 9 ? 16 : edge < 16 ? 9 : 5;
+                Color32 fill = y >= 97 ? header : white;
+                for (int x = cut; x < Width - cut; x++)
+                    pixels[y * Width + x] = x < inner || x >= Width - inner ? ink : fill;
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return Sprite.Create(texture, new Rect(0,0,Width,Height), Vector2.one*.5f, 100, 0, SpriteMeshType.FullRect);
         }
 
         public void Show(Image icon, KTJ.Relic relic)
@@ -87,13 +108,7 @@ namespace KSY.InGame
             title.text = info.name;
             effect.text = info.effect;
             grade.text = info.grade;
-            badge.color = info.grade switch
-            {
-                "저주" => new Color32(255,131,135,255),
-                "전설" => new Color32(255,201,78,255),
-                "희귀" => new Color32(137,210,255,255),
-                _ => paper
-            };
+            badge.color = KTJ.RelicStyle.Accent(KTJ.RelicStyle.Tier(relic));
             picture.sprite = icon.sprite;
             age = closing = 0;
             leaving = false;
@@ -135,6 +150,11 @@ namespace KSY.InGame
 
         public void Dispose()
         {
+            if (panel)
+            {
+                Object.Destroy(panel.texture);
+                Object.Destroy(panel);
+            }
             if (root) Object.Destroy(root.gameObject);
         }
     }
