@@ -42,6 +42,7 @@ namespace KTJ
         readonly System.Random random = new();
         const Relic Heart = 0; // Consumable offer only. Never added to the relic inventory.
         int offerCount;
+        readonly bool[] destroyed = new bool[3];
         readonly Relic[] offers = new Relic[3];
         readonly SpriteRenderer[] drawings = new SpriteRenderer[3];
         readonly SpriteRenderer[] crests = new SpriteRenderer[3];
@@ -90,6 +91,7 @@ namespace KTJ
             bool heal = hasHeartIcon && health.Current > 0 && health.Current < health.Max;
             int relicCount = inventory.Full ? 0 : offers.Length - (heal ? 1 : 0);
             offerCount = relicCount + (heal ? 1 : 0);
+            System.Array.Clear(destroyed, 0, destroyed.Length);
             if (heal) offers[relicCount] = Heart;
             for (int n = 0; n < relicCount; n++)
             {
@@ -260,6 +262,7 @@ namespace KTJ
             hint.enabled = true;
             for (int i=0; i<offerCount; i++)
             {
+                if (destroyed[i]) continue;
                 ResetDrawing(i);
                 if (crests[i]) crests[i].gameObject.SetActive(true);
                 descriptions[i].enabled = labels[i].enabled = drawings[i].enabled = true;
@@ -273,6 +276,7 @@ namespace KTJ
             selected = -1;
             for (int i=0; i<offerCount; i++)
             {
+                if (destroyed[i]) continue;
                 bool close = Vector2.Distance(player.transform.position, points[i]) <= 1.35f;
                 if (crests[i]) Sparkle(i, close);
                 descriptions[i].fontStyle = labels[i].fontStyle = close ? FontStyles.Bold : FontStyles.Normal;
@@ -301,9 +305,15 @@ namespace KTJ
 
         void FinishPull(bool success)
         {
-            if (!success) { Choose(); return; }
             var icon = drawings[selected];
             icon.enabled = false;
+            if (!success)
+            {
+                destroyed[selected] = true;
+                if (System.Array.IndexOf(destroyed, false, 0, offerCount) >= 0) Choose();
+                else StartCoroutine(ReturnToExam());
+                return;
+            }
             var id = offers[selected];
             if (id == Heart)
             {

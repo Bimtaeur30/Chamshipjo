@@ -78,6 +78,7 @@ namespace KTJ
         void ResetPickup()
         {
             Restore();
+            fx?.StopBreak();
             unlocked.Clear();
             weapons.ResetWeapons();
         }
@@ -186,6 +187,7 @@ namespace KTJ
 
         void Update()
         {
+            fx?.TickBreak(Time.unscaledDeltaTime);
             if (phase == Phase.Hidden) return;
             age += Time.unscaledDeltaTime;
             switch (phase)
@@ -208,35 +210,26 @@ namespace KTJ
 
         void Pull()
         {
-            if (age >= 5f)
+            if (hits < 3 && age >= 5f)
             {
-                if (relic)
-                {
-                    var retry = finishRelic;
-                    Restore();
-                    retry(false);
-                    return;
-                }
-                Restore();
-                if (glyphIndex < 0) passage.enabled = true;
-                Enter(Phase.Ready);
+                FailPull();
                 return;
             }
             int beat = FloorToInt(age/Beat);
             float cursor = PingPong(age/Beat,1)*2-1;
-            if (Time.frameCount != startFrame && input.Pull && lastBeat != beat)
+            if (hits < 3 && Time.frameCount != startFrame && input.Pull && lastBeat != beat)
             {
-                bool success = Abs(cursor) <= HitRadius;
-                fx.Press(age,cursor,success);
-                if (success)
+                if (Abs(cursor) > HitRadius)
                 {
-                    lastBeat = beat;
-                    lastPull = age;
-                    hits++;
-                    if (weapons.Sounds) weapons.Sounds.Timing(hits);
-                    weapons.Feedback.Burst(mark,Vector2.up,HookPresentation.FairyWing,.3f);
+                    FailPull();
+                    return;
                 }
-                else if (weapons.Sounds) weapons.Sounds.Miss();
+                fx.Press(age,cursor);
+                lastBeat = beat;
+                lastPull = age;
+                hits++;
+                if (weapons.Sounds) weapons.Sounds.Timing(hits);
+                weapons.Feedback.Burst(mark,Vector2.up,HookPresentation.FairyWing,.3f);
             }
             float elapsed = age-lastPull;
             float snap = SmoothStep(0,1,elapsed/.055f)*Exp(-Max(0,elapsed-.085f)*11);
@@ -272,13 +265,29 @@ namespace KTJ
             if (hits == 3 && elapsed >= .085f) Release(pose);
         }
 
-        void Release(Vector3 pose)
+        void FailPull()
         {
-            fx.BreakInk();
-            // Only remove the ink on success. Preserve line breaks and the original glyph advance.
+            var finish = finishRelic;
+            var point = relic ? relic.transform.position : mark;
+            ConsumeSymbol();
+            Restore();
+            if (weapons.Sounds) weapons.Sounds.Miss();
+            fx.PlayBreak(point, player.transform.position);
+            finish?.Invoke(false);
+        }
+
+        void ConsumeSymbol()
+        {
+            // Keep the original glyph advance so the question doesn't reflow.
             if (!relic && glyphIndex >= 0)
                 passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
                     $"<color=#00000000>{printed.character}</color>");
+        }
+
+        void Release(Vector3 pose)
+        {
+            fx.BreakInk();
+            ConsumeSymbol();
             releaseDelay = age - lastPull;
             revealed = false;
             stance = pose;
