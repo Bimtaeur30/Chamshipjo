@@ -10,7 +10,7 @@ namespace Chamshipjo.Boss
     [RequireComponent(typeof(BossController), typeof(CinemachineImpulseSource))]
     public class BossCameraShake : MonoBehaviour
     {
-        [SerializeField, Min(0f), Tooltip("전체 흔들림 세기")] float strength = 0.25f;
+        [SerializeField, Min(0f), Tooltip("전체 흔들림 세기")] float strength = 0.6f;
 
         BossController boss;
         CinemachineImpulseSource source;

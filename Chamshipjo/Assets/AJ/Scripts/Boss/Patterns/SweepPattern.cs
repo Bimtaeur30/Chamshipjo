@@ -6,7 +6,7 @@ namespace Chamshipjo.Boss
 {
     /// <summary>
     /// 왼손으로 옆으로 휩쓸기 → 지나간 길이 북 찢어짐 → 학생이 새 종이를 덧대고 테이프로 붙인다.
-    /// 책상 오른쪽 끝에는 피할 공간이 남는다. 찢긴 틈은 종이로 덮일 때까지 위험하다.
+    /// 책상 오른쪽 끝에는 피할 공간이 남는다. 찢긴 틈은 장식이라 밟아도 다치지 않는다.
     /// </summary>
     public class SweepPattern : BossPattern
     {
@@ -20,7 +20,6 @@ namespace Chamshipjo.Boss
         [Header("찢김")]
         [SerializeField] Material tearMaterial;
         [SerializeField, Tooltip("낙서 찢김보다 몇 배 넓게")] float tearScale = 3f;
-        [SerializeField] float tearHitRadius = 0.45f;
         [SerializeField] float openTime = 0.8f;
 
         [Header("땜질 (나중에 픽셀 그림으로 바꿔 끼우면 된다)")]
@@ -35,6 +34,7 @@ namespace Chamshipjo.Boss
         [SerializeField] float tapeRadius = 1.1f;
         [SerializeField] float tapeWarnTime = 0.4f;
 
+        const float FingerReach = 0.9f;      // 판정(hitWidth) 앞으로 더 나와 있는 손가락
         readonly HashSet<IBossHittable> alreadyHit = new();
         float laneY, startX, endX;
         PaperTear tear;
@@ -46,7 +46,7 @@ namespace Chamshipjo.Boss
             startX = arena.xMin;
             endX = arena.xMin + arena.width * reach;
 
-            float left = startX - hitWidth / 2f, right = endX + hitWidth / 2f;
+            float left = startX - hitWidth / 2f, right = endX + hitWidth / 2f + FingerReach;
             ctx.ShowBox(new Vector2((left + right) / 2f, laneY), new Vector2(right - left, laneHeight), warnTime);
 
             ctx.LeftHand.SetPose(HandPose.Sweep);
@@ -63,6 +63,7 @@ namespace Chamshipjo.Boss
             float previousX = startX, nextScrap = 0f;
             var previousTear = new Vector2(startX, laneY);
             ctx.Shake(shake);
+            ctx.Play(BossSound.SweepRip);
             for (float t = 0f; previousX < endX; )
             {
                 t += Time.deltaTime;
@@ -70,8 +71,8 @@ namespace Chamshipjo.Boss
                 ctx.LeftHand.Place(new Vector2(x, laneY), 0f);
 
                 // 프레임 사이를 건너뛰지 않도록 지나간 구간까지 판정한다.
-                ctx.HitBox(new Vector2((previousX + x) / 2f, laneY),
-                    new Vector2(x - previousX + hitWidth, laneHeight), damage, this, alreadyHit);
+                ctx.HitBox(new Vector2((previousX + x + FingerReach) / 2f, laneY),
+                    new Vector2(x - previousX + hitWidth + FingerReach, laneHeight), damage, this, alreadyHit);
                 previousX = x;
 
                 // 손날이 지나간 자리가 위아래로 흔들리며 찢어진다.
@@ -94,11 +95,7 @@ namespace Chamshipjo.Boss
         protected override IEnumerator Recover(BossContext ctx)
         {
             ctx.Run(ctx.LeftHand.ReturnHome(ctx.Scaled(0.5f)));
-            for (float t = 0f; t < ctx.Scaled(openTime); t += Time.deltaTime)
-            {
-                TouchTear(ctx);
-                yield return null;
-            }
+            yield return ctx.Wait(openTime);
 
             float length = endX - startX + 1.6f;
             var center = new Vector2((startX + endX) / 2f, laneY);
@@ -152,7 +149,6 @@ namespace Chamshipjo.Boss
                     hand.Position + gripOffset + held, Quaternion.Euler(0f, 0f, 9f * (1f - k * 0.6f)));
                 patch.transform.localScale = size * 1.1f;
                 shadow.transform.position = patch.transform.position + new Vector3(0.35f, -0.45f);
-                TouchTear(ctx);
                 yield return null;
             }
 
@@ -164,10 +160,10 @@ namespace Chamshipjo.Boss
             shadow.sortingOrder = BossVfx.PatchOrder - 2;
             shadow.transform.position = new Vector3(center.x + 0.06f, center.y - 0.09f,
                 patch.transform.position.z + 0.0005f);
-            // 덮인 틈은 더는 위험하지 않다.
             Destroy(tear.gameObject);
             tear = null;
             ctx.Shake(0.7f);
+            ctx.Play(BossSound.PatchDrop);
             if (ctx.Vfx) ctx.Vfx.Thud(center, 1f);
             yield return ctx.Wait(0.15f);
             yield return hand.ReturnHome(ctx.Scaled(0.3f));
@@ -180,6 +176,7 @@ namespace Chamshipjo.Boss
             var hand = ctx.LeftHand;
             hand.SetPose(HandPose.Back);
             ctx.ShowCircle(position, tapeRadius, tapeWarnTime + 0.1f);
+            Palm.WarnArm(ctx, position, tapeWarnTime + 0.1f);
             yield return hand.MoveTo(position, 1f, ctx.Scaled(tapeWarnTime));
             yield return hand.MoveTo(position, 0f, ctx.Scaled(0.1f));
 
@@ -187,7 +184,9 @@ namespace Chamshipjo.Boss
             tape.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, angle));
             Lay(ctx, tape, BossVfx.MarkOrder);
             ctx.HitCircle(position, tapeRadius, damage, this);
+            Palm.StrikeArm(ctx, this, position, damage);
             ctx.Shake(0.6f);
+            ctx.Play(BossSound.TapeStick);
             if (ctx.Vfx) ctx.Vfx.Thud(position, 0.6f);
             yield return ctx.Wait(0.12f);
         }
@@ -199,11 +198,6 @@ namespace Chamshipjo.Boss
             var position = view.transform.position;
             view.transform.position = new Vector3(position.x, position.y, ctx.Vfx ? ctx.Vfx.NextDepth() : -0.01f);
             ctx.Keep(view.gameObject);
-        }
-
-        void TouchTear(BossContext ctx)
-        {
-            if (tear && tear.IsTorn(ctx.PlayerPosition, tearHitRadius)) ctx.HitPlayer(damage, this);
         }
     }
 }

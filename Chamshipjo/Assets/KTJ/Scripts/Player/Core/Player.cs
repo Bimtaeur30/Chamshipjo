@@ -53,7 +53,10 @@ namespace KTJ
                 if (!weapons.Current.Busy) aim.TrackPointer();
                 if (canMove && input.Dash &&
                     fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
+                {
+                    if (weapons.Sounds) weapons.Sounds.Dash();
                     weapons.Cancel();
+                }
                 else if (canAttack) weapons.Read(input.Switch, input.Attack);
             }
             weapons.ShowRange(fsm.CanAct && canAttack);
@@ -75,7 +78,7 @@ namespace KTJ
         {
             if (weapons.HookPickup && weapons.HookPickup.Active) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
-            if (weapons.Sounds) weapons.Sounds.Hurt();
+            if (weapons.Sounds) weapons.Sounds.Hurt(Health.Current == 0);
             fsm.Hit(Health.Current == 0);
             weapons.Cancel();
             return true;

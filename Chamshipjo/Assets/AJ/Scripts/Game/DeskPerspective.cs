@@ -15,6 +15,14 @@ namespace Chamshipjo.Game
         const float FieldOfView = 40f;
 
         public float Angle { get; set; } = 10f;
+        /// <summary>연출용: 1보다 작으면 당겨 본다.</summary>
+        public float Zoom { get; set; } = 1f;
+        /// <summary>연출용 흔들림. 시간이 멈춰 있어도 적용된다.</summary>
+        public Vector2 Shake { get; set; }
+        /// <summary>연출용 화면 기울임(도).</summary>
+        public float Roll { get; set; }
+        /// <summary>연출용 순간 확대 (0.05 = 5% 당겨짐).</summary>
+        public float Punch { get; set; }
 
         Camera view;
         CinemachineBrain brain;
@@ -39,15 +47,17 @@ namespace Chamshipjo.Game
             float distance = size / Mathf.Tan(half);
             // 아래쪽(가까운 쪽)의 양옆이 잘리지 않게 그만큼 뒤로 물러난다.
             distance += size * Mathf.Sin(tilt);
+            distance *= Zoom * (1f - Punch);
 
             // 기울이면 보이는 범위가 위로 치우치므로 가운데를 맞춘다.
             float top = distance * (Mathf.Cos(tilt) * Mathf.Tan(tilt + half) - Mathf.Sin(tilt));
             float bottom = distance * (Mathf.Cos(tilt) * Mathf.Tan(tilt - half) - Mathf.Sin(tilt));
             focus.y -= (top + bottom) * 0.5f;
+            focus += (Vector3)Shake;
 
             view.orthographic = false;
             view.fieldOfView = FieldOfView;
-            var rotation = Quaternion.Euler(-Angle, 0f, 0f);
+            var rotation = Quaternion.Euler(-Angle, 0f, Roll);
             view.transform.SetPositionAndRotation(focus - rotation * Vector3.forward * distance, rotation);
         }
 

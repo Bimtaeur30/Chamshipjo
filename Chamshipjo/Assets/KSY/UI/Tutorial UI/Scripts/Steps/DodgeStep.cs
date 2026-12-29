@@ -19,7 +19,7 @@ namespace KSY.Tutorial
         [SerializeField, TextArea] string stillDash = "움직이면서 [Shift]!\n대시도 한번 써 보자.";
         [SerializeField, TextArea] string gotHit = "아야! 표시가 보이면\n[바로 옆으로] 피하자.";
 
-        [Tooltip("처음 빗맞혔을 때 한결이의 혼잣말.")]
+        [Tooltip("처음 빗맞혔을 때 태준이의 혼잣말.")]
         [SerializeField] string missMurmur = "어? 빗나갔네.";
 
         bool dashed;

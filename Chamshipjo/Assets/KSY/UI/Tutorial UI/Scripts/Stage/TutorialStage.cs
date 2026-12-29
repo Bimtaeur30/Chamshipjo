@@ -19,7 +19,6 @@ namespace KSY.Tutorial
         [SerializeField] BossController boss;
         [SerializeField] KTJ.Player player;
         [SerializeField] TutorialMarker marker;
-        [SerializeField] TutorialArrow arrow;
         [SerializeField] TutorialDoze doze;
 
         [Header("화면")]
@@ -37,7 +36,6 @@ namespace KSY.Tutorial
         public TutorialWeapons Weapons { get; private set; }
         public FreePencil Pencil { get; private set; }
         public TutorialMarker Marker => marker;
-        public TutorialArrow Arrow => arrow;
         public TutorialDoze Doze => doze;
         /// <summary>오른쪽 인게임 화면에서 짚어 줄 부분.</summary>
         public TutorialPanels Panels { get; } = new TutorialPanels();
@@ -170,7 +168,6 @@ namespace KSY.Tutorial
         public void CleanUp()
         {
             marker.Hide();
-            arrow.Hide();
             doze.Hide();
             Pencil.Stop();
             Attacks.ClearMarks();

@@ -34,10 +34,13 @@ namespace Chamshipjo.Boss
         BossContext context;
         Coroutine phase;
         BossVfx vfx;
+        BossSounds sounds;
 
         public HandActor LeftHand => leftHand;
         /// <summary>연출 담당. 없으면 null.</summary>
         public BossVfx Vfx => vfx;
+        /// <summary>효과음 담당. 없으면 null.</summary>
+        public BossSounds Sounds => sounds;
         public HandActor RightHand => rightHand;
         public Transform Player { get => player; set => player = value; }
         public Rect Arena => new(arena.position + Offset, arena.size);
@@ -56,7 +59,7 @@ namespace Chamshipjo.Boss
         }
         public float SpeedUpPerRound => speedUpPerRound;
         public BossMoodSystem Mood => mood;
-        public bool IsRunning => phase != null;
+        public bool IsRunning => phase != null || (rush && rush.Running) || (killer && killer.Running);
         /// <summary>켜면 답 확정을 외부 시험지가 판정하고, 패턴은 연필만 움직인다.</summary>
         public bool ExternalJudge { get; set; }
         /// <summary>연필이 답을 고르는 중인지. 외부 판정을 켜고 끄는 신호.</summary>
@@ -64,11 +67,115 @@ namespace Chamshipjo.Boss
 
         bool answering;
 
+        [Header("학생 체력")]
+        [SerializeField, Min(1f)] float maxHealth = 100f;
+        float taken;
+
+        public float MaxHealth => maxHealth;
+        public float Health => Mathf.Max(0f, maxHealth - taken);
+        public bool Defeated => Health <= 0f;
+        /// <summary>학생 체력이 바뀔 때.</summary>
+        public event Action HealthChanged;
+        public float HealthFloor { get; set; }
+
+        /// <summary>요정이 반격에 성공했을 때 한 번씩. 값은 맞은 손.</summary>
+        public event Action<HandActor> Countered;
+        public void NotifyCounter(HandActor hand) => Countered?.Invoke(hand);
+
+        /// <summary>학생이 다칠 때마다. 값은 깎인 양.</summary>
+        public event Action<float> Damaged;
+        /// <summary>체력이 다 떨어졌을 때 한 번. 그 뒤에 무엇을 할지는 받는 쪽이 정한다.</summary>
+        public event Action Died;
+
+        public void TakeDamage(float amount)
+        {
+            // 단계가 바뀌기 전에는 그 단계의 체력 아래로 내려가지 않는다.
+            amount = Mathf.Min(amount, Health - HealthFloor);
+            if (Defeated || amount <= 0f) return;
+            taken += amount;
+            HealthChanged?.Invoke();
+            Damaged?.Invoke(amount);
+            Debug.Log($"[보스] 학생 체력 {Health:0} / {maxHealth:0}");
+            if (Defeated) Died?.Invoke();
+        }
+
+        public void ResetHealth()
+        {
+            taken = 0f;
+            HealthChanged?.Invoke();
+        }
+
+
+        /// <summary>연필이 아직 고르는 중이라 남은 시간 숫자를 감춰야 하는지.</summary>
+        public bool Browsing { get; set; }
+
         public void SetAnswering(bool value)
         {
             if (answering == value) return;
             answering = value;
+            Browsing = false;
             AnsweringChanged?.Invoke(value);
+        }
+
+        /// <summary>2페이즈 진행 담당. 프리팹에 없으면 기본값으로 붙인다.</summary>
+        public BossRush Rush => rush ? rush : TryGetComponent(out rush) ? rush : rush = gameObject.AddComponent<BossRush>();
+        BossRush rush;
+
+        /// <summary>2페이즈 시작. 진행은 BossRush 가 한다. 학생 체력이 다 떨어지면 끝.</summary>
+        public void StartRush(bool entrance = true)
+        {
+            StopPhase();
+            context.Round = 1;
+            Rush.Begin(context, patterns, entrance);
+        }
+
+        /// <summary>마지막 킬러문항 진행 담당.</summary>
+        public KillerQuestion Killer => killer ? killer : TryGetComponent(out killer) ? killer : null;
+        KillerQuestion killer;
+
+        /// <summary>시험이 유물 효과를 넣어 머무는 시간을 바꿀 수 있게 한다 (정답 여부, 초).</summary>
+        public Func<bool, float, float> AdjustHold { get; set; }
+
+        /// <summary>평소 문제에서 나오는 공격들. 연필로 답을 고르는 패턴은 뺀다.</summary>
+        internal IEnumerable<BossPattern> ExamAttacks => patterns.Where(p =>
+            p.isActiveAndEnabled && p.Weight > 0f && p is not PencilChoosePattern && p is not PencilStabPattern);
+
+        /// <summary>마지막 킬러문항 시작. 답이 확정될 때까지 스스로 이어진다.</summary>
+        public void StartKiller(bool entrance = true)
+        {
+            StopPhase();
+            context.Round = 1;
+            if (Killer) Killer.Begin(context, entrance);
+            else Debug.LogError("Boss 프리팹에 KillerQuestion 이 없습니다.", this);
+        }
+
+        /// <summary>패턴 하나를 돌린다. 도중에 CutPattern 으로 끊으면 finished 는 불리지 않는다.</summary>
+        internal void PlayPattern(BossPattern pattern, Action finished)
+        {
+            last = pattern;
+            if (logPatterns) Debug.Log($"[보스] 연속 공격 | {pattern.DisplayName} ({pattern.name})", pattern);
+            PatternStarted?.Invoke(pattern, mood.Current);
+            StartCoroutine(Once());
+
+            IEnumerator Once()
+            {
+                yield return pattern.Run(context);
+                finished();
+            }
+        }
+
+        /// <summary>하던 공격을 바로 끊는다. 손은 그 자리, 그 그림 그대로 둔다.</summary>
+        internal void CutPattern()
+        {
+            StopAllCoroutines();
+            context.ClearTelegraphs();
+            foreach (var hand in new[] { leftHand, rightHand })
+            {
+                hand.Jitter = Vector2.zero;
+                hand.ClearTint();
+                hand.Refresh();
+            }
+            if (rightHand.TryGetComponent(out PencilTip tip)) tip.SetMovable(false);
         }
 
         /// <summary>답이 확정될 때까지 찍기 패턴만 반복한다. 끝내려면 StopPhase.</summary>
@@ -117,6 +224,11 @@ namespace Chamshipjo.Boss
         /// <summary>연필이 한 원에 충분히 머물러 답이 확정됨.</summary>
         public event Action<AnswerChoice> AnswerConfirmed;
 
+        /// <summary>학생이 답을 못 정하고 다음 문제로 넘기려 할 때. 처리는 시험 진행 쪽(BossExamFlow)이 한다.</summary>
+        public event Action QuestionGivenUp;
+
+        public void GiveUpQuestion() => QuestionGivenUp?.Invoke();
+
         public void NotifyAnswerConfirmed(AnswerChoice choice)
         {
             Debug.Log($"답 확정: {choice.Number}번 ({(choice.Correct ? "정답" : "오답")})");
@@ -127,6 +239,7 @@ namespace Chamshipjo.Boss
         {
             context = new BossContext(this);
             TryGetComponent(out vfx);
+            TryGetComponent(out sounds);
             // ComboPattern 의 자식 패턴은 콤보가 직접 실행하므로 제외한다.
             patterns = GetComponentsInChildren<BossPattern>()
                 .Where(p => !p.transform.parent || !p.transform.parent.GetComponentInParent<ComboPattern>())
@@ -147,10 +260,13 @@ namespace Chamshipjo.Boss
 
         public void StopPhase()
         {
+            if (rush) rush.Stop();
+            if (Killer) Killer.Stop();
             StopAllCoroutines();
             phase = null;
             context.ClearTelegraphs();
             if (vfx) vfx.Clear();
+            if (sounds) sounds.StopSustained();
             SetAnswering(false);
             leftHand.ResetToHome();
             rightHand.ResetToHome();
@@ -218,7 +334,7 @@ namespace Chamshipjo.Boss
             return picked;
         }
 
-        static BossPattern Weighted(List<BossPattern> pool)
+        internal static BossPattern Weighted(List<BossPattern> pool)
         {
             float roll = Random.value * pool.Sum(p => p.Weight);
             foreach (var p in pool)

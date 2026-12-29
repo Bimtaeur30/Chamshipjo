@@ -47,12 +47,18 @@ namespace KTJ
         {
             hand.Reset();
             ripple.Hide();
-            recoil = Vector2.zero;
-            body.localPosition = rest;
-            body.localScale = size;
-            body.localRotation = rotation;
+            SetBodyPose(Vector2.zero, Vector3.one);
             foreach (var stroke in strokes)
                 if (stroke.image) stroke.image.enabled = false;
+        }
+
+        // Apply a temporary pose from the resting transform, even mid-recoil.
+        internal void SetBodyPose(Vector2 offset, Vector3 scale)
+        {
+            recoil = Vector2.zero;
+            body.localPosition = rest + (Vector3)offset;
+            body.localScale = Vector3.Scale(size, scale);
+            body.localRotation = rotation;
         }
 
         public void Hit(PencilTip tip, Vector2 direction, Color tint, float strength, bool custom = false)

@@ -266,6 +266,8 @@ namespace KTJ
             }
             else if (player.Relics.AcquireAt(id, icon.transform.position))
             {
+                var sounds = player.GetComponent<PlayerWeaponController>().Sounds;
+                if (sounds) sounds.Doodle();
                 hint.text = Info[(int)id].name + " 획득!";
                 hint.enabled = true;
             }

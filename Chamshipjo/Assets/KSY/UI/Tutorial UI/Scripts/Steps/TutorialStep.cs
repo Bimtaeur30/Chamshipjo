@@ -5,22 +5,25 @@ using UnityEngine;
 namespace KSY.Tutorial
 {
     /// <summary>
-    /// 튜토리얼의 단계 하나. 안내 글은 요정의 혼잣말이고, 말풍선은 한결이의 혼잣말이다.
+    /// 튜토리얼의 단계 하나. 요정의 말은 대화 상자에, 태준이의 말은 말풍선에 나온다.
     /// 새 단계는 이것을 상속해 Run만 만들고 TutorialDirector의 Steps 목록에 넣는다.
     /// 안내 글은 모두 인스펙터에서 바꿀 수 있다.
     /// </summary>
     public abstract class TutorialStep : TutorialPart
     {
-        [SerializeField] string title;
         [Tooltip("한동안 목표가 오르지 않으면 보여 주는 글. 비우면 도와주지 않는다.")]
         [SerializeField, TextArea] string help;
         [SerializeField, Min(0f)] float helpDelay = 8f;
         [Tooltip("몇 번 해내야 하는지. 0이면 목표 수를 숨긴다.")]
         [SerializeField, Min(0)] int goal = 1;
+        [Tooltip("오른쪽 위에 뜨는 단계의 이름.")]
+        [SerializeField] string title;
+        [Tooltip("이름 밑에 뜨는 할 일. 하나면 목표 수만큼 되풀이하며 세고, 여러 개면 하나를 해낼 때마다 다음 것으로 바뀐다.")]
+        [SerializeField] string[] tasks = new string[0];
         [Tooltip("이 단계에서 여는 조작. 이동과 대시는 언제나 된다.")]
         [SerializeField] TutorialAbility abilities;
 
-        [Header("한결이의 혼잣말")]
+        [Header("태준이의 혼잣말")]
         [Tooltip("단계가 시작할 때. 비우면 말하지 않는다.")]
         [SerializeField] string firstMurmur;
         [Tooltip("단계가 끝날 때. 비우면 말하지 않는다.")]
@@ -31,10 +34,11 @@ namespace KSY.Tutorial
 
         protected int Done { get; private set; }
 
-        public string Title => title;
         public int Goal => goal;
+        public string Title => title;
+        public string[] Tasks => tasks;
 
-        /// <summary>종이가 바뀌기 전에 시험지를 준비한다.</summary>
+        /// <summary>단계가 시작하기 전에 시험지를 준비한다.</summary>
         public virtual IEnumerator Prepare() { yield break; }
 
         /// <summary>목표를 이룰 때까지 이어진다.</summary>
@@ -44,10 +48,11 @@ namespace KSY.Tutorial
             listening = false;
             Stage.Controls.TakeHurt();
             Stage.Controls.Allow(abilities);
-            // 한결이가 다 말한 뒤에 요정이 설명한다. 둘이 한꺼번에 말하면 읽을 수 없다.
+            // 태준이가 다 말한 뒤에 요정이 설명한다. 둘이 한꺼번에 말하면 읽을 수 없다.
             yield return Listen(firstMurmur);
             running = true;
             yield return Run();
+            View.Hush();
             Murmur(lastMurmur);
             Stop();
             Stage.CleanUp();
@@ -60,14 +65,14 @@ namespace KSY.Tutorial
         /// <summary>하는 동안 매 프레임.</summary>
         protected virtual void Tick() { }
 
-        /// <summary>도움말이 나올 때 화살표로 가리킬 것이 있으면 여기서 가리킨다.</summary>
-        protected virtual void PointHelp() { }
-
         /// <summary>게임을 이어 가면서 띄우는 짧은 글. 앞의 글을 읽을 시간이 지난 뒤에 바뀐다.</summary>
-        protected void Say(string text)
+        protected void Say(string text) => Say(text, TutorialSpot.None);
+
+        /// <param name="spot">대화 상자가 가리지 말아야 할 곳.</param>
+        protected void Say(string text, TutorialSpot spot)
         {
             Touch();
-            View.Say(text);
+            View.Say(text, spot);
         }
 
         protected void SayRetry(string text)
@@ -93,11 +98,14 @@ namespace KSY.Tutorial
             Touch();
         }
 
-        /// <summary>한결이의 말을 듣는다. 눌러야 넘어가고, 그동안 도움말은 나오지 않는다.</summary>
+        /// <summary>게임을 멈추고 태준이의 말을 듣는다. 눌러야 넘어가고, 그동안 도움말은 나오지 않는다.</summary>
         protected IEnumerator Listen(string text)
         {
+            if (string.IsNullOrEmpty(text)) yield break;
             listening = true;
+            yield return Stage.Pause();
             yield return View.Listen(text);
+            Stage.Resume();
             listening = false;
             Touch();
         }
@@ -120,7 +128,7 @@ namespace KSY.Tutorial
         {
             Done++;
             quietTime = 0f;
-            View.RaiseGoal(Mathf.Min(Done, goal), goal);
+            View.RaiseGoal(Mathf.Min(Done, goal));
         }
 
         void Update()
@@ -132,8 +140,7 @@ namespace KSY.Tutorial
             quietTime += Time.deltaTime;
             if (helped || string.IsNullOrEmpty(help) || quietTime < helpDelay) return;
             helped = true;
-            View.Say(help);
-            PointHelp();
+            View.Say(help, TutorialSpot.None);
         }
     }
 }

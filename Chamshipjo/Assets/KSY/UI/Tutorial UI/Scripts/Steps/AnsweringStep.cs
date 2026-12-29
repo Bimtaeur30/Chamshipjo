@@ -21,7 +21,6 @@ namespace KSY.Tutorial
 
         Spot shown, seen;
         float seenTime;
-        IEnumerator lesson;
 
         /// <summary>답이 정해질 때까지 공격을 되풀이한다.</summary>
         protected IEnumerator UntilConfirmed(string attack, float speed)
@@ -30,7 +29,8 @@ namespace KSY.Tutorial
             while (!Stage.Confirmed)
             {
                 if (!Stage.Attacks.Playing) Stage.Attacks.Begin(attack, speed);
-                yield return Watch();
+                Watch();
+                yield return null;
             }
         }
 
@@ -38,7 +38,11 @@ namespace KSY.Tutorial
         protected IEnumerator UntilConfirmed()
         {
             BeginWatch();
-            while (!Stage.Confirmed) yield return Watch();
+            while (!Stage.Confirmed)
+            {
+                Watch();
+                yield return null;
+            }
         }
 
         /// <summary>연필이 다른 곳으로 옮겨 가 자리를 잡았을 때.</summary>
@@ -49,46 +53,26 @@ namespace KSY.Tutorial
             else if (from == Spot.Correct) Say(leftCorrect);
         }
 
-        /// <summary>답이 정해지기를 기다리다가 게임을 멈추고 설명해야 할 때 부른다.</summary>
-        protected void Teach(IEnumerator explanation) => lesson = explanation;
-
-        /// <summary>앞의 글을 읽는 중이라도 바로 알려 줘야 하는지.</summary>
-        protected virtual bool Urgent(Spot spot) => false;
-
-        /// <summary>답이 정해지기를 기다리는 동안 매 프레임.</summary>
-        protected virtual void OnWatch() { }
-
         void BeginWatch()
         {
             shown = seen = Spot.Outside;
             seenTime = 0f;
-            lesson = null;
             Stage.Choices.TakeWrongStopped();
         }
 
-        IEnumerator Watch()
+        void Watch()
         {
             Spot now = Stage.Choices.SpotAt(Stage.Pencil.Position);
             seenTime = now == seen ? seenTime + Time.deltaTime : 0f;
             seen = now;
             float patience = shown == Spot.Correct ? leaveTime : settleTime;
-            if ((!View.Reading || Urgent(seen)) && seen != shown && seenTime >= patience)
+            if (!View.Reading && seen != shown && seenTime >= patience)
             {
                 Spot from = shown;
                 shown = seen;
                 OnSpotChanged(from, shown);
             }
             if (Stage.Choices.TakeWrongStopped()) SayRetry(wrongStopped);
-            OnWatch();
-
-            if (lesson == null)
-            {
-                yield return null;
-                yield break;
-            }
-            IEnumerator explanation = lesson;
-            lesson = null;
-            yield return explanation;
         }
     }
 }

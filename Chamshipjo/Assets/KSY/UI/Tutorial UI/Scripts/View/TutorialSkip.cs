@@ -4,63 +4,72 @@ using UnityEngine.InputSystem;
 
 namespace KSY.Tutorial
 {
-    /// <summary>Esc를 길게 누르면 건너뛴다. 누르는 동안 막대가 찬다.</summary>
-    public class TutorialSkip : MonoBehaviour
+    /// <summary>
+    /// Esc를 누르고 있는 동안에만 왼쪽 위에 뜨는 원형 게이지. 다 차면 건너뛰고, 그 전에 떼면 쏙 사라진다.
+    /// </summary>
+    public sealed class TutorialSkip : MonoBehaviour
     {
-        [SerializeField] RectTransform fill;
-        [Tooltip("누르는 동안 내려앉는 부분.")]
-        [SerializeField] RectTransform body;
-        [Tooltip("막대가 가득 찼을 때의 길이. 도트 단위다.")]
-        [SerializeField] int fullDots = 83;
-        [SerializeField] float pixelSize = 4f;
-        [SerializeField] float holdTime = 1f;
-        [Tooltip("막대가 이만큼 찬 뒤부터는 부르르 떤다 (0~1).")]
-        [SerializeField, Range(0f, 1f)] float shakeFrom = 0.45f;
-        [SerializeField, Min(0.01f)] float shakeTime = 0.04f;
+        [SerializeField] GameObject root;
+        [SerializeField] TutorialPop pop;
+        [SerializeField] JellyPart body;
+        [Tooltip("고리가 차오르는 장면.")]
+        [SerializeField] InkFrames gauge;
+        [Tooltip("다 찰 때까지 누르고 있어야 하는 시간.")]
+        [SerializeField, Min(0.1f)] float holdTime = 1f;
+        [Tooltip("떼었을 때 사라지는 시간.")]
+        [SerializeField, Min(0.01f)] float closeTime = 0.1f;
 
-        Vector2 home;
-        float held;
-        bool done;
+        float held, closed;
+        bool ready, holding;
 
         public event Action Skipped;
 
-        /// <summary>처음부터 다시 할 때 막대를 비우고 다시 쓸 수 있게 한다.</summary>
-        public void ResetHold()
+        void Awake() => Hide();
+
+        /// <summary>처음부터 다시 할 때, 다시 건너뛸 수 있게 한다.</summary>
+        public void Restart()
         {
-            held = 0f;
-            done = false;
-            Draw(false);
+            Hide();
+            ready = true;
         }
 
-        public void Show(bool show) => gameObject.SetActive(show);
-
-        void Awake()
+        /// <summary>게이지를 치우고 더는 건너뛰지 못하게 한다.</summary>
+        public void Hide()
         {
-            home = body.anchoredPosition;
-            Draw(false);
+            ready = holding = false;
+            root.SetActive(false);
         }
 
         public void Tick(float deltaTime)
         {
-            if (done || !gameObject.activeSelf) return;
-            bool holding = Keyboard.current != null && Keyboard.current.escapeKey.isPressed;
-            float next = Mathf.Clamp(held + (holding ? deltaTime : -deltaTime * 3f), 0f, holdTime);
-            if (next == held) return;
-            held = next;
-            Draw(holding);
+            if (!ready) return;
+            bool pressed = Keyboard.current != null && Keyboard.current.escapeKey.isPressed;
+            if (pressed) Fill(deltaTime);
+            else if (root.activeSelf) Close(deltaTime);
+            holding = pressed;
+        }
+
+        void Fill(float deltaTime)
+        {
+            if (!holding)
+            {
+                held = 0f;
+                root.SetActive(true);
+                pop.Play();
+            }
+            held += deltaTime;
+            gauge.Show(Mathf.Clamp01(held / holdTime));
             if (held < holdTime) return;
-            done = true;
+            ready = false;
+            body.Kick(zoom: 0.12f);
             Skipped?.Invoke();
         }
 
-        void Draw(bool holding)
+        void Close(float deltaTime)
         {
-            float amount = held / holdTime;
-            fill.sizeDelta = new Vector2(Mathf.Round(fullDots * amount) * pixelSize, fill.sizeDelta.y);
-
-            Vector2 dots = holding ? Vector2.down : Vector2.zero;
-            if (holding && amount >= shakeFrom) dots.x = (int)(Time.unscaledTime / shakeTime) % 2 == 0 ? 1f : -1f;
-            body.anchoredPosition = home + dots * pixelSize;
+            closed = holding ? 0f : closed + deltaTime / closeTime;
+            if (closed < 1f) body.Pose(zoom: -PixelUIEase.In(closed));
+            else root.SetActive(false);
         }
     }
 }

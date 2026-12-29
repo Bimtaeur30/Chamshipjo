@@ -27,24 +27,11 @@ namespace KSY.Tutorial
         [SerializeField] Look[] looks = Array.Empty<Look>();
         [Tooltip("밝기가 바뀔 때 몇 번에 나누어 바뀌는지.")]
         [SerializeField, Min(1)] int steps = 6;
-        [Tooltip("스탠드를 켤 때 깜빡이는 시간.")]
-        [SerializeField, Min(0.01f)] float flickerTime = 0.07f;
 
         public void Set(TutorialLight light)
         {
             Look look = Find(light);
             Paint(look, look, 1f);
-        }
-
-        /// <summary>깜빡, 하고 켜진다.</summary>
-        public IEnumerator SwitchOn(TutorialLight light)
-        {
-            Look before = Current();
-            Set(light);
-            yield return new WaitForSecondsRealtime(flickerTime);
-            Paint(before, before, 1f);
-            yield return new WaitForSecondsRealtime(flickerTime);
-            Set(light);
         }
 
         public IEnumerator Change(TutorialLight light, float seconds)
