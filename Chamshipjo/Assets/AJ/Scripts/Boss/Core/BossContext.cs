@@ -26,6 +26,9 @@ namespace Chamshipjo.Boss
         /// <summary>2페이즈 단계별 배율.</summary>
         public float SpeedScale { get; set; } = 1f;
 
+        /// <summary>손바닥과 연필이 공중에서 겨누지 않고 바로 내려온다 (킬러문항).</summary>
+        public bool DirectPalm { get; set; }
+
         public Vector2 PlayerPosition =>
             controller.Player ? (Vector2)controller.Player.position : Arena.center;
 
@@ -58,6 +61,9 @@ namespace Chamshipjo.Boss
         public void Confirm(AnswerChoice choice) => controller.NotifyAnswerConfirmed(choice);
 
         public float Scaled(float seconds) => seconds / Speed;
+
+        /// <summary>답 위에 머물러야 하는 시간. 유물 효과가 들어간다.</summary>
+        public float HoldTime(bool correct, float seconds) => controller.AdjustHold?.Invoke(correct, seconds) ?? seconds;
 
         public WaitForSeconds Wait(float seconds) => new(Scaled(seconds));
 

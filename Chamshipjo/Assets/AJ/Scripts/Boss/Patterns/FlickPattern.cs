@@ -36,6 +36,7 @@ namespace Chamshipjo.Boss
         bool parried;
 
         public override bool CanCounter => true;
+        public override bool LeftHandOnly => true;
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
@@ -74,8 +75,9 @@ namespace Chamshipjo.Boss
                 // 높이가 고정되고 예고선이 차오른다. 손은 뒤로 당기며 부들부들.
                 var origin = hand.Position;
                 float far = fromRight ? ctx.Arena.xMin - 2f : ctx.Arena.xMax + 2f;
-                var center = new Vector2((origin.x + far) * 0.5f, origin.y);
-                var size = new Vector2(Mathf.Abs(far - origin.x), lineHeight);
+                float back = origin.x + side * 1.5f;      // 손과 팔이 있는 곳까지 빨갛게
+                var center = new Vector2((back + far) * 0.5f, origin.y);
+                var size = new Vector2(Mathf.Abs(far - back), lineHeight);
                 ctx.ShowBox(center, size, chargeTime, fromRight);
                 for (float t = 0f, duration = ctx.Scaled(chargeTime); t < duration; t += Time.deltaTime)
                 {
@@ -91,6 +93,7 @@ namespace Chamshipjo.Boss
                 var strike = origin + Vector2.left * (side * 1.1f);
                 hand.Place(strike, 0f);
                 ctx.HitCircle(strike, lineHeight * 0.7f, damage, this);
+                ctx.HitBox(strike + Vector2.right * (side * 1.8f), new Vector2(3.6f, lineHeight), damage, this);   // 손과 팔
                 ctx.Shake(shake);
                 if (ctx.Vfx) ctx.Vfx.Thud(strike, 0.8f);
                 // 손은 조각이 끝까지 가거나 되돌아올 때까지 남아 있는다.

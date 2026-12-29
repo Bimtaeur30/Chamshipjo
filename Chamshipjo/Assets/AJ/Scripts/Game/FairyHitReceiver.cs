@@ -22,10 +22,14 @@ namespace Chamshipjo.Game
             if (TryGetComponent(out KTJ.BossHitReceiver basic)) DestroyImmediate(basic);
         }
 
+        /// <summary>지금까지 실제로 맞은 횟수. 대시나 무적으로 피한 것은 세지 않는다.</summary>
+        public int HitCount { get; private set; }
+
         public void OnBossHit(in BossHit hit)
         {
             // 대시 중이거나 무적이면 TakeDamage 가 false 라서 밀리지도 않는다.
             if (!player.TakeDamage(Mathf.Max(1, Mathf.RoundToInt(hit.Damage)))) return;
+            HitCount++;
             knockback = hit.Knockback;
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
         }

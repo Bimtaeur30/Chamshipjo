@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Chamshipjo.Game;
 using UnityEngine;
 
 namespace Chamshipjo.Boss
@@ -38,6 +37,7 @@ namespace Chamshipjo.Boss
         }
 
         public override bool CanCounter => true;
+        public override bool LeftHandOnly => true;
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
@@ -59,8 +59,6 @@ namespace Chamshipjo.Boss
                 hand.Place(outside, 0f);
                 hand.SetSprite(ready, !fromRight, angle);
                 yield return hand.MoveTo(origin, 0f, ctx.Scaled(0.3f));
-                var drop = WeaponDrop.Create('!', ctx.ClampToArena(ctx.PlayerPosition + new Vector2(0f, -1.8f)));
-                ctx.Track(drop.gameObject);
 
                 for (float t = 0f, duration = ctx.Scaled(chargeTime); t < duration; t += Time.deltaTime)
                 {
@@ -74,11 +72,11 @@ namespace Chamshipjo.Boss
                 hand.SetSprite(release, !fromRight, angle);
                 var muzzle = origin + Vector2.left * (side * 0.8f);
                 hand.Place(muzzle, 0f);
+                ctx.HitBox(muzzle + Vector2.right * (side * 1.8f), new Vector2(3.6f, 1.4f), damage, this);   // 손과 팔
                 ctx.Shake(shake);
                 if (ctx.Vfx) ctx.Vfx.Thud(muzzle, 1f);
 
                 yield return Fire(ctx, muzzle, ctx.PlayerPosition, side);
-                if (drop) Destroy(drop.gameObject);
                 yield return hand.MoveTo(outside, 0f, ctx.Scaled(0.25f));
             }
         }

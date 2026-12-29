@@ -15,6 +15,8 @@ namespace Chamshipjo.Boss
 
         Vector2 target;
 
+        public override bool LeftHandOnly => true;
+
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             ctx.LeftHand.SetPose(HandPose.Back);
@@ -28,10 +30,18 @@ namespace Chamshipjo.Boss
             for (int i = 0; i < count; i++)
             {
                 target = aimAtPlayer ? ctx.ClampToArena(ctx.PlayerPosition) : ctx.RandomPoint();
+                if (ctx.DirectPalm)
+                {
+                    yield return Palm.Slam(ctx, this, target, warnTime, damage, shake);
+                    yield return ctx.Wait(0.12f);
+                    continue;
+                }
                 ctx.ShowCircle(target, radius, warnTime + slamTime);
+                Palm.WarnArm(ctx, target, warnTime + slamTime);
                 yield return hand.MoveTo(target, 1f, ctx.Scaled(warnTime));
                 yield return hand.MoveTo(target, 0f, ctx.Scaled(slamTime));
                 ctx.HitCircle(target, radius, damage, this);
+                Palm.StrikeArm(ctx, this, target, damage);
                 ctx.Shake(shake);
                 ctx.SlapEffect(target, 1f, true);
                 yield return ctx.Wait(holdTime);

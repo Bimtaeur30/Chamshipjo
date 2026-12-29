@@ -50,6 +50,9 @@ namespace Chamshipjo.Boss
         [SerializeField] RushSkin skin = new();
         public RushSkin Skin => skin;
 
+        internal Sprite LeftArm => leftArm;
+        internal Sprite RightArm => rightArm;
+
         BossController boss;
         BossContext ctx;
         BossPattern[] pool;

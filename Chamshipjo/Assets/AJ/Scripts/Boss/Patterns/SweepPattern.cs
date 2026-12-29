@@ -34,6 +34,7 @@ namespace Chamshipjo.Boss
         [SerializeField] float tapeRadius = 1.1f;
         [SerializeField] float tapeWarnTime = 0.4f;
 
+        const float FingerReach = 0.9f;      // 판정(hitWidth) 앞으로 더 나와 있는 손가락
         readonly HashSet<IBossHittable> alreadyHit = new();
         float laneY, startX, endX;
         PaperTear tear;
@@ -45,7 +46,7 @@ namespace Chamshipjo.Boss
             startX = arena.xMin;
             endX = arena.xMin + arena.width * reach;
 
-            float left = startX - hitWidth / 2f, right = endX + hitWidth / 2f;
+            float left = startX - hitWidth / 2f, right = endX + hitWidth / 2f + FingerReach;
             ctx.ShowBox(new Vector2((left + right) / 2f, laneY), new Vector2(right - left, laneHeight), warnTime);
 
             ctx.LeftHand.SetPose(HandPose.Sweep);
@@ -69,8 +70,8 @@ namespace Chamshipjo.Boss
                 ctx.LeftHand.Place(new Vector2(x, laneY), 0f);
 
                 // 프레임 사이를 건너뛰지 않도록 지나간 구간까지 판정한다.
-                ctx.HitBox(new Vector2((previousX + x) / 2f, laneY),
-                    new Vector2(x - previousX + hitWidth, laneHeight), damage, this, alreadyHit);
+                ctx.HitBox(new Vector2((previousX + x + FingerReach) / 2f, laneY),
+                    new Vector2(x - previousX + hitWidth + FingerReach, laneHeight), damage, this, alreadyHit);
                 previousX = x;
 
                 // 손날이 지나간 자리가 위아래로 흔들리며 찢어진다.
@@ -173,6 +174,7 @@ namespace Chamshipjo.Boss
             var hand = ctx.LeftHand;
             hand.SetPose(HandPose.Back);
             ctx.ShowCircle(position, tapeRadius, tapeWarnTime + 0.1f);
+            Palm.WarnArm(ctx, position, tapeWarnTime + 0.1f);
             yield return hand.MoveTo(position, 1f, ctx.Scaled(tapeWarnTime));
             yield return hand.MoveTo(position, 0f, ctx.Scaled(0.1f));
 
@@ -180,6 +182,7 @@ namespace Chamshipjo.Boss
             tape.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, angle));
             Lay(ctx, tape, BossVfx.MarkOrder);
             ctx.HitCircle(position, tapeRadius, damage, this);
+            Palm.StrikeArm(ctx, this, position, damage);
             ctx.Shake(0.6f);
             if (ctx.Vfx) ctx.Vfx.Thud(position, 0.6f);
             yield return ctx.Wait(0.12f);

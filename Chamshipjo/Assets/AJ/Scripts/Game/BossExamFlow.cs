@@ -21,9 +21,11 @@ namespace Chamshipjo.Game
         [Tooltip("시험지 선택지 원의 반지름 (월드 단위)")]
         [SerializeField, Min(0.1f)] float choiceRadius = 0.85f;
 
-        [Header("폭발")]
-        [SerializeField, Min(0), Tooltip("이 번호의 답이 확정되면 시험지를 찢는다. 0이면 안 함")] int ripAfterQuestion = 7;
+        [Header("킬러문항")]
+        [SerializeField, Min(0), Tooltip("시험은 이 번호에서 끝나고, 그 문제가 킬러문항이 된다. 0이면 안 함")] int killerQuestion = 8;
+        [SerializeField, Tooltip("킬러문항에서 지면 학생이 시험지를 찢는 장면을 보여준다")] bool ripOnDefeat;
         PaperRip rip;
+        bool confirmingKiller;       // 킬러문항을 풀어서 시험지가 바로 확정해도 되는지
 
         [Header("화면")]
         [SerializeField, Range(0f, 25f), Tooltip("카메라를 눕히는 각도. 클수록 원근이 강하다. 0이면 정면")] float tiltAngle = 10f;
@@ -44,7 +46,6 @@ namespace Chamshipjo.Game
         KTJ.RelicPickup relicPickup;
         PencilTip pencil;
         bool gameOver, hitStopping;
-        bool rushing;      // 시험지를 치운 뒤의 2페이즈
         Vector3 playerStart;
 
         void Awake()
@@ -56,13 +57,14 @@ namespace Chamshipjo.Game
             countdown = gameObject.AddComponent<AnswerCountdown>();
             rip = gameObject.AddComponent<PaperRip>();
             rip.Setup(boss, player.transform);
-            rip.Finished += OnPaperGone;
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
         }
 
         void OnEnable()
         {
-            sheet.AdjustHoldDuration = (correct, seconds) => player.Relics.Duration(correct, seconds);
+            sheet.AdjustHoldDuration = (correct, seconds) => confirmingKiller ? 0.01f : player.Relics.Duration(correct, seconds);
+            boss.AdjustHold = (correct, seconds) => player.Relics.Duration(correct, seconds);
+            if (boss.Killer) boss.Killer.Solved += OnKillerSolved;
             if (pencil) pencil.Bind(player);
             sheet.QuestionShown += OnQuestionShown;
             sheet.ExamStarted += ClearReward;
@@ -76,6 +78,8 @@ namespace Chamshipjo.Game
         void OnDisable()
         {
             sheet.AdjustHoldDuration = null;
+            boss.AdjustHold = null;
+            if (boss && boss.Killer) boss.Killer.Solved -= OnKillerSolved;   // Play 를 끌 때는 보스가 먼저 사라졌을 수 있다
             if (pencil) pencil.Bind(null);
             if (relicPickup) relicPickup.Hide();
             sheet.QuestionShown -= OnQuestionShown;
@@ -94,6 +98,7 @@ namespace Chamshipjo.Game
             pencil.Bind(player);
             relicPickup = gameObject.AddComponent<KTJ.RelicPickup>();
             sheet.PencilTip = boss.RightHand.transform;
+            EndExamAtKiller();
             sheet.StartExam();
 
             playerStart = player.transform.position;
@@ -101,12 +106,13 @@ namespace Chamshipjo.Game
 
         void Retry()
         {
-            if (!gameOver) return;
+            if (!gameOver || rip.Playing) return;
+            rip.ClearTable();
             if (opening != null) StopCoroutine(opening);
             if (stopping != null) StopCoroutine(stopping);
-            if (rushing)
+            if (InKiller)
             {
-                RetryRush();
+                RetryKiller();
                 return;
             }
             boss.StopPhase();
@@ -131,7 +137,25 @@ namespace Chamshipjo.Game
             var choices = sheet.CurrentBlock.Choices;
             for (int i = 0; i < proxies.Count && i < choices.Count; i++)
                 if (proxies[i].gameObject.activeSelf && proxies[i].Crossed) choices[i].ResetHold();
-            ShowCountdown(choices);
+            if (boss.Killer && boss.Killer.Running) ShowKillerProgress(choices);
+            else ShowCountdown(choices);
+        }
+
+        /// <summary>킬러문항은 한 라운드에 숫자 하나씩 줄어든다. 조준원도 세 라운드에 걸쳐 조여든다.</summary>
+        void ShowKillerProgress(IReadOnlyList<ExamChoice> choices)
+        {
+            var held = boss.Killer.Held;
+            float progress = boss.Killer.Progress;
+            if (!held) countdown.Show(0, default);
+            for (int i = 0; i < proxies.Count && i < choices.Count; i++)
+            {
+                if (!proxies[i].gameObject.activeSelf || choices[i].IsMarked) continue;
+                choices[i].ResetHold();
+                if (proxies[i] != held) continue;
+                choices[i].TickHold(true, Mathf.Min(progress, 0.99f), 1f, 0f);
+                int number = Mathf.Clamp(Mathf.CeilToInt((1f - progress) * 3f - 0.001f), 1, 3);
+                countdown.Show(number, choices[i].Center + Vector2.up * (choiceRadius + 0.55f));
+            }
         }
 
         /// <summary>연필이 답에 머무는 동안 그 답 위에 남은 초를 띄운다. 시간은 시험지가 센다.</summary>
@@ -170,7 +194,9 @@ namespace Chamshipjo.Game
         {
             yield return new WaitForSeconds(deathDelay);
             stopping = null;
+            bool torn = ripOnDefeat && InKiller;
             boss.StopPhase();
+            if (torn) rip.Play();
         }
 
         void OnQuestionShown(int index)
@@ -187,7 +213,9 @@ namespace Chamshipjo.Game
         {
             yield return new WaitForSeconds(startDelay);
             opening = null;
-            if (!gameOver) boss.StartPhase(round);
+            if (gameOver) yield break;
+            if (InKiller) boss.StartKiller();
+            else boss.StartPhase(round);
         }
 
         /// <summary>보스와 요정의 활동 범위를 지금 문제가 보이는 곳으로 옮긴다.</summary>
@@ -202,72 +230,66 @@ namespace Chamshipjo.Game
             player.transform.position = body.position;
         }
 
-        /// <summary>시험지를 찢어 치운 뒤: 시험은 여기서 끝. 빈 책상을 그대로 둔다.</summary>
-        void OnPaperGone()
+        // ───────── 킬러문항 ─────────
+
+        bool InKiller => killerQuestion > 0 && sheet.IsRunning && sheet.QuestionIndex == killerQuestion - 1;
+
+        const System.Reflection.BindingFlags Hidden = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+
+        /// <summary>킬러문항이 마지막이 되게 문제 수를 줄인다. 시험지(CHG)에 바꾸는 창구가 없어서 직접 넣는다.</summary>
+        void EndExamAtKiller()
         {
-            if (opening != null) StopCoroutine(opening);
-            opening = null;
-            boss.StopPhase();
-            Telegraph.Order = 13; // 책상(11)과 책상 위 손자국(12)보다 위
-            if (boss.Vfx) boss.Vfx.BareDesk = true;
-            // CHG 의 시험 진행을 멈춰 다음 문제로 넘어가지 않게 한다. 보스 러시가 여기서 이어받는다.
-            sheet.enabled = false;
-            // 화면이 흔들릴 때 책상 밑으로 다음 문제가 보이지 않게 한다. 주우라는 유물도 치운다.
-            foreach (var part in sheet.GetComponentsInChildren<Renderer>()) part.forceRenderingOff = true;
-            relicPickup.Hide();
-            if (!rushing) CoverDesk();
-            rushing = true;
-            if (!show)
-            {
-                show = gameObject.AddComponent<RushShow>();
-                show.Setup(boss);
-                boss.Rush.Finished += OnStudentDown;
-            }
-            opening = StartCoroutine(StartRushLater(1.5f, true));
+            if (killerQuestion <= 0) return;
+            var count = typeof(Exam.ExamSheet).GetField("questionsPerExam", Hidden);
+            if (count == null) Debug.LogError("ExamSheet 내부 이름이 바뀌어 문제 수를 줄일 수 없습니다.", this);
+            else count.SetValue(sheet, killerQuestion);
         }
 
-        RushShow show;
-
-        // 찢은 뒤 남은 책상은 화면 크기만 해서, 흔들리거나 기울면 가장자리가 드러난다. 같은 색으로 넓게 깐다.
-        void CoverDesk()
-        {
-            var desk = new GameObject("DeskFill").AddComponent<SpriteRenderer>();
-            desk.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), Vector2.one * 0.5f, 4f);
-            desk.color = PaperRip.Desk.gamma;   // 책상 조각은 이 값을 선형 색으로 쓴다
-            desk.sortingOrder = 10;
-            desk.transform.position = (Vector3)boss.Arena.center;
-            desk.transform.localScale = new Vector3(80f, 60f, 1f);
-        }
-
-        /// <summary>학생이 쓰러졌다. 승리 컷신은 여기서 이어 붙이면 된다.</summary>
-        void OnStudentDown()
+        /// <summary>마지막 라운드까지 해냈다. 연필이 정답 위에 있으니 시험지가 바로 확정하게 한다.</summary>
+        void OnKillerSolved()
         {
             if (gameOver) return;
-            player.SetDamageEnabled(false);
-            Debug.Log("2페이즈 승리: 학생이 쓰러졌습니다.");
+            confirmingKiller = true;
+            sheet.BeginAnswerPhase();
+            Debug.Log("킬러문항 해결");
         }
 
-        /// <summary>빈 책상을 잠깐 보여준 뒤 2페이즈를 시작한다.</summary>
-        System.Collections.IEnumerator StartRushLater(float delay, bool entrance)
-        {
-            yield return new WaitForSeconds(delay);
-            opening = null;
-            if (!gameOver) boss.StartRush(entrance);
-        }
-
-        /// <summary>2페이즈에서 죽으면 시험 처음이 아니라 2페이즈부터 다시.</summary>
-        void RetryRush()
+        /// <summary>킬러문항에서 죽으면 시험 처음이 아니라 킬러문항부터 다시.</summary>
+        void RetryKiller()
         {
             boss.StopPhase();
             boss.Mood.Reset();
-            boss.ResetHealth();
             if (boss.Vfx) boss.Vfx.ClearMarks();
+            PlaceProxies();          // 틀려서 X 친 답을 되돌린다
             player.ResetPlayer();
             var body = player.GetComponent<Rigidbody2D>();
             body.position = boss.Arena.center;
             player.transform.position = boss.Arena.center;
+            confirmingKiller = false;
             gameOver = false;
-            opening = StartCoroutine(StartRushLater(1f, false));   // 다시 할 때는 등장 연출을 건너뛴다
+            opening = StartCoroutine(StartKillerLater());
+        }
+
+        System.Collections.IEnumerator StartKillerLater()
+        {
+            yield return new WaitForSeconds(1f);
+            opening = null;
+            if (!gameOver) boss.StartKiller(false);   // 다시 할 때는 책상 치는 연출을 건너뛴다
+        }
+
+        /// <summary>디버그: 앞 문제를 틀린 것으로 세고 킬러문항으로 바로 간다.</summary>
+        public void SkipToKiller()
+        {
+            var go = typeof(Exam.ExamSheet).GetMethod("GoToQuestion", Hidden);
+            if (go == null || gameOver || !sheet.IsQuestionReady || InKiller || sheet.QuestionCount < killerQuestion) return;
+            if (opening != null) StopCoroutine(opening);
+            opening = null;
+            boss.StopPhase();
+            sheet.EndAnswerPhase();
+            relicPickup.Hide();
+            while (sheet.Score.Results.Count < killerQuestion - 1)
+                sheet.Score.Add(new Exam.AnswerResult(sheet.Score.Results.Count, -1, 0));
+            go.Invoke(sheet, new object[] { killerQuestion - 1 });
         }
 
         void OnBossPhaseFinished()
@@ -283,9 +305,8 @@ namespace Chamshipjo.Game
         {
             if (gameOver || !sheet.enabled || !sheet.IsQuestionReady) return;
 
-            const System.Reflection.BindingFlags hidden = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-            var step = typeof(Exam.ExamSheet).GetField("step", hidden);
-            var wait = typeof(Exam.ExamSheet).GetField("waitTimer", hidden);
+            var step = typeof(Exam.ExamSheet).GetField("step", Hidden);
+            var wait = typeof(Exam.ExamSheet).GetField("waitTimer", Hidden);
             if (step == null || wait == null)
             {
                 Debug.LogError("ExamSheet 내부 이름이 바뀌어 문제를 건너뛸 수 없습니다.", this);
@@ -306,8 +327,7 @@ namespace Chamshipjo.Game
         {
             boss.StopPhase();
             foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
-            if (ripAfterQuestion > 0 && index == ripAfterQuestion - 1) rip.Play();
-            else if (!gameOver && (index + 1) % 2 == 0) relicPickup.Begin(sheet, boss, player, relicIcons);   // 두 문제마다 유물
+            if (!gameOver && index + 1 < sheet.QuestionCount && (index + 1) % 2 == 0) relicPickup.Begin(sheet, boss, player, relicIcons);   // 두 문제마다 유물
         }
 
         void OnAnsweringChanged(bool answering)
@@ -320,6 +340,7 @@ namespace Chamshipjo.Game
 
         void OnAnswerConfirmed(Exam.AnswerResult result)
         {
+            confirmingKiller = false;
             player.Relics.Answer(result.IsCorrect);
             relicPickup.Hide();
             boss.NotifyImpact(0.5f);
@@ -337,7 +358,7 @@ namespace Chamshipjo.Game
             }
 
             // 연필을 미는 것은 무기(KTJ)가 직접 한다. 여기서는 타격감만 더한다.
-            var tip = hit.GetComponentInParent<PencilTip>();   // 연필심, 압정, 주먹 손잡이
+            var tip = hit.GetComponentInParent<PencilTip>();   // 연필심, 껌
             if (!tip || !tip.Movable) return;
             boss.NotifyImpact(0.25f);
             if (!hitStopping) StartCoroutine(HitStop());

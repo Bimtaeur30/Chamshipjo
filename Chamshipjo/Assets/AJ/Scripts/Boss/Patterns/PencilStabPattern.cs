@@ -81,6 +81,20 @@ namespace Chamshipjo.Boss
             var hand = ctx.RightHand;
             var target = aimAtPlayer ? ctx.ClampToArena(ctx.PlayerPosition) : ctx.RandomPoint();
             ctx.ShowCircle(target, hitRadius, warn + stabTime);
+            if (ctx.DirectPalm)
+            {
+                // 치켜들고 기다리지 않는다. 예고가 차는 동안 끊김 없이 호를 그리며 내려온다.
+                var from = hand.Position;
+                for (float t = 0f, duration = ctx.Scaled(warn + stabTime); t < duration; t += Time.deltaTime)
+                {
+                    float k = t / duration;
+                    hand.Place(Vector2.Lerp(from, target, k), height * Mathf.Sin(Mathf.PI * Mathf.Sqrt(k)));
+                    yield return null;
+                }
+                hand.Place(target, 0f);
+                ctx.HitCircle(target, hitRadius, damage, this);
+                yield break;
+            }
             yield return hand.MoveTo(target, height, ctx.Scaled(warn * 0.55f));
 
             // 치켜든 채 부르르
@@ -94,25 +108,37 @@ namespace Chamshipjo.Boss
             ctx.HitCircle(target, hitRadius, damage, this);
         }
 
+        // 박혀 있는 동안을 바꾸는 자리 (킬러문항이 쓴다).
+        protected virtual float StuckTime => stuckTime;
+        protected virtual float Knockback => knockbackScale;
+        /// <summary>시험지 대신 직접 답을 확정하는지. 시험지가 없는 테스트 씬에서 쓴다.</summary>
+        protected virtual bool JudgesItself(BossContext ctx) => !ctx.ExternalJudge;
+        protected virtual float HoldTime(BossContext ctx, AnswerChoice choice) => confirmTime;
+        protected virtual void OnStuck(BossContext ctx) { }
+        protected virtual void OnStuckFrame(BossContext ctx, AnswerChoice inside, float progress) { }
+        protected virtual void OnHeld(BossContext ctx, AnswerChoice choice) => ctx.Confirm(choice);
+
         /// <summary>연필이 박혀 학생이 못 움직이는 동안. 요정이 때리면 그쪽으로 긁으며 끌려간다.</summary>
-        IEnumerator Stuck(BossContext ctx)
+        protected IEnumerator Stuck(BossContext ctx)
         {
             var hand = ctx.RightHand;
             var tip = hand.GetComponent<PencilTip>();
             var choices = FindObjectsByType<AnswerChoice>();
             foreach (var c in choices) c.ResetVisual();
             tip.SetMovable(true);
-            ctx.SetAnswering(true);
+            bool judging = JudgesItself(ctx);
+            if (!judging) ctx.SetAnswering(true);
+            OnStuck(ctx);
 
             AnswerChoice caught = null, released = null, holding = null;
             float sliding = 0f, held = 0f;
             bool Near(Vector2 p, AnswerChoice c) => Vector2.Distance(p, c.Position) <= c.Radius * catchScale;
 
-            float duration = ctx.Scaled(stuckTime);
+            float duration = ctx.Scaled(StuckTime);
             for (float time = 0f; time < duration || (caught && time < duration + maxOvertime); time += Time.deltaTime)
             {
                 var before = hand.Position;
-                var position = ctx.ClampToArena(before + tip.Step(Time.deltaTime) * knockbackScale);
+                var position = ctx.ClampToArena(before + tip.Step(Time.deltaTime) * Knockback);
 
                 sliding -= Time.deltaTime;
                 if (released && !Near(position, released)) released = null;
@@ -150,17 +176,19 @@ namespace Chamshipjo.Boss
                     holding = inside;
                     held = 0f;
                 }
-                // 시험지가 판정하지 않는 테스트 씬에서는 직접 확정한다.
-                if (holding && !ctx.ExternalJudge)
+                if (holding && judging)
                 {
                     held += Time.deltaTime;
-                    holding.SetProgress(held / confirmTime);
-                    if (held >= confirmTime)
+                    float need = HoldTime(ctx, holding);
+                    holding.SetProgress(held / need);
+                    if (held >= need)
                     {
-                        ctx.Confirm(holding);
+                        OnHeld(ctx, holding);
                         break;
                     }
+                    OnStuckFrame(ctx, holding, held / need);
                 }
+                else OnStuckFrame(ctx, holding, 0f);
                 yield return null;
             }
 

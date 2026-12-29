@@ -47,6 +47,8 @@ namespace Chamshipjo.DebugTools
         {
             Stop();
             if (!pattern.CanRun(context)) return;
+            context.DirectPalm = boss.Killer && boss.Killer.Owns(pattern);
+            if (context.DirectPalm) boss.Killer.Dress();
             done = false;
             running = boss.StartCoroutine(Once(pattern));
         }
@@ -80,10 +82,7 @@ namespace Chamshipjo.DebugTools
 
             GUILayout.BeginArea(new Rect(8, 8, 260, Screen.height / scale - 16), GUI.skin.box);
             GUILayout.Label(pinned ? $"고정: {pinned.DisplayName}" : "원래 진행 중");
-            GUILayout.Label($"학생 체력 {boss.Health:0} / {boss.MaxHealth:0}");
-            if (GUILayout.Button("학생 체력 회복")) boss.ResetHealth();
-            if (GUILayout.Button("학생 체력 -30")) boss.TakeDamage(30f);
-            if (boss.Rush && boss.Rush.Running && GUILayout.Button("그로기 시키기")) boss.Rush.BreakNow();
+            if (boss.Killer && boss.Killer.Running) GUILayout.Label($"킬러문항 {boss.Killer.RoundIndex + 1}라운드");
             repeat = GUILayout.Toggle(repeat, "고른 패턴 반복");
             bool before = invincible;
             invincible = GUILayout.Toggle(invincible, "요정 무적");
@@ -98,12 +97,12 @@ namespace Chamshipjo.DebugTools
                 }
             GUILayout.EndScrollView();
 
-            if (GUILayout.Button("시험지 찢기 → 2페이즈"))
+            if (GUILayout.Button("킬러문항으로"))
             {
                 pinned = null;
                 Stop();
-                var rip = FindAnyObjectByType<Chamshipjo.Game.PaperRip>();
-                if (rip) rip.Play();
+                var flow = FindAnyObjectByType<Chamshipjo.Game.BossExamFlow>();
+                if (flow) flow.SkipToKiller();
             }
             if (GUILayout.Button("멈추기"))
             {

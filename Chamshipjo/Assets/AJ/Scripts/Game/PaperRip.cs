@@ -52,6 +52,14 @@ namespace Chamshipjo.Game
         public event System.Action Finished;
         readonly List<Object> table = new();   // 끝난 뒤에도 남는 책상
 
+        /// <summary>남겨 둔 책상을 치워 시험지가 다시 보이게 한다.</summary>
+        public void ClearTable()
+        {
+            foreach (var item in table)
+                if (item) Destroy(item);
+            table.Clear();
+        }
+
         public void Setup(BossController bossController, Transform fairy)
         {
             boss = bossController;

@@ -56,7 +56,7 @@ namespace Chamshipjo.Boss
         }
         public float SpeedUpPerRound => speedUpPerRound;
         public BossMoodSystem Mood => mood;
-        public bool IsRunning => phase != null || (rush && rush.Running);
+        public bool IsRunning => phase != null || (rush && rush.Running) || (killer && killer.Running);
         /// <summary>켜면 답 확정을 외부 시험지가 판정하고, 패턴은 연필만 움직인다.</summary>
         public bool ExternalJudge { get; set; }
         /// <summary>연필이 답을 고르는 중인지. 외부 판정을 켜고 끄는 신호.</summary>
@@ -126,11 +126,31 @@ namespace Chamshipjo.Boss
             Rush.Begin(context, patterns, entrance);
         }
 
+        /// <summary>마지막 킬러문항 진행 담당.</summary>
+        public KillerQuestion Killer => killer ? killer : TryGetComponent(out killer) ? killer : null;
+        KillerQuestion killer;
+
+        /// <summary>시험이 유물 효과를 넣어 머무는 시간을 바꿀 수 있게 한다 (정답 여부, 초).</summary>
+        public Func<bool, float, float> AdjustHold { get; set; }
+
+        /// <summary>평소 문제에서 나오는 공격들. 연필로 답을 고르는 패턴은 뺀다.</summary>
+        internal IEnumerable<BossPattern> ExamAttacks => patterns.Where(p =>
+            p.isActiveAndEnabled && p.Weight > 0f && p is not PencilChoosePattern && p is not PencilStabPattern);
+
+        /// <summary>마지막 킬러문항 시작. 답이 확정될 때까지 스스로 이어진다.</summary>
+        public void StartKiller(bool entrance = true)
+        {
+            StopPhase();
+            context.Round = 1;
+            if (Killer) Killer.Begin(context, entrance);
+            else Debug.LogError("Boss 프리팹에 KillerQuestion 이 없습니다.", this);
+        }
+
         /// <summary>패턴 하나를 돌린다. 도중에 CutPattern 으로 끊으면 finished 는 불리지 않는다.</summary>
         internal void PlayPattern(BossPattern pattern, Action finished)
         {
             last = pattern;
-            if (logPatterns) Debug.Log($"[보스] 러시 | {pattern.DisplayName} ({pattern.name})", pattern);
+            if (logPatterns) Debug.Log($"[보스] 연속 공격 | {pattern.DisplayName} ({pattern.name})", pattern);
             PatternStarted?.Invoke(pattern, mood.Current);
             StartCoroutine(Once());
 
@@ -237,6 +257,7 @@ namespace Chamshipjo.Boss
         public void StopPhase()
         {
             if (rush) rush.Stop();
+            if (Killer) Killer.Stop();
             StopAllCoroutines();
             phase = null;
             context.ClearTelegraphs();
@@ -308,7 +329,7 @@ namespace Chamshipjo.Boss
             return picked;
         }
 
-        static BossPattern Weighted(List<BossPattern> pool)
+        internal static BossPattern Weighted(List<BossPattern> pool)
         {
             float roll = Random.value * pool.Sum(p => p.Weight);
             foreach (var p in pool)

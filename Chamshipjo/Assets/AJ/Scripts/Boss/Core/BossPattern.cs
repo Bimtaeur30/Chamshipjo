@@ -38,6 +38,9 @@ namespace Chamshipjo.Boss
         /// <summary>요정이 반격해서 학생을 다치게 할 수 있는 패턴인지. 2페이즈 연속 공격은 이런 패턴으로 끝난다.</summary>
         public virtual bool CanCounter => false;
 
+        /// <summary>왼손만 쓰는지. 킬러문항에서 오른손 공격과 동시에 나올 수 있다.</summary>
+        public virtual bool LeftHandOnly => false;
+
         public virtual bool CanRun(BossContext ctx) => true;
 
         public IEnumerator Run(BossContext ctx)

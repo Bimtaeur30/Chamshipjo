@@ -304,7 +304,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 850097777725163308}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ea9c726053b98694fa79f81c001f762e, type: 3}
   m_Name: 
@@ -401,6 +401,69 @@ MonoBehaviour:
   annoyancePerHit: 15
   ponderTime: 0.6
   swaps: 3
+--- !u!1 &1105491805589874259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6908126471057118788}
+  - component: {fileID: 486773661593671717}
+  m_Layer: 0
+  m_Name: Killer_Gum
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6908126471057118788
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105491805589874259}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551499695699864796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &486773661593671717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105491805589874259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 668962e8ae4b5f542940c692231f052c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.GumPattern
+  displayName: "[\uD0AC\uB7EC] \uAECC"
+  moods: 1
+  weight: 0
+  minRound: 1
+  inRush: 0
+  rushIntro: 0
+  damage: 1
+  shake: 1.2
+  ball: {fileID: 21300000, guid: cde1b81066f829e4db506131b22244cf, type: 3}
+  splat: {fileID: 21300000, guid: ae3e53583dea7e2458a2d85d3ebbeda6, type: 3}
+  spitTime: 0.75
+  spitRadius: 1
+  gummedTime: 1.2
+  pushTime: 3
+  tries: 3
+  distance: {x: 3.2, y: 4.4}
+  pushScale: 1.4
+  jabs: 0
+  jabWarnTime: 0.9
 --- !u!1 &1613084821548303601
 GameObject:
   m_ObjectHideFlags: 0
@@ -445,7 +508,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b2db0ae48feb0d408ca936e467fdb44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.FlickPattern
-  displayName: "[\uB7EC\uC2DC] \uB531\uBC24"
+  displayName: "[\uD0AC\uB7EC] \uB531\uBC24"
   moods: 1
   weight: 0
   minRound: 1
@@ -881,7 +944,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2892000120289289085}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c82328ab8ac640e409008306752c8c3d, type: 3}
   m_Name: 
@@ -1256,6 +1319,78 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &3688359626769754149
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4670548818123517577}
+  - component: {fileID: 4954746482590335697}
+  m_Layer: 0
+  m_Name: Killer_Pencil
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4670548818123517577
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3688359626769754149}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551499695699864796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4954746482590335697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3688359626769754149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c78e038c0952a14d99097263fd413fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.KillerPencilPattern
+  displayName: "[\uD0AC\uB7EC] \uC5F0\uD544 \uCC0D\uAE30"
+  moods: 1
+  weight: 0
+  minRound: 1
+  inRush: 0
+  rushIntro: 0
+  damage: 1
+  shake: 0.3
+  aimAtPlayer: 1
+  count: 2
+  radius: 0.6
+  warnTime: 0.55
+  stabTime: 0.07
+  finalRadius: 1
+  finalWarnTime: 0.9
+  noAnswer: 0
+  stuckTime: 4.5
+  knockbackScale: 2.2
+  catchScale: 1.25
+  confirmTime: 3
+  maxOvertime: 4
+  holdTime: 1.5
+  tiredTime: 1.2
+  tiredPush: 0.2
+  trappedTime: 2
+  sweat: {fileID: 21300000, guid: 2c528344374158747b2e8bae83f98517, type: 3}
+  harassInterval: 1.4
+  harassWarnTime: 1
 --- !u!1 &3967123025524917757
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300,7 +1435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4952ea7bfd1b3144d9109dd9ed1f2111, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.BarragePattern
-  displayName: "[\uB7EC\uC2DC] C \uC9C0\uC6B0\uAC1C \uC18C\uB098\uAE30"
+  displayName: "[\uD0AC\uB7EC] \uC9C0\uC6B0\uAC1C \uC18C\uB098\uAE30"
   moods: 1
   weight: 0
   minRound: 1
@@ -1416,7 +1551,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4452786445323451681}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ac7129f42d9b6b4687568d3db8c3461, type: 3}
   m_Name: 
@@ -1498,6 +1633,61 @@ MonoBehaviour:
   homePosition: {x: -6, y: -3.5}
   liftOffset: 1.2
   liftScale: 0.25
+--- !u!1 &4604642817173960475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2944919539342107122}
+  - component: {fileID: 5920201148931223333}
+  m_Layer: 0
+  m_Name: Killer_Palm1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2944919539342107122
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4604642817173960475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551499695699864796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5920201148931223333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4604642817173960475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133fd7135ba8e4346891b943030e1d38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PalmPattern
+  displayName: "[\uD0AC\uB7EC] \uC190\uBC14\uB2E5"
+  moods: 1
+  weight: 0
+  minRound: 1
+  inRush: 0
+  rushIntro: 0
+  damage: 1
+  shake: 1.2
+  count: 1
+  warnTime: 1
+  comboWarnTime: 0.8
 --- !u!1 &4852674060533947658
 GameObject:
   m_ObjectHideFlags: 0
@@ -1611,7 +1801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37321d91eccf85f439d1f18a93090d5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PencilStabPattern
-  displayName: "[\uB7EC\uC2DC] \uC5F0\uD544 \uCC0D\uAE30"
+  displayName: "[\uD0AC\uB7EC] \uC5F0\uD544 \uCF55\uCF55 (\uACB9\uCE58\uAE30)"
   moods: 3
   weight: 0
   minRound: 1
@@ -1676,7 +1866,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b2db0ae48feb0d408ca936e467fdb44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.FlickPattern
-  displayName: "[\uB7EC\uC2DC] \uB531\uBC24 3\uC5F0\uBC1C"
+  displayName: "[\uD0AC\uB7EC] \uB531\uBC24 3\uC5F0\uBC1C"
   moods: 1
   weight: 0
   minRound: 1
@@ -1701,6 +1891,61 @@ MonoBehaviour:
   stunTime: 1.1
   annoyancePerParry: 20
   parryDamage: 8
+--- !u!1 &5460361944755796665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4195820540462207592}
+  - component: {fileID: 7273190053687942855}
+  m_Layer: 0
+  m_Name: Killer_Palm2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4195820540462207592
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460361944755796665}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551499695699864796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7273190053687942855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460361944755796665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133fd7135ba8e4346891b943030e1d38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PalmPattern
+  displayName: "[\uD0AC\uB7EC] \uC190\uBC14\uB2E5 2\uC5F0\uD0C0"
+  moods: 1
+  weight: 0
+  minRound: 1
+  inRush: 0
+  rushIntro: 0
+  damage: 1
+  shake: 1.2
+  count: 2
+  warnTime: 1
+  comboWarnTime: 0.8
 --- !u!1 &6262048451209309089
 GameObject:
   m_ObjectHideFlags: 0
@@ -1740,7 +1985,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6262048451209309089}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c82328ab8ac640e409008306752c8c3d, type: 3}
   m_Name: 
@@ -1913,6 +2158,69 @@ MonoBehaviour:
   radius: 1.4
   warnTime: 0.55
   slamTime: 0.08
+--- !u!1 &6555098763206408629
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5528413097124096105}
+  - component: {fileID: 5823073384798250329}
+  m_Layer: 0
+  m_Name: Killer_GumCombo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5528413097124096105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6555098763206408629}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551499695699864796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5823073384798250329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6555098763206408629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 668962e8ae4b5f542940c692231f052c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.GumPattern
+  displayName: "[\uD0AC\uB7EC] \uC190\uBC14\uB2E5 \uC5F0\uD0C0 + \uAECC"
+  moods: 1
+  weight: 0
+  minRound: 1
+  inRush: 0
+  rushIntro: 0
+  damage: 1
+  shake: 1.2
+  ball: {fileID: 21300000, guid: cde1b81066f829e4db506131b22244cf, type: 3}
+  splat: {fileID: 21300000, guid: ae3e53583dea7e2458a2d85d3ebbeda6, type: 3}
+  spitTime: 0.75
+  spitRadius: 1
+  gummedTime: 1.2
+  pushTime: 4.5
+  tries: 3
+  distance: {x: 3.2, y: 4.4}
+  pushScale: 1.4
+  jabs: 2
+  jabWarnTime: 0.9
 --- !u!1 &6907885973725860767
 GameObject:
   m_ObjectHideFlags: 0
@@ -2167,7 +2475,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7862770380083208860}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b2db0ae48feb0d408ca936e467fdb44, type: 3}
   m_Name: 
@@ -2211,6 +2519,7 @@ GameObject:
   - component: {fileID: 6273181840281976874}
   - component: {fileID: 3928598263205291034}
   - component: {fileID: 7987364947843157195}
+  - component: {fileID: 799694857242448869}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -2256,6 +2565,12 @@ Transform:
   - {fileID: 6020923573145213239}
   - {fileID: 663302095514023736}
   - {fileID: 1701103615318738995}
+  - {fileID: 2944919539342107122}
+  - {fileID: 4195820540462207592}
+  - {fileID: 3495252998636555684}
+  - {fileID: 6908126471057118788}
+  - {fileID: 5528413097124096105}
+  - {fileID: 4670548818123517577}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6108683316334196704
@@ -2526,6 +2841,108 @@ MonoBehaviour:
     hurt: {fileID: 8300000, guid: f2822d4f8c54d71e7f0342c08987f970, type: 3}
     fall: {fileID: 8300000, guid: f982f12c93a3be7b46ac8a53444e6630, type: 3}
     volume: 0.7
+--- !u!114 &799694857242448869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7998322009776984051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a25d2e8437ed62419cd85db4e0265f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.KillerQuestion
+  rounds:
+  - attacks:
+    - {fileID: 8503423054362671498}
+    - {fileID: 5920201148931223333}
+    - {fileID: 8503423054362671498}
+    - {fileID: 486773661593671717}
+    - {fileID: 4954746482590335697}
+    speed: 1
+    skin: {r: 1, g: 1, b: 1, a: 1}
+  - attacks:
+    - {fileID: 1091682113415449922}
+    - {fileID: 7273190053687942855}
+    - {fileID: 3043049332115500521}
+    - {fileID: 8503423054362671498}
+    - {fileID: 486773661593671717}
+    - {fileID: 4954746482590335697}
+    speed: 1.15
+    skin: {r: 1, g: 0.9, b: 0.87, a: 1}
+  - attacks:
+    - {fileID: 3043049332115500521}
+    - {fileID: 1091682113415449922}
+    - {fileID: 6562957629713015728}
+    - {fileID: 1091682113415449922}
+    - {fileID: 3043049332115500521}
+    - {fileID: 5823073384798250329}
+    - {fileID: 4954746482590335697}
+    speed: 1.3
+    skin: {r: 1, g: 0.74, b: 0.7, a: 1}
+  gap: 0.3
+  examAttacks: 010000000100000002000000i
+  overlaps: 000000000200000003000000i
+  rightHandAttacks:
+  - {fileID: 763510490693314351}
+  - {fileID: 4028127019065228518}
+  overlapDelay: 0.4
+--- !u!1 &8307442640719720898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3495252998636555684}
+  - component: {fileID: 6562957629713015728}
+  m_Layer: 0
+  m_Name: Killer_Palm3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3495252998636555684
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8307442640719720898}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551499695699864796}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6562957629713015728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8307442640719720898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133fd7135ba8e4346891b943030e1d38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chamshipjo.Boss.PalmPattern
+  displayName: "[\uD0AC\uB7EC] \uC190\uBC14\uB2E5 3\uC5F0\uD0C0"
+  moods: 1
+  weight: 0
+  minRound: 1
+  inRush: 0
+  rushIntro: 0
+  damage: 1
+  shake: 1.2
+  count: 3
+  warnTime: 1
+  comboWarnTime: 0.8
 --- !u!1 &8307933987649521569
 GameObject:
   m_ObjectHideFlags: 0
@@ -2565,7 +2982,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8307933987649521569}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e7f8b38f0e5b4154e86983a4470dcb4f, type: 3}
   m_Name: 
@@ -2626,7 +3043,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8541056994392539094}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c82328ab8ac640e409008306752c8c3d, type: 3}
   m_Name: 

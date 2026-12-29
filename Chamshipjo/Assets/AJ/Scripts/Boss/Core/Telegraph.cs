@@ -60,6 +60,14 @@ namespace Chamshipjo.Boss
             return telegraph;
         }
 
+        /// <summary>찬 만큼은 그대로 두고, 남은 부분을 seconds 안에 마저 채운다.</summary>
+        public void Hurry(float seconds)
+        {
+            float filled = Mathf.Clamp(elapsed / duration, 0f, 0.95f);
+            duration = seconds / (1f - filled);
+            elapsed = filled * duration;
+        }
+
         void Draw(float t)
         {
             float radius = width * 0.5f;
