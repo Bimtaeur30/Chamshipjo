@@ -5,13 +5,11 @@ using Exam;
 using KTJ;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
 /// <summary>
 /// 게임을 시작할 때마다 나오는 약 7초짜리 컷신.
-/// 시험지 위쪽으로 다가가 이름을 쓰고, 1번 문제로 내려와 Ready가 찍히면 시험을 시작한다.
-/// 그동안 미뉴에트가 게임 배경음으로 바뀐다. Space, Enter, 클릭으로 건너뛴다.
+/// 시험지 위쪽으로 다가가 이름을 쓰고, 1번 문제로 내려와 Ready?와 GO!가 차례로 찍히면 시험을 시작한다.
+/// 그동안 미뉴에트가 게임 배경음으로 바뀐다. 건너뛸 수 없다.
 /// </summary>
 public class OpeningCutscene : MonoBehaviour
 {
@@ -28,14 +26,19 @@ public class OpeningCutscene : MonoBehaviour
     [SerializeField] Vector2 nameCorner = new(-5.6f, -5.2f);
     [SerializeField] TMP_FontAsset readyFont;
     [SerializeField, Min(0f)] float readyImpact = 0.5f;
+    [SerializeField, Min(0f)] float goImpact = 0.8f;
+
+    [Header("음성")]
+    [SerializeField] AudioSource voice;
+    [SerializeField] AudioClip readyVoice, goVoice;
 
     [Header("시간(초)")]
     [SerializeField, Min(0.1f)] float approachTime = 1.6f;
     [SerializeField, Min(0.1f)] float writeTime = 2.6f;
     [Tooltip("다 쓴 이름을 보여 주는 시간")]
     [SerializeField, Min(0f)] float admireTime = 0.2f;
-    [Tooltip("Ready가 찍히고 시험을 시작하기까지")]
-    [SerializeField, Min(0f)] float readyTime = 1.2f;
+    [Tooltip("GO!가 찍히고 시험을 시작하기까지")]
+    [SerializeField, Min(0f)] float goTime = 0.4f;
 
     [Header("음악")]
     [Tooltip("미뉴에트. 반복하지 않는다.")]
@@ -45,8 +48,6 @@ public class OpeningCutscene : MonoBehaviour
     [SerializeField] AudioSource battle;
     [Tooltip("배경음이 시작하고 Ready가 찍힐 박자까지의 시간(초). 두 마디의 길이다.")]
     [SerializeField, Min(0.1f)] float battleLeadIn = 2.727f;
-    [Tooltip("건너뛰었을 때 음악이 바뀌는 시간(초)")]
-    [SerializeField, Min(0.1f)] float skipFadeTime = 0.8f;
 
     const float OpenCutoff = 22000f, MuffledCutoff = 500f;
 
@@ -90,16 +91,6 @@ public class OpeningCutscene : MonoBehaviour
         // 일시정지를 풀면 조작이 다시 켜지므로 매 프레임 끈다.
         input.enabled = false;
         clock += Time.deltaTime;
-        if (SkipPressed()) Skip();
-    }
-
-    static bool SkipPressed()
-    {
-        Keyboard keys = Keyboard.current;
-        if (keys != null && (keys.spaceKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame)) return true;
-        // 오른쪽 판을 끌거나 버튼을 누르는 것은 건너뛰기가 아니다.
-        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame
-            && !(EventSystem.current && EventSystem.current.IsPointerOverGameObject());
     }
 
     IEnumerator Play()
@@ -149,17 +140,31 @@ public class OpeningCutscene : MonoBehaviour
 
         // 화면의 시계가 아니라 배경음의 박자에 맞춰 찍는다.
         while (Time.timeScale == 0f || (battle.isPlaying && battle.time < battleLeadIn - ReadyText.SlamTime)) yield return null;
-        ready = ReadyText.Show("Ready?", readyFont);
+        ready = ReadyText.Show("Ready?", "GO!", readyFont);
         perspective = FindAnyObjectByType<DeskPerspective>();
-        while (ready && ready.SinceSlam < 0f) yield return null;
-        boss.NotifyImpact(readyImpact);
-        sounds.Play(BossSound.HandSlam);
-        while (ready && ready.SinceSlam < readyTime)
+        yield return PunchUntil(0f);
+        Slam(readyImpact, readyVoice);
+        yield return PunchUntil(ReadyText.GoTime);
+        Slam(goImpact, goVoice);
+        yield return PunchUntil(ReadyText.GoTime + goTime);
+        End();
+    }
+
+    // 글자가 꽂힌 충격으로 화면을 당기면서 기다린다.
+    IEnumerator PunchUntil(float sinceSlam)
+    {
+        while (ready && ready.SinceSlam < sinceSlam)
         {
             if (perspective) perspective.Punch = ready.Punch;
             yield return null;
         }
-        End(true);
+    }
+
+    void Slam(float force, AudioClip line)
+    {
+        boss.NotifyImpact(force);
+        sounds.Play(BossSound.HandSlam);
+        voice.PlayOneShot(line, SettingsUIData.EffectsVolume);
     }
 
     /// <summary>미뉴에트는 멀어지듯 먹먹해지고, 배경음은 Ready가 찍히는 박자에 제 크기가 된다.</summary>
@@ -189,22 +194,11 @@ public class OpeningCutscene : MonoBehaviour
         openingFilter.cutoffFrequency = OpenCutoff;
     }
 
-    void Skip()
-    {
-        StopAllCoroutines();
-        writing.Write(1f);
-        sounds.StopSustained();
-        if (ready) Destroy(ready.gameObject);
-        StartCoroutine(boss.RightHand.ReturnHome(0.4f));
-        StartCoroutine(Fade(skipFadeTime));
-        End(false);
-    }
-
-    void End(bool atQuestion)
+    void End()
     {
         scene = null;
         if (perspective) perspective.Punch = 0f;
         input.enabled = true;
-        sheet.EndIntro(atQuestion);
+        sheet.EndIntro(true);
     }
 }

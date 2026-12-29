@@ -38,6 +38,8 @@ namespace KSY.Tutorial
         // 보이는 글자가 나타나는 때. Text는 빈칸의 그림을 만들지 않을 때가 있어서, 빈칸을 뺀 것도 함께 둔다.
         readonly List<Letter> letters = new List<Letter>(), inked = new List<Letter>();
         bool accented;
+        // 꺾쇠를 뺀 글. letters와 순서가 같다.
+        string spoken = string.Empty;
 
         Text Label => (Text)graphic;
 
@@ -47,6 +49,9 @@ namespace KSY.Tutorial
         /// <summary>글자가 다 나타나 자리 잡았는지.</summary>
         public bool Finished => time >= rushed || time > Length + hopTime;
 
+        /// <summary>글자가 나타날 때 말소리를 낼 사람. 정하지 않으면 소리가 없다.</summary>
+        public TalkSpeaker Speaker { get; set; }
+
         /// <summary>강조한 글자가 움직이는 순간에 반짝이는 색.</summary>
         public Color32 AccentFlash { get; set; }
 
@@ -55,12 +60,14 @@ namespace KSY.Tutorial
         {
             if (Finished) return;
             rushed = time;
+            TalkVoice.Stop(this);
             graphic.SetVerticesDirty();
         }
 
         /// <param name="startDelay">첫 글자가 나타나기까지의 시간. 앞줄이 끝난 뒤에 이어지게 할 때 쓴다.</param>
         public void Play(string text, float startDelay = 0f)
         {
+            TalkVoice.Stop(this);
             Label.text = text;
             Measure(text);
             time = -startDelay;
@@ -73,9 +80,26 @@ namespace KSY.Tutorial
         {
             if (Finished && !accented) return false;
             int landed = CountLanded();
+            float before = time;
             time += deltaTime;
+            Speak(before);
             graphic.SetVerticesDirty();
             return CountLanded() > landed;
+        }
+
+        // 강조한 글자는 찍히는 소리가 따로 나므로 말하지 않는다.
+        void Speak(float before)
+        {
+            if (rushed < float.MaxValue) return;
+            for (int i = 0; i < letters.Count; i++)
+                if (!letters[i].Strong && letters[i].Appears >= before && letters[i].Appears < time)
+                    TalkVoice.Say(this, Speaker, spoken, i);
+        }
+
+        protected override void OnDisable()
+        {
+            TalkVoice.Stop(this);
+            base.OnDisable();
         }
 
         int CountLanded()
@@ -93,6 +117,7 @@ namespace KSY.Tutorial
             accented = false;
             letters.Clear();
             inked.Clear();
+            var plain = new System.Text.StringBuilder();
             bool tag = false, strong = false;
             for (int i = 0; i < text.Length; i++)
             {
@@ -108,10 +133,12 @@ namespace KSY.Tutorial
                 {
                     var letter = new Letter { Appears = Length, Strong = strong };
                     letters.Add(letter);
+                    plain.Append(text[i]);
                     if (!char.IsWhiteSpace(text[i])) inked.Add(letter);
                     Length += strong ? AccentDelay : delay;
                 }
             }
+            spoken = plain.ToString();
         }
 
         public override void ModifyMesh(VertexHelper mesh)

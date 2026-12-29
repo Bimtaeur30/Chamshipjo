@@ -26,7 +26,11 @@ namespace KSY.Tutorial
         {
             body = (RectTransform)transform;
             home = body.anchoredPosition;
-            foreach (TutorialTyping line in lines) line.AccentFlash = accentFlash;
+            foreach (TutorialTyping line in lines)
+            {
+                line.AccentFlash = accentFlash;
+                line.Speaker = TalkSpeaker.Fairy;
+            }
         }
 
         public void Play(string text)
