@@ -17,7 +17,7 @@ namespace KSY.Tutorial
         [Tooltip("화면 아래의 진행 칸과 건너뛰기에 가리지 않게 낙서를 올리는 거리.")]
         [SerializeField, Min(0f)] float raise = 0.3f;
 
-        KTJ.RelicPickup pickup;
+        KTJ.TutorialDoodle pickup;
 
         public int Count => player.Relics.Count;
         /// <summary>가까이 있기만 해도 연필을 밀어내는 유물을 얻었는지.</summary>
@@ -31,7 +31,7 @@ namespace KSY.Tutorial
         void Awake()
         {
             // 낙서가 그리는 선만 찾을 수 있게 따로 둔다.
-            pickup = new GameObject("Relic Pickup").AddComponent<KTJ.RelicPickup>();
+            pickup = new GameObject("Relic Pickup").AddComponent<KTJ.TutorialDoodle>();
             pickup.transform.SetParent(transform, false);
         }
 

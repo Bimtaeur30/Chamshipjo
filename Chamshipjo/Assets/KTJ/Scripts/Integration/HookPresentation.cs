@@ -10,13 +10,15 @@ namespace KTJ
     {
         readonly List<Object> assets = new();
         readonly Transform root;
-        readonly SpriteRenderer ring, halo, prompt, bar, needle, dim;
+        readonly SpriteRenderer bubble, halo, prompt, bar, needle, dim;
         SpriteRenderer arrow, spotlight;
         readonly SpriteRenderer[] pips = new SpriteRenderer[3];
         readonly Transform slip;
         readonly SpriteRenderer keyFill, check;
         readonly SpriteRenderer[] flecks = new SpriteRenderer[8];
-        float nearSince, pressTime, pressCursor;
+        readonly Sprite[] bubbleFrames = new Sprite[13];
+        readonly TextMeshPro space;
+        float expansion, dodge, pressTime, pressCursor;
         bool missed;
         readonly SpriteRenderer wave;
         readonly SpriteRenderer[] sparks = new SpriteRenderer[20];
@@ -42,13 +44,14 @@ namespace KTJ
         {
             root = new GameObject("Symbol extraction").transform;
             root.SetParent(parent, false);
-            ring = Pixels("Extract marker", 34, 34, 39, (x,y) =>
-            {
-                float r = Sqrt(x*x+y*y);
-                float gap = Min(Abs(x), Abs(y));
-                if (gap < 2 || r < 11 || r > 16) return Color.clear;
-                return gap < 3 || r < 12 || r > 15 ? dark : Color.white;
-            });
+            bubble = new GameObject("Weapon bubble").AddComponent<SpriteRenderer>();
+            bubble.transform.SetParent(root,false);
+            bubble.sortingOrder = 79;
+            for (int i=0; i<bubbleFrames.Length; i++) bubbleFrames[i] = BubbleFrame(i*4);
+            space = PaperText("SPACE",font);
+            space.transform.SetParent(bubble.transform,false);
+            space.fontSize = 4.1f;
+            space.color = dark;
             dim = Pixels("Spotlight backdrop", 2, 2, 29, (x,y) => Color.white);
             dim.transform.localScale = Vector3.one * 600;
             halo = Pixels("Sunburst", 78, 78, 30, (x,y) =>
@@ -306,28 +309,78 @@ namespace KTJ
             hint.text = "무기 뽑기";
         }
 
-        public void Mark(Vector3 pos, bool near, float age, Rect area)
+        // 검 아래 꼬리를 피벗으로 사용한다. 반대쪽으로 펼칠 때는 그림만 뒤집는다.
+        Sprite BubbleFrame(int extra)
         {
-            ring.enabled = true;
-            ring.transform.position = pos;
-            float beat = Repeat(age,1.15f);
-            float pulse = Sin(beat*18)*Exp(-beat*5);
-            float scale = (near ? 1.08f : 1f) + .27f*pulse;
-            ring.transform.localScale = Vector3.one * scale;
-            ring.transform.rotation = Quaternion.Euler(0,0,12*pulse);
-            ring.color = near ? Gold : Color.white;
-            if (near && !prompt.enabled) nearSince = age;
-            prompt.enabled = hint.enabled = key.enabled = near;
-            if (!near) return;
-            var left = PlaceStrip(pos, area, PromptWidth);
-            hint.transform.localPosition = left + Vector3.right * (172 * PaperPixel);
-            float t = age - nearSince;
-            float pop = Exp(-t*16)*Cos(t*32);
-            slip.localScale = new Vector3(1-.16f*pop, 1-.62f*pop, 1);
-            slip.localRotation = Quaternion.Euler(0,0,-5*pop);
-            slip.position += Vector3.up * (.04f*Sin(t*6)-.14f*pop);
+            int w = 30+extra;
+            var tex = new Texture2D(w,31,TextureFormat.RGBA32,false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            Color32 edge = new(41,41,41,255), red = new(231,51,17,255), shade = new(152,23,17,255);
+            Color32 shine = new(255,116,53,255), cream = new(255,244,197,255);
+            Color32 wing = new(139,216,172,255), light = new(215,247,192,255);
+            for (int y=0;y<31;y++)
+            for (int x=0;x<w;x++)
+            {
+                int dx = Abs(x-extra-15);
+                int border = Min(Min(x,w-1-x),Min(y-6,30-y));
+                int corner = Min(x,w-1-x)+Min(y-6,30-y);
+                Color col = Color.clear;
+                if (y<8 && dx<=y)
+                    col = dx>=y-2 ? edge : shade;
+                else if (border>=0 && corner>=3)
+                    col = border<2 || corner<6 ? edge : y<11 ? shade : y>=27 ? shine : red;
+
+                if (extra>4 && x>=4 && x<extra+2 && y>=11 && y<=25)
+                    col = x==4 || x==extra+1 || y==11 || y==25 ? edge : cream;
+
+                // 대각선 날, 금빛 가드, 손잡이. 모든 무기에 같은 실루엣을 쓴다.
+                int u=x-extra-15, v=y-18, along=u+v, across=Abs(u-v);
+                if (along>=-16 && along<=-7 && across<=3) col=across<=1 ? cream : edge;
+                if (along>=-7 && across<=5 && Max(u,v)<=8)
+                    col = across>=4 || Max(u,v)==8 ? edge : u>v ? wing : light;
+                if (Abs(along+7)<=3 && across<=9)
+                    col = Abs(along+7)>=2 || across>=8 ? edge : Gold;
+                tex.SetPixel(x,y,col);
+            }
+            tex.Apply(false,true);
+            assets.Add(tex);
+            var sprite = Sprite.Create(tex,new Rect(0,0,w,31),new Vector2((extra+15f)/w,0),
+                1/Unit,0,SpriteMeshType.FullRect);
+            assets.Add(sprite);
+            return sprite;
         }
 
+        public void Mark(Vector3 pos, bool near, float age, Rect area, Vector2? pencil)
+        {
+            float dt = Time.unscaledDeltaTime;
+            expansion = MoveTowards(expansion, near ? 1 : 0, dt*7);
+            float open = 1-Pow(1-expansion,3);
+            int frame = RoundToInt(open*(bubbleFrames.Length-1));
+            bubble.sprite = bubbleFrames[frame];
+            bubble.enabled = true;
+            float stretch = frame*4*Unit;
+            // 화면 안에 넣으려고 피벗을 밀면 여백 기호와 실제 뽑기 위치가 어긋난다.
+            // 최대 폭으로 방향을 정해 펼쳐지는 도중에 좌우가 바뀌지 않게 한다.
+            float fullWidth = .7f + (bubbleFrames.Length-1)*4*Unit;
+            bool right = pos.x-area.xMin < fullWidth && pos.x < area.center.x;
+            bubble.flipX = right;
+            float leftEdge = pos.x-.6f-(right ? 0 : stretch);
+            float rightEdge = pos.x+.6f+(right ? stretch : 0);
+            float y = pos.y+.46f+.07f*Sin(age*5);
+            // 연필이 글자를 덮을 때는 타격 링 위로 비켜난다.
+            bool overlap = pencil is Vector2 tip && tip.x>leftEdge-.8f && tip.x<rightEdge+.8f
+                && tip.y>pos.y-.65f && tip.y<y+2;
+            dodge = MoveTowards(dodge,overlap ? 1 : 0,dt*8);
+            y += SmoothStep(0,1,dodge)*.88f;
+            y = Min(y,area.yMax-1.4f);
+            bubble.transform.position = new Vector3(pos.x,y,pos.z);
+            float pop = Sin(expansion*PI);
+            bubble.transform.localScale = new Vector3(1+.04f*pop,1-.09f*pop,1);
+            space.enabled = frame>=6;
+            // SpriteRenderer.flipX는 자식 텍스트를 반전시키지 않는다.
+            space.transform.localPosition = new Vector3((right ? 1 : -1)*(12+frame*2)*Unit,18*Unit);
+            space.transform.localScale = new Vector3(Clamp01((frame-1)/11f),1,1);
+        }
         Vector3 PlaceStrip(Vector3 mark, Rect area, int width)
         {
             float half = width * PaperPixel / 2;
@@ -349,7 +402,7 @@ namespace KTJ
 
         public void Timing(Vector3 mark, Rect area, float cursor, int hits, float age)
         {
-            ring.enabled = prompt.enabled = hint.enabled = false;
+            bubble.enabled = space.enabled = prompt.enabled = hint.enabled = false;
             key.enabled = bar.enabled = needle.enabled = true;
             var left = PlaceStrip(mark, area, BarWidth);
             float t = age - pressTime;
@@ -566,7 +619,8 @@ namespace KTJ
             display.gameObject.SetActive(false);
             title.enabled = margin.enabled = flash.enabled = seal.enabled = false;
             prompt.enabled = key.enabled = hint.enabled = false;
-            glyph.enabled = ring.enabled = bar.enabled = needle.enabled = halo.enabled = dim.enabled = false;
+            expansion = dodge = 0;
+            glyph.enabled = bubble.enabled = space.enabled = bar.enabled = needle.enabled = halo.enabled = dim.enabled = false;
             foreach (var p in pips) p.enabled = false;
             wave.enabled = false;
             foreach (var spark in sparks) spark.enabled = false;

@@ -189,7 +189,8 @@ namespace KTJ
             switch (phase)
             {
                 case Phase.Ready:
-                    fx.Mark(mark, InReach && player.State != PlayerState.Dead, age, sheet.QuestionArea);
+                    Vector2? tip = sheet.IsAnswerPhase && sheet.PencilTip ? (Vector2)sheet.PencilTip.position : null;
+                    fx.Mark(mark, InReach && player.State != PlayerState.Dead, age, sheet.QuestionArea, tip);
                     break;
                 case Phase.Pull:
                     Pull();
