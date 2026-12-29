@@ -973,7 +973,7 @@ MonoBehaviour:
   warnTime: 0.9
   slamTime: 0.09
   holdTime: 0.35
-  waveRadius: 3
+  waveRadius: 0
   waveSpeed: 7
 --- !u!1 &3210100446522296818
 GameObject:
@@ -3377,7 +3377,7 @@ MonoBehaviour:
   warnTime: 0.9
   slamTime: 0.09
   holdTime: 0.35
-  waveRadius: 3
+  waveRadius: 0
   waveSpeed: 7
 --- !u!1 &8674830809461400479
 GameObject:

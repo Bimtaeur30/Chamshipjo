@@ -226,9 +226,9 @@ namespace Chamshipjo.Boss
         }
 
         /// <summary>종이나 테이프를 탁 누르는 순간.</summary>
-        public void Thud(Vector2 position, float power)
+        public void Thud(Vector2 position, float power, bool ring = true)
         {
-            Fx.Shockwave(position, 2.6f * power, new Color(0.45f, 0.4f, 0.35f, 0.7f));
+            if (ring) Fx.Shockwave(position, 2.6f * power, new Color(0.45f, 0.4f, 0.35f, 0.7f));
             Fx.Crumbs(position, Mathf.RoundToInt(10 * power));
         }
 
