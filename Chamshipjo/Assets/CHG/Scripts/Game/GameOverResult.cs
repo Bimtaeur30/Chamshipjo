@@ -21,4 +21,7 @@ public class GameOverResult : MonoBehaviour
 
     /// <summary>"타이틀로"에 연결한다.</summary>
     public void GoToTitle() => SceneLoader.Load(titleScene);
+
+    /// <summary>클리어 성적표의 "계속하기"에 연결한다.</summary>
+    public void GoToStory() => SceneLoader.Load("Homecoming");
 }

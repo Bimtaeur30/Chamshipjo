@@ -81,7 +81,7 @@ namespace KSY.InGame
                 bool filled = preview || i < count;
                 if (!preview && filled)
                 {
-                    icons[i].sprite = sprites[(int)source[i] - 1];
+                    icons[i].sprite = KTJ.RelicStyle.Icon(source[i], sprites);
                     foreach (var flight in flights)
                         if (flight.FlyingTo(icons[i])) filled = false;
                 }

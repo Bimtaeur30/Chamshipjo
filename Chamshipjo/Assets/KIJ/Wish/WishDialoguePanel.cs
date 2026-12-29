@@ -123,7 +123,9 @@ namespace KIJ.Wish
             if (alpha <= 0) { Hide(); return; }
 
             speaker = speaker ?? "";
-            Layout(speaker,line);
+            // Keep the original speaker key for voice and portrait selection.
+            string displayName = speaker == "태준" ? KTJ.ExamStudent.GivenName : speaker;
+            Layout(displayName,line);
             // Long lines speed up so the complete thought stays on screen for a reading pause.
             float available = Max(.01f, end-delay);
             float speed = Max(charactersPerSecond, weight / (.58f * available));
@@ -147,7 +149,7 @@ namespace KIJ.Wish
 
             DrawFrame(background,panel);
             DrawPortrait(mom,pose,background,RoundToInt(18*portrait),fairyFace);
-            DrawName(speaker,RoundToInt(11*panel));
+            DrawName(displayName,RoundToInt(11*panel));
 
             // Slide the outgoing line into the paper. Newly typed glyphs stay fixed.
             float clear = leadsIntoNext ? SmoothStep(0,1,InverseLerp(.105f,.006f,until))*Clamp01(completed/.05f) : 0;
@@ -200,6 +202,7 @@ namespace KIJ.Wish
             bodyStroke=CeilToInt(size);
             lastLine=line;
             lastSpeaker=speaker;
+            line=KTJ.ExamStudent.Dialogue(line);
             face.Prepare(speaker+" "+line);
             rows.Clear();
             bodyDots.Clear();

@@ -15,7 +15,7 @@ namespace KTJ
             ("전자시계", "대시 쿨타임 -20%"),
             ("양호실 출입증", "즉시 체력 1 회복\n(최대 3)"),
             ("30cm 자", "무기 사거리 +20%"),
-            default, // Reserved ID 5
+            ("지우개", "피격 시 30% 확률로\n받는 피해 1칸 감소"),
             ("스프링 노트", "대시 후 1초간\n위력 +50%"),
             ("먹지", "적중 시 15% 확률로\n한 번 더 타격"),
             ("수정테이프", "오답 게이지\n충전 속도 -30%"),
@@ -111,7 +111,7 @@ namespace KTJ
                 {
                     int i = (int)id;
                     if (id == Relic.Pass && (heal || health.Current == PlayerHealth.Limit)) continue;
-                    if (!icons[i-1] || inventory.Has(id) || System.Array.IndexOf(offers, id, 0, n) >= 0) continue;
+                    if (!RelicStyle.Icon(id, icons) || inventory.Has(id) || System.Array.IndexOf(offers, id, 0, n) >= 0) continue;
                     int weight = i <= 4 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
                     total += weight;
                     if (random.Next(total) < weight) offers[n] = id;
@@ -238,7 +238,7 @@ namespace KTJ
                 points[i] = center + new Vector3((i-(offerCount-1)*.5f)*boss.Arena.width*.28f,.65f);
                 var icon = drawings[i] = new GameObject(Info[id].name).AddComponent<SpriteRenderer>();
                 icon.transform.SetParent(board.transform,false);
-                icon.sprite = offers[i] == Heart ? heartIcon : icons[id-1];
+                icon.sprite = offers[i] == Heart ? heartIcon : RelicStyle.Icon(offers[i], icons);
                 // 마스크 해제 후에도 각 그림이 자기 텍스처를 쓰도록 분리한다.
                 inks[i] = icon.material;
                 inks[i].mainTexture = icon.sprite.texture;

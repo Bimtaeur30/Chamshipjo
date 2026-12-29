@@ -336,11 +336,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1117791201047798116, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
       propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GoToTitle
+      value: GoToStory
       objectReference: {fileID: 0}
     - target: {fileID: 1117791201047798116, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
       propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameOverResult, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 634432980303540469, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: m_Text
+      value: "\uacc4\uc18d\ud558\uae30"
       objectReference: {fileID: 0}
     - target: {fileID: 735928261548737633, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
       propertyPath: m_Name

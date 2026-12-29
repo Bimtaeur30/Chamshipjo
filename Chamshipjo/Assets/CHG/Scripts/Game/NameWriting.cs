@@ -1,44 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>시험지의 성명 칸에 "김태준"을 한 획씩 쓴다. 다 쓴 글씨는 시험지에 남는다.</summary>
+/// <summary>시험지의 성명 칸에 타이틀에서 입력한 이름을 한 획씩 쓴다.</summary>
 public class NameWriting : MonoBehaviour
 {
-    const int DotsPerUnit = 16;
+    const int DotsPerUnit = 24;
     const float Width = 4.4f, Height = 1.3f;
     const float LetterSize = 1.05f, LetterGap = 1.32f, Margin = 0.3f;
     const float LiftTime = 0.45f; // 획 사이에 연필을 드는 시간. 글자 크기만큼 긋는 시간이 1이다.
     static readonly Color32 Lead = new(52, 50, 58, 255);
 
-    // 글자마다 획 순서대로. 글자의 왼쪽 아래가 (0, 0), 오른쪽 위가 (1, 1)이다.
-    static readonly Vector2[][][] Letters =
-    {
-        new[] // 김
-        {
-            Stroke(.06f, .92f, .56f, .95f, .40f, .54f),
-            Stroke(.84f, 1.02f, .82f, .50f),
-            Stroke(.22f, .38f, .24f, .02f),
-            Stroke(.22f, .38f, .84f, .40f, .82f, .02f),
-            Stroke(.24f, .03f, .82f, .04f),
-        },
-        new[] // 태
-        {
-            Stroke(.06f, .86f, .52f, .89f),
-            Stroke(.08f, .50f, .48f, .52f),
-            Stroke(.07f, .86f, .08f, .12f, .54f, .17f),
-            Stroke(.70f, .96f, .69f, .06f),
-            Stroke(.70f, .52f, .94f, .53f),
-            Stroke(.95f, 1.04f, .94f, -.02f),
-        },
-        new[] // 준
-        {
-            Stroke(.16f, .96f, .82f, .98f, .50f, .82f, .14f, .62f),
-            Stroke(.52f, .82f, .90f, .62f),
-            Stroke(.00f, .46f, 1.0f, .48f),
-            Stroke(.52f, .46f, .51f, .24f),
-            Stroke(.20f, .28f, .20f, .03f, .86f, .05f),
-        },
-    };
+    Vector2? last;
+    readonly List<(float start, TMPro.TextMeshPro glyph)> printed = new();
 
     struct Segment
     {
@@ -57,11 +30,16 @@ public class NameWriting : MonoBehaviour
     /// <summary>연필이 종이에서 떨어진 정도 (0~1)</summary>
     public float Lift { get; private set; }
 
-    static Vector2[] Stroke(params float[] points)
+    void Stroke(Rect box, string path)
     {
-        var stroke = new Vector2[points.Length / 2];
-        for (int i = 0; i < stroke.Length; i++) stroke[i] = new Vector2(points[i * 2], points[i * 2 + 1]);
-        return stroke;
+        // Each digit pair is an (x,y) point on a 0..9 grid, starting at bottom left.
+        for (int i = 0; i < path.Length; i += 2)
+        {
+            Vector2 point = Rect.NormalizedToPoint(box, new Vector2(path[i]-'0', path[i+1]-'0') / 9f);
+            if (last.HasValue)
+                Add(last.Value, point, i == 0 ? LiftTime : Vector2.Distance(last.Value, point), i != 0);
+            last = point;
+        }
     }
 
     /// <param name="corner">글씨가 들어갈 칸의 왼쪽 아래 (header 기준)</param>
@@ -85,16 +63,26 @@ public class NameWriting : MonoBehaviour
         view.sprite = sprite;
         view.sortingOrder = order;
 
-        Vector2? last = null;
-        for (int i = 0; i < Letters.Length; i++)
-            foreach (Vector2[] stroke in Letters[i])
-            {
-                Vector2 At(Vector2 point) => new Vector2(Margin + i * LetterGap, 0.1f) + point * LetterSize;
-                if (last.HasValue) Add(last.Value, At(stroke[0]), LiftTime, false);
-                for (int p = 1; p < stroke.Length; p++)
-                    Add(At(stroke[p - 1]), At(stroke[p]), Vector2.Distance(stroke[p - 1], stroke[p]), true);
-                last = At(stroke[^1]);
-            }
+        string name = KTJ.ExamStudent.FullName;
+        for (int i = 0; i < name.Length; i++)
+        {
+            var box = new Rect(Margin + i * LetterGap, .1f, LetterSize, LetterSize);
+            if (KTJ.NameStrokes.Write(name[i], box, Stroke)) continue;
+
+            // Non-Hangul characters use the same typeface as the paper's name label.
+            var glyph = Instantiate(transform.parent.Find("NameLabel").GetComponent<TMPro.TextMeshPro>(), transform);
+            glyph.transform.localPosition = box.center;
+            glyph.fontSize = 10;
+            glyph.sortingOrder = order;
+            glyph.color = Lead;
+            glyph.richText = false;
+            glyph.text = name[i].ToString();
+            printed.Add((total, glyph));
+            var top = new Vector2(box.xMin,box.yMax);
+            if (last.HasValue) Add(last.Value,top,LiftTime,false);
+            last = new Vector2(box.xMax,box.yMin);
+            Add(top,last.Value,2f,false);
+        }
         Write(0f);
     }
 
@@ -108,6 +96,7 @@ public class NameWriting : MonoBehaviour
     public void Write(float progress)
     {
         float until = Mathf.Clamp01(progress) * total;
+        foreach (var item in printed) item.glyph.enabled = until > item.start + 1f;
         bool changed = false;
         foreach (Segment segment in segments)
         {

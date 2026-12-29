@@ -36,7 +36,7 @@ namespace KSY.Tutorial
         {
             Stage.Controls.Freeze(true);
             View.Night.Set(TutorialLight.Lamp);
-            View.CloseCurtain(brief ? "" : place);
+            View.CloseCurtain(brief ? "" : KTJ.ExamStudent.Dialogue(place));
             yield return Stage.StartExam(exam, false, false);
             Stage.PutPlayer(enterFrom);
             if (!brief) yield return Wait(placeTime);
