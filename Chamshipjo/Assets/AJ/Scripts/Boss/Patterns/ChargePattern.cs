@@ -20,6 +20,8 @@ namespace Chamshipjo.Boss
         [SerializeField] float studentDamage = 20f;
         [SerializeField] float stunTime = 1.2f;
 
+        public override bool CanCounter => true;
+
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             yield break;
@@ -85,7 +87,7 @@ namespace Chamshipjo.Boss
             if (warning) Destroy(warning.gameObject);
 
             if (repelled) yield return Repel(ctx, hand, side, edge);
-            else yield return hand.MoveTo(new Vector2(end - side * 8f, y), 0f, ctx.Scaled(0.3f));
+            else yield return hand.MoveTo(outside, 0f, ctx.Scaled(0.45f));   // 왔던 쪽으로 거둔다
 
             hand.Restore();
             yield return hand.ReturnHome(ctx.Scaled(0.3f));

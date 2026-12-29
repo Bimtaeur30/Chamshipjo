@@ -18,6 +18,8 @@ namespace Chamshipjo.Boss
 
         Sprite tackSprite;
 
+        public override bool CanCounter => true;
+
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             ctx.LeftHand.SetPose(HandPose.Back);

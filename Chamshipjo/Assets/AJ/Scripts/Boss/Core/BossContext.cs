@@ -21,7 +21,10 @@ namespace Chamshipjo.Boss
         public int Round { get; set; } = 1;
 
         /// <summary>라운드가 오를수록 빨라지는 배율.</summary>
-        public float Speed => 1f + (Round - 1) * controller.SpeedUpPerRound;
+        public float Speed => (1f + (Round - 1) * controller.SpeedUpPerRound) * SpeedScale;
+
+        /// <summary>2페이즈 단계별 배율.</summary>
+        public float SpeedScale { get; set; } = 1f;
 
         public Vector2 PlayerPosition =>
             controller.Player ? (Vector2)controller.Player.position : Arena.center;
@@ -33,6 +36,9 @@ namespace Chamshipjo.Boss
         public void SetBrowsing(bool value) => controller.Browsing = value;
         public void GiveUpQuestion() => controller.GiveUpQuestion();
         public void DamageStudent(float amount) => controller.TakeDamage(amount);
+
+        /// <summary>반격 성공. 2페이즈에서는 이것이 쌓이면 맞은 손이 쓰러진다.</summary>
+        public void Counter(HandActor hand) => controller.NotifyCounter(hand);
 
         /// <summary>짜증 게이지 0~1.</summary>
         public float Annoyance => controller.Mood.Normalized;

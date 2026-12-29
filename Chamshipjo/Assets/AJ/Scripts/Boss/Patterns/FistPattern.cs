@@ -108,7 +108,7 @@ namespace Chamshipjo.Boss
                 texture.SetPixels32(pixels);
                 texture.Apply(false);
 
-                if (!hit && Mathf.Abs(Vector2.Distance(ctx.PlayerPosition, center) - r) < 0.3f)
+                if (!hit && Mathf.Abs(Vector2.Distance(ctx.PlayerPosition, center) - r) < 0.18f)
                 {
                     hit = true;
                     ctx.HitPlayer(damage, this);

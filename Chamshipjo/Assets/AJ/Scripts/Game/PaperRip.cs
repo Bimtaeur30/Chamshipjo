@@ -17,7 +17,7 @@ namespace Chamshipjo.Game
         const float PixelsX = 640f, PixelsY = 360f;   // 찢긴 모양을 끊는 도트 격자
         const float PixelsPerUnit = 36f;
         const float GripSide = 0.21f;     // 찢는 선에서 주먹까지 (화면 너비 기준)
-        static readonly Color Desk = new(0.33f, 0.2f, 0.11f);
+        internal static readonly Color Desk = new(0.33f, 0.2f, 0.11f);
         static readonly Color Fiber = new(1f, 0.97f, 0.89f);
         static readonly Color Edge = new(0.19f, 0.1f, 0.07f);
 

@@ -35,6 +35,9 @@ namespace Chamshipjo.Boss
         public bool InRush => inRush;
         public int RushIntro => rushIntro;
 
+        /// <summary>요정이 반격해서 학생을 다치게 할 수 있는 패턴인지. 2페이즈 연속 공격은 이런 패턴으로 끝난다.</summary>
+        public virtual bool CanCounter => false;
+
         public virtual bool CanRun(BossContext ctx) => true;
 
         public IEnumerator Run(BossContext ctx)
@@ -45,7 +48,7 @@ namespace Chamshipjo.Boss
         }
 
         /// <summary>요정의 무기로 밀고 당길 수 있는 물건. 움직이는 것은 패턴이 매 프레임 Step 으로 해야 한다.</summary>
-        protected static PencilTip Pushable(BossContext ctx, string name, Vector2 position, float radius)
+        protected internal static PencilTip Pushable(BossContext ctx, string name, Vector2 position, float radius)
         {
             var go = new GameObject(name);
             go.transform.position = position;
@@ -65,6 +68,7 @@ namespace Chamshipjo.Boss
         protected static IEnumerator Hurt(BossContext ctx, HandActor hand, Vector2 from, Vector2 knock, float studentDamage, float stunTime)
         {
             ctx.Shake(2.2f);
+            if (studentDamage > 0f) ctx.Counter(hand);
             ctx.DamageStudent(studentDamage);
             if (ctx.Vfx)
             {

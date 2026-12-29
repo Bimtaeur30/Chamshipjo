@@ -35,6 +35,8 @@ namespace Chamshipjo.Boss
         Sprite chip;
         bool parried;
 
+        public override bool CanCounter => true;
+
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             yield return ctx.LeftHand.MoveTo(ctx.LeftHand.HomePosition + Vector2.down * 9f, 0f, ctx.Scaled(0.25f));
@@ -47,7 +49,8 @@ namespace Chamshipjo.Boss
             if (chase)
             {
                 parried = false;
-                for (int i = 0; i < shots && !parried; i++, fromRight = !fromRight) yield return Chase(ctx, fromRight);
+                for (int i = 0; i < shots && !parried; i++)
+                    yield return Chase(ctx, ctx.PlayerPosition.x > ctx.Arena.center.x);   // 가까운 쪽에서 와야 팔이 끊겨 보이지 않는다
                 yield break;
             }
             for (int i = 0; i < shots; i++, fromRight = !fromRight)
@@ -255,6 +258,7 @@ namespace Chamshipjo.Boss
             var hand = ctx.LeftHand;
             ctx.Shake(2.2f);
             ctx.AddAnnoyance(annoyancePerParry);
+            ctx.Counter(hand);
             ctx.DamageStudent(parryDamage);
             if (ctx.Vfx)
             {

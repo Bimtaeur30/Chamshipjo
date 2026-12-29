@@ -37,6 +37,8 @@ namespace Chamshipjo.Boss
             public readonly HashSet<IBossHittable> hit = new();
         }
 
+        public override bool CanCounter => true;
+
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             yield return ctx.LeftHand.MoveTo(ctx.LeftHand.HomePosition + Vector2.down * 9f, 0f, ctx.Scaled(0.25f));
@@ -127,7 +129,7 @@ namespace Chamshipjo.Boss
                         body.position = Vector2.MoveTowards(body.position, home, returnSpeed * Time.deltaTime);
                         if (Vector2.Distance(body.position, home) > 0.3f) continue;
                         // 피해는 손에 닿는 순간 바로 들어간다.
-                        returned++;
+                        if (++returned == 3) ctx.Counter(ctx.LeftHand);   // 한 번에 3개 이상 돌려보내야 반격 하나
                         sting = StingTime;
                         ctx.DamageStudent(damagePerChip);
                         ctx.Shake(0.9f);

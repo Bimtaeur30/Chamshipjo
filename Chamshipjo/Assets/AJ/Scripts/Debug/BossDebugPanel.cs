@@ -82,6 +82,8 @@ namespace Chamshipjo.DebugTools
             GUILayout.Label(pinned ? $"고정: {pinned.DisplayName}" : "원래 진행 중");
             GUILayout.Label($"학생 체력 {boss.Health:0} / {boss.MaxHealth:0}");
             if (GUILayout.Button("학생 체력 회복")) boss.ResetHealth();
+            if (GUILayout.Button("학생 체력 -30")) boss.TakeDamage(30f);
+            if (boss.Rush && boss.Rush.Running && GUILayout.Button("그로기 시키기")) boss.Rush.BreakNow();
             repeat = GUILayout.Toggle(repeat, "고른 패턴 반복");
             bool before = invincible;
             invincible = GUILayout.Toggle(invincible, "요정 무적");
@@ -96,7 +98,7 @@ namespace Chamshipjo.DebugTools
                 }
             GUILayout.EndScrollView();
 
-            if (GUILayout.Button("시험지 찢기"))
+            if (GUILayout.Button("시험지 찢기 → 2페이즈"))
             {
                 pinned = null;
                 Stop();

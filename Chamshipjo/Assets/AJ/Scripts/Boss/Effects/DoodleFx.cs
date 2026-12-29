@@ -52,6 +52,28 @@ namespace Chamshipjo.Boss
             if (!frozen) StartCoroutine(Freeze(seconds));
         }
 
+        float slowScale, slowUntil = -1f;
+
+        /// <summary>잠깐 느리게. 멈칫이 끼어들어 1로 돌려놔도 다시 늦춘다. seconds 는 실제 시간.</summary>
+        public void SlowMotion(float scale, float seconds)
+        {
+            slowScale = scale;
+            slowUntil = Time.unscaledTime + seconds;
+        }
+
+        void KeepSlow()
+        {
+            if (slowUntil < 0f) return;
+            bool over = Time.unscaledTime >= slowUntil;
+            if (over) slowUntil = -1f;
+            if (frozen) return;                       // 멈칫이 끝나면서 1로 돌린다
+            if (over)
+            {
+                if (Mathf.Approximately(Time.timeScale, slowScale)) Time.timeScale = 1f;
+            }
+            else if (Time.timeScale > slowScale) Time.timeScale = slowScale;   // 일시정지(0)는 건드리지 않는다
+        }
+
         IEnumerator Freeze(float seconds)
         {
             frozen = true;
@@ -157,6 +179,7 @@ namespace Chamshipjo.Boss
 
         void Update()
         {
+            KeepSlow();
             float dt = Time.deltaTime;
 
             var color = dim.color;
@@ -184,7 +207,7 @@ namespace Chamshipjo.Boss
         void OnDestroy()
         {
             if (view && zoom != 1f) SetSize(baseSize);
-            if (frozen) Time.timeScale = 1f;
+            if (frozen || slowUntil >= 0f) Time.timeScale = 1f;
         }
 
         SpriteRenderer Quad(string name, int order, Color color)

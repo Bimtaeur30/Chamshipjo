@@ -30,6 +30,9 @@ namespace Chamshipjo.Game
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
         }
 
+        /// <summary>다치지 않고 밀려나기만 한다 (보스가 책상을 쾅 칠 때).</summary>
+        public void Shove(Vector2 velocity) => knockback = velocity;
+
         void FixedUpdate()
         {
             if (knockback.sqrMagnitude < 0.01f) return;

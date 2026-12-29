@@ -210,16 +210,47 @@ namespace Chamshipjo.Game
             if (boss.Vfx) boss.Vfx.BareDesk = true;
             // CHG 의 시험 진행을 멈춰 다음 문제로 넘어가지 않게 한다. 보스 러시가 여기서 이어받는다.
             sheet.enabled = false;
+            // 화면이 흔들릴 때 책상 밑으로 다음 문제가 보이지 않게 한다. 주우라는 유물도 치운다.
+            foreach (var part in sheet.GetComponentsInChildren<Renderer>()) part.forceRenderingOff = true;
+            relicPickup.Hide();
+            if (!rushing) CoverDesk();
             rushing = true;
-            opening = StartCoroutine(StartRushLater());
+            if (!show)
+            {
+                show = gameObject.AddComponent<RushShow>();
+                show.Setup(boss);
+                boss.Rush.Finished += OnStudentDown;
+            }
+            opening = StartCoroutine(StartRushLater(1.5f, true));
+        }
+
+        RushShow show;
+
+        // 찢은 뒤 남은 책상은 화면 크기만 해서, 흔들리거나 기울면 가장자리가 드러난다. 같은 색으로 넓게 깐다.
+        void CoverDesk()
+        {
+            var desk = new GameObject("DeskFill").AddComponent<SpriteRenderer>();
+            desk.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), Vector2.one * 0.5f, 4f);
+            desk.color = PaperRip.Desk.gamma;   // 책상 조각은 이 값을 선형 색으로 쓴다
+            desk.sortingOrder = 10;
+            desk.transform.position = (Vector3)boss.Arena.center;
+            desk.transform.localScale = new Vector3(80f, 60f, 1f);
+        }
+
+        /// <summary>학생이 쓰러졌다. 승리 컷신은 여기서 이어 붙이면 된다.</summary>
+        void OnStudentDown()
+        {
+            if (gameOver) return;
+            player.SetDamageEnabled(false);
+            Debug.Log("2페이즈 승리: 학생이 쓰러졌습니다.");
         }
 
         /// <summary>빈 책상을 잠깐 보여준 뒤 2페이즈를 시작한다.</summary>
-        System.Collections.IEnumerator StartRushLater()
+        System.Collections.IEnumerator StartRushLater(float delay, bool entrance)
         {
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(delay);
             opening = null;
-            if (!gameOver) boss.StartRush();
+            if (!gameOver) boss.StartRush(entrance);
         }
 
         /// <summary>2페이즈에서 죽으면 시험 처음이 아니라 2페이즈부터 다시.</summary>
@@ -234,7 +265,7 @@ namespace Chamshipjo.Game
             body.position = boss.Arena.center;
             player.transform.position = boss.Arena.center;
             gameOver = false;
-            opening = StartCoroutine(StartRushLater());
+            opening = StartCoroutine(StartRushLater(1f, false));   // 다시 할 때는 등장 연출을 건너뛴다
         }
 
         void OnBossPhaseFinished()

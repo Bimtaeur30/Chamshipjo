@@ -56,7 +56,7 @@ namespace Chamshipjo.Boss
         }
         public float SpeedUpPerRound => speedUpPerRound;
         public BossMoodSystem Mood => mood;
-        public bool IsRunning => phase != null;
+        public bool IsRunning => phase != null || (rush && rush.Running);
         /// <summary>켜면 답 확정을 외부 시험지가 판정하고, 패턴은 연필만 움직인다.</summary>
         public bool ExternalJudge { get; set; }
         /// <summary>연필이 답을 고르는 중인지. 외부 판정을 켜고 끄는 신호.</summary>
@@ -73,14 +73,25 @@ namespace Chamshipjo.Boss
         public bool Defeated => Health <= 0f;
         /// <summary>학생 체력이 바뀔 때.</summary>
         public event Action HealthChanged;
+        public float HealthFloor { get; set; }
+
+        /// <summary>요정이 반격에 성공했을 때 한 번씩. 값은 맞은 손.</summary>
+        public event Action<HandActor> Countered;
+        public void NotifyCounter(HandActor hand) => Countered?.Invoke(hand);
+
+        /// <summary>학생이 다칠 때마다. 값은 깎인 양.</summary>
+        public event Action<float> Damaged;
         /// <summary>체력이 다 떨어졌을 때 한 번. 그 뒤에 무엇을 할지는 받는 쪽이 정한다.</summary>
         public event Action Died;
 
         public void TakeDamage(float amount)
         {
+            // 단계가 바뀌기 전에는 그 단계의 체력 아래로 내려가지 않는다.
+            amount = Mathf.Min(amount, Health - HealthFloor);
             if (Defeated || amount <= 0f) return;
             taken += amount;
             HealthChanged?.Invoke();
+            Damaged?.Invoke(amount);
             Debug.Log($"[보스] 학생 체력 {Health:0} / {maxHealth:0}");
             if (Defeated) Died?.Invoke();
         }
@@ -103,47 +114,45 @@ namespace Chamshipjo.Boss
             AnsweringChanged?.Invoke(value);
         }
 
-        /// <summary>2페이즈: 러시 패턴을 처음에 하나씩 보여준 뒤 섞어서 계속한다. 학생 체력이 다 떨어지면 끝.</summary>
-        public void StartRush()
+        /// <summary>2페이즈 진행 담당. 프리팹에 없으면 기본값으로 붙인다.</summary>
+        public BossRush Rush => rush ? rush : TryGetComponent(out rush) ? rush : rush = gameObject.AddComponent<BossRush>();
+        BossRush rush;
+
+        /// <summary>2페이즈 시작. 진행은 BossRush 가 한다. 학생 체력이 다 떨어지면 끝.</summary>
+        public void StartRush(bool entrance = true)
         {
             StopPhase();
             context.Round = 1;
-            phase = StartCoroutine(RushRoutine());
+            Rush.Begin(context, patterns, entrance);
         }
 
-        IEnumerator RushRoutine()
+        /// <summary>패턴 하나를 돌린다. 도중에 CutPattern 으로 끊으면 finished 는 불리지 않는다.</summary>
+        internal void PlayPattern(BossPattern pattern, Action finished)
         {
-            var pool = patterns.Where(p => p.isActiveAndEnabled && p.InRush).ToList();
-            var intro = new Queue<BossPattern>(pool.Where(p => p.RushIntro > 0).OrderBy(p => p.RushIntro));
-            var justShown = new Queue<BossPattern>();
+            last = pattern;
+            if (logPatterns) Debug.Log($"[보스] 러시 | {pattern.DisplayName} ({pattern.name})", pattern);
+            PatternStarted?.Invoke(pattern, mood.Current);
+            StartCoroutine(Once());
 
-            while (!Defeated)
+            IEnumerator Once()
             {
-                BossPattern pattern = null;
-                if (intro.Count > 0) pattern = intro.Dequeue();
-                else
-                {
-                    var usable = pool.Where(p => !justShown.Contains(p) && p.CanRun(context)).ToList();
-                    if (usable.Count > 0) pattern = usable[Random.Range(0, usable.Count)];
-                    else justShown.Clear();
-                }
-
-                if (!pattern || !pattern.CanRun(context))
-                {
-                    yield return null;
-                    continue;
-                }
-
-                last = pattern;
-                justShown.Enqueue(pattern);
-                while (justShown.Count > 4) justShown.Dequeue();
-                if (logPatterns) Debug.Log($"[보스] 러시 | {pattern.DisplayName} ({pattern.name})", pattern);
-                PatternStarted?.Invoke(pattern, mood.Current);
                 yield return pattern.Run(context);
-                yield return context.Wait(gapBetweenPatterns);
+                finished();
             }
+        }
 
-            phase = null;
+        /// <summary>하던 공격을 바로 끊는다. 손은 그 자리, 그 그림 그대로 둔다.</summary>
+        internal void CutPattern()
+        {
+            StopAllCoroutines();
+            context.ClearTelegraphs();
+            foreach (var hand in new[] { leftHand, rightHand })
+            {
+                hand.Jitter = Vector2.zero;
+                hand.ClearTint();
+                hand.Refresh();
+            }
+            if (rightHand.TryGetComponent(out PencilTip tip)) tip.SetMovable(false);
         }
 
         /// <summary>답이 확정될 때까지 찍기 패턴만 반복한다. 끝내려면 StopPhase.</summary>
@@ -227,6 +236,7 @@ namespace Chamshipjo.Boss
 
         public void StopPhase()
         {
+            if (rush) rush.Stop();
             StopAllCoroutines();
             phase = null;
             context.ClearTelegraphs();

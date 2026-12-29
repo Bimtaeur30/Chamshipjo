@@ -6,6 +6,7 @@ Shader "Chamshipjo/Print"
     {
         _MainTex ("Sprite Texture", 2D) = "white" {}
         _Ink ("Shadow Color", Color) = (0.36,0.17,0.15,1)
+        _Shine ("Light Color", Color) = (1,0.99,0.95,1)
         _Depth ("Depth (texels)", Float) = 42
         _Jag ("Jagged Edge (texels)", Float) = 20
         _Fade ("Fade", Range(0,1)) = 1
@@ -37,7 +38,7 @@ Shader "Chamshipjo/Print"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_TexelSize;
-                half4 _Ink, _Color;
+                half4 _Ink, _Shine, _Color;
                 float _Fade, _CutY, _Depth, _Jag, _PixelsPerUnit, _Edge;
             CBUFFER_END
 
@@ -157,7 +158,7 @@ Shader "Chamshipjo/Print"
                 shadow = saturate(shadow * grain);
                 shine = saturate(shine);
                 float alpha = saturate(shadow + shine * 0.9) * saturate(_Fade * 1.35);
-                half3 color = lerp(_Ink.rgb, half3(1, 0.99, 0.95), saturate(shine / max(shadow + shine, 1e-4)));
+                half3 color = lerp(_Ink.rgb, _Shine.rgb, saturate(shine / max(shadow + shine, 1e-4)));
                 // 농도와 색을 몇 단계로 끊어 도트 그림처럼
                 if (_PixelsPerUnit > 0)
                 {

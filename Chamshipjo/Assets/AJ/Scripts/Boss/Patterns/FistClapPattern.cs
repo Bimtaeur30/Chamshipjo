@@ -19,6 +19,8 @@ namespace Chamshipjo.Boss
         [SerializeField] float studentDamage = 20f;
         [SerializeField] float stunTime = 1.3f;
 
+        public override bool CanCounter => true;
+
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             ctx.Run(Leave(ctx, ctx.RightHand, ctx.RightHand.Position + Vector2.down * 9f));

@@ -39,7 +39,33 @@ namespace Chamshipjo.Boss
         public Vector2 Jitter { get; set; }
         public Sprite Sprite => visual.sprite;
         public bool Flipped => visual.flipX;
-        public Vector2 HomePosition => homePosition + Offset;
+        public Vector2 HomePosition => homePosition + Offset + Park;
+        /// <summary>쉬는 자리를 더 옮긴다. 2페이즈에서는 화면 아래로 내려 싸움을 가리지 않게 한다.</summary>
+        public Vector2 Park { get; set; }
+
+        Sprite shortArm, longArm;
+
+        /// <summary>손목에서 끊긴 그림 대신 팔이 이어진 그림을 쓴다. 피벗이 같아야 한다. null 이면 원래대로.</summary>
+        public void UseLongArm(HandPose pose, Sprite sprite)
+        {
+            if (longArm) Swap(longArm, shortArm);
+            shortArm = longArm = null;
+            if (!sprite) return;
+            foreach (var p in poses)
+                if (p.pose == pose) shortArm = p.sprite;
+            if (!shortArm) return;
+            longArm = sprite;
+            Swap(shortArm, longArm);
+        }
+
+        void Swap(Sprite from, Sprite to)
+        {
+            if (savedSprite == from) savedSprite = to;
+            if (visual.sprite == from) visual.sprite = shadow.sprite = to;
+        }
+
+        /// <summary>그림자가 책상보다 위에 그려지게.</summary>
+        public int ShadowOrder { get => shadow.sortingOrder; set => shadow.sortingOrder = value; }
         public Vector2 Offset { get; set; }
 
         void Awake() => ResetToHome();
@@ -73,13 +99,33 @@ namespace Chamshipjo.Boss
         public void Tint(Color color)
         {
             normalColor ??= visual.color;
-            visual.color = color;
+            visual.color = color * skin;
         }
 
         public void ClearTint()
         {
-            if (normalColor.HasValue) visual.color = normalColor.Value;
+            if (normalColor.HasValue) visual.color = normalColor.Value * skin;
         }
+
+        /// <summary>손의 바탕색. 화가 날수록 붉게 한다. Tint 는 이 위에 겹친다.</summary>
+        public Color Skin
+        {
+            get => skin;
+            set
+            {
+                normalColor ??= visual.color;
+                skin = value;
+                visual.color = normalColor.Value * skin;
+                if (overlay) overlay.color = skin;
+            }
+        }
+        Color skin = Color.white;
+
+        /// <summary>팔이 뻗은 방향. 0 = 아래, 90 = 오른쪽, -90 = 왼쪽.</summary>
+        public float Angle => Mathf.DeltaAngle(0f, visual.transform.localEulerAngles.z);
+
+        /// <summary>SetSprite 로 다른 그림을 끼운 상태인지.</summary>
+        public bool Custom => custom;
 
         public void Restore()
         {
@@ -100,7 +146,7 @@ namespace Chamshipjo.Boss
             foreach (var p in poses)
             {
                 if (p.pose != pose) continue;
-                visual.sprite = shadow.sprite = p.sprite;
+                visual.sprite = shadow.sprite = longArm && p.sprite == shortArm ? longArm : p.sprite;
                 if (pencil) pencil.sprite = p.pencil;
                 if (pencilShadow) pencilShadow.sprite = p.pencil;
                 if (overlay) overlay.sprite = p.over;

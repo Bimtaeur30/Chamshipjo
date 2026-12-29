@@ -14,6 +14,7 @@ namespace Chamshipjo.Boss
         const float SlowScale = 0.35f;
         const float Spacing = 0.75f;          // 화살표 사이 간격
         const float PraiseTime = 0.8f;
+        const float SlowTime = 3f;            // 느려지는 시간(실제 초). 그 뒤로는 글씨만 남는다
         const float PixelsPerUnit = 18f;
         static readonly Color Cream = new(1f, 0.96f, 0.84f);
 
@@ -29,6 +30,10 @@ namespace Chamshipjo.Boss
         Func<Vector2> from, to;
         Rect arena;
         TextMeshPro label;
+        readonly TextMeshPro[] rims = new TextMeshPro[4];   // 손 위에서도 읽히게 까는 검은 글자
+        float slowLeft = SlowTime;
+        /// <summary>가리키는 것에서 글씨까지의 높이.</summary>
+        public float Lift { get; set; } = 1.9f;
         SpriteRenderer shade;
         Sprite arrow, white;
         float praiseLeft = -1f;
@@ -57,7 +62,7 @@ namespace Chamshipjo.Boss
             Restore();
             shade.enabled = false;
             foreach (var view in arrows) view.enabled = false;
-            label.text = "좋아!";
+            SetText("좋아!");
         }
 
         /// <summary>못 하고 지나갔다. 다음에 다시 알려 준다.</summary>
@@ -77,16 +82,33 @@ namespace Chamshipjo.Boss
             shade.transform.localScale = new Vector3(arena.width * 3f, arena.height * 3f, 1f);
             arrow = MakeArrow();
 
-            label = new GameObject("Text").AddComponent<TextMeshPro>();
-            label.transform.SetParent(transform, false);
-            if (font) label.font = font;
-            label.fontSize = 6f;
-            label.alignment = TextAlignmentOptions.Center;
-            label.color = Cream;
-            label.outlineWidth = 0.3f;
-            label.outlineColor = new Color32(25, 20, 22, 255);
-            label.rectTransform.sizeDelta = new Vector2(14f, 2f);
-            label.sortingOrder = 31;
+            label = Text(font, Cream, 32);
+            for (int i = 0; i < rims.Length; i++)
+            {
+                rims[i] = Text(font, new Color32(25, 20, 22, 255), 31);
+                rims[i].transform.SetParent(label.transform, false);
+                rims[i].transform.localPosition = new Vector3(i % 2 == 0 ? -0.07f : 0.07f, i < 2 ? -0.07f : 0.07f, 0f);
+            }
+        }
+
+        TextMeshPro Text(TMP_FontAsset font, Color color, int order)
+        {
+            var text = new GameObject("Text").AddComponent<TextMeshPro>();
+            text.transform.SetParent(transform, false);
+            if (font) text.font = font;
+            text.fontSize = 6f;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = color;
+            text.rectTransform.sizeDelta = new Vector2(14f, 2f);
+            text.sortingOrder = order;
+            return text;
+        }
+
+        void SetText(string text)
+        {
+            if (label.text == text) return;
+            label.text = text;
+            foreach (var rim in rims) rim.text = text;
         }
 
         SpriteRenderer View(string name, Sprite sprite, int order)
@@ -111,14 +133,21 @@ namespace Chamshipjo.Boss
 
             var a = from();
             var b = to();
-            var side = b.y + 1.4f > arena.yMax ? -1.4f : 1.4f;
+            // 요정에서 멀어지는 쪽에 적어서 요정을 가리지 않는다.
+            var side = b.y < a.y - 1f ? -Lift : Lift;
+            if (b.y + side > arena.yMax || b.y + side < arena.yMin) side = -side;
             var at = b + Vector2.up * side;
             at.x = Mathf.Clamp(at.x, arena.xMin + 4f, arena.xMax - 4f);
             label.transform.position = new Vector3(at.x, at.y + Mathf.Sin(Time.unscaledTime * 4f) * 0.06f, -0.6f);
             label.transform.rotation = Quaternion.Euler(0f, 0f, -3f);
 
-            if (Time.timeScale > SlowScale) Time.timeScale = SlowScale;
-            label.text = message();
+            if (slowLeft > 0f)
+            {
+                slowLeft -= Time.unscaledDeltaTime;
+                if (slowLeft <= 0f) Restore();
+                else if (Time.timeScale > SlowScale) Time.timeScale = SlowScale;
+            }
+            SetText(message());
 
             var line = b - a;
             float length = Mathf.Max(0f, line.magnitude - 1f);     // 양 끝 물건은 가리지 않는다

@@ -17,6 +17,9 @@ namespace Chamshipjo.Boss
         public const int MarkOrder = 5;    // 테이프, 손·연필 자국, X표
         const int DeskMarkOrder = 12;      // 빈 책상(11) 위의 손·주먹 자국
         static readonly Color DeskInk = new(0.08f, 0.04f, 0.02f, 1f); // 나무색 위에서도 보이게 더 진하게
+        static readonly Color DeskShine = new(0.78f, 0.64f, 0.49f, 1f); // 책상에서는 종이 결 대신 밝은 나무색
+        const int MaxDeskPrints = 4;
+        readonly Queue<SpriteRenderer> deskPrints = new();
         readonly List<SpriteRenderer> patches = new();
         int layers;
 
@@ -164,8 +167,33 @@ namespace Chamshipjo.Boss
             block.SetFloat("_Edge", Mathf.Max(1.2f, 0.045f * ppu));
             // 손바닥 가운데(피벗)에서 한 칸쯤 아래가 손목이다.
             block.SetFloat("_CutY", Mathf.Max(0f, (sprite.pivot.y - ppu) / sprite.rect.height));
-            if (BareDesk) block.SetColor("_Ink", DeskInk);
+            if (BareDesk)
+            {
+                block.SetColor("_Ink", DeskInk);
+                block.SetColor("_Shine", DeskShine);
+            }
             print.SetPropertyBlock(block);
+            if (BareDesk) LimitDeskPrints(print);
+        }
+
+        // 책상이 자국으로 뒤덮이면 요정과 예고가 안 보여서, 오래된 것부터 사라지게 한다.
+        void LimitDeskPrints(SpriteRenderer print)
+        {
+            deskPrints.Enqueue(print);
+            while (deskPrints.Count > MaxDeskPrints) StartCoroutine(FadePrint(deskPrints.Dequeue()));
+        }
+
+        IEnumerator FadePrint(SpriteRenderer print)
+        {
+            var block = new MaterialPropertyBlock();
+            for (float t = 0f; print && t < 0.8f; t += Time.deltaTime)
+            {
+                print.GetPropertyBlock(block);
+                block.SetFloat(Fade, Mathf.Lerp(0.7f, 0f, t / 0.8f));
+                print.SetPropertyBlock(block);
+                yield return null;
+            }
+            if (print) Destroy(print.gameObject);
         }
 
         /// <summary>주먹으로 내리친 자리: 주먹 그림 모양 그대로 파인다. 남는다.</summary>
@@ -185,6 +213,9 @@ namespace Chamshipjo.Boss
 
         /// <summary>아주 잠깐 멈칫한다.</summary>
         public void Freeze(float seconds) => Fx.HitStop(seconds);
+
+        /// <summary>잠깐 느리게. seconds 는 실제 시간.</summary>
+        public void SlowMotion(float scale, float seconds) => Fx.SlowMotion(scale, seconds);
 
         /// <summary>종이가 찢기는 순간 튀는 조각.</summary>
         public void Rip(Vector2 position, Vector2 direction)
