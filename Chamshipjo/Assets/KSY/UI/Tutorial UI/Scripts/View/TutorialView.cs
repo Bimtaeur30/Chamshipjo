@@ -49,6 +49,7 @@ namespace KSY.Tutorial
             dialogue.Opened += sound.Talk;
             dialogue.Stamped += sound.Stamp;
             skip.Started += sound.Hold;
+            skip.Skipped += help.Leave;
         }
 
         /// <param name="fairy">대화 상자가 가리지 말아야 할 요정.</param>
@@ -78,7 +79,7 @@ namespace KSY.Tutorial
             hints.Tick(delta);
             thumb.Tick(delta);
             skip.Tick(Time.unscaledDeltaTime);
-            help.Tick(delta, skip.Showing);
+            help.Tick(delta, skip.Held, skip.Progress);
         }
 
         /// <summary>새 단계의 할 일을 띄운다.</summary>
@@ -129,7 +130,6 @@ namespace KSY.Tutorial
         {
             for (float time = 0f; ; time += Time.unscaledDeltaTime)
             {
-                help.Talk();
                 yield return null;
                 if (time < guard || !Pressed()) continue;
                 if (finished()) break;
@@ -225,8 +225,8 @@ namespace KSY.Tutorial
             quest.Hide();
             hints.Drop();
             thumb.Hide();
-            skip.Hide();
-            help.Hide();
+            skip.Stop();
+            help.Leave();
             caption.Hide();
             curtain.Hide();
             dialogue.Hide();

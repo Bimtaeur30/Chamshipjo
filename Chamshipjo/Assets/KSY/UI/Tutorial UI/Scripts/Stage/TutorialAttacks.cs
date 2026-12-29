@@ -8,6 +8,9 @@ namespace KSY.Tutorial
     /// <summary>보스의 공격을 이름으로 골라 하나씩 실행한다. 이름은 Boss 프리팹 아래 패턴 오브젝트의 이름이다.</summary>
     public sealed class TutorialAttacks : MonoBehaviour
     {
+        // 네모의 모서리까지 노란 선 안쪽에 들어오게 두는 여유.
+        const float WarningMargin = 0.5f;
+
         [SerializeField] BossController boss;
 
         BossContext context;
@@ -15,14 +18,16 @@ namespace KSY.Tutorial
 
         public bool Playing { get; private set; }
 
-        /// <summary>지금 바닥에 차오르는 공격 표시. 없으면 비어 있다.</summary>
+        /// <summary>지금 바닥에 차오르는 공격 표시. 손바닥 원과 팔 네모처럼 여러 개면 모두 담는다. 없으면 비어 있다.</summary>
         public TutorialSpot Warning
         {
             get
             {
-                Telegraph telegraph = FindAnyObjectByType<Telegraph>();
-                if (telegraph == null) return TutorialSpot.None;
-                return TutorialSpot.At(telegraph.transform.position, telegraph.GetComponent<SpriteRenderer>().bounds.extents.x + 0.25f);
+                Telegraph[] telegraphs = FindObjectsByType<Telegraph>();
+                if (telegraphs.Length == 0) return TutorialSpot.None;
+                Bounds area = telegraphs[0].GetComponent<SpriteRenderer>().bounds;
+                foreach (Telegraph telegraph in telegraphs) area.Encapsulate(telegraph.GetComponent<SpriteRenderer>().bounds);
+                return TutorialSpot.At(area.center, Mathf.Max(area.extents.x, area.extents.y) + WarningMargin);
             }
         }
 

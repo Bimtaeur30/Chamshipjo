@@ -3,77 +3,85 @@ using UnityEngine;
 namespace KSY.Tutorial
 {
     /// <summary>
-    /// 왼쪽 위의 조작 도움말. 건너뛰는 법은 늘 보이고, 대화를 넘기는 법은 눌러서 넘기는 말이 떠 있을 때만 그 아래에 펼쳐진다.
+    /// 왼쪽 위의 건너뛰기 도움말. 키를 누르고 있으면 그림의 키도 눌리고, 판 맨 아래의 줄이 왼쪽부터 노랗게 찬다.
+    /// 끝나면 살짝 내려앉았다가 화면 위로 사라진다.
     /// </summary>
     public sealed class TutorialHelp : MonoBehaviour
     {
         [SerializeField] GameObject root;
         [SerializeField] TutorialPop pop;
-        [Tooltip("글 뒤에 까는 판. 대화 줄이 있고 없고에 따라 높이가 바뀐다.")]
+        [SerializeField] JellyPart body;
+        [SerializeField] TutorialKeyCap key;
+        [Tooltip("글 뒤에 까는 판.")]
         [SerializeField] RectTransform plate;
-        [Tooltip("대화를 넘기는 법을 알려 주는 줄.")]
-        [SerializeField] TutorialPop talkRow;
+        [Tooltip("누르는 동안 차오르는 줄.")]
+        [SerializeField] RectTransform fill;
 
-        [Header("크기. 도트 단위다")]
-        [Tooltip("대화 줄이 있을 때와 없을 때의 높이.")]
-        [SerializeField] float tall = 43f;
-        [SerializeField] float small = 24f;
-        [Tooltip("높이가 바뀌는 빠르기. 1초에 움직이는 도트 수.")]
-        [SerializeField, Min(1f)] float growSpeed = 160f;
+        [Header("사라질 때. 거리는 도트 단위다")]
+        [Tooltip("올라가기 전에 살짝 내려앉는 거리와 시간.")]
+        [SerializeField] float leaveDip = 3f;
+        [SerializeField, Min(0.01f)] float leaveDipTime = 0.1f;
+        [SerializeField, Min(0.01f)] float leaveTime = 0.2f;
         [SerializeField, Min(0.01f)] float pixelSize = 4f;
 
-        // 말과 말 사이의 짧은 틈에는 접지 않고 기다린다.
-        const float TalkHold = 0.6f;
-
-        float height, talkLeft;
-        bool wanted;
+        float left;
+        bool leaving;
 
         void Awake() => Hide();
 
         public void Show()
         {
-            wanted = true;
-            talkLeft = 0f;
+            leaving = false;
+            root.SetActive(true);
+            key.Press(false);
+            Fill(0f);
+            pop.Play();
         }
 
-        public void Hide()
+        /// <summary>화면 위로 올라가 사라진다.</summary>
+        public void Leave()
         {
-            wanted = false;
-            root.SetActive(false);
+            if (leaving) return;
+            leaving = true;
+            left = 0f;
         }
 
-        /// <summary>눌러서 넘기는 말이 떠 있는 동안 매 프레임 부른다.</summary>
-        public void Talk() => talkLeft = TalkHold;
-
-        /// <param name="covered">같은 자리에 건너뛰기 게이지가 떠 있는지. 그동안은 비켜 준다.</param>
-        public void Tick(float deltaTime, bool covered)
+        /// <param name="held">건너뛰는 키를 누르고 있는지.</param>
+        /// <param name="progress">얼마나 찼는지. 1이면 가득 찼다.</param>
+        public void Tick(float deltaTime, bool held, float progress)
         {
-            talkLeft -= deltaTime;
-            bool talking = talkLeft > 0f;
-            bool show = wanted && !covered;
-            if (show != root.activeSelf)
+            if (!root.activeSelf) return;
+            Fill(progress);
+            if (leaving)
             {
-                root.SetActive(show);
-                if (!show) return;
-                Resize(talking ? tall : small);
-                talkRow.gameObject.SetActive(talking);
-                pop.Play();
+                Rise(deltaTime);
+                return;
             }
-            if (!show) return;
-
-            float target = talking ? tall : small;
-            if (height != target) Resize(Mathf.MoveTowards(height, target, growSpeed * deltaTime));
-            // 판이 다 펼쳐진 뒤에 줄이 나타나고, 접히기 전에 사라진다.
-            bool open = talking && height >= tall;
-            if (open == talkRow.gameObject.activeSelf) return;
-            talkRow.gameObject.SetActive(open);
-            if (open) talkRow.Play();
+            key.Press(held);
         }
 
-        void Resize(float dots)
+        void Hide() => root.SetActive(false);
+
+        // 도트 한 칸씩 늘어난다.
+        void Fill(float amount)
         {
-            height = dots;
-            plate.sizeDelta = new Vector2(plate.sizeDelta.x, Mathf.Round(dots) * pixelSize);
+            float dots = Mathf.Round(plate.sizeDelta.x / pixelSize * amount);
+            fill.sizeDelta = new Vector2(dots * pixelSize, fill.sizeDelta.y);
+        }
+
+        void Rise(float deltaTime)
+        {
+            left += deltaTime;
+            if (left < leaveDipTime)
+            {
+                body.Pose(hop: -leaveDip * PixelUIEase.Out(left / leaveDipTime));
+                return;
+            }
+            float time = (left - leaveDipTime) / leaveTime;
+            float topMargin = -((RectTransform)transform).anchoredPosition.y;
+            float away = (topMargin + plate.sizeDelta.y) / pixelSize + 1f;
+            if (time < 1f) body.Pose(hop: Mathf.LerpUnclamped(-leaveDip, away, PixelUIEase.In(time)));
+            else Hide();
         }
     }
 }

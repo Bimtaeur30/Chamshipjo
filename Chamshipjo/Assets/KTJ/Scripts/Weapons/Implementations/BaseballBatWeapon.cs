@@ -5,12 +5,15 @@ namespace KTJ
     public sealed class BaseballBatWeapon : WeaponBase
     {
         public override float Arc => Data.arc;
-        public override float Width => .18f;
+        public override float Width => .2f;
         protected override float Impact => 1.65f;
         protected override float HitStop => .10f;
         protected override bool PlayImpact(Vector2 point) => Arcade.Bat(point, Forward);
         const float Windup = .20f;
         const float Pullback = .43f;
+        // Hold the toothpick near the body regardless of its length.
+        const float LeftGrip = .68f;
+        const float RightGrip = .48f;
         float swept;
         bool connected;
         void OnEnable() => Pose(0);
@@ -53,8 +56,8 @@ namespace KTJ
             transform.localRotation = Quaternion.Euler(0, 0, Arc * (.5f - t));
             if (!isActiveAndEnabled || !Visual) return;
             // Positions are in bat space so both grips stay fixed throughout the arc.
-            Grip(Visual.LeftHand, Reach * .31f);
-            Grip(Visual.RightHand, Reach * .18f);
+            Grip(Visual.LeftHand, LeftGrip);
+            Grip(Visual.RightHand, RightGrip);
         }
 
         void Grip(Transform hand, float distance)

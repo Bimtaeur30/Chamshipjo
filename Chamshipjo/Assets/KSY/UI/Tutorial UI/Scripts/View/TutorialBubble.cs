@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace KSY.Tutorial
 {
-    /// <summary>태준이의 말풍선. 화면 아래에 앉은 태준이 쪽에서 뽁 튀어나와, 다 읽을 만큼 떠 있다가 쏙 들어간다. 눌러서 넘기는 말이면 옆에 화살표가 뜬다.</summary>
+    /// <summary>태준이의 말풍선. 화면 아래에 앉은 태준이 쪽에서 뽁 튀어나와, 다 읽을 만큼 떠 있다가 쏙 들어간다. 눌러서 넘기는 말이면 옆에 Any Key와 화살표가 뜬다.</summary>
     public sealed class TutorialBubble : MonoBehaviour
     {
         [SerializeField] GameObject root;
@@ -20,8 +20,8 @@ namespace KSY.Tutorial
         [SerializeField] int padding = 8;
         [Tooltip("그림 오른쪽에 붙은 그림자의 폭. 도트 단위다.")]
         [SerializeField] int shadowDots = 2;
-        [Tooltip("화살표가 들어갈 자리의 폭. 도트 단위다.")]
-        [SerializeField] int arrowDots = 14;
+        [Tooltip("화살표와 그 옆의 글이 들어갈 자리의 폭. 도트 단위다.")]
+        [SerializeField] int arrowDots = 54;
         [Tooltip("글이 다 나온 뒤에 떠 있는 시간.")]
         [SerializeField, Min(0.1f)] float readTime = 1.1f;
         [Tooltip("한 글자마다 더하는 시간.")]
@@ -78,6 +78,7 @@ namespace KSY.Tutorial
             plate.sizeDelta = new Vector2((dots + dots % 2 + shadowDots) * pixelSize, plate.sizeDelta.y);
             label.rectTransform.anchoredPosition = new Vector2(padding * pixelSize, label.rectTransform.anchoredPosition.y);
 
+            typing.Speaker = TalkSpeaker.Taejun;
             typing.Play(text);
             jelly.Pose(squash: -0.35f, zoom: -0.55f);
             jelly.Kick(tilt: 3f);

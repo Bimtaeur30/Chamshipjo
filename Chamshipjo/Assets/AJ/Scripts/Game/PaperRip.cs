@@ -67,6 +67,25 @@ namespace Chamshipjo.Game
             shader = Shader.Find("Chamshipjo/Fx Particle");
         }
 
+        /// <summary>움켜쥘 때, 끝까지 찢을 때 학생이 외치는 말.</summary>
+        public string[] GripLines { get; set; }
+        public string[] TearLines { get; set; }
+        StudentTalk talk;
+
+        /// <summary>시간이 멈추면 StudentTalk 이 말풍선을 치우므로, 찢는 동안에는 쉬게 하고 말풍선에 바로 띄운다.</summary>
+        void Shout(string[] lines)
+        {
+            if (lines == null || lines.Length == 0) return;
+            if (!talk) talk = FindAnyObjectByType<StudentTalk>();
+            var bubble = FindAnyObjectByType<KSY.Tutorial.TutorialBubble>();
+            if (!talk || !bubble) return;      // 말풍선이 없는 씬
+            talk.enabled = false;
+            bubble.Hide();
+            bubble.Say(lines[Random.Range(0, lines.Length)]);
+            var sound = FindAnyObjectByType<KSY.Tutorial.TutorialSound>();
+            if (sound) sound.Bubble();
+        }
+
         public void Play()
         {
             if (Playing || !boss || !shader) return;
@@ -94,6 +113,7 @@ namespace Chamshipjo.Game
             Time.timeScale = 0f;
             desk = GetComponent<DeskPerspective>();
             Prepare(Camera.main);
+            Shout(GripLines);
 
             // 1. 두 주먹이 아래에서 튀어 올라 윗부분을 콱 움켜쥔다.
             const float gripTop = 0.95f;
@@ -120,6 +140,7 @@ namespace Chamshipjo.Game
             yield return Strain(0.22f);
             yield return Rip(0.42f, 0.62f, 0.12f, 1.1f);
             yield return Strain(0.28f);
+            Shout(TearLines);
             yield return Rip(-0.05f, 1f, 0.34f, 1.6f);
 
             // 4. 두 조각이 확 벌어지고 주먹은 바깥으로.
@@ -776,6 +797,8 @@ namespace Chamshipjo.Game
             if (boss && boss.LeftHand) boss.LeftHand.ResetToHome();
             if (boss && boss.RightHand) boss.RightHand.ResetToHome();
             Time.timeScale = 1f;
+            if (talk) talk.enabled = true;
+            talk = null;
             Playing = false;
         }
 

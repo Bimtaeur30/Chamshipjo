@@ -20,6 +20,7 @@ namespace Chamshipjo.Boss
 
         Vector2 velocity;
         Vector2 pushed;
+        float steeredUntil;
         PencilHint hint;
 
         public Vector2 TipPosition => transform.position;
@@ -41,7 +42,7 @@ namespace Chamshipjo.Boss
         public void SetMovable(bool value)
         {
             Movable = value;
-            velocity = Vector2.zero;
+            Release();
             pushed = Vector2.zero;
             ShowHint(value);
         }
@@ -69,14 +70,37 @@ namespace Chamshipjo.Boss
             pushed += push;
         }
 
+        /// <summary>무기가 연필을 직접 끌고 다니는 중인지. 그동안에는 지나가는 원에 걸리지 않는다.</summary>
+        public bool Steered => Time.time < steeredUntil;
+
+        /// <summary>
+        /// 관성 없이 이 속도로 끌고 간다. 쌓이지 않으므로 끄는 동안 물리 프레임마다 부른다.
+        /// 다 끌었으면 Release 로 놓는다. 부르지 않게 되면 잠시 뒤 저절로 놓는다.
+        /// </summary>
+        public void Steer(Vector2 steerVelocity)
+        {
+            if (!Movable) return;
+            velocity = steerVelocity;
+            pushed += steerVelocity * Time.fixedDeltaTime;
+            steeredUntil = Time.time + 0.1f;
+        }
+
+        /// <summary>끌던 연필을 놓는다. 미끄러지지 않고 그 자리에 선다.</summary>
+        public void Release()
+        {
+            steeredUntil = 0f;
+            velocity = Vector2.zero;
+        }
+
         /// <summary>선택지에 걸렸을 때 남은 힘을 없앤다.</summary>
         public void Brake() => velocity = Vector2.zero;
 
         /// <summary>이번 프레임에 요정 때문에 움직일 거리.</summary>
         public Vector2 Step(float deltaTime)
         {
+            if (steeredUntil > 0f && !Steered) Release();
             var move = velocity * deltaTime;
-            velocity *= Mathf.Exp(-drag * StudentControl * deltaTime);
+            if (!Steered) velocity *= Mathf.Exp(-drag * StudentControl * deltaTime);
             if (fairy && fairy.State != KTJ.PlayerState.Dead && fairy.Relics.Has(KTJ.Relic.Static))
             {
                 Vector2 away = TipPosition - (Vector2)fairy.transform.position;

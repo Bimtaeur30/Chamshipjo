@@ -17,10 +17,16 @@ public class SceneLoader : MonoBehaviour
 
     [Tooltip("화면을 덮는 효과. 직접 재생하므로 Play On Start는 꺼 둔다.")]
     [SerializeField] StarTransitionMotion transition;
+    [Tooltip("화면을 덮을 때와 다시 열 때 한 번씩 나는 소리.")]
+    [SerializeField] AudioSource sound;
+    [SerializeField] AudioClip transitionSound;
 
     bool loading;
     bool opening;
     string requested;
+
+    /// <summary>화면을 덮는 중이거나 덮은 채 새 씬을 불러오는 중인지. 배경음이 이동안 줄어든다.</summary>
+    public static bool Covering => instance != null && instance.loading && !instance.opening;
 
     /// <summary>
     /// 씬을 바꾼다. 화면을 덮고 새 씬을 불러오는 중이면 무시한다.
@@ -66,6 +72,9 @@ public class SceneLoader : MonoBehaviour
     // 시간이 멈춰 있어도 움직이도록 timeScale의 영향을 받지 않는 시간을 쓴다.
     IEnumerator Animate(float from, float to)
     {
+        // 일시정지 화면에서 나갈 때도 들리게 한다.
+        sound.ignoreListenerPause = true;
+        sound.PlayOneShot(transitionSound, SettingsUIData.EffectsVolume);
         float duration = transition.Duration;
         for (float time = 0f; time < duration; time += Mathf.Min(Time.unscaledDeltaTime, MaxFrameTime))
         {

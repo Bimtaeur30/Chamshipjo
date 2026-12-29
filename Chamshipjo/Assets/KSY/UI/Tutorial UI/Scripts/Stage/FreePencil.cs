@@ -31,8 +31,8 @@ namespace KSY.Tutorial
         /// <summary>연필심에 흰 고리가 켜져 있어서 때리면 밀리는지. 보스가 움직일 때도 알 수 있다.</summary>
         public bool CanHit => Tip.Movable;
 
-        /// <summary>설명할 때 짚는 연필의 자리. 무슨 색 연필인지도 보이게 심에서 오른쪽으로 조금 넓게 잡는다.</summary>
-        public TutorialSpot Spot => TutorialSpot.At(Position + new Vector2(0.55f, 0f), 1.55f);
+        /// <summary>설명할 때 짚는 연필의 자리. 심에 켜지는 흰 고리부터 연필 끝의 지우개까지 들어온다.</summary>
+        public TutorialSpot Spot => TutorialSpot.At(Position + new Vector2(0.78f, -0.05f), 1.7f);
 
         /// <summary>요정에게 맞은 프레임마다 한 번.</summary>
         public event Action Pushed;

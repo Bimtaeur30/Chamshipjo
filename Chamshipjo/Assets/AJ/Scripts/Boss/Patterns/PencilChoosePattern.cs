@@ -40,6 +40,8 @@ namespace Chamshipjo.Boss
 
         [Header("대사")]
         [SerializeField, Tooltip("답을 정한 순간 이 중 하나를 말한다. 비우면 안 한다")] string[] decideLines = { "이거다!", "답은 이거야!", "오, 이거네!" };
+        [SerializeField, Tooltip("연필이 밀렸을 때")] string[] pushedLines = { "어? 손이 미끄러졌나?", "왜 자꾸 밀리지?", "아, 거기 아니라니까!", "연필아, 말 좀 들어!" };
+        [SerializeField, Tooltip("자꾸 밀려서 다른 답으로 바꿀 때")] string[] doubtLines = { "어? 이게 아닌가?", "잠깐, 다시 생각해 보자.", "음... 다른 건가?" };
 
         [Header("진행")]
         [SerializeField] float confirmTime = 3f;
@@ -77,6 +79,12 @@ namespace Chamshipjo.Boss
 
         /// <summary>요정이 연필을 밀거나 끌었을 때.</summary>
         protected virtual void OnFairyPush(BossContext ctx, Vector2 push, Vector2 tipPosition) { }
+
+        // 시작 대사가 없는 패턴은 곧바로 다른 말(노래, 색연필)을 하므로 끼어들지 않는다.
+        protected override void OpenTalk(BossContext ctx)
+        {
+            if (!HasOpenLines || !ctx.ChatDirty()) base.OpenTalk(ctx);
+        }
 
         public override bool CanRun(BossContext ctx) =>
             ctx.RightHand.TryGetComponent<PencilTip>(out _) &&
@@ -170,7 +178,7 @@ namespace Chamshipjo.Boss
                     ctx.Run(Slap(ctx));
                 }
                 if (released && !Near(position, released)) released = null;
-                if (sliding > 0f && !caught)
+                if (sliding > 0f && !caught && !tip.Steered)
                 {
                     var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
                     if (near)
@@ -206,12 +214,13 @@ namespace Chamshipjo.Boss
                 {
                     ctx.AddAnnoyance(annoyancePerHit);
                     OnFairyPush(ctx, push, position);
+                    ctx.Chat(pushedLines);
                     // 정한 답 근처에 있던 연필을 친 것만 "밀어냈다"로 친다.
                     if (CanConfirm && decided && Near(position, decided)) leaving = decided;
                     stagger = staggerTime;
                     sliding = catchWindow;
                     // 치면 걸린 것이 풀린다.
-                    released = caught ? caught : choices.FirstOrDefault(c => Near(position, c));
+                    released = tip.Steered ? null : caught ? caught : choices.FirstOrDefault(c => Near(position, c));
                     caught = null;
                 }
 
@@ -226,6 +235,7 @@ namespace Chamshipjo.Boss
                             decided = Favorite = others[Random.Range(0, others.Length)];
                             changedMind = true;
                             doubting = doubtTime;
+                            if (doubtLines.Length > 0) ctx.Say(doubtLines[Random.Range(0, doubtLines.Length)]);
                         }
                         pushedAway = 0;
                     }

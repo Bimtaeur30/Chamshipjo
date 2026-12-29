@@ -53,12 +53,19 @@ namespace KTJ
 
             resultUntil = 0;
             if (!tracked) start = suit.PreviewStart();
+            Vector2 progress = tracked ? tracked.TipPosition : start;
+            // 답 번호로 보정되면 화살표도 그 번호를 가리킨다.
+            if (suit.TryGoal(start, out var goal))
+            {
+                Draw(start, goal, progress);
+                return;
+            }
             var direction = suit.PushDirection;
             float distance = Mathf.Min(suit.MaxDistance, Mathf.Min(
                 Limit(start.x, direction.x, area.xMin, area.xMax),
                 Limit(start.y, direction.y, area.yMin, area.yMax)));
             if (distance <= 0) Hide();
-            else Draw(start, start + direction * distance, tracked ? tracked.TipPosition : start);
+            else Draw(start, start + direction * distance, progress);
         }
 
         static float Limit(float origin, float direction, float min, float max)

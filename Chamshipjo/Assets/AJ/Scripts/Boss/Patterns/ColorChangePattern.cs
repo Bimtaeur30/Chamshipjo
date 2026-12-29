@@ -27,6 +27,7 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("원 반지름의 몇 배 안에서 맞으면 포기하는지")] float giveUpScale = 1.5f;
         [SerializeField, Min(0f), Tooltip("밀리는 거리 배율")] float pushScale = 2f;
         [SerializeField, Tooltip("정답에 X를 다 그어 요정이 다칠 때 하는 말. {0}은 그 번호")] string crossedLine = "{0}번은 절대 답이 아니야!";
+        [SerializeField, Tooltip("X를 긋다가 막혔을 때")] string[] blockedLines = { "어? 왜 안 그어져?", "색연필이 왜 이래?", "에이, 삐뚤어졌네." };
 
         protected override HandPose Pose => HandPose.RedPencil;
         protected override bool CanConfirm => false;
@@ -132,6 +133,7 @@ namespace Chamshipjo.Boss
                         // 막았다: 긋던 선은 지워지고 학생은 이 선택지를 포기한다.
                         if (ctx.Vfx) ctx.Vfx.BreakCross(mark);
                         ctx.Shake(0.5f);
+                        ctx.Chat(blockedLines);
                         yield return Slide(ctx, tip, 0.5f);
                         yield break;
                     }

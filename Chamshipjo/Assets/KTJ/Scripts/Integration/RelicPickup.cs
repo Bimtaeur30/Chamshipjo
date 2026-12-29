@@ -73,6 +73,7 @@ namespace KTJ
         int selected;
         float focusedAt;
         bool choosing;
+        WeaponSounds Sounds => player.GetComponent<PlayerWeaponController>().Sounds;
 
         public void Begin(ExamSheet exam, BossController student, Player owner, Sprite[] icons, Sprite heartIcon)
         {
@@ -187,6 +188,7 @@ namespace KTJ
             while (running) yield return null;
             paper ??= new PaperTurn(sheet, boss);
             paper.StartTurn();
+            if (Sounds) Sounds.PageTurn();
             for (float t = 0; t < 1; t += Time.deltaTime/.84f)
             {
                 float turn = Mathf.SmoothStep(0, 1, t);
@@ -246,6 +248,7 @@ namespace KTJ
                 Vector3 start = points[i]+new Vector3(-.8f,.8f);
                 yield return pen.MoveTo(start,.15f,.22f);
                 icon.enabled = true;
+                if (Sounds) Sounds.Sketch(i);
                 for (float t=0; t<1; t+=Time.deltaTime/.56f)
                 {
                     float x = Mathf.PingPong(t*10,1)*1.6f;
@@ -386,8 +389,7 @@ namespace KTJ
             }
             else if (player.Relics.AcquireAt(id, icon.transform.position))
             {
-                var sounds = player.GetComponent<PlayerWeaponController>().Sounds;
-                if (sounds) sounds.Doodle();
+                if (Sounds) Sounds.Doodle();
                 hint.text = Info[(int)id].name + " 획득!";
                 hint.enabled = true;
             }

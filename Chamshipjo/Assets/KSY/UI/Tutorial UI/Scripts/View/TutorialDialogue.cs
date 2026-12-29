@@ -5,7 +5,7 @@ namespace KSY.Tutorial
 {
     /// <summary>
     /// 요정이 말하는 대화 상자. 컷 씬의 것과 같은 모양으로, 왼쪽에 기울어진 사진이 있고 그 옆에 이름과 말이 있다.
-    /// 눌러서 넘기는 말이면 다 나온 뒤에 오른쪽 아래에 화살표가 뜬다. 그 뒤에는 화살표와 강조한 말만 움직인다.
+    /// 눌러서 넘기는 말이면 다 나온 뒤에 오른쪽 아래에 Any Key와 화살표가 뜬다. 그 뒤에는 화살표와 강조한 말만 움직인다.
     /// 짚어 줄 곳이나 요정이 아래쪽에 있으면 위쪽에 뜬다.
     /// </summary>
     public sealed class TutorialDialogue : MonoBehaviour

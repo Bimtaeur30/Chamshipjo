@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Plunger
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.WeaponDataSO
   label: "\uB6AB\uC5B4\uBEE5  /  \uB04C\uC5B4\uC624\uAE30"
+  maxDurability: 6
   impulse: 1
   reach: 6
   attackSpeed: 12

@@ -34,9 +34,18 @@ namespace Chamshipjo.Game
         [Header("진행")]
         [SerializeField, Min(0f), Tooltip("첫 문제가 뜨고 보스가 공격을 시작하기까지(초)")] float startDelay = 2.5f;
         [SerializeField, Min(0f), Tooltip("마지막 문제에서의 startDelay(초). 문제가 넘어갈 때마다 여기까지 고르게 줄어든다")] float lastStartDelay = 0.8f;
+        [SerializeField, Min(0f), Tooltip("문제가 뜰 때 학생이 말하면 공격까지 적어도 이만큼은 기다린다(초)")] float talkDelay = 2.3f;
         Coroutine opening;
         [SerializeField, Min(0f), Tooltip("쓰러진 뒤 보스를 멈추기까지(초). 때린 손이 지나가는 것을 보여준다")] float deathDelay = 0.8f;
         Coroutine stopping;
+
+        [Header("학생 대사")]
+        [SerializeField] string[] firstLines = { "이번엔 꼭 100점 맞을 거야!", "좋아, 시험 시작!" };
+        [SerializeField, Tooltip("다음 문제로 넘어왔을 때")] string[] nextLines = { "자, 다음 문제!", "이건 또 뭐야?", "흠, 어디 보자...", "이 정도는 껌이지!" };
+        [SerializeField, Tooltip("킬러문항이 나왔을 때")] string[] killerLines = { "뭐야, 이 문제는?!", "이런 건 안 배웠는데?!" };
+        [SerializeField, Tooltip("정답을 찍었을 때")] string[] solvedLines = { "역시 난 천재야!" };
+        [SerializeField, Tooltip("틀려서 시험지를 움켜쥘 때")] string[] rageLines = { "아 짜증 나!! 왜 또 틀려!!", "으아아악!! 또 틀렸어!!", "이게 왜 오답이야?!" };
+        [SerializeField, Tooltip("시험지를 끝까지 찢어 버릴 때")] string[] ripLines = { "이딴 시험지 필요 없어!!", "다 찢어 버릴 거야!!", "시험 따위 때려치워!!" };
 
         [Header("타격감")]
         [SerializeField, Min(0f), Tooltip("연필을 친 순간 멈칫하는 시간(초)")] float hitStopTime = 0.06f;
@@ -58,6 +67,8 @@ namespace Chamshipjo.Game
             countdown = gameObject.AddComponent<AnswerCountdown>();
             rip = gameObject.AddComponent<PaperRip>();
             rip.Setup(boss, player.transform);
+            rip.GripLines = rageLines;
+            rip.TearLines = ripLines;
             gameObject.AddComponent<DeskPerspective>().Angle = tiltAngle;
             gameObject.AddComponent<PlayerScreenBounds>().Setup(sheet, boss, player);
         }
@@ -208,13 +219,16 @@ namespace Chamshipjo.Game
             MoveToQuestion();
             PlaceProxies();
             if (opening != null) StopCoroutine(opening);
-            opening = StartCoroutine(StartBoss(index + 1));
+            bool spoke = boss.Chat(InKiller ? killerLines : index == 0 ? firstLines : nextLines, InKiller);
+            // 말하는 도중에 공격하지 않는다.
+            float delay = StartDelay(index + 1);
+            opening = StartCoroutine(StartBoss(index + 1, spoke ? Mathf.Max(delay, talkDelay) : delay));
         }
 
         /// <summary>문제를 읽고 자리를 잡을 시간을 준 뒤에 보스가 공격을 시작한다.</summary>
-        System.Collections.IEnumerator StartBoss(int round)
+        System.Collections.IEnumerator StartBoss(int round, float delay)
         {
-            yield return new WaitForSeconds(StartDelay(round));
+            yield return new WaitForSeconds(delay);
             opening = null;
             if (gameOver) yield break;
             if (InKiller) boss.StartKiller();
@@ -319,6 +333,8 @@ namespace Chamshipjo.Game
             player.Relics.Answer(result.IsCorrect);
             relicPickup.Hide();
             boss.NotifyImpact(0.5f);
+            // 절반은 말을 아껴서 다음 문제가 뜰 때의 말이 나올 틈을 준다.
+            if (result.IsCorrect && Random.value < 0.5f) boss.Chat(solvedLines);
             FinishQuestion(result.QuestionIndex);
         }
 
