@@ -94,9 +94,6 @@ namespace KSY.Tutorial
                 if (proxies[i].gameObject.activeSelf) Guard(proxies[i], choices[i]);
         }
 
-        // 유물에 따라 오답이 확정되는 시간이 달라진다.
-        float WrongLimit => (sheet.AdjustHoldDuration?.Invoke(false, confirmTime) ?? confirmTime) - stopBefore;
-
         void Guard(BossChoice proxy, SheetChoice choice)
         {
             // X표를 친 선택지는 시험지에서도 차오르지 않는다.
@@ -105,7 +102,7 @@ namespace KSY.Tutorial
                 choice.ResetHold();
                 return;
             }
-            if (proxy.Correct || choice.HeldTime < WrongLimit) return;
+            if (proxy.Correct || choice.HeldTime < confirmTime - stopBefore) return;
 
             choice.ResetHold();
             wrongStopped = true;

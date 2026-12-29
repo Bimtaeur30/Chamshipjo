@@ -9,17 +9,6 @@
   <component name="ChangeListManager">
     <list default="true" id="cbb8f052-3b48-4da6-89be-d5a29d2cc6d5" name="변경" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Chamshipjo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Chamshipjo/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AJ/GameTest.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AJ/GameTest.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AJ/Scripts/Boss/Effects/BossVfx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AJ/Scripts/Boss/Effects/BossVfx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AJ/Scripts/Game/BossExamFlow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AJ/Scripts/Game/BossExamFlow.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CHG/Scenes/GameTest.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/CHG/Scenes/GameTest.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CHG/Scripts/Exam/ExamSheet.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/CHG/Scripts/Exam/ExamSheet.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CHG/Scripts/Game/QuestionTransition.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/CHG/Scripts/Game/QuestionTransition.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/KSY/UI/InGame UI/InGame UI Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/KSY/UI/InGame UI/InGame UI Scene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/KTJ/Scenes/KTJ_GameTest.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/KTJ/Scenes/KTJ_GameTest.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/KTJ/Scripts/Integration/QuestionHookPickup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/KTJ/Scripts/Integration/QuestionHookPickup.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/KTJ/Scripts/Integration/RelicPickup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/KTJ/Scripts/Integration/RelicPickup.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/KTJ/Scripts/Player/Core/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/KTJ/Scripts/Player/Core/Player.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,14 +24,17 @@
     &quot;accountId&quot;: &quot;c79d446e-1305-4696-91dd-edd9131ccd00&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/KSY/UI/Tutorial UI/Scripts/Stage/TutorialRelics.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="3O89e64fGQQGnVB77oXucGChRml" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -58,7 +50,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "KTJ",
+    "git-widget-placeholder": "KSY",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -88,12 +80,10 @@
     </configuration>
     <configuration name="Unity 에디터에 연결" type="UNITY_DEBUG_RUN_CONFIGURATION" factoryName="Unity Debug" show_console_on_std_err="false" show_console_on_std_out="false" port="50000" address="localhost" useMixedMode="false">
       <option name="allowRunningInParallel" value="false" />
+      <option name="coreClr" value="false" />
       <option name="listenPortForConnections" value="false" />
       <option name="pid" />
       <option name="projectPathOnTarget" />
-      <option name="runtimes">
-        <list />
-      </option>
       <option name="selectedOptions">
         <list />
       </option>
