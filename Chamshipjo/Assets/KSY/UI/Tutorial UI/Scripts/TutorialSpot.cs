@@ -21,13 +21,23 @@ namespace KSY.Tutorial
         /// <summary>짚을 곳 없이 말만 할 때.</summary>
         public static TutorialSpot None => default;
 
-        /// <summary>시험지 위의 한자리.</summary>
+        /// <summary>시험지 위의 한자리. 선에 굵기가 있어서 반지름보다 0.21만큼 안쪽까지만 온전히 보인다.</summary>
         public static TutorialSpot At(Vector2 center, float radius) => new TutorialSpot(center, Vector2.one * radius, null);
 
         /// <param name="scale">칸의 가로와 세로에 견준 동그라미의 크기.</param>
         public static TutorialSpot On(RectTransform panel, Vector2 scale) => new TutorialSpot(default, scale, panel);
 
         public bool Empty => size.x <= 0f;
+
+        /// <summary>둘을 모두 담는 한자리. 둘 다 시험지 위의 자리여야 한다.</summary>
+        public TutorialSpot And(TutorialSpot other)
+        {
+            Vector2 way = other.center - center;
+            float distance = way.magnitude, radius = (distance + size.x + other.size.x) * 0.5f;
+            if (radius <= size.x) return this;
+            if (radius <= other.size.x) return other;
+            return At(center + way * ((radius - size.x) / distance), radius);
+        }
 
         /// <summary>화면에서의 가운데와 가로, 세로 반지름. 단위는 픽셀이다.</summary>
         public void Locate(Camera view, out Vector2 middle, out Vector2 radii)
