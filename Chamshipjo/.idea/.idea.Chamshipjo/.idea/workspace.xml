@@ -123,6 +123,9 @@
     &quot;accountId&quot;: &quot;c79d446e-1305-4696-91dd-edd9131ccd00&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.ugui@0727b404f3a0/Runtime/TMP/MaterialReferenceManager.cs" root0="SKIP_HIGHLIGHTING" />
+  </component>
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 4
 }]]></component>
@@ -189,7 +192,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1798511303570</updated>
-      <workItem from="1798511306537" duration="1049000" />
+      <workItem from="1798511306537" duration="1651000" />
     </task>
     <servers />
   </component>
