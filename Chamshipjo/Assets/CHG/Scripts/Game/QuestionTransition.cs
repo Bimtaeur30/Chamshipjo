@@ -75,7 +75,7 @@ public class QuestionTransition : MonoBehaviour
 
     void OnTransitionReady()
     {
-        // 마지막 문제 뒤에는 채점하러 가므로 종이를 밀지 않는다.
+        // 마지막 문제 뒤에는 시험이 끝나므로 종이를 밀지 않는다.
         if (sheet.QuestionIndex + 1 >= sheet.QuestionCount || player.State == PlayerState.Dead) return;
         leftRest = boss.LeftHand.HomePosition - boss.Offset;
         rightRest = boss.RightHand.HomePosition - boss.Offset;

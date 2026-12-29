@@ -37,7 +37,6 @@ namespace Chamshipjo.Boss
 
         public void SetAnswering(bool value) => controller.SetAnswering(value);
         public void SetBrowsing(bool value) => controller.Browsing = value;
-        public void GiveUpQuestion() => controller.GiveUpQuestion();
         public void DamageStudent(float amount) => controller.TakeDamage(amount);
 
         /// <summary>반격 성공. 2페이즈에서는 이것이 쌓이면 맞은 손이 쓰러진다.</summary>

@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// 오답이 확정되면 다음 문제로 넘어가지 않고 시험지를 찢는다. 다 찢으면 요정이 쓰러져 게임 오버가 된다.
+/// 오답이면 틀렸다는 표시를 그은 뒤, 다음 문제로 넘어가지 않고 시험지를 찢는다. 다 찢으면 요정이 쓰러져 게임 오버가 된다.
 /// 찢는 연출은 PaperRip이, 게임 오버와 다시 시작(R)은 BossExamFlow가 한다.
 /// PaperRip은 책상까지 찍힌 화면을 찢으므로, 종이만 찍은 사진으로 바꿔 끼워 책상은 그대로 남긴다.
 /// </summary>
@@ -20,8 +20,8 @@ public class WrongAnswerRip : MonoBehaviour
     [SerializeField] BossExamFlow flow;
     [SerializeField] Player player;
     [SerializeField] QuestionTransition transition;
-    [Tooltip("오답에 체크가 그어지는 것을 보여주고 찢기 시작할 때까지의 시간(초)")]
-    [SerializeField, Min(0f)] float delay = 0.3f;
+    [Tooltip("틀렸다는 표시를 긋기 시작하고 찢기 시작할 때까지의 시간(초). 표시를 긋는 시간(약 0.4초)도 들어간다.")]
+    [SerializeField, Min(0f)] float gradeShowTime = 0.6f;
 
     [System.Serializable]
     struct Cue
@@ -57,12 +57,14 @@ public class WrongAnswerRip : MonoBehaviour
     void OnEnable()
     {
         sheet.AnswerConfirmed += OnAnswerConfirmed;
+        sheet.QuestionGraded += OnQuestionGraded;
         sheet.ExamStarted += Restore;
     }
 
     void OnDisable()
     {
         sheet.AnswerConfirmed -= OnAnswerConfirmed;
+        sheet.QuestionGraded -= OnQuestionGraded;
         sheet.ExamStarted -= Restore;
         Restore();
     }
@@ -72,19 +74,29 @@ public class WrongAnswerRip : MonoBehaviour
         if (result.IsCorrect || ripping || player.State == PlayerState.Dead) return;
         ripping = true;
         damageEnabled = player.DamageEnabled;
-        sheet.enabled = false; // 다음 문제로 넘어가지 않게 멈춘다.
         transition.enabled = false;
-        StartCoroutine(Rip());
+        StartCoroutine(HoldPlayer());
     }
 
-    IEnumerator Rip()
+    IEnumerator HoldPlayer()
     {
         // 같은 이벤트를 받은 BossExamFlow가 유물 고르기를 시작했을 수 있으므로, 그 뒤에 취소한다.
         yield return null;
         if (flow.TryGetComponent(out RelicPickup relics)) relics.Hide();
         player.SetMovementEnabled(false);
         player.SetAttackEnabled(false);
-        yield return new WaitForSeconds(delay);
+    }
+
+    void OnQuestionGraded(AnswerResult result)
+    {
+        if (!ripping) return;
+        sheet.enabled = false; // 다음 문제로 넘어가지 않게 멈춘다.
+        StartCoroutine(Rip());
+    }
+
+    IEnumerator Rip()
+    {
+        yield return new WaitForSeconds(gradeShowTime);
 
         FindPaper();
         rip = flow.GetComponent<PaperRip>();

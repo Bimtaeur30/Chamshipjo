@@ -235,11 +235,6 @@ namespace Chamshipjo.Boss
         /// <summary>연필이 한 원에 충분히 머물러 답이 확정됨.</summary>
         public event Action<AnswerChoice> AnswerConfirmed;
 
-        /// <summary>학생이 답을 못 정하고 다음 문제로 넘기려 할 때. 처리는 시험 진행 쪽(BossExamFlow)이 한다.</summary>
-        public event Action QuestionGivenUp;
-
-        public void GiveUpQuestion() => QuestionGivenUp?.Invoke();
-
         public void NotifyAnswerConfirmed(AnswerChoice choice)
         {
             Debug.Log($"답 확정: {choice.Number}번 ({(choice.Correct ? "정답" : "오답")})");
