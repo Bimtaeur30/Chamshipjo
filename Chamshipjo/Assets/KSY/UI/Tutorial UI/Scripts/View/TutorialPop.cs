@@ -46,7 +46,7 @@ namespace KSY.Tutorial
         void Update()
         {
             if (!waiting) return;
-            wait -= PixelUITimeline.LimitFrame(Time.unscaledDeltaTime);
+            wait -= TutorialClock.Delta;
             if (wait > 0f) return;
             waiting = false;
             Drop();

@@ -18,8 +18,8 @@ namespace Exam
         [SerializeField, Min(1f)] float paperWidth = 18f;
         [Tooltip("제목과 점수가 들어가는 맨 위 공간의 높이")]
         [SerializeField, Min(0f)] float headerHeight = 6.5f;
-        [Tooltip("문제 한 칸의 높이이자 문제 사이의 거리. 화면 높이(10, 카메라를 눕히면 약 10.8)보다 많이 작으면 옆 문제가 같이 보인다.")]
-        [SerializeField, Min(1f)] float blockHeight = 10.5f;
+        [Tooltip("문제 한 칸의 높이이자 문제 사이의 거리. 화면 높이(10, 카메라를 눕히면 약 10.8)보다 많이 작으면 옆 문제가 같이 보인다. 보스가 화면 맨 아래에 붙인 새 종이가 다음 지문을 가리지 않게 넉넉히 띄운다.")]
+        [SerializeField, Min(1f)] float blockHeight = 13.8f;
         [Tooltip("종이 맨 아래 여백. 1.45면 종이 그림의 픽셀(0.15)이 높이에 딱 맞아 구김이 잘리지 않는다.")]
         [SerializeField, Min(0f)] float bottomMargin = 1.45f;
         [SerializeField] Vector2 shadowOffset = new(0.35f, -0.35f);

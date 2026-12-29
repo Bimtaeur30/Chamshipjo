@@ -30,6 +30,8 @@ namespace KSY.Tutorial
         const float FirstGuard = 0.6f;
         const float NextGuard = 0.12f;
 
+        protected override float Speed => base.Speed * TutorialClock.Speed;
+
         public TutorialNight Night => night;
         public TutorialCaption Caption => caption;
 
@@ -49,6 +51,7 @@ namespace KSY.Tutorial
             dialogue.Opened += sound.Talk;
             dialogue.Stamped += sound.Stamp;
             skip.Started += sound.Hold;
+            skip.Skipped += help.Leave;
         }
 
         /// <param name="fairy">대화 상자가 가리지 말아야 할 요정.</param>
@@ -73,12 +76,13 @@ namespace KSY.Tutorial
 
         void Update()
         {
+            if (TutorialClock.Stopped) return;
             float delta = Timeline.Delta;
             quest.Tick(delta);
             hints.Tick(delta);
             thumb.Tick(delta);
             skip.Tick(Time.unscaledDeltaTime);
-            help.Tick(delta, skip.Showing);
+            help.Tick(delta, skip.Held, skip.Progress);
         }
 
         /// <summary>새 단계의 할 일을 띄운다.</summary>
@@ -127,9 +131,8 @@ namespace KSY.Tutorial
         // 저절로 넘어가지 않는다. 글이 나오는 중에 누르면 먼저 글을 다 보여 주고, 다 나온 뒤에 누르면 넘어간다.
         IEnumerator WaitPress(float guard, Func<bool> finished, Action finish)
         {
-            for (float time = 0f; ; time += Time.unscaledDeltaTime)
+            for (float time = 0f; ; time += TutorialClock.Delta)
             {
-                help.Talk();
                 yield return null;
                 if (time < guard || !Pressed()) continue;
                 if (finished()) break;
@@ -138,15 +141,16 @@ namespace KSY.Tutorial
             sound.Press();
         }
 
-        // 마우스 왼쪽 버튼이나 아무 키. 누르고 있던 키는 세지 않고, 건너뛰는 키는 뺀다.
+        // 마우스 왼쪽 버튼이나 아무 키. 누르고 있던 키는 세지 않고, 건너뛰는 키와 일시정지를 여는 ESC는 뺀다.
         static bool Pressed()
         {
+            if (TutorialClock.Stopped) return false;
             if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
             if (Keyboard.current == null) return false;
             foreach (KeyControl key in Keyboard.current.allKeys)
             {
                 // 진짜 키가 아닌 것(한글 입력 상태)도 이 목록에 들어 있다.
-                if (key.synthetic || TutorialSkip.Uses(key)) continue;
+                if (key.synthetic || key.keyCode == Key.Escape || TutorialSkip.Uses(key)) continue;
                 if (key.wasPressedThisFrame) return true;
             }
             return false;
@@ -225,8 +229,8 @@ namespace KSY.Tutorial
             quest.Hide();
             hints.Drop();
             thumb.Hide();
-            skip.Hide();
-            help.Hide();
+            skip.Stop();
+            help.Leave();
             caption.Hide();
             curtain.Hide();
             dialogue.Hide();

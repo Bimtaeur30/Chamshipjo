@@ -25,7 +25,7 @@ namespace KSY.Tutorial
 
         SpriteRenderer view;
         Vector2 spot;
-        float shownAt;
+        float age;
         bool reached;
 
         void Awake()
@@ -37,7 +37,7 @@ namespace KSY.Tutorial
         public void Show(Vector2 position)
         {
             transform.position = spot = position;
-            shownAt = Time.unscaledTime;
+            age = 0f;
             reached = false;
             view.enabled = true;
             Draw();
@@ -63,14 +63,16 @@ namespace KSY.Tutorial
 
         void Update()
         {
-            if (view.enabled && !reached) Draw();
+            if (!view.enabled || reached) return;
+            age += TutorialClock.Delta;
+            Draw();
         }
 
         // 설명하느라 게임이 멈춰 있는 동안에도 돈다.
         void Draw()
         {
-            int first = (int)((Time.unscaledTime - shownAt) / appearFrameTime);
-            view.sprite = first < appear.Length ? appear[first] : ring[(int)(Time.unscaledTime / frameTime) % ring.Length];
+            int first = (int)(age / appearFrameTime);
+            view.sprite = first < appear.Length ? appear[first] : ring[(int)(age / frameTime) % ring.Length];
         }
     }
 }

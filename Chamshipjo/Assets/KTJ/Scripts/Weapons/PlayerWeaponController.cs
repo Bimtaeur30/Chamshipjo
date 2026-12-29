@@ -16,6 +16,7 @@ namespace KTJ
         public ArcadeWeaponFx Arcade { get; private set; }
         public WeaponSounds Sounds { get; private set; }
         int index;
+        int pendingSwitch;
         public WeaponBase Current => weapons[index];
         internal QuestionHookPickup HookPickup { get; set; }
         internal WeaponBase FindWeapon(char symbol) =>
@@ -46,6 +47,7 @@ namespace KTJ
 
         public void ResetWeapons()
         {
+            ClearSwitch();
             Echo.Clear();
             Feedback.Clear();
             if (Arcade) Arcade.Clear();
@@ -60,6 +62,8 @@ namespace KTJ
 
         void Equip(int slot)
         {
+            // 파손이나 유물로 이미 교체됐다면 예약한 입력으로 한 번 더 넘기지 않는다.
+            ClearSwitch();
             Current.gameObject.SetActive(false);
             visual.ResetHands();
             index = slot;
@@ -94,12 +98,20 @@ namespace KTJ
             WeaponBroken?.Invoke(broken);
         }
 
-        internal void Read(int change, bool attack)
+        internal void QueueSwitch(int change)
+        {
+            if (change != 0) pendingSwitch = change;
+        }
+
+        internal void ClearSwitch() => pendingSwitch = 0;
+
+        internal void Read(bool attack)
         {
             if (Current.Busy) return;
-            if (change != 0)
+            if (pendingSwitch != 0)
             {
-                int next = NextSlot(change);
+                int next = NextSlot(pendingSwitch);
+                ClearSwitch();
                 if (next != index)
                 {
                     Equip(next);

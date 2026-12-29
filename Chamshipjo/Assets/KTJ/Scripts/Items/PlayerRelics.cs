@@ -5,7 +5,7 @@ namespace KTJ
 {
     public enum Relic
     {
-        Slippers = 1, Watch, Pass, Ruler,
+        Slippers = 1, Watch, Pass, Ruler, Eraser,
         // Keep serialized relic IDs and existing sprite indices stable.
         Notebook = 6, Carbon, Tape, Badge, Static, Fairy,
         Bag, Oil, Calculator, Marker
@@ -33,6 +33,13 @@ namespace KTJ
         public int Streak { get; private set; }
         public PlayerRelics(PlayerHealth health) => this.health = health;
         public bool Has(Relic id) => owned.Contains(id);
+
+        internal bool TryEraseDamage()
+        {
+            if (!Has(Relic.Eraser) || Random.value >= .3f) return false;
+            Signal(Relic.Eraser);
+            return true;
+        }
 
         public bool AcquireAt(Relic id, Vector2 worldPoint)
         {
@@ -70,7 +77,7 @@ namespace KTJ
 
         public void Answer(bool correct)
         {
-            Streak = correct && Has(Relic.Badge) ? Streak + 1 : 0;
+            if (correct && Has(Relic.Badge)) Streak++;
         }
 
         internal void RestoreStreak(int value) => Streak = value;

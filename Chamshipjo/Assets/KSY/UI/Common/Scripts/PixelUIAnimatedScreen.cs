@@ -8,13 +8,13 @@ public abstract class PixelUIAnimatedScreen : MonoBehaviour
 
     PixelUITimeline timeline;
 
-    protected float Speed => speed;
+    protected virtual float Speed => speed;
 
     protected PixelUITimeline Timeline
     {
         get
         {
-            if (timeline == null) timeline = new PixelUITimeline(() => speed);
+            if (timeline == null) timeline = new PixelUITimeline(() => Speed);
             return timeline;
         }
     }

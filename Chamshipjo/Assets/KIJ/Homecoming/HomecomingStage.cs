@@ -17,12 +17,16 @@ namespace KIJ.Homecoming
         public Texture2D walkingSheet;
         public WishDialoguePanel panel;
         public AudioSource sound;
+        [Tooltip("보상 화면에서 아무 키나 누르면 여는 씬. Build Profiles의 씬 목록에 있어야 한다.")]
+        public string titleScene="ExamTitle";
+        [Tooltip("보상 글자 아래에 작게 나오는 안내")]
+        public string titleHint="아무키나 눌러 타이틀로";
 
-        const float Tail=.22f;
+        const float Tail=.22f, HintTime=.8f;
         PlayableDirector director;
         HomecomingClip shot;
         float elapsed, duration, held, offset;
-        bool full, advance, sounded, finished;
+        bool full, advance, sounded, finished, leaving;
 
         static float Ease(float a,float b,float t) => SmoothStep(0,1,InverseLerp(a,b,t));
         static float Arc(float a,float b,float t) => Sin(PI*InverseLerp(a,b,t));
@@ -55,10 +59,19 @@ namespace KIJ.Homecoming
         void Update()
         {
             if (!Application.IsPlaying(gameObject) || !director || !shot) return;
+            // 씬 전환이 화면을 가리거나 일시정지 화면이 열린 동안에는 시간이 멈춰 있다.
+            if (leaving || Time.timeScale==0f) return;
             var k=Keyboard.current;
+            // 안내가 나온 뒤에는 아무 키나 눌러 타이틀로 간다.
+            if (shot.beat==HomecomingBeat.Reward && elapsed>=HintTime && AnyPress())
+            {
+                leaving=true;
+                SceneLoader.Load(titleScene);
+                return;
+            }
             bool press=k?.spaceKey.wasPressedThisFrame==true || k?.enterKey.wasPressedThisFrame==true ||
                        k?.numpadEnterKey.wasPressedThisFrame==true || Mouse.current?.leftButton.wasPressedThisFrame==true;
-            if (k?.rKey.wasPressedThisFrame==true || (finished && press)) { Replay(); return; }
+            if (k?.rKey.wasPressedThisFrame==true) { Replay(); return; }
             if (finished) return;
 
             float dt=Min(Time.unscaledDeltaTime,1f/15f);
@@ -70,6 +83,7 @@ namespace KIJ.Homecoming
                 {
                     if (!full && !panel.LineComplete) { full=true; Render(); return; }
                     full=advance=true;
+                    panel.PlayNext();
                 }
                 if (!advance && elapsed+dt>=stop)
                 {
@@ -96,6 +110,15 @@ namespace KIJ.Homecoming
             director.time=System.Math.Min(end,next);
             director.Evaluate();
             finished=next>=end;
+        }
+
+        // ESC는 일시정지 화면을 여는 키라서 뺀다.
+        static bool AnyPress()
+        {
+            var mouse=Mouse.current;
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame==true) return false;
+            return Keyboard.current?.anyKey.wasPressedThisFrame==true || mouse?.leftButton.wasPressedThisFrame==true ||
+                   mouse?.rightButton.wasPressedThisFrame==true || mouse?.middleButton.wasPressedThisFrame==true;
         }
 
         public void Pose(HomecomingClip clip,float time,float length)
@@ -156,16 +179,59 @@ namespace KIJ.Homecoming
             room.Draw(null,dx,dy,384*zoom,216*zoom);
         }
 
-        Texture2D rewardText;
+        Texture2D rewardText, hintText;
         string cachedLine;
         int prizeLeft, prizeRight;
 
         void OnDisable()
         {
-            if (!rewardText) return;
-            if (Application.isPlaying) Destroy(rewardText);
-            else DestroyImmediate(rewardText);
-            rewardText=null;
+            Discard(ref rewardText);
+            Discard(ref hintText);
+        }
+
+        static void Discard(ref Texture2D texture)
+        {
+            if (!texture) return;
+            if (Application.isPlaying) Destroy(texture);
+            else DestroyImmediate(texture);
+            texture=null;
+        }
+
+        // 보상 글자의 절반보다 작은 도트로 화면 아래쪽 가운데에 쓴다.
+        void Hint()
+        {
+            if (string.IsNullOrEmpty(titleHint)) return;
+            if (!hintText)
+            {
+                var font=new WishFont(panel.font);
+                font.Prepare(titleHint);
+                const int height=20;
+                int width=0, x=0;
+                foreach(char c in titleHint) width+=font[c].advance;
+                var pixels=new Color32[width*height];
+                int y=(height-font.CapHeight)/2;
+                foreach(char c in titleHint)
+                {
+                    var glyph=font[c];
+                    foreach(var dot in glyph.dots)
+                    {
+                        int px=x+dot.x, py=y+dot.y;
+                        if((uint)px<width && (uint)py<height)
+                            pixels[(height-1-py)*width+px]=new Color32(150,150,150,255);
+                    }
+                    x+=glyph.advance;
+                }
+                hintText=new Texture2D(width,height,TextureFormat.RGBA32,false)
+                {
+                    name="타이틀 안내",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp,
+                    hideFlags=HideFlags.HideAndDontSave
+                };
+                hintText.SetPixels32(pixels);
+                hintText.Apply(false);
+            }
+            const float size=.5f;
+            float w=hintText.width*size, h=hintText.height*size;
+            glint.Draw(hintText,160-w/2,122-h/2,w,h,Ease(HintTime,HintTime+.3f,elapsed));
         }
 
         void Reward(string line)
@@ -175,6 +241,7 @@ namespace KIJ.Homecoming
             paper.Hide(); pair.Hide(); heart.Hide(); spark.Hide(); glint.Hide();
             room.Draw(veil.still,0,0,320,180);
             if (string.IsNullOrEmpty(line) || !panel.font) { veil.Hide(); return; }
+            Hint();
 
             // Use the dialogue atlas, with two texels per dot for the prize.
             const int width=240, height=36;

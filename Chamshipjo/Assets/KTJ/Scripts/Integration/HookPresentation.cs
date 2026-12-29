@@ -48,7 +48,7 @@ namespace KTJ
         const int TrackCenter = 199;
         const int FirstBubble = 318, BubbleStep = 24;
 
-        public HookPresentation(Transform parent, TMP_FontAsset font, TMP_FontAsset cartoon, Shader shader)
+        public HookPresentation(Transform parent, TMP_FontAsset font, TMP_FontAsset cartoon, Shader shader, TMP_FontAsset spaceFont = null)
         {
             root = new GameObject("Symbol extraction").transform;
             root.SetParent(parent, false);
@@ -72,7 +72,7 @@ namespace KTJ
             bubble.transform.SetParent(root,false);
             bubble.sortingOrder = 79;
             for (int i=0; i<bubbleFrames.Length; i++) bubbleFrames[i] = BubbleFrame(i*4);
-            space = PaperText("SPACE",font);
+            space = PaperText("SPACE", spaceFont ? spaceFont : font);
             space.transform.SetParent(bubble.transform,false);
             space.fontSize = 4.1f;
             space.color = dark;
@@ -168,7 +168,7 @@ namespace KTJ
 
             glyph.fontSize = 8;
 
-            key = PaperText("SPACE", font);
+            key = PaperText("SPACE", spaceFont ? spaceFont : font);
             hint = PaperText("무기 뽑기", font);
             slip = new GameObject("OMR slip").transform;
             slip.SetParent(root, false);
@@ -592,7 +592,7 @@ namespace KTJ
         }
 
         // Sample the phase clock directly so the burst keeps moving during the freeze.
-        public void Burst(Vector3 center, float t, float radius, bool inkDrops = false)
+        public void Burst(Vector3 center, float t, float radius, bool inkDrops = false, bool blackInk = false)
         {
             wave.enabled = t >= 0 && t < .6f;
             if (wave.enabled)
@@ -600,7 +600,7 @@ namespace KTJ
                 float u = t/.6f;
                 wave.transform.position = center;
                 wave.transform.localScale = Vector3.one * (radius*.85f*(1-Pow(1-u,3)));
-                wave.color = new Color(1,1,1,1-u*u);
+                wave.color = blackInk ? new Color(0,0,0,1-u*u) : new Color(1,1,1,1-u*u);
             }
             for (int i=0; i<sparks.Length; i++)
             {
@@ -618,7 +618,7 @@ namespace KTJ
                 float size = Min(1,radius)*Sin(PI*Pow(u,.6f));
                 part.transform.localScale = star ? Vector3.one*size :
                     new Vector3(.55f*size, size*(2.1f-1.6f*u),1);
-                part.color = inkDrops && !star ? Color.black :
+                part.color = blackInk || (inkDrops && !star) ? Color.black :
                     star || i%4==1 ? Color.white : i%2==0 ? FairyWing : Coral;
             }
         }

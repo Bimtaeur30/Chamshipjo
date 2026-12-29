@@ -8,7 +8,7 @@ namespace KSY.Pause
 {
     /// <summary>
     /// ESC로 여닫는 일시정지 화면. 게임을 멈추고 메뉴를 보여 준 뒤, 고른 것을 한다.
-    /// 게임 씬이 열리면 PauseUIAutoLoader가 저절로 띄우므로 씬에 놓지 않아도 된다.
+    /// 게임, 튜토리얼, 컷신 씬이 열리면 PauseUIAutoLoader가 저절로 띄우므로 씬에 놓지 않아도 된다.
     /// </summary>
     public sealed class PauseUI : MonoBehaviour
     {
@@ -17,7 +17,7 @@ namespace KSY.Pause
         [Tooltip("설정 화면을 놓는 곳. 메뉴보다 앞에 보여야 한다.")]
         [SerializeField] RectTransform settingsParent;
         [Tooltip("타이틀 가기를 고르면 여는 씬. Build Profiles의 씬 목록에 있어야 한다.")]
-        [SerializeField] string titleScene = "Start_OHY";
+        [SerializeField] string titleScene = "ExamTitle";
         [Tooltip("끄면 게임 씬에 저절로 뜨지 않는다. 그러면 씬에 원래 있던 PauseMenu가 쓰인다.")]
         [SerializeField] bool autoLoad = true;
         [Tooltip("켜 두면 씬이 시작될 때 바로 열린다. 이 화면만 따로 볼 때 쓴다.")]

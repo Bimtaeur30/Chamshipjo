@@ -10,7 +10,7 @@ namespace KSY.Tutorial
 
         InGameHud Hud => hud != null ? hud : hud = Object.FindAnyObjectByType<InGameHud>();
 
-        public TutorialSpot Weapons => Spot(Find<WeaponView>(), new Vector2(1.03f, 1.2f));
+        public TutorialSpot Weapons => Spot(Find<WeaponView>(), new Vector2(1.03f, 1.32f));
 
         /// <summary>
         /// 시험을 시작할 때 요정 위에 뜨는 '나' 표시를 치운다.

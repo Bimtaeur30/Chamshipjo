@@ -68,7 +68,7 @@ namespace KSY.Tutorial
                 if (!warned && NearCorrect)
                 {
                     warned = true;
-                    if (teach) yield return ExplainNow(() => Stage.CorrectSpot, onCorrect);
+                    if (teach) yield return ExplainNow(() => Stage.CorrectSpot.And(Stage.Pencil.Spot), onCorrect);
                     else Say(onCorrect);
                     Murmur(crossMurmur);
                 }

@@ -21,8 +21,8 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("색연필을 꺼내 들며 하는 말. 비우면 안 한다")] string fetchLine = "틀린 건 X 쳐야겠다!";
 
         [Header("X표")]
-        [SerializeField] float approachSpeed = 7f;
-        [SerializeField, Tooltip("X를 다 긋는 데 걸리는 시간. 길수록 막기 쉽다")] float drawTime = 1.1f;
+        [SerializeField] float approachSpeed = 5f;
+        [SerializeField, Tooltip("X를 다 긋는 데 걸리는 시간. 길수록 막기 쉽다")] float drawTime = 1.7f;
         [SerializeField, Min(1), Tooltip("한 문제에서 칠 수 있는 X의 수. 막은 것은 세지 않는다. 선택지가 적어도 하나는 남긴다")] int maxMarks = 4;
         [SerializeField, Tooltip("원 반지름의 몇 배 안에서 맞으면 포기하는지")] float giveUpScale = 1.5f;
         [SerializeField, Min(0f), Tooltip("밀리는 거리 배율")] float pushScale = 2f;

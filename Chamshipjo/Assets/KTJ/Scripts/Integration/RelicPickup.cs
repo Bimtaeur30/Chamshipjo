@@ -15,11 +15,11 @@ namespace KTJ
             ("전자시계", "대시 쿨타임 -20%"),
             ("양호실 출입증", "즉시 체력 1 회복\n(최대 3)"),
             ("30cm 자", "무기 사거리 +20%"),
-            default, // Reserved ID 5
+            ("지우개", "피격 시 30% 확률로\n받는 피해 1칸 감소"),
             ("스프링 노트", "대시 후 1초간\n위력 +50%"),
             ("먹지", "적중 시 15% 확률로\n한 번 더 타격"),
             ("수정테이프", "오답 게이지\n충전 속도 -30%"),
-            ("모범생 배지", "연속 정답마다 위력 +10%\n오답 확정 시 초기화"),
+            ("모범생 배지", "정답마다 위력 +10%"),
             ("정전기", "주변 연필을 계속 밀어냄"),
             ("두 번째 요정", "0.5초 뒤 위력 40%로\n공격 복제"),
             ("무거운 책가방", "위력 +100%\n이동속도 -25%"),
@@ -73,6 +73,7 @@ namespace KTJ
         int selected;
         float focusedAt;
         bool choosing;
+        WeaponSounds Sounds => player.GetComponent<PlayerWeaponController>().Sounds;
 
         public void Begin(ExamSheet exam, BossController student, Player owner, Sprite[] icons, Sprite heartIcon)
         {
@@ -110,7 +111,7 @@ namespace KTJ
                 {
                     int i = (int)id;
                     if (id == Relic.Pass && (heal || health.Current == PlayerHealth.Limit)) continue;
-                    if (!icons[i-1] || inventory.Has(id) || System.Array.IndexOf(offers, id, 0, n) >= 0) continue;
+                    if (!RelicStyle.Icon(id, icons) || inventory.Has(id) || System.Array.IndexOf(offers, id, 0, n) >= 0) continue;
                     int weight = i <= 4 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
                     total += weight;
                     if (random.Next(total) < weight) offers[n] = id;
@@ -187,6 +188,7 @@ namespace KTJ
             while (running) yield return null;
             paper ??= new PaperTurn(sheet, boss);
             paper.StartTurn();
+            if (Sounds) Sounds.PageTurn();
             for (float t = 0; t < 1; t += Time.deltaTime/.84f)
             {
                 float turn = Mathf.SmoothStep(0, 1, t);
@@ -236,7 +238,7 @@ namespace KTJ
                 points[i] = center + new Vector3((i-(offerCount-1)*.5f)*boss.Arena.width*.28f,.65f);
                 var icon = drawings[i] = new GameObject(Info[id].name).AddComponent<SpriteRenderer>();
                 icon.transform.SetParent(board.transform,false);
-                icon.sprite = offers[i] == Heart ? heartIcon : icons[id-1];
+                icon.sprite = offers[i] == Heart ? heartIcon : RelicStyle.Icon(offers[i], icons);
                 // 마스크 해제 후에도 각 그림이 자기 텍스처를 쓰도록 분리한다.
                 inks[i] = icon.material;
                 inks[i].mainTexture = icon.sprite.texture;
@@ -246,6 +248,7 @@ namespace KTJ
                 Vector3 start = points[i]+new Vector3(-.8f,.8f);
                 yield return pen.MoveTo(start,.15f,.22f);
                 icon.enabled = true;
+                if (Sounds) Sounds.Sketch(i);
                 for (float t=0; t<1; t+=Time.deltaTime/.56f)
                 {
                     float x = Mathf.PingPong(t*10,1)*1.6f;
@@ -386,8 +389,7 @@ namespace KTJ
             }
             else if (player.Relics.AcquireAt(id, icon.transform.position))
             {
-                var sounds = player.GetComponent<PlayerWeaponController>().Sounds;
-                if (sounds) sounds.Doodle();
+                if (Sounds) Sounds.Doodle();
                 hint.text = Info[(int)id].name + " 획득!";
                 hint.enabled = true;
             }

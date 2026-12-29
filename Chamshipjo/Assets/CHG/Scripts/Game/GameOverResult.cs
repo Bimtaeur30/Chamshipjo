@@ -7,7 +7,7 @@ public class GameOverResult : MonoBehaviour
     [Tooltip("Play On Start는 꺼 둔다.")]
     [SerializeField] ResultReport report;
     [SerializeField] string gameScene = "BuildInGameScene";
-    [SerializeField] string titleScene = "Start_OHY";
+    [SerializeField] string titleScene = "ExamTitle";
 
     IEnumerator Start()
     {
@@ -21,4 +21,7 @@ public class GameOverResult : MonoBehaviour
 
     /// <summary>"타이틀로"에 연결한다.</summary>
     public void GoToTitle() => SceneLoader.Load(titleScene);
+
+    /// <summary>클리어 성적표의 "계속하기"에 연결한다.</summary>
+    public void GoToStory() => SceneLoader.Load("Homecoming");
 }

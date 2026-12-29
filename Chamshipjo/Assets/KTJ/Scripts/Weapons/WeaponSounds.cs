@@ -9,7 +9,8 @@ namespace KTJ
     {
         [SerializeField] AudioClip jab, finisher, cloneAppear, plungerAttach, batSwing;
         [SerializeField] AudioClip grappleFire, suitPart, handPush;
-        [SerializeField] AudioClip timing, miss, reward, hit, hurt, death, dash, doodle;
+        [SerializeField] AudioClip timing, miss, reward, hit, hurt, death, dash, doodle, pageTurn;
+        [SerializeField] AudioClip[] sketches;
         const float Normal = .5f, Loud = 1;
         AudioSource source;
 
@@ -30,6 +31,9 @@ namespace KTJ
         public void Hurt(bool dead) => Play(dead ? death : hurt);
         public void Dash() => Play(dash);
         public void Doodle() => Play(doodle);
+        public void PageTurn() => Play(pageTurn);
+        // Each doodle on the back of the exam gets its own scribble.
+        public void Sketch(int index) => Play(sketches[index % sketches.Length]);
 
         void Play(AudioClip clip, float volume = Normal, float pitch = 1)
         {

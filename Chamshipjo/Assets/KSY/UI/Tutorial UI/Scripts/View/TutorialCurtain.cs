@@ -20,7 +20,7 @@ namespace KSY.Tutorial
         [SerializeField, Min(0.01f)] float dipTime = 0.16f;
         [SerializeField, Min(0.01f)] float liftTime = 0.6f;
 
-        readonly PixelUITimeline timeline = new PixelUITimeline(() => 1f);
+        readonly PixelUITimeline timeline = new PixelUITimeline(() => TutorialClock.Speed);
 
         void Awake() => Hide();
 

@@ -5,7 +5,7 @@ namespace KSY.Tutorial
 {
     /// <summary>
     /// 요정이 말하는 대화 상자. 컷 씬의 것과 같은 모양으로, 왼쪽에 기울어진 사진이 있고 그 옆에 이름과 말이 있다.
-    /// 눌러서 넘기는 말이면 다 나온 뒤에 오른쪽 아래에 화살표가 뜬다. 그 뒤에는 화살표와 강조한 말만 움직인다.
+    /// 눌러서 넘기는 말이면 다 나온 뒤에 오른쪽 아래에 Any Key와 화살표가 뜬다. 그 뒤에는 화살표와 강조한 말만 움직인다.
     /// 짚어 줄 곳이나 요정이 아래쪽에 있으면 위쪽에 뜬다.
     /// </summary>
     public sealed class TutorialDialogue : MonoBehaviour
@@ -95,6 +95,7 @@ namespace KSY.Tutorial
             // 넘길 때마다 종이를 꾹 눌렀다 뗀 듯 출렁인다.
             box.Kick(squash: opening ? 0f : 0.022f);
 
+            text = KTJ.ExamStudent.Dialogue(text);
             Resize(text);
             if (opening) photo.Pose(hop: 5f, squash: -0.12f);
             photo.Kick(hop: opening ? 0f : -0.9f);
@@ -143,8 +144,11 @@ namespace KSY.Tutorial
         {
             if (spot.Empty) return 0f;
             spot.Locate(Camera.main, out Vector2 middle, out Vector2 radii);
-            middle /= canvas.scaleFactor;
-            radii /= canvas.scaleFactor;
+            // 화면 비율에 맞춰 옮기거나 줄인 상자의 자리로 바꾼다.
+            var holder = (RectTransform)body.parent;
+            float scale = holder.localScale.x;
+            middle = (middle / canvas.scaleFactor - holder.anchoredPosition) / scale;
+            radii /= canvas.scaleFactor * scale;
             float left = home.x - plate.sizeDelta.x * 0.5f;
             if (middle.x - radii.x > left + plate.sizeDelta.x) return 0f;
             bool underPhoto = middle.x - radii.x < left + photoReach * pixelSize;
@@ -155,7 +159,7 @@ namespace KSY.Tutorial
         void Update()
         {
             if (!Busy) return;
-            float deltaTime = PixelUITimeline.LimitFrame(Time.unscaledDeltaTime);
+            float deltaTime = TutorialClock.Delta;
             if (closing)
             {
                 closed += deltaTime / closeTime;
