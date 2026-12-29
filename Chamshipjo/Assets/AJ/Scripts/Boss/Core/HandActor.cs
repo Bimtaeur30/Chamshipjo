@@ -140,6 +140,12 @@ namespace Chamshipjo.Boss
             if (overlay) overlay.sprite = savedOver;
         }
 
+        /// <summary>손 그림 위에 한 겹 덧그린다 (번쩍임). 손 그림과 크기, 피벗이 같아야 한다. null 이면 지운다. SetPose 가 되돌린다.</summary>
+        public void Cover(Sprite sprite)
+        {
+            if (overlay) overlay.sprite = sprite;
+        }
+
         public void SetPose(HandPose pose)
         {
             Restore();

@@ -126,6 +126,18 @@ namespace Chamshipjo.Boss
             }
         }
 
+        /// <summary>색연필 가루. 사방으로 퍽 터진다. 손 위에 그린다.</summary>
+        public void RedPowder(Vector2 position, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var ray = Random.insideUnitCircle.normalized;
+                var tint = Random.value < 0.35f ? new Color(0.63f, 0.09f, 0.12f) : new Color(0.84f, 0.16f, 0.16f);
+                Emit(lead, position + ray * Random.Range(0.3f, 0.7f), ray * Random.Range(3f, 9f), 4f / 18f, Random.Range(0.35f, 0.65f),
+                    tint, Random.Range(0f, 360f), Random.Range(-500f, 500f));
+            }
+        }
+
         public void Sparkles(Vector2 position, int count, float spread, Color color)
         {
             // 별 대신 작은 종이 조각이 흩날린다. 색연필 자리에서만 붉게 물든 조각.
