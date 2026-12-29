@@ -143,8 +143,11 @@ namespace KSY.Tutorial
         {
             if (spot.Empty) return 0f;
             spot.Locate(Camera.main, out Vector2 middle, out Vector2 radii);
-            middle /= canvas.scaleFactor;
-            radii /= canvas.scaleFactor;
+            // 화면 비율에 맞춰 옮기거나 줄인 상자의 자리로 바꾼다.
+            var holder = (RectTransform)body.parent;
+            float scale = holder.localScale.x;
+            middle = (middle / canvas.scaleFactor - holder.anchoredPosition) / scale;
+            radii /= canvas.scaleFactor * scale;
             float left = home.x - plate.sizeDelta.x * 0.5f;
             if (middle.x - radii.x > left + plate.sizeDelta.x) return 0f;
             bool underPhoto = middle.x - radii.x < left + photoReach * pixelSize;
@@ -155,7 +158,7 @@ namespace KSY.Tutorial
         void Update()
         {
             if (!Busy) return;
-            float deltaTime = PixelUITimeline.LimitFrame(Time.unscaledDeltaTime);
+            float deltaTime = TutorialClock.Delta;
             if (closing)
             {
                 closed += deltaTime / closeTime;

@@ -993,6 +993,7 @@ GameObject:
   - component: {fileID: 532207621769428655}
   - component: {fileID: 668155036412051367}
   - component: {fileID: 569968068521014935}
+  - component: {fileID: 1065491716159497078}
   m_Layer: 5
   m_Name: Tutorial UI
   m_TagString: Untagged
@@ -1000,6 +1001,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1065491716159497078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307474981849001271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c23f100d928e9b04ab46eb218414d53e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KSY.Tutorial.TutorialScreenFit
+  canvasArea: {fileID: 1065491716159497077}
+  lamp: {fileID: 276742818355377929}
+  centered:
+  - {fileID: 23527667100471095}
+  - {fileID: 161520605448367813}
+  quest: {fileID: 675085308057254787}
+  dialogue: {fileID: 848786074664698913}
+  caption: {fileID: 1081273780702809143}
+  pixelSize: 4
 --- !u!224 &1065491716159497077
 RectTransform:
   m_ObjectHideFlags: 0

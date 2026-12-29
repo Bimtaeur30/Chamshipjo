@@ -21,7 +21,7 @@ namespace KSY.Tutorial
 
         void Update()
         {
-            if (label.gameObject.activeSelf) typing.Tick(PixelUITimeline.LimitFrame(Time.unscaledDeltaTime));
+            if (label.gameObject.activeSelf) typing.Tick(TutorialClock.Delta);
         }
     }
 }

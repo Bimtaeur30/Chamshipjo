@@ -40,7 +40,7 @@ namespace KSY.Tutorial
             Look to = Find(light);
             for (int step = 1; step <= steps; step++)
             {
-                yield return new WaitForSecondsRealtime(seconds / steps);
+                for (float time = 0f; time < seconds / steps; time += TutorialClock.Delta) yield return null;
                 Paint(from, to, (float)step / steps);
             }
         }

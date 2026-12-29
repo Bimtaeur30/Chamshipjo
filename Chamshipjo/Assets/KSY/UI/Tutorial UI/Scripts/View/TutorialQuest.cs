@@ -49,7 +49,7 @@ namespace KSY.Tutorial
         [SerializeField, Min(0.01f)] float pixelSize = 4f;
         [SerializeField] TutorialSound sound;
 
-        readonly PixelUITimeline timeline = new PixelUITimeline(() => 1f);
+        readonly PixelUITimeline timeline = new PixelUITimeline(() => TutorialClock.Speed);
 
         string[] tasks = new string[0];
         int goal, done;

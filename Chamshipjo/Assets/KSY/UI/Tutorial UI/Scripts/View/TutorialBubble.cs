@@ -95,7 +95,7 @@ namespace KSY.Tutorial
         void Update()
         {
             if (!root.activeSelf) return;
-            float deltaTime = PixelUITimeline.LimitFrame(Time.unscaledDeltaTime);
+            float deltaTime = TutorialClock.Delta;
             typing.Tick(deltaTime);
             if (!typing.Finished) return;
             if (held)

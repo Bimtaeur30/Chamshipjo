@@ -51,7 +51,7 @@ namespace KIJ.PencilTitle
                 Gamepad.current?.buttonSouth.wasPressedThisFrame == true)
             {
                 enabled = false;
-                SceneManager.LoadScene("Start_OHY");
+                SceneManager.LoadScene("ExamTitle");
             }
         }
 

@@ -186,7 +186,7 @@ MonoBehaviour:
   menu: {fileID: 1046053674073740641}
   settingsPrefab: {fileID: 929929464586991924, guid: 037f3019ac178ddda0b19ed98acc75c6, type: 3}
   settingsParent: {fileID: 880008594142867661}
-  titleScene: Start_OHY
+  titleScene: ExamTitle
   autoLoad: 1
   openOnStart: 0
 --- !u!1 &468358247537562830

@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/OHY/Start_OHY.unity
-    guid: a74943b40acbfd9468d73770a281e9a4
+    path: Assets/KIJ/ExamTitle/ExamTitle.unity
+    guid: bb373502f5c749abafcffe202cb5f9ab
   - enabled: 1
     path: Assets/BuildScenes/BuildInGameScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
