@@ -6,11 +6,13 @@ Shader "Chamshipjo/Print"
     {
         _MainTex ("Sprite Texture", 2D) = "white" {}
         _Ink ("Shadow Color", Color) = (0.36,0.17,0.15,1)
+        _Shine ("Light Color", Color) = (1,0.99,0.95,1)
         _Depth ("Depth (texels)", Float) = 42
         _Jag ("Jagged Edge (texels)", Float) = 20
         _Fade ("Fade", Range(0,1)) = 1
         _PixelsPerUnit ("Pixels Per Unit (0 = smooth)", Float) = 18
         _CutY ("Arm Cut (uv.y)", Range(0,1)) = 0.5
+        _Edge ("Torn Edge (texels)", Float) = 9
 
         [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
         [HideInInspector] _RendererColor ("RendererColor", Color) = (1,1,1,1)
@@ -36,8 +38,8 @@ Shader "Chamshipjo/Print"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_TexelSize;
-                half4 _Ink, _Color;
-                float _Fade, _CutY, _Depth, _Jag, _PixelsPerUnit;
+                half4 _Ink, _Shine, _Color;
+                float _Fade, _CutY, _Depth, _Jag, _PixelsPerUnit, _Edge;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
@@ -141,7 +143,7 @@ Shader "Chamshipjo/Print"
 
                 // 뜯긴 경계: 가는 어두운 금과 그 바깥의 들뜬 흰 결
                 float sharp = Shape(i.uv);
-                float near = Height(i.uv, 9.0);
+                float near = Height(i.uv, _Edge);
                 float cut = saturate(1 - abs(near - 0.5) * 3.2);
                 // 손목 쪽에는 금을 긋지 않는다.
                 float tipOnly = smoothstep(_CutY + 0.08, _CutY + 0.2, i.uv.y);
@@ -156,7 +158,7 @@ Shader "Chamshipjo/Print"
                 shadow = saturate(shadow * grain);
                 shine = saturate(shine);
                 float alpha = saturate(shadow + shine * 0.9) * saturate(_Fade * 1.35);
-                half3 color = lerp(_Ink.rgb, half3(1, 0.99, 0.95), saturate(shine / max(shadow + shine, 1e-4)));
+                half3 color = lerp(_Ink.rgb, _Shine.rgb, saturate(shine / max(shadow + shine, 1e-4)));
                 // 농도와 색을 몇 단계로 끊어 도트 그림처럼
                 if (_PixelsPerUnit > 0)
                 {

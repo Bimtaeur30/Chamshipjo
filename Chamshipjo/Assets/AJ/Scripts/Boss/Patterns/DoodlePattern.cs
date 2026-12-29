@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Chamshipjo.Boss
 {
     /// <summary>
-    /// 낙서 → 지우개. 연필을 세게 그어 종이를 찢고, 잠시 뒤 지우개가 따라가며 말끔히 지운다.
-    /// 긋는 연필 끝, 남은 찢김, 지우개 모두 피해를 준다.
+    /// 낙서. 연필을 세게 그어 종이를 찢는다. 그은 자국은 지우지 않고 시험지에 남는다.
+    /// 긋는 연필 끝과 패턴 중의 찢김은 피해를 주고, 끝난 뒤 남은 자국은 장식이다.
     /// </summary>
     public class DoodlePattern : BossPattern
     {
@@ -20,11 +20,7 @@ namespace Chamshipjo.Boss
         [SerializeField] float tipKnockback = 9f;
         [SerializeField, Tooltip("남은 찢김의 판정 폭")] float tearHitRadius = 0.28f;
 
-        [Header("지우개")]
-        [SerializeField] float lingerTime = 1f;
-        [SerializeField] float eraseSpeed = 10f;
-        [SerializeField] float eraserRadius = 0.9f;
-        [SerializeField] float knockback = 12f;
+        [SerializeField, Tooltip("다 긋고 찢김이 위험한 채로 머무는 시간")] float lingerTime = 1f;
 
         [Header("연출")]
         [SerializeField] Material tearMaterial;
@@ -69,17 +65,14 @@ namespace Chamshipjo.Boss
             // 한 박자 조용하다가 "쩍"
             yield return Hold(ctx, 0.25f);
             tear.Rip();
+            ctx.Keep(tear.gameObject);    // 여기서부터는 페이즈가 끝나도 남는다.
             ctx.Shake(1f);
+            ctx.Play(BossSound.PaperSplit);
             fx.Flash(0.35f);
             foreach (var path in paths)
                 for (int i = 1; i < path.Count; i += 2) fx.Scraps(path[i], Vector2.up, 4, 0.8f);
             yield return Hold(ctx, lingerTime);
 
-            hand.SetPose(HandPose.Eraser);
-            foreach (var path in paths) yield return Erase(ctx, path);
-
-            tear.Clear();
-            fx.Flash(0.25f);
             fx.Dim(0f);
             fx.Zoom(1f);
         }
@@ -88,7 +81,6 @@ namespace Chamshipjo.Boss
         {
             yield return ctx.RightHand.ReturnHome(ctx.Scaled(0.4f));
             ctx.RightHand.SetPose(HandPose.Pencil);
-            Destroy(tear.gameObject);
             Destroy(fx.gameObject);
         }
 
@@ -111,9 +103,10 @@ namespace Chamshipjo.Boss
             tear.Stamp(point, point);
             ctx.HitCircle(point, tipRadius * 1.3f, damage, this);
             ctx.Shake(1.4f);
+            ctx.Play(BossSound.PencilSlam);
             fx.Flash(0.6f);
             fx.HitStop(0.09f);
-            fx.Shockwave(point, 2.6f, new Color(1f, 0.6f, 0.1f, 1f));
+            fx.Smoke(point, 9, 1.4f);
             fx.Scraps(point, Vector2.up, 16, 1.3f);
             yield return null;
         }
@@ -123,6 +116,7 @@ namespace Chamshipjo.Boss
             var alreadyHit = new HashSet<IBossHittable>();
             var position = path[0];
             float nextScrap = 0f, nextShake = 0f;
+            ctx.Sustain(BossSound.PencilScratch);
             for (int i = 1; i < path.Count; i++)
             {
                 var direction = (path[i] - position).normalized;
@@ -156,6 +150,7 @@ namespace Chamshipjo.Boss
                 fx.Scraps(position, direction, 4);
                 ctx.Shake(0.4f);
             }
+            ctx.StopSustained();
         }
 
         IEnumerator Hold(BossContext ctx, float seconds)
@@ -164,38 +159,6 @@ namespace Chamshipjo.Boss
             {
                 TouchTear(ctx);
                 yield return null;
-            }
-        }
-
-        /// <summary>그은 길을 따라 지운다. 지나간 곳은 흔적 없이 사라진다.</summary>
-        IEnumerator Erase(BossContext ctx, List<Vector2> path)
-        {
-            var hand = ctx.RightHand;
-            yield return hand.MoveTo(path[0], 0f, ctx.Scaled(0.3f));
-
-            var alreadyHit = new HashSet<IBossHittable>();
-            var position = path[0];
-            float nextCrumb = 0f;
-            for (int i = 1; i < path.Count; i++)
-            {
-                var direction = (path[i] - position).normalized;
-                while (position != path[i])
-                {
-                    position = Vector2.MoveTowards(position, path[i], eraseSpeed * ctx.Speed * Time.deltaTime);
-                    hand.Place(position, 0f);
-                    tear.Erase(position, eraserRadius);
-                    ctx.HitCircle(position, eraserRadius * 0.85f, damage, this, alreadyHit, direction * knockback);
-
-                    if ((nextCrumb -= Time.deltaTime) <= 0f)
-                    {
-                        nextCrumb = 0.05f;
-                        fx.Crumbs(position, 3);
-                        fx.Sparkles(position, 1, 0.6f, new Color(0.35f, 0.75f, 1f));
-                        ctx.Shake(0.12f);
-                    }
-                    TouchTear(ctx);
-                    yield return null;
-                }
             }
         }
 
