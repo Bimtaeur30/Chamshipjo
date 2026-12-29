@@ -231,7 +231,7 @@ namespace KTJ
                     lastBeat = beat;
                     lastPull = age;
                     hits++;
-                    weapons.Feedback.Burst(mark,Vector2.up,Color.yellow,.3f);
+                    weapons.Feedback.Burst(mark,Vector2.up,HookPresentation.FairyWing,.3f);
                 }
             }
             float elapsed = age-lastPull;
@@ -239,7 +239,7 @@ namespace KTJ
             float brace = Pow(1-Abs(cursor),2);
             float tug = (.22f+.065f*hits)*snap + hits*.055f;
             float shake = Sin(age*94)*(.015f*hits+.02f*brace);
-            fx.Burst(mark,elapsed/.34f,.56f+.18f*hits);
+            fx.Burst(mark,elapsed/.34f,.56f+.18f*hits,!relic);
             var offset = new Vector3(side*tug*.32f+shake,tug*.76f);
             if (relic)
             {
@@ -248,10 +248,15 @@ namespace KTJ
             }
             else
             {
+                // The paper end stays fixed. Peak tension follows the existing timing window.
+                offset += Vector3.up * (.22f * (1-cursor*cursor));
+                var anchor = passage.transform.InverseTransformPoint(mark);
+                anchor.y = printed.baseLine;
+                fx.StretchInk(passage.transform.TransformPoint(anchor), offset);
+                var lift = passage.transform.InverseTransformVector(offset);
                 var mesh = passage.textInfo.meshInfo[printed.materialReferenceIndex];
                 for (int i=0; i<4; i++)
-                    mesh.vertices[printed.vertexIndex+i] = corners[i] +
-                        passage.transform.InverseTransformVector(offset) * (i==1 || i==2 ? 1 : .2f);
+                    mesh.vertices[printed.vertexIndex+i] = corners[i] + lift;
                 passage.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
             }
             var grip = mark + offset + Vector3.down*.08f;
@@ -265,6 +270,7 @@ namespace KTJ
 
         void Release(Vector3 pose)
         {
+            fx.BreakInk();
             // Only remove the ink on success. Preserve line breaks and the original glyph advance.
             if (!relic && glyphIndex >= 0)
                 passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
@@ -306,7 +312,7 @@ namespace KTJ
                 relic.transform.localScale = relicScale * (.7f+.42f*Exp(-age*14));
             }
             else fx.Display(prize,1+.42f*Exp(-age*14),side*24*Sin(flight*PI));
-            if (age < .49f) fx.Burst(mark,age/.47f,1.65f);
+            if (age < .49f) fx.Burst(mark,age/.47f,1.65f,!relic);
             else fx.Burst(landing+Vector3.down*.24f,(age-.49f)/.34f,.85f);
             float kick = .15f*Exp(-age*12)+.07f*hit;
             rig.transform.position = cameraOrigin + Jolt(age,kick);

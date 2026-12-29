@@ -21,6 +21,7 @@ namespace KTJ
         float expansion, dodge, pressTime, pressCursor;
         bool missed;
         readonly SpriteRenderer wave;
+        readonly SpriteRenderer inkPool, inkThread;
         readonly SpriteRenderer[] sparks = new SpriteRenderer[20];
         readonly TextMeshPro key, hint, glyph, margin, title;
         readonly SpriteRenderer flash, seal;
@@ -33,6 +34,7 @@ namespace KTJ
         float displayAngle;
         readonly Color dark = new Color32(43, 31, 47, 255);
         static readonly Color Gold = new Color32(255, 195, 42, 255);
+        internal static readonly Color FairyWing = new Color32(139, 216, 172, 255);
         static readonly Color Coral = new Color32(255, 79, 48, 255);
         const float Unit = .04f;
         const float PaperPixel = .016f;
@@ -64,23 +66,31 @@ namespace KTJ
             });
             prompt = PaperStrip(PromptWidth);
             bar = PaperStrip(BarWidth);
-            needle = Pixels("Timing cursor", 16, 32, 82, (x,y) =>
+            needle = Pixels("Timing cursor", 16, 28, 82, (x,y) =>
                 Abs(x) < (y > 8 ? 2 + 2 * Floor((y-8)/2) : 2)
                     ? new Color32(255,16,16,255) : Color.clear, PaperPixel);
             for (int i=0; i<pips.Length; i++)
                 pips[i] = Pixels("Pull " + (i+1), 14, 14, 81, (x,y) =>
                     Abs(x)+Abs(y)>10 ? Color.clear : Color.black, PaperPixel);
 
+            inkPool = Pixels("Wet ink", 24, 6, 11, (x,y) =>
+                x*x/91 + y*y/6 < 1 || (x+10)*(x+10)+y*y < 1 || (x-10)*(x-10)+(y-1)*(y-1)<2
+                    ? Color.black : Color.clear);
+            inkThread = Pixels("Ink strand", 14, 24, 12, (x,y) =>
+            {
+                float width = 1.1f + (y < 0 ? 6 : 3)*Pow(Abs(y)/12,3);
+                return Abs(x) <= width ? Color.black : Color.clear;
+            });
             wave = Pixels("Shock ring", 64, 64, 31, (x,y) =>
             {
                 float r = Sqrt(x*x+y*y);
-                return r < 27 || r > 30 ? Color.clear : r > 29 ? Gold : Color.white;
+                return r < 27 || r > 30 ? Color.clear : r > 29 ? FairyWing : Color.white;
             });
             var star = Pixels("Glint", 11, 11, 63, (x,y) =>
             {
                 float d = Abs(x)+Abs(y);
                 if (d <= 2) return Color.white;
-                return x*y == 0 || d == 3 ? Gold : Color.clear;
+                return x*y == 0 || d == 3 ? FairyWing : Color.clear;
             });
             var streak = Pixels("Ink fleck", 4, 12, 62, (x,y) =>
                 Abs(y) > 4 && Abs(x) > 1 ? Color.clear : Color.white);
@@ -140,7 +150,8 @@ namespace KTJ
             hint = PaperText("무기 뽑기", font);
             slip = new GameObject("OMR slip").transform;
             slip.SetParent(root, false);
-            keyFill = Pixels("Pressed key", 96, 36, 81, (x,y) => Color.white, PaperPixel);
+            keyFill = Pixels("Pressed key", 93, 30, 81, (x,y) =>
+                x < -44 && Abs(y) > 13 ? Color.clear : Color.white, PaperPixel);
             check = Pixels("Graded", 64, 58, 85, (x,y) =>
             {
                 // A short downstroke and a longer, tapering red upstroke.
@@ -203,7 +214,11 @@ namespace KTJ
             return Pixels(width == BarWidth ? "Timing" : "Pull prompt", width, 42, 80, (x,y) =>
             {
                 int col = (int)(x + width / 2);
-                if (Abs(x) > width / 2 - 3 || Abs(y) > 18) return Color.black;
+                int dxEdge = Min(col, width-1-col);
+                int dyEdge = (int)(21-Abs(y));
+                int corner = dxEdge + dyEdge;
+                if (corner < 6) return Color.clear;
+                if (Min(dxEdge,dyEdge) < 6 || corner < 14) return Color.black;
                 bool timing = width == BarWidth;
                 if ((col == 99 || col == 100 || timing && (col == 297 || col == 298))
                     && (int)(y + 18) % 7 < 4) return Color.black;
@@ -219,12 +234,10 @@ namespace KTJ
                 float d = Abs(x + width / 2 - TrackCenter);
                 if (d <= TrackRadius + 1)
                 {
-                    int tick = RoundToInt(d / 7);
-                    if (Abs(y) < 1 || Abs(d - tick * 7) < 1 && y < 0 && y > (tick % 6 == 0 ? -11 : -4))
-                        return Color.black;
+                    if (Abs(y) < 1) return Color.black;
                     float edge = Round(TrackRadius * QuestionHookPickup.HitRadius);
                     if (Abs(d - edge) < 1 && Abs(y) < 13) return Color.black;
-                    if (d < edge && Abs(y) < 16) return new Color32(255,228,89,255);
+                    if (d < edge && Abs(y) < 16) return FairyWing;
                 }
                 return Color.white;
             }, PaperPixel);
@@ -317,7 +330,7 @@ namespace KTJ
                 { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             Color32 edge = new(41,41,41,255), red = new(231,51,17,255), shade = new(152,23,17,255);
             Color32 shine = new(255,116,53,255), cream = new(255,244,197,255);
-            Color32 wing = new(139,216,172,255), light = new(215,247,192,255);
+            Color light = new Color32(215,247,192,255);
             for (int y=0;y<31;y++)
             for (int x=0;x<w;x++)
             {
@@ -337,7 +350,7 @@ namespace KTJ
                 int u=x-extra-15, v=y-18, along=u+v, across=Abs(u-v);
                 if (along>=-16 && along<=-7 && across<=3) col=across<=1 ? cream : edge;
                 if (along>=-7 && across<=5 && Max(u,v)<=8)
-                    col = across>=4 || Max(u,v)==8 ? edge : u>v ? wing : light;
+                    col = across>=4 || Max(u,v)==8 ? edge : u>v ? FairyWing : light;
                 if (Abs(along+7)<=3 && across<=9)
                     col = Abs(along+7)>=2 || across>=8 ? edge : Gold;
                 tex.SetPixel(x,y,col);
@@ -417,10 +430,10 @@ namespace KTJ
             slip.position += new Vector3(missed ? .13f*Sin(t*119)*Exp(-t*16) : 0,
                 -.115f*impact-.3f*close,0);
             keyFill.enabled = t < .085f || age < .065f;
-            keyFill.transform.localPosition = left + Vector3.right * (51*PaperPixel);
+            keyFill.transform.localPosition = left + Vector3.right * (52.5f*PaperPixel);
             keyFill.color = missed ? Scarlet : Color.black;
             key.color = keyFill.enabled ? Color.white : Color.black;
-            bar.color = Color.Lerp(Color.white, missed ? Rose : Gold, Exp(-t*18)*(missed ? 1 : .55f));
+            bar.color = Color.Lerp(Color.white, missed ? Rose : FairyWing, Exp(-t*18)*(missed ? 1 : .55f));
             // Hold the mark after a hit. The next pass still uses the original clock.
             if (!missed) cursor = Lerp(pressCursor,cursor,SmoothStep(0,1,(t-.045f)/.055f));
             needle.transform.localPosition = left + Vector3.right * ((TrackCenter + cursor * TrackRadius) * PaperPixel);
@@ -446,7 +459,7 @@ namespace KTJ
                 part.transform.localPosition = pips[hits-1].transform.localPosition + angle*Vector3.up*reach;
                 part.transform.localRotation = angle;
                 part.transform.localScale = new Vector3(1-u, 1.6f*(1-u), 1);
-                part.color = i%2 == 0 ? Color.black : final ? Scarlet : Gold;
+                part.color = i%2 == 0 ? Color.black : final ? Scarlet : FairyWing;
             }
         }
 
@@ -458,8 +471,26 @@ namespace KTJ
             else Timing(mark, area, pressCursor, pips.Length, pressTime + elapsed);
         }
 
+        public void StretchInk(Vector3 anchor, Vector3 lift)
+        {
+            float length = lift.magnitude;
+            float tension = Clamp01(length/.55f);
+            inkPool.enabled = true;
+            inkPool.transform.position = anchor;
+            inkPool.transform.localScale = new Vector3(.7f+.35f*tension, .65f, 1);
+            inkThread.enabled = length > .01f;
+            inkThread.transform.SetPositionAndRotation(anchor + lift*.5f,
+                Quaternion.Euler(0,0,Atan2(-lift.x,lift.y)*Rad2Deg));
+            inkThread.transform.localScale = new Vector3(1.1f-.58f*tension, length/(24*Unit), 1);
+        }
+
+        public void BreakInk()
+        {
+            inkPool.enabled = inkThread.enabled = false;
+        }
+
         // Sample the phase clock directly so the burst keeps moving during the freeze.
-        public void Burst(Vector3 center, float t, float radius)
+        public void Burst(Vector3 center, float t, float radius, bool inkDrops = false)
         {
             wave.enabled = t >= 0 && t < .6f;
             if (wave.enabled)
@@ -485,7 +516,8 @@ namespace KTJ
                 float size = Min(1,radius)*Sin(PI*Pow(u,.6f));
                 part.transform.localScale = star ? Vector3.one*size :
                     new Vector3(.55f*size, size*(2.1f-1.6f*u),1);
-                part.color = star || i%4==1 ? Color.white : i%2==0 ? Gold : Coral;
+                part.color = inkDrops && !star ? Color.black :
+                    star || i%4==1 ? Color.white : i%2==0 ? FairyWing : Coral;
             }
         }
 
@@ -610,6 +642,7 @@ namespace KTJ
 
         public void Clear()
         {
+            BreakInk();
             ClearFocus();
             pressTime = -1;
             missed = false;
