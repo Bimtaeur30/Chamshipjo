@@ -5,6 +5,7 @@ using UnityEngine.UI;
 namespace KTJ
 {
     // Each stroke is sampled at even intervals, so the plane flies at a steady speed.
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class ChalkPath : MaskableGraphic
     {
         struct Dot { public Vector2 point; public Color32 ink; public bool start; }
