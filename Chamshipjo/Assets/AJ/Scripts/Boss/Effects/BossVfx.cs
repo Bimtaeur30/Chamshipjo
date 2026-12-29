@@ -98,6 +98,7 @@ namespace Chamshipjo.Boss
 
         readonly List<GameObject> spawned = new();
         readonly List<GameObject> marks = new();
+        public IReadOnlyList<GameObject> PaperMarks => marks;
         // 빨간 색연필이 남긴 것 (선, 빗금). 지우개로 한 번에 지운다.
         readonly List<LineRenderer> red = new();
         LineRenderer redLine;

@@ -19,20 +19,29 @@ public class RollingNumber : MonoBehaviour
     [SerializeField] Text currentText;
     [Tooltip("바로 아래에서 따라 올라오는 다음 숫자.")]
     [SerializeField] Text nextText;
+    [Tooltip("숫자 바로 뒤에 붙는 단위. 넣으면 자릿수가 바뀔 때 숫자와 단위가 함께 밀린다. 비워 두면 숫자는 오른쪽 끝에 맞춰 선다.")]
+    [SerializeField] RectTransform unit;
 
     [Header("조절")]
     [Tooltip("숫자와 다음 숫자 사이의 거리(도트).")]
     [SerializeField, Min(1f)] float lineHeight = 11f;
     [Tooltip("1초에 지나가는 숫자의 수.")]
     [SerializeField, Min(1f)] float numbersPerSecond = 26f;
+    [Tooltip("단위를 넣었을 때 숫자 한 자의 폭.")]
+    [SerializeField, Min(0f)] float digitWidth = 32f;
 
     // 구르기 전에 뒤로 당기는 시간과 거리(도트).
     const float WindUpTime = 0.14f;
     const float WindUp = 4f;
 
+    // 프리팹에 놓아둔 자리와, 그때 적혀 있던 숫자의 자릿수.
+    int homeDigits;
+    Vector2 currentHome, nextHome, unitHome;
+
     /// <summary>굴리지 않고 값만 적는다.</summary>
     public void SetValue(int value)
     {
+        FitDigits(value);
         currentText.text = value.ToString();
         nextText.text = string.Empty;
         numberMask.enabled = false;
@@ -55,6 +64,7 @@ public class RollingNumber : MonoBehaviour
             reel.Pose(hop: -WindUp * EaseWindUp(time / WindUpTime));
             yield return null;
         }
+        FitDigits(value);
         for (; time < seconds; time += timeline.Delta)
         {
             float passed = count * EaseRoll((time - WindUpTime) / (seconds - WindUpTime));
@@ -75,6 +85,23 @@ public class RollingNumber : MonoBehaviour
         reel.Kick(hop: 3f);
         number.Kick(zoom: 0.55f * impact);
         row.Kick(squash: 0.13f * impact);
+    }
+
+    // 숫자의 오른쪽 끝과 단위를 value의 자릿수에 맞춰 옮긴다.
+    void FitDigits(int value)
+    {
+        if (unit == null) return;
+        if (homeDigits == 0)
+        {
+            homeDigits = Mathf.Max(1, currentText.text.Length);
+            currentHome = currentText.rectTransform.anchoredPosition;
+            nextHome = nextText.rectTransform.anchoredPosition;
+            unitHome = unit.anchoredPosition;
+        }
+        Vector2 moved = Vector2.right * ((value.ToString().Length - homeDigits) * digitWidth);
+        currentText.rectTransform.anchoredPosition = currentHome + moved;
+        nextText.rectTransform.anchoredPosition = nextHome + moved;
+        unit.anchoredPosition = unitHome + moved;
     }
 
     static int Wrap(int number, int range) => (number % range + range) % range;

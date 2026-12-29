@@ -440,6 +440,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Exam::Exam.ExamCamera
   target: {fileID: 0}
   rig: {fileID: 8934115727850063060}
+  deskSprite: {fileID: 21300000, guid: 5cfaf2fd550d88b4c97cfbac76268044, type: 3}
   questionSize: 5
   overviewFill: 0.94
   moveDuration: 1.2

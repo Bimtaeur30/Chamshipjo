@@ -4,9 +4,9 @@ using UnityEngine.UI;
 /// <summary>지우개가 지나간 자리에 잠깐 남는 뿌연 분필 자국.</summary>
 public class SettingsUISmear : MaskableGraphic
 {
-    const int LinesPerBand = 6;
+    const int LinesPerBand = 4;
     const float LineGap = 4f;
-    const float FirstLine = 4f;
+    const float FirstLine = 2f;
     const float SideInset = 4f;
     const float HoldTime = 0.05f;
     const float FadeTime = 0.4f;
@@ -60,7 +60,7 @@ public class SettingsUISmear : MaskableGraphic
             if (right <= left) continue;
             for (int i = 0; i < LinesPerBand; i++)
             {
-                float y = SettingsUIErasedArea.BandTop(band) + FirstLine + i * LineGap + (i * 7 + band) % 3;
+                float y = SettingsUIErasedArea.BandTop(band) + FirstLine + i * LineGap + (i * 7 + band) % 2;
                 int first = mesh.currentVertCount;
                 mesh.AddVert(new Vector3(left, -y - 1f) * pixelSize, tint, Vector2.zero);
                 mesh.AddVert(new Vector3(left, -y) * pixelSize, tint, Vector2.zero);

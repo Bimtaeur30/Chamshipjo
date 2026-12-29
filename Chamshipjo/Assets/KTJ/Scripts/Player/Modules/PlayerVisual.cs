@@ -10,6 +10,10 @@ namespace KTJ
         [SerializeField] Sprite[] walkFrames;
         [SerializeField] Sprite[] stepDustFrames;
         StepDust dust;
+        const float EchoSpacing = .5f, EchoLifetime = .16f;
+        readonly (SpriteRenderer image, Vector3 position, float start)[] echoes = new (SpriteRenderer, Vector3, float)[6];
+        float nextEchoDistance;
+        int nextEcho;
         public Sprite EffectCircle => effectCircle;
         public int WalkFrameIndex => facing * FramesPerRow + frame;
         // Each half of the eight-frame cycle has the same timing.
@@ -39,10 +43,61 @@ namespace KTJ
             bareRight = rightImage.sprite;
             if (stepDustFrames != null && stepDustFrames.Length >= 12)
                 dust = new StepDust(body, stepDustFrames);
+            for (int i = 0; i < echoes.Length; i++)
+            {
+                var image = new GameObject("Dash Echo").AddComponent<SpriteRenderer>();
+                image.transform.SetParent(body.transform.parent, false);
+                image.sharedMaterial = body.sharedMaterial;
+                image.sortingLayerID = body.sortingLayerID;
+                image.sortingOrder = body.sortingOrder - 1;
+                image.enabled = false;
+                echoes[i].image = image;
+            }
         }
 
-        void LateUpdate() => dust?.Tick();
-        void OnDisable() => dust?.Clear();
+        void Trail(Vector2 offset)
+        {
+            // MovePosition takes effect after this physics step. Sample the path from its start.
+            float distance = offset.magnitude;
+            while (nextEchoDistance < distance)
+            {
+                var image = echoes[nextEcho].image;
+                image.sprite = body.sprite;
+                image.flipX = body.flipX;
+                image.flipY = body.flipY;
+                image.transform.localScale = body.transform.localScale;
+                image.transform.rotation = body.transform.rotation;
+                image.enabled = true;
+                var position = body.transform.position + (Vector3)(offset * (nextEchoDistance / distance));
+                echoes[nextEcho] = (image, position, Time.time);
+                nextEcho = (nextEcho + 1) % echoes.Length;
+                nextEchoDistance += EchoSpacing;
+            }
+            nextEchoDistance -= distance;
+        }
+
+        void LateUpdate()
+        {
+            dust?.Tick();
+            foreach (var echo in echoes)
+            {
+                if (!echo.image.enabled) continue;
+                float fade = Mathf.Clamp01(1 - (Time.time - echo.start) / EchoLifetime);
+                echo.image.enabled = fade > 0;
+                echo.image.transform.position = echo.position;
+                echo.image.color = new Color(1, 1, 1, .55f * fade * fade);
+            }
+        }
+
+        void OnDisable() => ClearEffects();
+
+        void ClearEffects()
+        {
+            dust?.Clear();
+            nextEchoDistance = 0;
+            foreach (var echo in echoes)
+                if (echo.image) echo.image.enabled = false;
+        }
 
         public void EquipHands(Sprite sprite, Color tint)
         {
@@ -65,7 +120,7 @@ namespace KTJ
 
         public void ResetWalk()
         {
-            dust?.Clear();
+            ClearEffects();
             facing = 0;
             StepWalk(PlayerState.Idle, Vector2.zero, 0);
         }
@@ -80,7 +135,7 @@ namespace KTJ
             }
             if (state == PlayerState.Move)
             {
-                elapsed += dt;
+                elapsed += dt * 2f;
                 while (elapsed >= FrameSeconds[frame % FrameSeconds.Length])
                 {
                     elapsed -= FrameSeconds[frame % FrameSeconds.Length];
@@ -98,6 +153,8 @@ namespace KTJ
                 frame = 0;
             }
             body.sprite = walkFrames[WalkFrameIndex];
+            if (state == PlayerState.Dash) Trail(offset);
+            else nextEchoDistance = 0;
         }
 
         public void Show(PlayerState state, bool immune)

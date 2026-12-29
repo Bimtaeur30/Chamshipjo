@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using Exam;
+using Chamshipjo.Boss;
+using System.Collections;
 
 namespace KTJ
 {
@@ -11,115 +13,284 @@ namespace KTJ
             ("", ""),
             ("실내화", "이동속도 +15%"),
             ("전자시계", "대시 쿨타임 -20%"),
-            ("양호실 출입증", "즉시 체력 1 회복 (최대 3)"),
+            ("양호실 출입증", "즉시 체력 1 회복\n(최대 3)"),
             ("30cm 자", "무기 사거리 +20%"),
             ("고무 골무", "잡기 유지 연타 -30%"),
-            ("스프링 노트", "대시 후 1초간 위력 +50%"),
-            ("먹지", "적중 시 15% 확률로 한 번 더 타격"),
-            ("수정테이프", "오답 게이지 충전 속도 -30%"),
+            ("스프링 노트", "대시 후 1초간\n위력 +50%"),
+            ("먹지", "적중 시 15% 확률로\n한 번 더 타격"),
+            ("수정테이프", "오답 게이지\n충전 속도 -30%"),
             ("모범생 배지", "연속 정답마다 위력 +10%\n오답 확정 시 초기화"),
             ("정전기", "주변 연필을 계속 밀어냄"),
-            ("두 번째 요정", "0.5초 뒤 위력 40%로 공격 복제"),
-            ("무거운 책가방", "위력 +100% / 이동속도 -25%"),
-            ("기름 먹은 시험지", "학생 저항 -50% / 연필 관성 +100%"),
+            ("두 번째 요정", "0.5초 뒤 위력 40%로\n공격 복제"),
+            ("무거운 책가방", "위력 +100%\n이동속도 -25%"),
+            ("기름 먹은 시험지", "학생 저항 -50%\n연필 관성 +100%"),
             ("고장 난 계산기", "무기 쿨타임 -50%\n공격 후 무작위 무기 교체"),
-            ("양날의 사인펜", "정답과 오답 모두 1.5초에 확정")
+            ("양날의 사인펜", "정답과 오답 모두\n1.5초에 확정")
         };
 
-        Player player;
-        PlayerWeaponController weapons;
-        TextMeshPro label;
-        LineRenderer star;
-        Relic offered;
-        Vector2 point, caption;
-        float collectedUntil;
-        bool near;
-        string title;
+        internal static (string name, string effect, string grade) Describe(Relic relic)
+        {
+            int id = (int)relic;
+            string grade = id<=5 ? "일반" : id<=9 ? "희귀" : id<=11 ? "전설" : "저주";
+            return (Info[id].name, Info[id].effect, grade);
+        }
+
         readonly System.Random random = new();
+        readonly Relic[] offers = new Relic[3];
+        readonly SpriteRenderer[] drawings = new SpriteRenderer[3];
+        readonly Material[] inks = new Material[3];
+        readonly TextMeshPro[] labels = new TextMeshPro[3];
+        readonly TextMeshPro[] descriptions = new TextMeshPro[3];
+        readonly Vector3[] points = new Vector3[3];
+        ExamSheet sheet;
+        BossController boss;
+        Player player;
+        PlayerInputReader input;
+        QuestionHookPickup hook;
+        TextMeshPro hint;
+        SpriteMask mask;
+        Sprite square;
+        GameObject board;
+        PaperTurn paper;
+        bool damageEnabled;
+        int selected;
+        float focusedAt;
+        bool choosing;
 
-        public void Place(Player owner, Rect area, TMP_FontAsset font, int question)
+        public void Begin(ExamSheet exam, BossController student, Player owner, Sprite[] icons)
         {
-            Hide();
-            player = owner;
-            weapons = owner.GetComponent<PlayerWeaponController>();
-            int total = 0;
-            for (int i = 1; i < Info.Length; i++)
+            if (owner.Relics.Full || owner.State == PlayerState.Dead) return;
+            hook = owner.GetComponent<PlayerWeaponController>().HookPickup;
+            if (!hook || !hook.isActiveAndEnabled || icons == null || icons.Length < Info.Length - 1)
             {
-                if (owner.Relics.Has((Relic)i)) continue;
-                int weight = i <= 5 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
-                total += weight;
-                if (random.Next(total) < weight) offered = (Relic)i;
+                Debug.LogError("유물 그림 또는 무기 뽑기 연결을 확인하세요.", this);
+                return;
             }
-            if (total == 0) return;
-            if (!star)
+            for (int n = 0; n < offers.Length; n++)
             {
-                star = WeaponRangeView.Line(transform, "Relic doodle",
-                    owner.GetComponent<PlayerVisual>().Body.sharedMaterial, .065f, 25, Color.white);
-                star.positionCount = 5;
-                for (int i = 0; i < 5; i++)
+                int total = 0;
+                for (int i = 1; i < Info.Length; i++)
                 {
-                    float a = i * Mathf.PI * .8f + 1.35f;
-                    star.SetPosition(i, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * .38f);
+                    var id = (Relic)i;
+                    if (!icons[i-1] || owner.Relics.Has(id) || System.Array.IndexOf(offers, id, 0, n) >= 0) continue;
+                    int weight = i <= 5 ? 10 : i <= 9 ? 6 : i <= 11 ? 3 : 5;
+                    total += weight;
+                    if (random.Next(total) < weight) offers[n] = id;
                 }
-                label = new GameObject("Relic hint").AddComponent<TextMeshPro>();
-                label.transform.SetParent(transform, false);
-                label.font = font;
-                label.alignment = TextAlignmentOptions.Center;
-                label.sortingOrder = 55;
-                label.fontSize = 4.8f;
-                label.textWrappingMode = TextWrappingModes.NoWrap;
+                if (total == 0) return;
             }
-            int id = (int)offered;
-            var (grade, color) = id <= 5 ? ("일반", "324761") : id <= 9 ? ("희귀", "1961BD")
-                : id <= 11 ? ("전설", "AF6100") : ("저주", "B6223D");
-            ColorUtility.TryParseHtmlString("#" + color, out Color ink);
-            star.startColor = star.endColor = label.color = ink;
-            float side = question % 2 == 0 ? 1 : -1;
-            point = area.center + new Vector2(side * (area.width * .5f - 2.4f), -area.height * .5f + .85f);
-            caption = new Vector2(area.center.x, point.y);
-            star.transform.position = point;
-            star.enabled = true;
-            title = $"[{grade}] {Info[id].name}";
-            collectedUntil = 0;
-            ShowHint(false);
+            sheet = exam;
+            boss = student;
+            player = owner;
+            input = owner.GetComponent<PlayerInputReader>();
+            damageEnabled = player.DamageEnabled;
+            sheet.PauseTransition();
+            LockPlayer();
+            StartCoroutine(Draw(icons));
         }
 
-        void ShowHint(bool close)
+        void LockPlayer()
         {
-            near = close;
-            label.enabled = true;
-            label.transform.position = close ? caption : point + Vector2.left * (Mathf.Sign(point.x - caption.x) * 1.05f);
-            label.fontSize = close ? 4.8f : 4f;
-            label.text = !close ? "낙서" : player.Relics.Full
-                ? $"유물 보유 한도 도달 ({PlayerRelics.Capacity}개)"
-                : $"{title}   [F] 획득\n{Info[(int)offered].effect}";
+            player.SetMovementEnabled(false);
+            player.SetAttackEnabled(false);
+            player.SetDamageEnabled(false);
         }
 
-        public void Hide()
+        IEnumerator Turn(bool back)
         {
-            if (star) star.enabled = false;
-            if (label) label.enabled = false;
-            collectedUntil = 0;
+            var hand = boss.LeftHand;
+            hand.SetPose(HandPose.Back);
+            Vector2 edge = boss.Offset + new Vector2(-sheet.Page.Area.width*.46f, -2.6f);
+            yield return hand.MoveTo(edge, 0, .2f);
+            paper ??= new PaperTurn(sheet, boss);
+            paper.StartTurn();
+            for (float t = 0; t < 1; t += Time.deltaTime/.84f)
+            {
+                float turn = Mathf.SmoothStep(0, 1, t);
+                paper.Animate(back ? turn : 1-turn);
+                float lift = Mathf.Sin(turn*Mathf.PI);
+                float x = boss.Offset.x + (edge.x-boss.Offset.x)*Mathf.Cos(turn*Mathf.PI);
+                hand.Place(new Vector2(x,edge.y+lift),lift);
+                yield return null;
+            }
+            paper.Finish(back);
+            yield return hand.ReturnHome(.22f);
+        }
+
+        TextMeshPro Caption(Vector3 pos, float size)
+        {
+            var text = new GameObject("Caption").AddComponent<TextMeshPro>();
+            text.transform.SetParent(board.transform, false);
+            text.transform.position = pos;
+            text.font = sheet.CurrentBlock.Passage.font;
+            text.alignment = TextAlignmentOptions.Center;
+            text.sortingOrder = 12;
+            text.fontSize = size;
+            text.color = new Color32(42, 49, 65, 255);
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            return text;
+        }
+
+        IEnumerator Draw(Sprite[] icons)
+        {
+            yield return new WaitForSeconds(.25f);
+            yield return Turn(true);
+            board = new GameObject("Relic sketches");
+            board.transform.SetParent(transform, false);
+            Vector3 center = boss.Arena.center;
+            hint = Caption(center + Vector3.down*2.35f, 4.5f);
+            mask = new GameObject("Pencil reveal").AddComponent<SpriteMask>();
+            mask.transform.SetParent(board.transform, false);
+            var tex = Texture2D.whiteTexture;
+            square = Sprite.Create(tex, new Rect(0,0,tex.width,tex.height), Vector2.one*.5f, tex.width);
+            mask.sprite = square;
+            var pen = boss.RightHand;
+            for (int i=0; i<3; i++)
+            {
+                int id = (int)offers[i];
+                points[i] = center + new Vector3((i-1)*boss.Arena.width*.28f,.65f);
+                var icon = drawings[i] = new GameObject(Info[id].name).AddComponent<SpriteRenderer>();
+                icon.transform.SetParent(board.transform,false);
+                icon.sprite = icons[id-1];
+                // 마스크 해제 후에도 각 그림이 자기 텍스처를 쓰도록 분리한다.
+                inks[i] = icon.material;
+                inks[i].mainTexture = icon.sprite.texture;
+                ResetDrawing(i);
+                icon.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                icon.enabled = false;
+                Vector3 start = points[i]+new Vector3(-.8f,.8f);
+                yield return pen.MoveTo(start,.15f,.22f);
+                icon.enabled = true;
+                for (float t=0; t<1; t+=Time.deltaTime/.56f)
+                {
+                    float x = Mathf.PingPong(t*10,1)*1.6f;
+                    pen.Place(start + new Vector3(x,-1.6f*t),0);
+                    mask.transform.position = points[i]+Vector3.up*(.85f*(1-t));
+                    mask.transform.localScale = new Vector3(2,1.7f*t+.01f,1);
+                    yield return null;
+                }
+                icon.maskInteraction = SpriteMaskInteraction.None;
+                var label = labels[i] = Caption(points[i]+Vector3.down*1.24f, 3.9f);
+                var info = Describe(offers[i]);
+                label.text = $"[{info.grade}] {info.name}";
+                var effect = descriptions[i] = Caption(points[i]+Vector3.down*1.57f, 3.15f);
+                effect.alignment = TextAlignmentOptions.Top;
+                effect.rectTransform.pivot = new Vector2(.5f,1);
+                effect.transform.position = points[i]+Vector3.down*1.57f;
+                effect.text = info.effect;
+                effect.color = new Color32(72,77,93,255);
+            }
+            mask.enabled = false;
+            yield return pen.ReturnHome(.25f);
+            Choose();
+        }
+
+        void ResetDrawing(int i)
+        {
+            var icon = drawings[i];
+            icon.transform.SetPositionAndRotation(points[i], Quaternion.identity);
+            icon.color = new Color32(45,60,90,255);
+            icon.transform.localScale = Vector3.one * (1.55f / Mathf.Max(icon.sprite.bounds.size.x, icon.sprite.bounds.size.y));
+            icon.sortingOrder = 6+i;
+        }
+
+        void Choose()
+        {
+            choosing = true;
+            selected = -1;
+            player.SetMovementEnabled(true);
+            hint.text = "그림에 다가가 유물 하나를 선택하세요";
+            hint.transform.position = (Vector3)boss.Arena.center + Vector3.down*2.65f;
+            hint.enabled = true;
+            for (int i=0; i<3; i++)
+            {
+                ResetDrawing(i);
+                descriptions[i].enabled = labels[i].enabled = drawings[i].enabled = true;
+            }
         }
 
         void Update()
         {
-            if (!star || !player) return;
-            if (!star.enabled)
+            if (!choosing || Time.timeScale == 0) return;
+            int previous = selected;
+            selected = -1;
+            for (int i=0; i<3; i++)
             {
-                if (Time.time >= collectedUntil) label.enabled = false;
-                return;
+                bool close = Vector2.Distance(player.transform.position, points[i]) <= 1.35f;
+                descriptions[i].fontStyle = labels[i].fontStyle = close ? FontStyles.Bold : FontStyles.Normal;
+                // 아래에서 접근하더라도 요정이 이름을 가리지 않게 한다.
+                float offset = close ? Mathf.Max(1.24f, points[i].y-player.transform.position.y+.72f) : 1.24f;
+                labels[i].transform.position = points[i]+Vector3.down*offset;
+                descriptions[i].transform.position = points[i]+Vector3.down*(offset+.33f);
+                if (close) selected = i;
             }
-            star.transform.localScale = Vector3.one * (1 + .09f * Mathf.Sin(5 * Time.time));
-            bool close = Vector2.Distance(player.transform.position, point) < 1.45f;
-            if (near != close) ShowHint(close);
-            if (!close || Time.timeScale == 0 || player.State is not (PlayerState.Move or PlayerState.Idle)
-                || weapons.Current.Busy || player.Grip.Holding || (weapons.HookPickup && weapons.HookPickup.Active)
-                || Keyboard.current?.fKey.wasPressedThisFrame != true || !player.Relics.AcquireAt(offered, point)) return;
-            if (weapons.Sounds) weapons.Sounds.Doodle();
-            star.enabled = false;
-            label.text = title + " 획득!";
-            collectedUntil = Time.time + 1.2f;
+            hint.enabled = selected < 0;
+            if (selected != previous) focusedAt = Time.time;
+            if (selected < 0) hook.ClearRelicFocus();
+            else hook.FocusRelic(points[selected],Time.time-focusedAt);
+            if (selected < 0 || !input.Grab || player.State is not (PlayerState.Move or PlayerState.Idle)) return;
+            choosing = false;
+            LockPlayer();
+            hint.enabled = false;
+            for (int i=0; i<3; i++)
+            {
+                descriptions[i].enabled = labels[i].enabled = false;
+                drawings[i].enabled = i == selected;
+            }
+            hook.PullRelic(drawings[selected], FinishPull);
+        }
+
+        void FinishPull(bool success)
+        {
+            if (!success) { Choose(); return; }
+            var icon = drawings[selected];
+            icon.enabled = false;
+            var id = offers[selected];
+            if (player.Relics.AcquireAt(id, icon.transform.position))
+            {
+                var sounds = player.GetComponent<PlayerWeaponController>().Sounds;
+                if (sounds) sounds.Doodle();
+                hint.text = Info[(int)id].name + " 획득!";
+                hint.enabled = true;
+            }
+            StartCoroutine(ReturnToExam());
+        }
+
+        IEnumerator ReturnToExam()
+        {
+            yield return new WaitForSeconds(1.05f);
+            board.SetActive(false);
+            yield return Turn(false);
+            Hide();
+        }
+
+        void OnDisable() => Hide();
+
+        public void Hide()
+        {
+            if (!sheet) return;
+            StopAllCoroutines();
+            choosing = false;
+            if (hook) hook.CancelRelic();
+            if (board) Destroy(board);
+            foreach (var ink in inks)
+                if (ink) Destroy(ink);
+            if (square) Destroy(square);
+            paper?.Dispose();
+            paper = null;
+            if (boss)
+            {
+                boss.LeftHand.ResetToHome();
+                boss.RightHand.ResetToHome();
+            }
+            if (player)
+            {
+                player.SetMovementEnabled(true);
+                player.SetAttackEnabled(true);
+                player.SetDamageEnabled(damageEnabled);
+            }
+            sheet.ResumeTransition();
+            sheet = null;
         }
     }
 }
