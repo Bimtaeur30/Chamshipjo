@@ -26,8 +26,9 @@ namespace KIJ.Wish
         int Size => IsMom ? 96 : 64;
         int FloorY => Size - 4;
 
-        void StageFill(int x, int y, int w, int h, int rgb) =>
-            Fill(x * Detail, y * Detail, w * Detail, h * Detail, rgb);
+        void StageFill(int x, int y, int w, int h, int rgb, byte alpha = 255) =>
+            Fill(x * Detail, y * Detail, w * Detail, h * Detail,
+                 new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, alpha));
 
         [System.NonSerialized] Texture2D cachedSheet;
         [System.NonSerialized] Color32[] source;
@@ -74,20 +75,13 @@ namespace KIJ.Wish
             index = Mathf.Clamp(index, 0, columns * (sheet.height / Cell) - 1);
             int center = Size / 2;
             Begin(Size * Detail, Size * Detail);
-            if (IsMom)
-            {
-                StageFill(center - 20, FloorY, 40, 3, 0x813e3a);
-                StageFill(center - 16, FloorY - 1, 32, 5, 0x713539);
-                StageFill(center - 11, FloorY - 1, 22, 3, 0x582c34);
-            }
-            else
-            {
-                int edge = bedroom ? 0x352547 : 0x884441;
-                int core = bedroom ? 0x291e38 : 0x65323a;
-                StageFill(center - 16, FloorY, 32, 3, edge);
-                StageFill(center - 12, FloorY - 1, 24, 5, edge);
-                StageFill(center - 10, FloorY - 1, 20, 3, core);
-            }
+            // Let the floorboards and the light from the window show through.
+            int ink = bedroom ? 0x201736 : 0x402d41;
+            int span = IsMom ? 20 : 16;
+            int core = IsMom ? 11 : 10;
+            StageFill(center - span, FloorY, 2 * span, 3, ink, 100);
+            StageFill(center - span + 4, FloorY - 1, 2 * span - 8, 5, ink, 123);
+            StageFill(center - core, FloorY - 1, 2 * core, 3, ink, 171);
 
             // Rows in the source texture run bottom-up. Align each pose to the soles.
             // The mother's pivot is offset to leave room on the right for the

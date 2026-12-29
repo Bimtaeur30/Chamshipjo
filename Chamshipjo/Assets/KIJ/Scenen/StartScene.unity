@@ -912,6 +912,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b53b7261d01ab4e4f8d3f47b0f595710, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KIJ.Wish.WishStage
+  apartmentLiving: {fileID: 2800000, guid: 8ad9c5ae59564c19b97b475efb198b28, type: 3}
+  apartmentBedroom: {fileID: 2800000, guid: eca621af0112499396699745a168a56b, type: 3}
   homeShapes: {fileID: 4900000, guid: 971c85789c08bcc418cb0873dafe75a7, type: 3}
   screen: {fileID: 577329106}
   mother: {fileID: 1543843325}
