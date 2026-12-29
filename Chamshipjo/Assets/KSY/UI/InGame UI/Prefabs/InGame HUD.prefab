@@ -1379,7 +1379,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: fcb05bec998f7f24a62e7d80b4b62a1e, type: 3}
+    m_Font: {fileID: 12800000, guid: 4f2acbcc955bfae1fb7807592d0384d3, type: 3}
     m_FontSize: 40
     m_FontStyle: 0
     m_BestFit: 0
@@ -1512,6 +1512,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdb197dc2bede9b4faee26db30404bca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KSY.InGame.RelicBarView
+  tooltipFont: {fileID: 12800000, guid: fcb05bec998f7f24a62e7d80b4b62a1e, type: 3}
   icons:
   - {fileID: 1049046156637891909}
   - {fileID: 6737529986654480615}

@@ -55,7 +55,7 @@ public class QuestionTransition : MonoBehaviour
     void OnEnable()
     {
         sheet.ExamStarted += Stop;
-        sheet.AnswerConfirmed += OnAnswerConfirmed;
+        sheet.TransitionReady += OnTransitionReady;
         sheet.QuestionMoveStarted += OnMoveStarted;
         sheet.QuestionShown += OnQuestionShown;
     }
@@ -63,13 +63,13 @@ public class QuestionTransition : MonoBehaviour
     void OnDisable()
     {
         sheet.ExamStarted -= Stop;
-        sheet.AnswerConfirmed -= OnAnswerConfirmed;
+        sheet.TransitionReady -= OnTransitionReady;
         sheet.QuestionMoveStarted -= OnMoveStarted;
         sheet.QuestionShown -= OnQuestionShown;
         Stop();
     }
 
-    void OnAnswerConfirmed(AnswerResult result)
+    void OnTransitionReady()
     {
         // 마지막 문제 뒤에는 채점하러 가므로 종이를 밀지 않는다.
         if (sheet.QuestionIndex + 1 >= sheet.QuestionCount || player.State == PlayerState.Dead) return;

@@ -35,6 +35,9 @@ namespace KTJ
         const string Symbols = "?!=⊥*^";
         readonly System.Collections.Generic.HashSet<WeaponBase> unlocked = new();
         WeaponBase reward;
+        SpriteRenderer relic;
+        Vector3 relicScale;
+        System.Action<bool> finishRelic;
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
@@ -130,6 +133,39 @@ namespace KTJ
         public bool TryStart()
         {
             if (phase != Phase.Ready || !InReach || weapons.Current.Busy) return false;
+            passage.ForceMeshUpdate();
+            var mesh = passage.textInfo.meshInfo[printed.materialReferenceIndex];
+            System.Array.Copy(mesh.vertices,printed.vertexIndex,corners,0,4);
+            StartPull();
+            return true;
+        }
+
+        internal void FocusRelic(Vector3 point, float elapsed)
+        {
+            fx ??= new HookPresentation(transform, sheet.CurrentBlock.Passage.font, cartoon, glyphShader);
+            fx.FocusRelic(player.transform.position, point, elapsed);
+        }
+
+        internal void ClearRelicFocus() => fx?.ClearFocus();
+
+        internal void PullRelic(SpriteRenderer drawing, System.Action<bool> finish)
+        {
+            ClearRelicFocus();
+            relic = drawing;
+            relicScale = drawing.transform.localScale;
+            mark = drawing.transform.position;
+            finishRelic = finish;
+            StartPull();
+        }
+
+        internal void CancelRelic()
+        {
+            ClearRelicFocus();
+            if (finishRelic != null) Restore();
+        }
+
+        void StartPull()
+        {
             startFrame = Time.frameCount;
             hits = 0;
             lastBeat = -1;
@@ -143,11 +179,7 @@ namespace KTJ
             visual.ResetHands();
             visual.ResetWalk();
             visual.Show(PlayerState.Idle,false);
-            passage.ForceMeshUpdate();
-            var mesh = passage.textInfo.meshInfo[printed.materialReferenceIndex];
-            System.Array.Copy(mesh.vertices,printed.vertexIndex,corners,0,4);
             Enter(Phase.Pull);
-            return true;
         }
 
         void Update()
@@ -157,7 +189,8 @@ namespace KTJ
             switch (phase)
             {
                 case Phase.Ready:
-                    fx.Mark(mark, InReach && player.State != PlayerState.Dead, age, sheet.QuestionArea);
+                    Vector2? tip = sheet.IsAnswerPhase && sheet.PencilTip ? (Vector2)sheet.PencilTip.position : null;
+                    fx.Mark(mark, InReach && player.State != PlayerState.Dead, age, sheet.QuestionArea, tip);
                     break;
                 case Phase.Pull:
                     Pull();
@@ -175,6 +208,13 @@ namespace KTJ
         {
             if (age >= 5f)
             {
+                if (relic)
+                {
+                    var retry = finishRelic;
+                    Restore();
+                    retry(false);
+                    return;
+                }
                 Restore();
                 if (glyphIndex < 0) passage.enabled = true;
                 Enter(Phase.Ready);
@@ -201,12 +241,19 @@ namespace KTJ
             float shake = Sin(age*94)*(.015f*hits+.02f*brace);
             fx.Burst(mark,elapsed/.34f,.56f+.18f*hits);
             var offset = new Vector3(side*tug*.32f+shake,tug*.76f);
-            // Stretch the printed character from its baseline without disturbing adjacent text.
-            var mesh = passage.textInfo.meshInfo[printed.materialReferenceIndex];
-            for (int i=0; i<4; i++)
-                mesh.vertices[printed.vertexIndex+i] = corners[i] +
-                    passage.transform.InverseTransformVector(offset) * (i==1 || i==2 ? 1 : .2f);
-            passage.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
+            if (relic)
+            {
+                relic.transform.position = mark + offset * .5f;
+                relic.transform.localScale = Vector3.Scale(relicScale, new Vector3(1-.25f*tug, 1+tug*.5f, 1));
+            }
+            else
+            {
+                var mesh = passage.textInfo.meshInfo[printed.materialReferenceIndex];
+                for (int i=0; i<4; i++)
+                    mesh.vertices[printed.vertexIndex+i] = corners[i] +
+                        passage.transform.InverseTransformVector(offset) * (i==1 || i==2 ? 1 : .2f);
+                passage.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
+            }
             var grip = mark + offset + Vector3.down*.08f;
             Vector3 lean = new Vector3(side*(.42f+tug*.63f-.12f*brace),-.32f-.10f*brace);
             Vector3 pose = Vector3.Lerp(stance,grip+lean,SmoothStep(0,1,age/.14f));
@@ -219,7 +266,7 @@ namespace KTJ
         void Release(Vector3 pose)
         {
             // Only remove the ink on success. Preserve line breaks and the original glyph advance.
-            if (glyphIndex >= 0)
+            if (!relic && glyphIndex >= 0)
                 passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
                     $"<color=#00000000>{printed.character}</color>");
             releaseDelay = age - lastPull;
@@ -252,7 +299,13 @@ namespace KTJ
             var prize = Vector3.Lerp(mark+Vector3.up*.22f,pos+new Vector3(-side*.44f,.26f),travel);
             prize.y += Sin(flight*PI)*.35f;
             Pose(pos,roll,squash,pos+new Vector3(side*.31f,.1f),prize+Vector3.down*.15f);
-            fx.Display(prize,1+.42f*Exp(-age*14),side*24*Sin(flight*PI));
+            if (relic)
+            {
+                relic.sortingOrder = 70;
+                relic.transform.SetPositionAndRotation(prize, Quaternion.Euler(0,0,side*24*Sin(flight*PI)));
+                relic.transform.localScale = relicScale * (.7f+.42f*Exp(-age*14));
+            }
+            else fx.Display(prize,1+.42f*Exp(-age*14),side*24*Sin(flight*PI));
             if (age < .49f) fx.Burst(mark,age/.47f,1.65f);
             else fx.Burst(landing+Vector3.down*.24f,(age-.49f)/.34f,.85f);
             float kick = .15f*Exp(-age*12)+.07f*hit;
@@ -302,7 +355,22 @@ namespace KTJ
             float collapse = SmoothStep(0,1,(age-.62f)/.26f);
             float flash = Exp(-Abs(magic)*(magic < 0 ? 16 : 42));
             fx.Shine(pos+Vector3.up*.4f,Max(0,strike),lift*(1-exit)*(1+pop+.32f*flash+.055f*Sin(age*12)));
-            if (magic < 0)
+            if (relic)
+            {
+                // 양손으로 높이 들어 보인 뒤 뒤로 당겼다가 던진다.
+                float windup = SmoothStep(0,1,(age-1.66f)/.27f);
+                float toss = Pow(Clamp01((age-1.93f)/.14f),2);
+                float tilt = 18*windup - 43*toss;
+                float scale = .7f + .14f*lift + .4f*pop + .12f*spring - .28f*exit;
+                prize += new Vector3(-.48f*windup+1.22f*toss,.23f*lift-.43f*windup+.37f*toss);
+                relic.transform.SetPositionAndRotation(prize,Quaternion.Euler(0,0,tilt-side*14*crouch));
+                relic.transform.localScale = relicScale*scale;
+                relic.color = Color.Lerp(new Color32(45,60,90,255),Color.white,Clamp01(lift*2-exit*1.2f));
+                Vector3 grip = prize-Vector3.up*(.69f*scale);
+                Vector3 spread = Vector3.right*(.15f+.13f*lift);
+                Pose(pos,tilt,1-.23f*crouch+.65f*pop+.1f*spring-.18f*windup+.32f*toss,grip-spread,grip+spread);
+            }
+            else if (magic < 0)
             {
                 fx.Display(prize,(1+.25f*lift+.7f*pop)*(1-.78f*collapse),-side*16*crouch+360*collapse);
             }
@@ -313,6 +381,14 @@ namespace KTJ
                 fx.ShowWeapon(Vector3.Lerp(prize+Vector3.up*bob,landing,exit),grow*(1-exit),magic);
             }
             fx.Magic(prize, visual.LeftHand.position, visual.RightHand.position, charge, flash, magic);
+            if (relic)
+            {
+                if (age < 2.07f) return;
+                var finish = finishRelic;
+                Restore();
+                finish(true);
+                return;
+            }
             if (age < 1.96f) return;
             Restore();
             unlocked.Add(reward);
@@ -330,7 +406,9 @@ namespace KTJ
 
         void Restore()
         {
-            if (phase == Phase.Pull && passage) passage.ForceMeshUpdate();
+            if (phase == Phase.Pull && !relic && passage) passage.ForceMeshUpdate();
+            relic = null;
+            finishRelic = null;
             if (phase is Phase.Recoil or Phase.Reveal)
             {
                 if (rig)

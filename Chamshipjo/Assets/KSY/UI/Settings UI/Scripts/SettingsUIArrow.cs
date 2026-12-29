@@ -1,17 +1,15 @@
 using UnityEngine;
 
-/// <summary>고르는 항목의 둥근 화살표 버튼. 칠판에 톡 붙고, 누르면 쏙 들어갔다 나온다.</summary>
+/// <summary>고르는 항목의 화살표. 칠판에 톡 붙고, 누르면 노랗게 바깥으로 밀렸다 돌아온다.</summary>
 public class SettingsUIArrow
 {
-    // 버튼 그림의 장면은 옆면의 높이 0~2다. 0이면 완전히 눌린 모습.
+    // 그림의 장면은 0이 완전히 눌린 모습, 2가 평소 모습이다.
     static readonly int[] PressSteps = { 0, 0, 1, 2, 2, 1 };
     const int RestFrame = 2;
-    const int PressedFrame = 0;
     const float PressStepTime = 0.032f;
 
     const float PopTime = 0.15f;
     const float PopHeight = 5f;
-    const float PopSquashTime = 0.04f;
 
     readonly SettingsUIBoard board;
     readonly SettingsUIPiece piece;
@@ -49,7 +47,7 @@ public class SettingsUIArrow
         popTime += deltaTime;
         if (piece.Attached)
         {
-            int frame = popTime < PopSquashTime ? PressedFrame : PixelUIFrames.Step(PressSteps, pressTime, PressStepTime, RestFrame);
+            int frame = PixelUIFrames.Step(PressSteps, pressTime, PressStepTime, RestFrame);
             piece.Place(new Vector2(0f, PopHeight * PixelUIEase.Arc(popTime / PopTime)), frame);
         }
         piece.Tick(deltaTime);
