@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>초기화, 저장하기, 돌아가기 버튼. 올리면 테두리가 밝아지고 누르면 오므라들었다가 펴진다.</summary>
+/// <summary>초기화, 저장하기, 돌아가기 버튼. 올리면 테두리가 밝아지고 누르면 속이 어두워지며 오므라들었다가 펴진다.</summary>
 public class SettingsUIBox : PixelUIHoverable
 {
     [SerializeField] Button button;
@@ -17,18 +17,17 @@ public class SettingsUIBox : PixelUIHoverable
     [SerializeField] Color normalEdge = new Color32(0x0a, 0x1a, 0x14, 0xff);
     [SerializeField] Color brightEdge = new Color32(0xee, 0xf3, 0xe6, 0xff);
     [SerializeField] Color markedText = new Color32(0xff, 0xe0, 0x7a, 0xff);
+    [SerializeField] Color normalFill = new Color32(0x3a, 0x6d, 0x59, 0xff);
+    [SerializeField] Color pressedFill = new Color32(0x2b, 0x57, 0x47, 0xff);
 
-    const float NormalAlpha = 0.5f;
-    const float HoverAlpha = 0.32f;
-    const float PressAlpha = 0.75f;
     const float PressTime = 0.1f;
     const float LetterDelay = 0.035f;
     const float HopTime = 0.17f;
     const float HopHeight = 5f;
 
     // 누른 뒤 시간에 따라 안쪽으로 들어가는 도트 수
-    static readonly float[] ShrinkUntil = { 0.06f, 0.1f, 0.16f };
-    static readonly float[] ShrinkBy = { 2f, 1f, -1f };
+    static readonly float[] ShrinkUntil = { 0.1f, 0.16f };
+    static readonly float[] ShrinkBy = { 1f, -1f };
 
     Vector2 size;
     Vector2 labelHome;
@@ -84,9 +83,7 @@ public class SettingsUIBox : PixelUIHoverable
             if (pressTime < ShrinkUntil[i]) shrink = ShrinkBy[i];
         frame.sizeDelta = size - Vector2.one * (2f * shrink * pixelSize);
 
-        Color tint = fill.color;
-        tint.a = pressTime < PressTime ? PressAlpha : Hovered ? HoverAlpha : NormalAlpha;
-        fill.color = tint;
+        fill.color = pressTime < PressTime ? pressedFill : normalFill;
         edge.color = Hovered ? brightEdge : normalEdge;
 
         letters.Hop(hopTime, LetterDelay, HopTime, HopHeight, pixelSize);

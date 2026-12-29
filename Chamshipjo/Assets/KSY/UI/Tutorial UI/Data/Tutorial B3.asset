@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05c907fb8825ab2438c4f2feb3ee20ad, type: 3}
+  m_Name: Tutorial B3
+  m_EditorClassIdentifier: Exam::Exam.QuestionData
+  passage: "\uc5f0\ud544\ub85c \uc4f4 \uae00\uc528\ub97c \uc9c0\uc6b0\ub294 \ubb3c\uac74\uc740?"
+  choices:
+  - "\uacf5\ucc45"
+  - "\uc9c0\uc6b0\uac1c"
+  - "\ubb3c\ubcd1"
+  - "\uc790"
+  - "\uac00\uc704"
+  correctNumber: 2
+  studentNumber: 4
