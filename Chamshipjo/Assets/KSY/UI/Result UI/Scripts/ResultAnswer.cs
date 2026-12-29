@@ -27,15 +27,25 @@ public class ResultAnswer : PixelUIMenuItem<ResultSound>
     public const float UpStart = DownTime + HoldTime;
     public const float CheckTime = UpStart + UpTime;
 
+    bool chosen;
+
     public void SetInteractable(bool interactable)
     {
         Button.interactable = interactable;
         UpdateHover();
     }
 
+    /// <summary>더는 고를 수 없게 한다. 고른 칸은 칠해진 채로 남는다.</summary>
+    public void Lock(bool isChosen)
+    {
+        chosen = isChosen;
+        SetInteractable(false);
+    }
+
     /// <summary>체크를 지우고 번호를 다시 보여 준다.</summary>
     public void ClearCheck()
     {
+        chosen = false;
         checkJelly.Rest();
         checkMark.SetActive(false);
     }
@@ -78,6 +88,6 @@ public class ResultAnswer : PixelUIMenuItem<ResultSound>
     // 연출이 끝나기 전에 미리 올려 둔 마우스도 누를 수 있게 되는 순간 칠해진다.
     void UpdateHover()
     {
-        hoverFill.SetActive(Hovered && Button.interactable);
+        hoverFill.SetActive(chosen || Hovered && Button.interactable);
     }
 }

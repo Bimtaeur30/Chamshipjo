@@ -36,10 +36,10 @@ namespace KSY.Tutorial
             }
         }
 
-        /// <summary>마무리 종이의 답안 칸에 연결한다.</summary>
+        /// <summary>마무리 선택지의 칸에 연결한다.</summary>
         public void GoToExam() => OpenNextScene();
 
-        /// <summary>마무리 종이의 답안 칸에 연결한다.</summary>
+        /// <summary>마무리 선택지의 칸에 연결한다.</summary>
         public void PracticeAgain() => Begin(true);
 
         /// <param name="again">다시 연습하는 것이면 첫 이야기는 건너뛴다.</param>
@@ -72,7 +72,7 @@ namespace KSY.Tutorial
         {
             StopAll();
             TutorialRecord.Done = true;
-            // 씬 목록에 없으면 넘어갈 수 없으므로, 멈춘 화면 대신 마무리 종이를 보여 준다.
+            // 씬 목록에 없으면 넘어갈 수 없으므로, 멈춘 화면 대신 마무리 선택지를 보여 준다.
             if (Application.CanStreamedLevelBeLoaded(nextScene)) OpenNextScene();
             else view.ShowEnding();
         }
