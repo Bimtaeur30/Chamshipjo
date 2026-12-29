@@ -262,7 +262,7 @@ MonoBehaviour:
   fetchDepth: 7
   approachSpeed: 7
   drawTime: 1.1
-  questionTime: 1
+  maxMarks: 4
   giveUpScale: 1.5
   pushScale: 2
 --- !u!1 &850097777725163308

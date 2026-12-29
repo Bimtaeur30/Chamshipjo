@@ -76,6 +76,7 @@ namespace KTJ
                         ghost.color = Tint;
                     }
                     ghost.enabled = true;
+                    owner.Relics.Signal(Relic.Fairy);
                     ghost.sprite = s.sprite;
                     ghost.transform.localScale = visual.Body.transform.localScale;
                     ghost.transform.position = s.center;

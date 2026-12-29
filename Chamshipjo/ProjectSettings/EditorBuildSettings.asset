@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/KSY/UI/Result UI/Game Over UI Scene.unity
     guid: 817291fe523cdce07738047a99c482ab
   - enabled: 1
+    path: Assets/KSY/UI/Result UI/Game Clear UI Scene.unity
+    guid: 8b32a98e112623a8ae71d45749ceebe1
+  - enabled: 1
     path: Assets/CHG/Scenes/ExamTest.unity
     guid: 021b9305733eb4140b65f740987c4a11
   m_configObjects:

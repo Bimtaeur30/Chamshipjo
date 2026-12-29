@@ -35,7 +35,6 @@ namespace Chamshipjo.Game
         [SerializeField, Min(0f), Tooltip("첫 문제가 뜨고 보스가 공격을 시작하기까지(초)")] float startDelay = 2.5f;
         [SerializeField, Min(0f), Tooltip("마지막 문제에서의 startDelay(초). 문제가 넘어갈 때마다 여기까지 고르게 줄어든다")] float lastStartDelay = 0.8f;
         Coroutine opening;
-        [SerializeField, Min(0f), Tooltip("학생이 ? 를 그리고 포기한 뒤 다음 문제까지(초)")] float giveUpDelay = 0.6f;
         [SerializeField, Min(0f), Tooltip("쓰러진 뒤 보스를 멈추기까지(초). 때린 손이 지나가는 것을 보여준다")] float deathDelay = 0.8f;
         Coroutine stopping;
 
@@ -72,7 +71,6 @@ namespace Chamshipjo.Game
             sheet.ExamStarted += ClearReward;
             sheet.AnswerConfirmed += OnAnswerConfirmed;
             boss.PhaseFinished += OnBossPhaseFinished;
-            boss.QuestionGivenUp += OnQuestionGivenUp;
             boss.AnsweringChanged += OnAnsweringChanged;
             weapons.Contact += OnWeaponContact;
         }
@@ -88,7 +86,6 @@ namespace Chamshipjo.Game
             sheet.ExamStarted -= ClearReward;
             sheet.AnswerConfirmed -= OnAnswerConfirmed;
             boss.PhaseFinished -= OnBossPhaseFinished;
-            boss.QuestionGivenUp -= OnQuestionGivenUp;
             boss.AnsweringChanged -= OnAnsweringChanged;
             weapons.Contact -= OnWeaponContact;
         }
@@ -288,50 +285,9 @@ namespace Chamshipjo.Game
             if (!gameOver) boss.StartKiller();
         }
 
-        /// <summary>디버그: 앞 문제를 틀린 것으로 세고 킬러문항으로 바로 간다.</summary>
-        public void SkipToKiller()
-        {
-            var go = typeof(Exam.ExamSheet).GetMethod("GoToQuestion", Hidden);
-            if (go == null || gameOver || !sheet.IsQuestionReady || InKiller || sheet.QuestionCount < killerQuestion) return;
-            if (opening != null) StopCoroutine(opening);
-            opening = null;
-            boss.StopPhase();
-            sheet.EndAnswerPhase();
-            relicPickup.Hide();
-            while (sheet.Score.Results.Count < killerQuestion - 1)
-                sheet.Score.Add(new Exam.AnswerResult(sheet.Score.Results.Count, -1, 0));
-            go.Invoke(sheet, new object[] { killerQuestion - 1 });
-        }
-
         void OnBossPhaseFinished()
         {
             if (!gameOver) boss.StartAnswerPhase(sheet.QuestionIndex + 1);
-        }
-
-        /// <summary>
-        /// 아무것도 칠하지 않고 다음 문제로 넘긴다. 점수는 틀린 것으로 센다.
-        /// 시험지(CHG)에 건너뛰기가 없어서, "답을 낸 뒤 기다리는 상태"로 직접 바꾼다.
-        /// </summary>
-        void OnQuestionGivenUp()
-        {
-            if (gameOver || !sheet.enabled || !sheet.IsQuestionReady) return;
-
-            var step = typeof(Exam.ExamSheet).GetField("step", Hidden);
-            var wait = typeof(Exam.ExamSheet).GetField("waitTimer", Hidden);
-            if (step == null || wait == null)
-            {
-                Debug.LogError("ExamSheet 내부 이름이 바뀌어 문제를 건너뛸 수 없습니다.", this);
-                return;
-            }
-
-            int index = sheet.QuestionIndex;
-            sheet.EndAnswerPhase();
-            sheet.Score.Add(new Exam.AnswerResult(index, -1, sheet.CurrentQuestion.CorrectIndex));   // 채점 순서가 밀리지 않게 기록
-            step.SetValue(sheet, System.Enum.Parse(step.FieldType, "Answered"));
-            wait.SetValue(sheet, giveUpDelay);
-            player.Relics.Answer(false);
-            relicPickup.Hide();
-            FinishQuestion(index);
         }
 
         void FinishQuestion(int index)
@@ -344,7 +300,13 @@ namespace Chamshipjo.Game
 
         void OnAnsweringChanged(bool answering)
         {
-            if (answering && !gameOver) sheet.BeginAnswerPhase();
+            if (answering && !gameOver)
+            {
+                sheet.BeginAnswerPhase();
+                // Signal the rule at phase start so the indicator cannot identify a wrong answer.
+                if (!InKiller)
+                    player.Relics.Signal(player.Relics.Has(KTJ.Relic.Marker) ? KTJ.Relic.Marker : KTJ.Relic.Tape);
+            }
             else sheet.EndAnswerPhase();
         }
 

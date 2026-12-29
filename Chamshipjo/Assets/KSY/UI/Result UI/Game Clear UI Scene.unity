@@ -298,6 +298,50 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 140524248074781357, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: playOnStart
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 672806115582785029, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 672806115582785029, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2071416316}
+    - target: {fileID: 672806115582785029, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 672806115582785029, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Retry
+      objectReference: {fileID: 0}
+    - target: {fileID: 672806115582785029, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameOverResult, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1117791201047798116, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1117791201047798116, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2071416316}
+    - target: {fileID: 1117791201047798116, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1117791201047798116, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GoToTitle
+      objectReference: {fileID: 0}
+    - target: {fileID: 1117791201047798116, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+      propertyPath: onChosen.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameOverResult, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 735928261548737633, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
       propertyPath: m_Name
       value: Game Clear UI
@@ -387,6 +431,64 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+--- !u!114 &1134389679 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 140524248074781357, guid: 95350f963f75fb12b2d95fe9174526eb, type: 3}
+  m_PrefabInstance: {fileID: 1134389678}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92eabe0282dd806fb9a2a6cc00dfa4d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &2071416315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2071416317}
+  - component: {fileID: 2071416316}
+  m_Layer: 0
+  m_Name: GameOverResult
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2071416316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071416315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb5ccb45fad89b74585a2e86a4993d8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverResult
+  report: {fileID: 1134389679}
+  gameScene: BuildInGameScene
+  titleScene: StartScene
+--- !u!4 &2071416317
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071416315}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -394,3 +496,4 @@ SceneRoots:
   - {fileID: 2039092067}
   - {fileID: 705457696}
   - {fileID: 1134389678}
+  - {fileID: 2071416317}

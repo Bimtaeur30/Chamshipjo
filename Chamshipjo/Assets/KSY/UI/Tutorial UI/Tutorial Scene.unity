@@ -511,6 +511,7 @@ GameObject:
   - component: {fileID: 762051455422792801}
   - component: {fileID: 805320723224449781}
   - component: {fileID: 736096807}
+  - component: {fileID: 1005602772050742996}
   m_Layer: 0
   m_Name: Tutorial Stage
   m_TagString: Untagged
@@ -2506,7 +2507,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 32, y: -12}
+  m_AnchoredPosition: {x: 32, y: -20}
   m_SizeDelta: {x: 392, y: 48}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &375942368618486791
@@ -2538,8 +2539,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 4f2acbcc955bfae1fb7807592d0384d3, type: 3}
-    m_FontSize: 40
+    m_Font: {fileID: 12800000, guid: c915c7f362c3a8fe49ae709b4eca15df, type: 3}
+    m_FontSize: 32
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 4
@@ -11044,8 +11045,84 @@ MonoBehaviour:
   player: {fileID: 40755721}
   marker: {fileID: 439461291879230197}
   doze: {fileID: 857173594921805021}
+  transition: {fileID: 123227813}
+  paperTurn: {fileID: 1005602772050742996}
   tiltAngle: 15
   confirmShake: 0.5
+--- !u!1 &123227812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 123227814}
+  - component: {fileID: 123227813}
+  m_Layer: 0
+  m_Name: QuestionTransition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &123227813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123227812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d152671fde1e64e4babe472a7344aae6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionTransition
+  sheet: {fileID: 612062185103830276}
+  boss: {fileID: 1518315227}
+  player: {fileID: 40755721}
+  pressPoint: {x: -6.4, y: -6.9}
+  reachTime: 0.5
+  pushPart: 0.66
+  reachLift: 0.35
+  handLift: 0.7
+  topMargin: 0.8
+--- !u!4 &123227814
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123227812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1005602772050742996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736096804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f52e8ff1bc0f88742b3cce2b65ae1ef9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KSY.Tutorial.TutorialPaperTurn
+  sheet: {fileID: 612062185103830276}
+  boss: {fileID: 1518315227}
+  player: {fileID: 40755721}
+  sound: {fileID: 532207621769428655}
+  backTime: 0.9
+  turnTime: 0.6
+  waitSpot: {x: 3.5, y: -3}
+  grabSpot: {x: 0.8, y: 3.5}
+  reachLift: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -11062,3 +11139,4 @@ SceneRoots:
   - {fileID: 503917656832937331}
   - {fileID: 1085204687148514081}
   - {fileID: 693549659758285515}
+  - {fileID: 123227814}

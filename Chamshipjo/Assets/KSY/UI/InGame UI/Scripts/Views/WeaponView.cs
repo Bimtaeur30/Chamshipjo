@@ -77,6 +77,7 @@ namespace KSY.InGame
 
         public void ShowDurability(int remaining, int maximum)
         {
+            current.SetWear(maximum > 0 ? 1f - (float)remaining / maximum : 0);
             if (!durability)
             {
                 if (maximum == 0) return;

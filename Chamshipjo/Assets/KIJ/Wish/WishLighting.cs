@@ -5,6 +5,12 @@ namespace KIJ.Wish
 {
     public partial class WishStage
     {
+        [Tooltip("거실과 태준이 방. 384×216 읽기 가능한 도트 배경 한 쌍입니다.")]
+        public Texture2D apartmentLiving, apartmentBedroom;
+        static bool IsBackdrop(Texture2D t) => t && t.isReadable && t.width==W && t.height==H;
+        bool HasApartment => IsBackdrop(apartmentLiving) && IsBackdrop(apartmentBedroom);
+        [System.NonSerialized] bool apartment;
+
         [Tooltip("Home.png와 같은 크기의 사물 구분 데이터입니다. 벽과 바닥은 0입니다.")]
         public TextAsset homeShapes;
         [System.NonSerialized] Color32[] moonlit;
@@ -45,6 +51,18 @@ namespace KIJ.Wish
         // original illustration. The window casts its mullion across the floor.
         void PrepareRooms()
         {
+            apartment=HasApartment;
+            if (apartment)
+            {
+                // Both sets already include the lighting and outlines. Keep the
+                // living room identical to the one used in the two endings.
+                bg = new Color32[W*H*2];
+                apartmentLiving.GetPixels32().CopyTo(bg,0);
+                apartmentBedroom.GetPixels32().CopyTo(bg,W*H);
+                moonlit = new Color32[W*H];
+                PrepareWishLight(null);
+                return;
+            }
             var shapes = homeShapes ? homeShapes.bytes : null;
             if (shapes != null && shapes.Length != W * H / 2) shapes = null;
             var original = home.GetPixels32();
@@ -138,6 +156,14 @@ namespace KIJ.Wish
                 // Preserve amber highlights as the cool key takes over.
                 float dim=Glow(x-202,y-76,76,83)*.22f;
                 var c=bg[W*H+i];
+                if (apartment)
+                {
+                    // Limit the cool shift to the existing window light. The
+                    // frame, furniture edges and fine lettering stay dark.
+                    float lift=InverseLerp(52,145,c.g);
+                    pool=lift*(Glow(x-253,y-50,91,80)*.48f + Glow(x-195,y-156,92,59)*.28f);
+                    dim*=.62f*lift;
+                }
                 moonlit[i]=Pigment(c.r*(.89f-dim*.18f)+pool*24, c.g*(.93f-dim*1.15f)+pool*34,
                     c.b*(.98f-dim*.76f)+pool*43);
             }
@@ -161,6 +187,8 @@ namespace KIJ.Wish
             System.Array.Copy(bg, room ? W*H : 0, pixels, 0, pixels.Length);
             if (wish > 0)
                 for (int i=0; i<pixels.Length; i++) pixels[i] = Color32.Lerp(pixels[i],moonlit[i],wish);
+            // The window and apartment lights are painted directly into the backdrops.
+            if (apartment) return;
             if (room)
             {
                 // Small, asynchronous changes in the stars and distant windows.
