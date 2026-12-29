@@ -281,21 +281,6 @@ namespace Chamshipjo.Game
             if (!gameOver) boss.StartKiller();
         }
 
-        /// <summary>디버그: 앞 문제를 틀린 것으로 세고 킬러문항으로 바로 간다.</summary>
-        public void SkipToKiller()
-        {
-            var go = typeof(Exam.ExamSheet).GetMethod("GoToQuestion", Hidden);
-            if (go == null || gameOver || !sheet.IsQuestionReady || InKiller || sheet.QuestionCount < killerQuestion) return;
-            if (opening != null) StopCoroutine(opening);
-            opening = null;
-            boss.StopPhase();
-            sheet.EndAnswerPhase();
-            relicPickup.Hide();
-            while (sheet.Score.Results.Count < killerQuestion - 1)
-                sheet.Score.Add(new Exam.AnswerResult(sheet.Score.Results.Count, -1, 0));
-            go.Invoke(sheet, new object[] { killerQuestion - 1 });
-        }
-
         void OnBossPhaseFinished()
         {
             if (!gameOver) boss.StartAnswerPhase(sheet.QuestionIndex + 1);
@@ -303,7 +288,7 @@ namespace Chamshipjo.Game
 
         /// <summary>
         /// 아무것도 칠하지 않고 다음 문제로 넘긴다. 점수는 틀린 것으로 센다.
-        /// 시험지(CHG)에 건너뛰기가 없어서, "답을 낸 뒤 기다리는 상태"로 직접 바꾼다.
+        /// 시험지(CHG)에 건너뛰기가 없어서, "채점한 뒤 기다리는 상태"로 직접 바꾼다.
         /// </summary>
         void OnQuestionGivenUp()
         {
@@ -320,7 +305,7 @@ namespace Chamshipjo.Game
             int index = sheet.QuestionIndex;
             sheet.EndAnswerPhase();
             sheet.Score.Add(new Exam.AnswerResult(index, -1, sheet.CurrentQuestion.CorrectIndex));   // 채점 순서가 밀리지 않게 기록
-            step.SetValue(sheet, System.Enum.Parse(step.FieldType, "Answered"));
+            step.SetValue(sheet, System.Enum.Parse(step.FieldType, "Graded"));
             wait.SetValue(sheet, giveUpDelay);
             player.Relics.Answer(false);
             relicPickup.Hide();

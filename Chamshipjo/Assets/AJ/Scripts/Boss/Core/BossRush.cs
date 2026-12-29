@@ -141,9 +141,6 @@ namespace Chamshipjo.Boss
 
         HandActor[] Hands => new[] { boss.LeftHand, boss.RightHand };
 
-        /// <summary>디버그: 바로 그로기로.</summary>
-        public void BreakNow() => counters = countersToBreak;
-
         void OnCountered(HandActor hand)
         {
             if (!Running || down) return;

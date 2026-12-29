@@ -19,15 +19,6 @@ namespace Exam
 
         public void Clear() => GetComponent<SpriteRenderer>().enabled = false;
 
-        /// <param name="alpha">1이면 또렷하고 0이면 안 보인다.</param>
-        public void Fade(float alpha)
-        {
-            var mark = GetComponent<SpriteRenderer>();
-            Color color = mark.color;
-            color.a = alpha;
-            mark.color = color;
-        }
-
         public void Play()
         {
             firstFrame = Random.Range(0, frames.Length / framesPerStyle) * framesPerStyle;

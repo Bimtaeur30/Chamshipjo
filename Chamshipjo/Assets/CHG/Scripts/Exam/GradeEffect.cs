@@ -52,13 +52,6 @@ namespace Exam
             Tick(0f);
         }
 
-        /// <summary>동그라미·빗금의 진하기를 바꾼다 (0~1).</summary>
-        public void FadeMark(float alpha)
-        {
-            correctMark.Fade(alpha);
-            wrongMark.Fade(alpha);
-        }
-
         /// <summary>연출을 한 프레임 그린다. 평소에는 Update가 부른다.</summary>
         public void Tick(float deltaTime)
         {

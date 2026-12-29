@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>게임 오버 씬의 성적표에 방금 끝난 게임의 기록을 넣고, 답안지에서 고른 곳으로 보낸다.</summary>
+/// <summary>게임 오버와 클리어 씬의 성적표에 방금 끝난 게임의 기록을 넣고, 답안지에서 고른 곳으로 보낸다.</summary>
 public class GameOverResult : MonoBehaviour
 {
     [Tooltip("Play On Start는 꺼 둔다.")]

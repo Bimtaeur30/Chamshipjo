@@ -8,19 +8,19 @@ namespace Exam
 {
     /// <summary>
     /// 시험 진행. 전체 시험지를 보여준 뒤 한 문제씩 확대해 연필 끝으로 답을 확정하고,
-    /// 다 풀면 1번부터 다시 한 문제씩 확대해 채점한다.
+    /// 확정되면 그 자리에서 바로 채점한 뒤 다음 문제로 넘어간다.
     ///
     /// 연결 방법
     ///  - 연필: PencilTip에 연필 끝 Transform을 넣는다. 학생이 노리는 위치는 StudentTargetPosition.
     ///  - 페이즈: StartExam()으로 시작한다. QuestionShown(문제가 화면에 도착함)이 올 때마다
     ///           보스 패턴을 진행하고, 끝나면 BeginAnswerPhase()를 부른다.
     ///           답이 확정되면 AnswerConfirmed가 오고 답안 페이즈는 자동으로 끝난다.
-    ///  - 채점: 마지막 문제까지 풀면 QuestionGraded가 한 문제씩 오고, 끝나면 바로 ExamFinished가 총점과 함께 온다.
+    ///  - 채점: 답이 확정되고 곧 QuestionGraded가 온다. 마지막 문제까지 채점하면 ExamFinished가 총점과 함께 온다.
     ///           시험지에는 점수를 쓰지 않는다. 점수는 결과 화면에서 보여준다.
     /// </summary>
     public class ExamSheet : MonoBehaviour
     {
-        enum Step { Idle, Intro, MovingToQuestion, Question, Answered, MovingToGrade, Grading }
+        enum Step { Idle, Intro, MovingToQuestion, Question, Answered, Graded }
 
         [Header("문제")]
         [Tooltip("낼 수 있는 모든 문제. 시험마다 여기서 겹치지 않게 뽑는다.")]
@@ -39,10 +39,10 @@ namespace Exam
         [Header("진행")]
         [Tooltip("시작할 때 전체 시험지를 보여주는 시간(초)")]
         [SerializeField, Min(0f)] float introDuration = 1f;
-        [Tooltip("확정 후 마킹을 보여주고 아래로 내려가기까지의 시간(초)")]
-        [SerializeField, Min(0f)] float nextQuestionDelay = 0.6f;
-        [Tooltip("채점할 때 한 문제에 머무르는 시간(초). 표시를 긋는 시간(약 0.4초)도 들어간다.")]
-        [SerializeField, Min(0f)] float gradeDuration = 0.9f;
+        [Tooltip("답이 확정되고 채점 표시를 긋기까지의 시간(초). 고른 답에 체크를 긋는 시간이다.")]
+        [SerializeField, Min(0f)] float gradeDelay = 0.35f;
+        [Tooltip("채점 표시를 긋기 시작하고 다음 문제로 내려가기까지의 시간(초). 표시를 긋는 시간(약 0.4초)도 들어간다.")]
+        [SerializeField, Min(0f)] float nextQuestionDelay = 0.7f;
 
         [Header("표시")]
         [SerializeField] ExamPage page;
@@ -52,7 +52,6 @@ namespace Exam
         readonly List<int> studentIndices = new();
         Step step;
         float waitTimer;
-        int gradingIndex;
 
         /// <summary>시험이 시작됨. 아직 전체 시험지가 보이는 상태.</summary>
         public event Action ExamStarted;
@@ -60,7 +59,7 @@ namespace Exam
         public event Action<int, float> QuestionMoveStarted;
         /// <summary>카메라가 문제에 도착해 풀 준비가 됨 (문제 인덱스, 0부터)</summary>
         public event Action<int> QuestionShown;
-        /// <summary>답이 확정됨. 정답 여부(IsCorrect)는 채점 전까지 플레이어에게 보여주지 않는다.</summary>
+        /// <summary>답이 확정됨. 맞았는지는 바로 뒤에 오는 QuestionGraded 때 보여준다.</summary>
         public event Action<AnswerResult> AnswerConfirmed;
         public event Action TransitionReady;
         public bool TransitionPaused { get; private set; }
@@ -68,18 +67,19 @@ namespace Exam
 
         public void PauseTransition()
         {
-            if (step == Step.Answered) TransitionPaused = true;
+            if (step is Step.Answered or Step.Graded) TransitionPaused = true;
         }
 
         public void ResumeTransition()
         {
             if (!TransitionPaused) return;
             TransitionPaused = false;
-            TransitionReady?.Invoke();
+            // 아직 채점 전이면 채점한 뒤에 알린다.
+            if (step == Step.Graded) TransitionReady?.Invoke();
         }
-        /// <summary>다 푼 뒤 확대해서 보여주는 문제를 채점함. 1번부터 차례로 온다.</summary>
+        /// <summary>방금 푼 문제를 채점함. 채점 표시는 이때 긋는다.</summary>
         public event Action<AnswerResult> QuestionGraded;
-        /// <summary>마지막 문제까지 채점을 다 보여줌 (총점)</summary>
+        /// <summary>마지막 문제의 채점까지 다 보여줌 (총점)</summary>
         public event Action<int> ExamFinished;
 
         public Transform PencilTip { get => pencilTip; set => pencilTip = value; }
@@ -194,32 +194,17 @@ namespace Exam
                     break;
 
                 case Step.Answered:
+                    waitTimer -= deltaTime;
+                    if (waitTimer <= 0f) Grade();
+                    break;
+
+                case Step.Graded:
                     if (TransitionPaused) break;
                     waitTimer -= deltaTime;
                     if (waitTimer > 0f) break;
                     if (QuestionIndex + 1 < activeQuestions.Count)
                     {
                         GoToQuestion(QuestionIndex + 1);
-                    }
-                    else
-                    {
-                        GoToGrade(0);
-                    }
-                    break;
-
-                case Step.MovingToGrade:
-                    if (!view.Tick(deltaTime)) break;
-                    waitTimer = gradeDuration;
-                    step = Step.Grading;
-                    QuestionGraded?.Invoke(Score.Results[gradingIndex]);
-                    break;
-
-                case Step.Grading:
-                    waitTimer -= deltaTime;
-                    if (waitTimer > 0f) break;
-                    if (gradingIndex + 1 < Score.Results.Count)
-                    {
-                        GoToGrade(gradingIndex + 1);
                     }
                     else
                     {
@@ -239,11 +224,12 @@ namespace Exam
             QuestionMoveStarted?.Invoke(index, view.MoveDuration);
         }
 
-        void GoToGrade(int index)
+        void Grade()
         {
-            gradingIndex = index;
-            view.MoveToGrade(Blocks[index].transform.position);
-            step = Step.MovingToGrade;
+            waitTimer = nextQuestionDelay;
+            step = Step.Graded;
+            QuestionGraded?.Invoke(Score.Results[QuestionIndex]);
+            if (!TransitionPaused) TransitionReady?.Invoke();
         }
 
         void Judge(float deltaTime)
@@ -268,14 +254,13 @@ namespace Exam
         {
             // 이벤트를 받은 쪽이 곧바로 BeginAnswerPhase를 불러도 되도록 상태를 먼저 바꾼다.
             IsAnswerPhase = false;
-            waitTimer = nextQuestionDelay;
+            waitTimer = gradeDelay;
             step = Step.Answered;
             CurrentBlock.Mark(chosenIndex);
 
             var result = new AnswerResult(QuestionIndex, chosenIndex, CurrentQuestion.CorrectIndex);
             Score.Add(result);
             AnswerConfirmed?.Invoke(result);
-            if (!TransitionPaused) TransitionReady?.Invoke();
         }
     }
 }
