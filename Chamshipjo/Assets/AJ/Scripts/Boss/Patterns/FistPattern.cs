@@ -20,6 +20,8 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("충격파가 퍼지는 최대 반지름. 0이면 없음")] float waveRadius = 4.5f;
         [SerializeField] float waveSpeed = 7f;
 
+        public override bool LeftHandOnly => !bothHands;
+
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             // 화면 아래로 뺀 뒤 주먹으로 바꿔 올라온다.
@@ -51,6 +53,22 @@ namespace Chamshipjo.Boss
         IEnumerator Slam(BossContext ctx, HandActor hand, Vector2 target)
         {
             ctx.ShowCircle(target, radius, warnTime + slamTime);
+            Palm.WarnArm(ctx, target, warnTime + slamTime);
+            yield return ctx.DirectPalm ? Drop(ctx, hand, target) : Raise(ctx, hand, target);
+            ctx.HitCircle(target, radius, damage, this);
+            Palm.StrikeArm(ctx, this, target, damage);
+            ctx.Shake(shake);
+            if (ctx.Vfx)
+            {
+                ctx.Vfx.Thud(target, 1.6f);
+                ctx.Vfx.FistPrint(print ? print : hand.Sprite, hand.Flipped, target);
+            }
+            if (waveRadius > radius) ctx.Run(Wave(ctx, target));
+        }
+
+        // 들어 올려 겨누다가 내리친다.
+        IEnumerator Raise(BossContext ctx, HandActor hand, Vector2 target)
+        {
             yield return hand.MoveTo(target, 1.4f, ctx.Scaled(warnTime * 0.7f));
 
             // 높이 든 채 부들부들
@@ -62,16 +80,28 @@ namespace Chamshipjo.Boss
                 yield return null;
             }
             hand.Jitter = Vector2.zero;
-
             yield return hand.MoveTo(target, 0f, ctx.Scaled(slamTime));
-            ctx.HitCircle(target, radius, damage, this);
-            ctx.Shake(shake);
-            if (ctx.Vfx)
+        }
+
+        // 킬러문항: 예고가 차는 동안 화면 밖에 있다가 한 번에 내리꽂는다.
+        IEnumerator Drop(BossContext ctx, HandActor hand, Vector2 target)
+        {
+            const float hide = 0.16f, dive = 0.14f;
+            Vector2 from = hand.Position, below = Palm.Hidden(ctx, hand.Position.x);
+            float wait = Mathf.Max(hide, ctx.Scaled(warnTime + slamTime) - dive);
+            for (float t = 0f; t < wait; t += Time.deltaTime)
             {
-                ctx.Vfx.Thud(target, 1.6f);
-                ctx.Vfx.FistPrint(print ? print : hand.Sprite, hand.Flipped, target);
+                hand.Place(Vector2.Lerp(from, below, t / hide), 0f);
+                yield return null;
             }
-            if (waveRadius > radius) ctx.Run(Wave(ctx, target));
+            below = Palm.Hidden(ctx, target.x);
+            for (float t = 0f; t < dive; t += Time.deltaTime)
+            {
+                float k = t / dive;
+                hand.Place(Vector2.Lerp(below, target, k), 1.1f * (1f - k));
+                yield return null;
+            }
+            hand.Place(target, 0f);
         }
 
         // 도트 고리가 퍼지고, 고리에 닿으면 맞는다.

@@ -141,11 +141,11 @@ namespace Chamshipjo.Boss
             p.isActiveAndEnabled && p.Weight > 0f && p is not PencilChoosePattern && p is not PencilStabPattern);
 
         /// <summary>마지막 킬러문항 시작. 답이 확정될 때까지 스스로 이어진다.</summary>
-        public void StartKiller(bool entrance = true)
+        public void StartKiller()
         {
             StopPhase();
             context.Round = 1;
-            if (Killer) Killer.Begin(context, entrance);
+            if (Killer) Killer.Begin(context);
             else Debug.LogError("Boss 프리팹에 KillerQuestion 이 없습니다.", this);
         }
 
