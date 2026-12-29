@@ -116,6 +116,7 @@ namespace KTJ
             if (!close || Time.timeScale == 0 || player.State is not (PlayerState.Move or PlayerState.Idle)
                 || weapons.Current.Busy || player.Grip.Holding || (weapons.HookPickup && weapons.HookPickup.Active)
                 || Keyboard.current?.fKey.wasPressedThisFrame != true || !player.Relics.AcquireAt(offered, point)) return;
+            if (weapons.Sounds) weapons.Sounds.Doodle();
             star.enabled = false;
             label.text = title + " 획득!";
             collectedUntil = Time.time + 1.2f;

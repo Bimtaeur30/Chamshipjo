@@ -35,6 +35,28 @@ namespace Chamshipjo.Boss
 
         public BossVfx Vfx => controller.Vfx;
 
+        public void Play(BossSound sound)
+        {
+            if (controller.Sounds) controller.Sounds.Play(sound);
+        }
+
+        /// <summary>seconds 뒤에 끝나도록 소리를 낸다. 그 전에 페이즈가 끝나면 나지 않는다.</summary>
+        public void PlayBefore(BossSound sound, float seconds)
+        {
+            if (controller.Sounds) Run(controller.Sounds.PlayBefore(sound, seconds));
+        }
+
+        /// <summary>StopSustained 를 부르거나 페이즈가 끝날 때까지 이어지는 소리.</summary>
+        public void Sustain(BossSound sound)
+        {
+            if (controller.Sounds) controller.Sounds.Sustain(sound);
+        }
+
+        public void StopSustained()
+        {
+            if (controller.Sounds) controller.Sounds.StopSustained();
+        }
+
         /// <summary>손바닥이 닿은 자리의 자국과 터지는 연출.</summary>
         public void SlapEffect(Vector2 position, float power, bool hitStop)
         {

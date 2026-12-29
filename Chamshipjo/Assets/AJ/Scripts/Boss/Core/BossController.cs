@@ -34,10 +34,13 @@ namespace Chamshipjo.Boss
         BossContext context;
         Coroutine phase;
         BossVfx vfx;
+        BossSounds sounds;
 
         public HandActor LeftHand => leftHand;
         /// <summary>연출 담당. 없으면 null.</summary>
         public BossVfx Vfx => vfx;
+        /// <summary>효과음 담당. 없으면 null.</summary>
+        public BossSounds Sounds => sounds;
         public HandActor RightHand => rightHand;
         public Transform Player { get => player; set => player = value; }
         public Rect Arena => new(arena.position + Offset, arena.size);
@@ -127,6 +130,7 @@ namespace Chamshipjo.Boss
         {
             context = new BossContext(this);
             TryGetComponent(out vfx);
+            TryGetComponent(out sounds);
             // ComboPattern 의 자식 패턴은 콤보가 직접 실행하므로 제외한다.
             patterns = GetComponentsInChildren<BossPattern>()
                 .Where(p => !p.transform.parent || !p.transform.parent.GetComponentInParent<ComboPattern>())
@@ -151,6 +155,7 @@ namespace Chamshipjo.Boss
             phase = null;
             context.ClearTelegraphs();
             if (vfx) vfx.Clear();
+            if (sounds) sounds.StopSustained();
             SetAnswering(false);
             leftHand.ResetToHome();
             rightHand.ResetToHome();

@@ -607,7 +607,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -701,7 +701,15 @@ MonoBehaviour:
   batSwing: {fileID: 8300000, guid: b453359cf3e7a8875478e28dda5fe91d, type: 3}
   grappleFire: {fileID: 8300000, guid: 2890b918167ffb6bf7066cd3ce7aced6, type: 3}
   suitPart: {fileID: 8300000, guid: 18ede042698d57d88bfbabe1267697ce, type: 3}
-  hurt: {fileID: 8300000, guid: 5e8851dab31ea1eb8a98ebebaef6d1df, type: 3}
+  handPush: {fileID: 8300000, guid: 152a0de0af318110e30cdad6eac0c9c7, type: 3}
+  timing: {fileID: 8300000, guid: 4541e143bdc19fa8e9fe2462a1a46e4c, type: 3}
+  miss: {fileID: 8300000, guid: 29a0f78473904c98a6ec13bbb974e4e8, type: 3}
+  reward: {fileID: 8300000, guid: 4c4a4ea107fb7a915a6cb3acfe875e27, type: 3}
+  hit: {fileID: 8300000, guid: 5e8851dab31ea1eb8a98ebebaef6d1df, type: 3}
+  hurt: {fileID: 8300000, guid: d0a7f1930badd98e66676f10a86cdf89, type: 3}
+  death: {fileID: 8300000, guid: 029ad016bdac2f0f534372804f843d2d, type: 3}
+  dash: {fileID: 8300000, guid: 05da754dbb9c9ecf2ccdd48769c0a538, type: 3}
+  doodle: {fileID: 8300000, guid: 27f0c2f625cd89847ae9219cb62b3909, type: 3}
 --- !u!1 &4146918384589502273
 GameObject:
   m_ObjectHideFlags: 0

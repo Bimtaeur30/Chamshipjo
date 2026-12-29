@@ -57,7 +57,11 @@ namespace KTJ
                 Hands((Vector2)transform.position - Forward * (.28f * Mathf.Sin(t * Mathf.PI)), growth);
                 return;
             }
-            if (travelled == 0) Fx.Kick(-Forward, .13f);
+            if (travelled == 0)
+            {
+                Fx.Kick(-Forward, .13f);
+                if (Sounds) Sounds.HandPush();
+            }
             float next = Mathf.Min(Reach, travelled + dt * Data.attackSpeed);
             Hands((Vector2)transform.position + Forward * Mathf.Max(0, next - .84f), 1);
             Sweep(transform.position, Mathf.Max(0, travelled - .5f), next);

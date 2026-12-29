@@ -52,6 +52,7 @@ namespace KTJ
                 if (canMove && !Grip.Holding && input.Dash &&
                     fsm.TryDash(input.Move == Vector2.zero ? aim.Direction : input.Move))
                 {
+                    if (weapons.Sounds) weapons.Sounds.Dash();
                     Grip.Cancel();
                     weapons.Cancel();
                 }
@@ -80,7 +81,7 @@ namespace KTJ
         {
             if (weapons.HookPickup && weapons.HookPickup.Active) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
-            if (weapons.Sounds) weapons.Sounds.Hurt();
+            if (weapons.Sounds) weapons.Sounds.Hurt(Health.Current == 0);
             fsm.Hit(Health.Current == 0);
             Grip.Cancel();
             weapons.Cancel();

@@ -70,6 +70,7 @@ namespace Chamshipjo.Boss
             yield return Hold(ctx, 0.25f);
             tear.Rip();
             ctx.Shake(1f);
+            ctx.Play(BossSound.PaperSplit);
             fx.Flash(0.35f);
             foreach (var path in paths)
                 for (int i = 1; i < path.Count; i += 2) fx.Scraps(path[i], Vector2.up, 4, 0.8f);
@@ -111,6 +112,7 @@ namespace Chamshipjo.Boss
             tear.Stamp(point, point);
             ctx.HitCircle(point, tipRadius * 1.3f, damage, this);
             ctx.Shake(1.4f);
+            ctx.Play(BossSound.PencilSlam);
             fx.Flash(0.6f);
             fx.HitStop(0.09f);
             fx.Shockwave(point, 2.6f, new Color(1f, 0.6f, 0.1f, 1f));
@@ -123,6 +125,7 @@ namespace Chamshipjo.Boss
             var alreadyHit = new HashSet<IBossHittable>();
             var position = path[0];
             float nextScrap = 0f, nextShake = 0f;
+            ctx.Sustain(BossSound.PencilScratch);
             for (int i = 1; i < path.Count; i++)
             {
                 var direction = (path[i] - position).normalized;
@@ -156,6 +159,7 @@ namespace Chamshipjo.Boss
                 fx.Scraps(position, direction, 4);
                 ctx.Shake(0.4f);
             }
+            ctx.StopSustained();
         }
 
         IEnumerator Hold(BossContext ctx, float seconds)
@@ -176,6 +180,7 @@ namespace Chamshipjo.Boss
             var alreadyHit = new HashSet<IBossHittable>();
             var position = path[0];
             float nextCrumb = 0f;
+            ctx.Sustain(BossSound.EraserRub);
             for (int i = 1; i < path.Count; i++)
             {
                 var direction = (path[i] - position).normalized;
@@ -197,6 +202,7 @@ namespace Chamshipjo.Boss
                     yield return null;
                 }
             }
+            ctx.StopSustained();
         }
 
         void TouchTear(BossContext ctx)

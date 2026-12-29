@@ -29,9 +29,11 @@ namespace Chamshipjo.Boss
             {
                 target = aimAtPlayer ? ctx.ClampToArena(ctx.PlayerPosition) : ctx.RandomPoint();
                 ctx.ShowCircle(target, radius, warnTime + slamTime);
+                ctx.PlayBefore(BossSound.HandRaise, ctx.Scaled(warnTime + slamTime));
                 yield return hand.MoveTo(target, 1f, ctx.Scaled(warnTime));
                 yield return hand.MoveTo(target, 0f, ctx.Scaled(slamTime));
                 ctx.HitCircle(target, radius, damage, this);
+                ctx.Play(BossSound.HandSlam);
                 ctx.Shake(shake);
                 ctx.SlapEffect(target, 1f, true);
                 yield return ctx.Wait(holdTime);

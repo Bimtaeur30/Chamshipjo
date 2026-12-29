@@ -166,6 +166,7 @@ namespace KTJ
                         Fx.Burst(tip.TipPosition, -ImpactDirection, Color.cyan, .8f);
                     }
                     OnPencil(tip);
+                    if (Sounds) Sounds.Hit();
                     pauseLeft = HitStop;
                     bool custom = Arcade && PlayImpact(tip.TipPosition);
                     Fx.Hit(tip, ImpactDirection, Accent, Impact, custom);

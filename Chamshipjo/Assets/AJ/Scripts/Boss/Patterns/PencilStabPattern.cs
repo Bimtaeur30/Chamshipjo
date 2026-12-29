@@ -42,6 +42,7 @@ namespace Chamshipjo.Boss
                 yield return Stab(ctx, radius, warnTime, 1f);
                 if (ctx.Vfx) ctx.Vfx.Dent(hand.Position, 0.45f);
                 ctx.Shake(shake);
+                ctx.Play(BossSound.PencilPoke);
                 yield return ctx.Wait(0.18f);
             }
 
@@ -49,6 +50,7 @@ namespace Chamshipjo.Boss
             yield return ctx.Wait(0.25f);
             yield return Stab(ctx, finalRadius, finalWarnTime, 1.5f);
             ctx.Shake(1.4f);
+            ctx.Play(BossSound.PencilSnap);
             if (ctx.Vfx)
             {
                 ctx.Vfx.Dent(hand.Position, 0.9f);
@@ -62,6 +64,7 @@ namespace Chamshipjo.Boss
         {
             var hand = ctx.RightHand;
             // 낑낑 흔들다가 뿅 뽑는다.
+            ctx.Play(BossSound.PencilCreak);
             for (float t = 0f; t < ctx.Scaled(0.45f); t += Time.deltaTime)
             {
                 Struggle(hand, 0.16f);

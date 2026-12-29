@@ -16,6 +16,7 @@ namespace Chamshipjo.Boss
         {
             ctx.RightHand.SetPose(HandPose.Pencil);
             ctx.LeftHand.SetPose(HandPose.Back);
+            ctx.Play(BossSound.PencilLift);
             yield return ctx.RightHand.MoveTo(liftedPosition + ctx.Offset, 1f, ctx.Scaled(liftTime));
         }
 
@@ -26,6 +27,7 @@ namespace Chamshipjo.Boss
             yield return ctx.LeftHand.MoveTo(target, 1f, ctx.Scaled(warnTime));
             yield return ctx.LeftHand.MoveTo(target, 0f, ctx.Scaled(slamTime));
             ctx.HitCircle(target, radius, damage, this);
+            ctx.Play(BossSound.HandSmack);
             ctx.Shake(shake);
             ctx.SlapEffect(target, 0.85f, true);
             yield return ctx.Wait(0.35f);

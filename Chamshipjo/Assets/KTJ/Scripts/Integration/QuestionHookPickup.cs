@@ -29,7 +29,7 @@ namespace KTJ
         float lastPull, age, releaseDelay, savedTimeScale, savedSize;
         Vector3 mark, stance, landing, cameraOrigin, bodyScale;
         float side;
-        bool directionVisible;
+        bool directionVisible, revealed;
         const float Beat = .53f;
         internal const float HitRadius = 11f/36f;
         const string Symbols = "?!=⊥*^";
@@ -191,8 +191,10 @@ namespace KTJ
                     lastBeat = beat;
                     lastPull = age;
                     hits++;
+                    if (weapons.Sounds) weapons.Sounds.Timing(hits);
                     weapons.Feedback.Burst(mark,Vector2.up,Color.yellow,.3f);
                 }
+                else if (weapons.Sounds) weapons.Sounds.Miss();
             }
             float elapsed = age-lastPull;
             float snap = SmoothStep(0,1,elapsed/.055f)*Exp(-Max(0,elapsed-.085f)*11);
@@ -223,6 +225,7 @@ namespace KTJ
                 passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
                     $"<color=#00000000>{printed.character}</color>");
             releaseDelay = age - lastPull;
+            revealed = false;
             stance = pose;
             Rect area = player.GetComponent<PlayerMovement>().Area;
             landing = pose + new Vector3(side*1.85f,-1.12f);
@@ -308,6 +311,8 @@ namespace KTJ
             }
             else
             {
+                if (!revealed && weapons.Sounds) weapons.Sounds.Reward();
+                revealed = true;
                 float grow = kick+.23f*rebound;
                 float bob = .10f*Sin(magic*18)*Exp(-magic*4);
                 fx.ShowWeapon(Vector3.Lerp(prize+Vector3.up*bob,landing,exit),grow*(1-exit),magic);
