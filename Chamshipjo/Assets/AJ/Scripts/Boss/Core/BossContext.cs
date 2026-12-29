@@ -50,6 +50,9 @@ namespace Chamshipjo.Boss
 
         /// <summary>학생이 말풍선으로 말한다. 말풍선이 없는 씬이면 false.</summary>
         public bool Say(string line) => controller.Say(line);
+        /// <summary>혼잣말. 방금 말했으면 하지 않는다.</summary>
+        public bool Chat(string[] lines) => controller.Chat(lines);
+        public bool ChatDirty() => controller.ChatDirty();
 
         public void Play(BossSound sound)
         {

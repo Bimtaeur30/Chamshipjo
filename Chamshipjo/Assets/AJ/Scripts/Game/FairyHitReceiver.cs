@@ -33,6 +33,9 @@ namespace Chamshipjo.Game
             HitCount++;
             // 왜 맞았는지 알 수 있게 남긴다.
             Debug.Log($"[피격] {(hit.Source ? hit.Source.DisplayName : "알 수 없음")} | 요정 {(Vector2)transform.position}, 공격 {hit.Origin}", hit.Source);
+            // 정답에 X를 친 것은 패턴이 따로 말한다.
+            if (hit.Source && hit.Source is not ColorChangePattern && hit.Source.GetComponentInParent<BossController>() is { } student)
+                student.ChatCaught();
             knockback = hit.Knockback;
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
             if (!glow) glow = HitDirectionGlow.Create();

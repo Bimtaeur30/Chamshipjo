@@ -15,19 +15,25 @@ namespace KTJ
         public float MaxDistance => maxDistance * (Connected ? HitPower : Power);
         internal bool IsPull => Pull;
         internal float BaseDistance => maxDistance;
-        float remaining;
         float attachedAt;
+        // 무기 시간은 SpeedMultiplier배로 흐른다. 실제 초가 필요하면 AttachedSeconds를 쓴다.
         protected float AttachedTime => Elapsed - attachedAt;
+        protected float AttachedSeconds => AttachedTime / SpeedMultiplier;
+        protected bool TravelDone => AttachedTime * transportSpeed >= maxDistance;
 
         protected override void OnPencil(PencilTip tip)
         {
             if (Target) return;
             Target = tip;
             attachedAt = Elapsed;
-            remaining = maxDistance;
         }
 
-        protected override void Rest() => Target = null;
+        protected override void Rest()
+        {
+            // 놓는 순간 멈춘다. 남은 속도로 미끄러지지 않는다.
+            if (Target) Target.Release();
+            Target = null;
+        }
 
         protected sealed override void Advance(float dt)
         {
@@ -37,31 +43,28 @@ namespace KTJ
                 return;
             }
 
-            bool hasEffects = Target.TryGetComponent(out PencilEffects effects) && effects.isActiveAndEnabled;
-            Vector2 position = Target.TipPosition + (hasEffects ? effects.PendingDrive : Vector2.zero);
-            Vector2 toOwner = (Vector2)Owner.position - position;
             if (!Connected)
             {
                 Cancel();
                 return;
             }
-            if (remaining <= 0 || (Pull && toOwner.magnitude <= .65f))
-            {
-                Finish(position);
-                return;
-            }
+            var effects = Effects;
+            Carry(Target.TipPosition + (effects ? effects.PendingDrive : Vector2.zero), dt);
+        }
 
-            Vector2 direction = Pull ? toOwner.normalized : Forward;
-            // Integrate a front-loaded speed curve without changing the total travel budget.
-            float u = Mathf.Clamp01(AttachedTime * transportSpeed / maxDistance);
-            float budget = maxDistance * (u + .48f * u * (1 - u));
-            float distance = Mathf.Clamp(budget - (maxDistance - remaining), 0, remaining);
-            remaining = u >= 1 ? 0 : remaining - distance;
-            OnDrive(position, direction);
-            distance *= HitPower;
-            if (Pull) distance = Mathf.Min(distance, toOwner.magnitude - .5f);
-            if (hasEffects) effects.Drive(direction * distance);
-            else Target.Push(direction * (distance * 5f), HitPower);
+        PencilEffects Effects =>
+            Target.TryGetComponent(out PencilEffects effects) && effects.isActiveAndEnabled ? effects : null;
+
+        /// <summary>연필이 붙어 있는 동안 매 물리 단계마다 불린다. 끝나면 Finish나 Cancel을 부른다.</summary>
+        protected abstract void Carry(Vector2 position, float dt);
+
+        /// <summary>goal로 끌고 간다. 가까워질수록 느려져서 지나치지 않는다. sharpness가 클수록 바짝 붙는다.</summary>
+        protected void Move(Vector2 position, Vector2 goal, float speed, float sharpness, float dt)
+        {
+            Vector2 velocity = Vector2.ClampMagnitude((goal - position) * sharpness, speed * HitPower);
+            var effects = Effects;
+            if (effects) effects.Drive(velocity * dt);
+            else Target.Steer(velocity);
         }
 
         // Follow the final hand position after the answer coroutine has applied movement.
@@ -73,6 +76,5 @@ namespace KTJ
         protected abstract void Approach(float dt);
         protected abstract void Follow(Vector2 end);
         protected virtual void Finish(Vector2 end) => Cancel();
-        protected virtual void OnDrive(Vector2 position, Vector2 direction) { }
     }
 }

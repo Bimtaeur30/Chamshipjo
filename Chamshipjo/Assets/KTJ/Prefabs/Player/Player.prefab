@@ -710,6 +710,11 @@ MonoBehaviour:
   death: {fileID: 8300000, guid: 029ad016bdac2f0f534372804f843d2d, type: 3}
   dash: {fileID: 8300000, guid: 05da754dbb9c9ecf2ccdd48769c0a538, type: 3}
   doodle: {fileID: 8300000, guid: 27f0c2f625cd89847ae9219cb62b3909, type: 3}
+  pageTurn: {fileID: 8300000, guid: a836657c54437dedf3ad7c43d8412828, type: 3}
+  sketches:
+  - {fileID: 8300000, guid: da834146755f1788e6ddadfd528b8df6, type: 3}
+  - {fileID: 8300000, guid: cd2b3022b093ec8bb702f2de146b9fdb, type: 3}
+  - {fileID: 8300000, guid: 1503f6caca7b972dcf076f29b8e0e59a, type: 3}
 --- !u!1 &4146918384589502273
 GameObject:
   m_ObjectHideFlags: 0

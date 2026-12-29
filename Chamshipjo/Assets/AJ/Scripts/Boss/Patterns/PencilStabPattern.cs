@@ -145,7 +145,7 @@ namespace Chamshipjo.Boss
 
                 sliding -= Time.deltaTime;
                 if (released && !Near(position, released)) released = null;
-                if (sliding > 0f && !caught)
+                if (sliding > 0f && !caught && !tip.Steered)
                 {
                     var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
                     if (near)
@@ -166,7 +166,7 @@ namespace Chamshipjo.Boss
                 {
                     ctx.AddAnnoyance(15f);
                     ctx.Shake(0.3f);
-                    released = caught ? caught : choices.FirstOrDefault(c => Near(position, c));
+                    released = tip.Steered ? null : caught ? caught : choices.FirstOrDefault(c => Near(position, c));
                     caught = null;
                     sliding = 0.8f;
                 }

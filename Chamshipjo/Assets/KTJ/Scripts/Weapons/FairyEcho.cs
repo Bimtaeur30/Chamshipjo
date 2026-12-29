@@ -97,9 +97,10 @@ namespace KTJ
                     var tip = hit.GetComponentInParent<PencilTip>();
                     if (!tip || !tip.Movable) continue;
                     strikes.Add(s.strike);
-                    tip.Push(s.direction * (s.impulse * s.power), s.power);
-                    if (s.weapon is TransportWeapon drive)
-                        owner.StartCoroutine(Drive(tip, s.direction, drive.BaseDistance * s.power, drive.IsPull));
+                    var drive = s.weapon as TransportWeapon;
+                    // 목표까지 데려다주는 무기는 메아리가 다시 밀면 답에서 벗어나므로 끄는 무기만 따라 한다.
+                    if (!drive) tip.Push(s.direction * (s.impulse * s.power), s.power);
+                    else if (drive.IsPull) owner.StartCoroutine(Drive(tip, drive.BaseDistance * s.power));
                     owner.Feedback.Burst(tip.TipPosition, s.direction, Tint, .65f);
                     break;
                 }
@@ -107,25 +108,23 @@ namespace KTJ
             if (ghost && ghost.enabled && Time.time >= until) ghost.enabled = false;
         }
 
-        System.Collections.IEnumerator Drive(PencilTip tip, Vector2 direction, float distance, bool pull)
+        System.Collections.IEnumerator Drive(PencilTip tip, float distance)
         {
+            const float Speed = 6;
             int run = generation;
             Vector2 origin = ghost.transform.position;
             var effects = tip.GetComponent<PencilEffects>();
             while (run == generation && tip && tip.Movable && distance > 0 && owner.Relics.Has(Relic.Fairy))
             {
-                float step = Mathf.Min(distance, 6f * Time.fixedDeltaTime);
-                if (pull)
-                {
-                    Vector2 delta = origin - tip.TipPosition;
-                    if (delta.magnitude < .65f) yield break;
-                    direction = delta.normalized;
-                }
-                if (effects && effects.isActiveAndEnabled) effects.Drive(direction * step);
-                else tip.Push(direction * (step * 5));
-                distance -= step;
+                Vector2 delta = origin - tip.TipPosition;
+                if (delta.magnitude < .65f) break;
+                Vector2 velocity = Vector2.ClampMagnitude(delta * 8, Speed);
+                if (effects && effects.isActiveAndEnabled) effects.Drive(velocity * Time.fixedDeltaTime);
+                else tip.Steer(velocity);
+                distance -= Speed * Time.fixedDeltaTime;
                 yield return new WaitForFixedUpdate();
             }
+            if (tip) tip.Release();
         }
     }
 }

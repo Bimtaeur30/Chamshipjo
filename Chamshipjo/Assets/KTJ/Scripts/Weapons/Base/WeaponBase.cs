@@ -51,6 +51,8 @@ namespace KTJ
         public bool Broken => !Busy && MaxDurability > 0 && Durability == 0;
         public float Cooldown => Mathf.Max(0, readyAt - Time.time);
         public bool Busy { get; private set; }
+        /// <summary>대시해도 끊기지 않는지.</summary>
+        internal virtual bool KeepThroughDash => false;
         public float Reach => data.reach * (controller ? controller.Relics?.Reach ?? 1 : 1);
         protected virtual float HitImpulse => data.impulse;
         protected float HitPower { get; private set; }

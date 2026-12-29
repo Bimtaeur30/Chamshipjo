@@ -48,6 +48,7 @@ namespace KIJ.Wish
             {
                 if (dialoguePanel.LineComplete)
                 {
+                    dialoguePanel.PlayNext();
                     AdvanceDialogue();
                     return;
                 }

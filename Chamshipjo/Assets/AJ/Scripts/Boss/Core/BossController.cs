@@ -28,6 +28,14 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("패턴이 시작될 때마다 콘솔에 찍는다")] bool logPatterns = true;
         [SerializeField] BossMoodSystem mood = new();
 
+        [Header("학생 혼잣말")]
+        [SerializeField, Min(0f), Tooltip("마지막으로 말한 뒤 이만큼은 혼잣말을 하지 않는다(초). 줄이면 말이 많아진다")] float chatGap = 3f;
+        [SerializeField, Tooltip("요정을 맞혔을 때")] string[] caughtLines = { "잡았다!", "맞았지?", "명중!", "모기 주제에!" };
+        [SerializeField, Tooltip("시험지가 더러울 때 답을 고르기 시작하며. 한 문제에 한 번만")] string[] dirtyLines = { "아.. 문제가 잘 안 보이네.." };
+        [SerializeField, Min(0f), Tooltip("더러운 정도가 이만큼이면 말한다. 큰 자국 하나가 1, 작은 자국은 0.3")] float dirtyAmount = 2f;
+        [SerializeField, Range(0f, 1f), Tooltip("더러울 때 말할 확률")] float dirtyChance = 0.6f;
+        bool saidDirty;
+
         BossPattern[] patterns;
         BossPattern last;
         readonly Queue<BossPattern> recent = new();
@@ -94,8 +102,32 @@ namespace Chamshipjo.Boss
         {
             if (Spoke == null || string.IsNullOrEmpty(line)) return false;
             Spoke(line);
+            spokeAt = Time.time;
+            lastLine = line;
             return true;
         }
+
+        float spokeAt = -99f;
+        string lastLine;
+
+        /// <summary>혼잣말: 이 중 하나를 고른다. 방금 다른 말을 했으면 그 말을 끊지 않고 넘어간다. interrupt 면 끊고 말한다.</summary>
+        public bool Chat(string[] lines, bool interrupt = false)
+        {
+            if (lines == null || lines.Length == 0 || (!interrupt && Time.time - spokeAt < chatGap)) return false;
+            int pick = UnityEngine.Random.Range(0, lines.Length);
+            if (lines[pick] == lastLine) pick = (pick + 1) % lines.Length;
+            return Say(lines[pick]);
+        }
+
+        /// <summary>시험지가 더러우면 가끔 문제가 안 보인다고 한다.</summary>
+        public bool ChatDirty()
+        {
+            if (saidDirty || !vfx || vfx.Dirt(Arena) < dirtyAmount || UnityEngine.Random.value > dirtyChance) return false;
+            return saidDirty = Chat(dirtyLines);
+        }
+
+        /// <summary>요정이 실제로 다쳤을 때.</summary>
+        public void ChatCaught() => Chat(caughtLines);
 
         /// <summary>학생이 다칠 때마다. 값은 깎인 양.</summary>
         public event Action<float> Damaged;
@@ -265,6 +297,7 @@ namespace Chamshipjo.Boss
         {
             StopPhase();
             context.Round = Mathf.Max(1, round);
+            saidDirty = false;
             phase = StartCoroutine(PhaseRoutine());
         }
 

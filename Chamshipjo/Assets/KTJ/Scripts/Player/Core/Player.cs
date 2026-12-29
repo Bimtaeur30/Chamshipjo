@@ -62,7 +62,7 @@ namespace KTJ
                 {
                     if (weapons.Sounds) weapons.Sounds.Dash();
                     visual.ShowDash(fsm.DashFill);
-                    weapons.Cancel();
+                    if (!weapons.Current.KeepThroughDash) weapons.Cancel();
                 }
                 else if (canAttack) weapons.Read(input.Switch, input.Attack);
             }

@@ -276,6 +276,20 @@ namespace Chamshipjo.Boss
             marks.Add(mark);
         }
 
+        /// <summary>area 안의 시험지가 더러운 정도. 손바닥·주먹·낙서 같은 큰 자국은 1, 연필 자국이나 X 는 0.3. 덧댄 종이는 세지 않는다.</summary>
+        public float Dirt(Rect area)
+        {
+            float sum = 0f;
+            foreach (var go in marks)
+            {
+                if (!go || go.TryGetComponent(out SpriteMask _)) continue;
+                var view = go.GetComponentInChildren<Renderer>();
+                if (!view || !area.Contains((Vector2)view.bounds.center)) continue;
+                sum += Mathf.Max(view.bounds.size.x, view.bounds.size.y) > 1.5f ? 1f : 0.3f;
+            }
+            return sum;
+        }
+
         /// <summary>시험을 처음부터 다시 할 때 남은 자국을 모두 치운다.</summary>
         public void ClearMarks()
         {
