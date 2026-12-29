@@ -1,0 +1,12 @@
+ESC(일시정지) 메뉴 효과음의 출처
+
+모두 실제 녹음을 자르고 겹쳐서 만들었다. 두 곳 모두 CC0 1.0이라 상업 게임에도 무료로 쓸 수 있고, 이름을 밝히지 않아도 된다.
+
+1. Kenney (www.kenney.nl)                    RPG Audio, Casino Audio, Impact Sounds
+2. Ben Burnes (abstractionmusic.com)         Books, Paper, Writing / Organic Wooshes / Pill Bottles / Toolbox Rummaging
+
+쓰는 곳과 원래 녹음
+MenuOpen     메뉴가 펼쳐질 때. Ben Burnes의 Classic Swish 3, Kenney RPG Audio의 bookOpen
+BandSlide1   띠가 다른 칸으로 옮겨 갈 때. Kenney Casino Audio의 cardSlide1, 2, 6
+MenuPress    칸을 눌렀을 때. Kenney RPG Audio의 bookPlace1
+MenuClose    메뉴가 접힐 때. Ben Burnes의 Classic Swish 1, Kenney RPG Audio의 bookClose

@@ -13,9 +13,9 @@ namespace KSY.Tutorial
         [Tooltip("첫 공격의 표시가 차오르기 시작하고 이만큼 지나면 멈추고 설명한다.")]
         [SerializeField, Min(0f)] float warnDelay = 0.3f;
         [SerializeField, Min(0f)] float rest = 1f;
-        [SerializeField, TextArea] string first = "앗, 나를 [모기]로 아나 봐!\n표시가 다 차기 전에 피하자.";
+        [SerializeField, TextArea] string first = "앗, 나를 모기로 아나 봐!\n표시가 다 차기 전에 피하자.";
         [SerializeField, TextArea] string tryDash = "휴, 살았다!\n이번엔 [Shift]로 대시!";
-        [SerializeField, TextArea] string lastOne = "대시하는 동안은 안 맞아.\n[마지막 한 번!]";
+        [SerializeField, TextArea] string lastOne = "대시하는 동안은 안 맞아.\n마지막 한 번!";
         [SerializeField, TextArea] string stillDash = "움직이면서 [Shift]!\n대시도 한번 써 보자.";
         [SerializeField, TextArea] string gotHit = "아야! 표시가 보이면\n[바로 옆으로] 피하자.";
 

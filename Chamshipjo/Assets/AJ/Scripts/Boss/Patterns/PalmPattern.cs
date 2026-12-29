@@ -22,7 +22,7 @@ namespace Chamshipjo.Boss
         {
             for (int i = 0; i < count; i++)
             {
-                yield return Palm.Slam(ctx, this, ctx.ClampToArena(ctx.PlayerPosition), i == 0 ? warnTime : comboWarnTime, damage, shake);
+                yield return Palm.Slam(ctx, this, ctx.ClampToPlayerArea(ctx.PlayerPosition), i == 0 ? warnTime : comboWarnTime, damage, shake);
                 yield return ctx.Wait(0.12f);
             }
         }

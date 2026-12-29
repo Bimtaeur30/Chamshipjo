@@ -39,11 +39,11 @@ namespace Chamshipjo.Boss
         {
             for (int i = 0; i < count; i++)
             {
-                var aim = ctx.ClampToArena(ctx.PlayerPosition);
+                var aim = ctx.ClampToPlayerArea(ctx.PlayerPosition);
                 if (bothHands)
                 {
-                    ctx.Run(Slam(ctx, ctx.RightHand, ctx.ClampToArena(aim + Vector2.right * 2.6f)));
-                    yield return Slam(ctx, ctx.LeftHand, ctx.ClampToArena(aim + Vector2.left * 2.6f));
+                    ctx.Run(Slam(ctx, ctx.RightHand, ctx.ClampToPlayerArea(aim + Vector2.right * 2.6f)));
+                    yield return Slam(ctx, ctx.LeftHand, ctx.ClampToPlayerArea(aim + Vector2.left * 2.6f));
                 }
                 else yield return Slam(ctx, ctx.LeftHand, aim);
                 yield return ctx.Wait(holdTime);
@@ -141,7 +141,7 @@ namespace Chamshipjo.Boss
                 if (!hit && Mathf.Abs(Vector2.Distance(ctx.PlayerPosition, center) - r) < 0.18f)
                 {
                     hit = true;
-                    ctx.HitPlayer(damage, this);
+                    ctx.HitPlayer(damage, this, center);
                 }
                 yield return null;
             }

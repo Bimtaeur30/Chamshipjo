@@ -87,10 +87,10 @@ namespace Chamshipjo.Boss
             shade.transform.localScale = new Vector3(arena.width * 3f, arena.height * 3f, 1f);
             arrow = MakeArrow();
 
-            label = Text(font, Cream, 32);
+            label = Text(font, Cream, 52);
             for (int i = 0; i < rims.Length; i++)
             {
-                rims[i] = Text(font, new Color32(25, 20, 22, 255), 31);
+                rims[i] = Text(font, new Color32(25, 20, 22, 255), 51);
                 rims[i].transform.SetParent(label.transform, false);
                 rims[i].transform.localPosition = new Vector3(i % 2 == 0 ? -0.07f : 0.07f, i < 2 ? -0.07f : 0.07f, 0f);
             }
@@ -160,7 +160,7 @@ namespace Chamshipjo.Boss
             var rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
             float flow = Mathf.Repeat(Time.unscaledTime * 1.6f, Spacing);
             int count = Mathf.CeilToInt(length / Spacing);
-            while (arrows.Count < count) arrows.Add(View("Arrow", arrow, 30));
+            while (arrows.Count < count) arrows.Add(View("Arrow", arrow, 50));
             for (int i = 0; i < arrows.Count; i++)
             {
                 float distance = 0.5f + i * Spacing + flow;

@@ -29,7 +29,9 @@ namespace KTJ
         float lastPull, age, releaseDelay, savedTimeScale, savedSize;
         Vector3 mark, stance, landing, cameraOrigin, bodyScale;
         float side;
-        bool directionVisible, revealed;
+        bool directionVisible, revealed, ownLetter;
+        // 문제에 필요한 글자를 뽑은 자리에 남기는 옅은 자국.
+        const string Trace = "#00000080", Erased = "#00000000";
         const float Beat = .53f;
         internal const float HitRadius = 11f/36f;
         const string Symbols = "?!=⊥*^";
@@ -42,6 +44,8 @@ namespace KTJ
         internal bool Available(WeaponBase weapon) => weapon.Symbol == '\0' || unlocked.Contains(weapon);
         internal void Forget(WeaponBase weapon) => unlocked.Remove(weapon);
         internal bool Active => phase is Phase.Pull or Phase.Recoil or Phase.Reveal;
+        /// <summary>글자를 뽑으려고 타이밍을 맞추는 동안에는 맞을 수 있다. 유물을 뽑거나 보상을 보여 주는 동안에는 맞지 않는다.</summary>
+        internal bool Vulnerable => phase == Phase.Pull && !relic;
         bool InReach => sheet.IsQuestionReady && Vector2.Distance(player.transform.position,mark) <= 1.35f;
 
         void Awake()
@@ -87,7 +91,15 @@ namespace KTJ
         {
             Restore();
             reward = null;
-            for (int i = 0; i < Symbols.Length; i++)
+            string letter = sheet.CurrentQuestion.weaponLetter;
+            ownLetter = !string.IsNullOrEmpty(letter);
+            if (ownLetter)
+            {
+                // 문제에 정해진 무기만 나온다. 이미 가지고 있으면 뽑을 글자가 없다.
+                var candidate = weapons.FindWeapon(letter[0]);
+                if (candidate && !Available(candidate)) reward = candidate;
+            }
+            else for (int i = 0; i < Symbols.Length; i++)
             {
                 var candidate = weapons.FindWeapon(Symbols[(index+i)%Symbols.Length]);
                 if (!candidate || Available(candidate)) continue;
@@ -101,12 +113,12 @@ namespace KTJ
             char symbol = reward.Symbol;
             if (symbol == '⊥' && !passage.font.HasCharacter(symbol, false, true)) symbol = 'T';
             fx.Prepare(symbol, reward);
-            // Never erase an operator needed to solve an equation.
+            // Never erase an operator needed to solve an equation, unless the question is made for it.
             glyphIndex = -1;
             for (int i = passage.textInfo.characterCount - 1; i >= 0; i--)
             {
                 var glyph = passage.textInfo.characterInfo[i];
-                if (!glyph.isVisible || glyph.character != symbol || symbol is not ('?' or '!')) continue;
+                if (!glyph.isVisible || glyph.character != symbol || !(ownLetter || symbol is '?' or '!')) continue;
                 printed = glyph;
                 glyphIndex = glyph.index;
                 break;
@@ -208,6 +220,14 @@ namespace KTJ
             }
         }
 
+        /// <summary>뽑던 글자를 놓친다. 글자는 그대로 남아 처음부터 다시 뽑을 수 있다.</summary>
+        internal void Drop()
+        {
+            Restore();
+            if (glyphIndex < 0) passage.enabled = true;
+            Enter(Phase.Ready);
+        }
+
         void Pull()
         {
             if (hits < 3 && age >= 5f)
@@ -259,6 +279,12 @@ namespace KTJ
             var grip = mark + offset + Vector3.down*.08f;
             Vector3 lean = new Vector3(side*(.42f+tug*.63f-.12f*brace),-.32f-.10f*brace);
             Vector3 pose = Vector3.Lerp(stance,grip+lean,SmoothStep(0,1,age/.14f));
+            if (!relic)
+            {
+                // 맞을 수 있으므로 몸도 보이는 자리에 둔다.
+                body.position = pose;
+                player.transform.position = new Vector3(pose.x,pose.y,stance.z);
+            }
             Pose(pose,-side*(9+74*tug-16*brace),1-.21f*brace+.19f*snap,
                 grip+Vector3.left*.115f,grip+Vector3.right*.115f);
             fx.Timing(mark,sheet.QuestionArea,cursor,hits,age);
@@ -269,25 +295,25 @@ namespace KTJ
         {
             var finish = finishRelic;
             var point = relic ? relic.transform.position : mark;
-            ConsumeSymbol();
+            ConsumeSymbol(Erased);
             Restore();
             if (weapons.Sounds) weapons.Sounds.Miss();
             fx.PlayBreak(point, player.transform.position);
             finish?.Invoke(false);
         }
 
-        void ConsumeSymbol()
+        void ConsumeSymbol(string color)
         {
             // Keep the original glyph advance so the question doesn't reflow.
             if (!relic && glyphIndex >= 0)
                 passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
-                    $"<color=#00000000>{printed.character}</color>");
+                    $"<color={color}>{printed.character}</color>");
         }
 
         void Release(Vector3 pose)
         {
             fx.BreakInk();
-            ConsumeSymbol();
+            ConsumeSymbol(ownLetter ? Trace : Erased);
             releaseDelay = age - lastPull;
             revealed = false;
             stance = pose;

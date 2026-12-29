@@ -265,7 +265,7 @@ MonoBehaviour:
     AmplitudeGain: 1
     FrequencyGain: 1
     Duration: 1
-    m_NoiseOffsets: {x: 0, y: 0, z: 0}
+    m_NoiseOffsets: {x: -905.28467, y: -775.59827, z: 669.90186}
 --- !u!114 &53951350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,6 +528,8 @@ MonoBehaviour:
   player: {fileID: 40755721}
   gameOverScene: Game Over UI Scene
   delay: 1.2
+  clearScene: Game Clear UI Scene
+  clearDelay: 0.8
 --- !u!4 &425505033
 Transform:
   m_ObjectHideFlags: 0
@@ -597,8 +599,8 @@ MonoBehaviour:
   killerQuestion: 8
   ripOnDefeat: 0
   tiltAngle: 15
-  startDelay: 2.5
-  giveUpDelay: 0.6
+  startDelay: 0.5
+  lastStartDelay: 0.8
   deathDelay: 0.8
   hitStopTime: 0.06
 --- !u!4 &736096806
@@ -684,7 +686,7 @@ MonoBehaviour:
   flow: {fileID: 736096805}
   player: {fileID: 40755721}
   transition: {fileID: 1757595133}
-  delay: 0.3
+  gradeShowTime: 0.6
   voices:
   - {fileID: 881200344}
   - {fileID: 881200345}
@@ -1668,6 +1670,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7199093720356852937, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: floorSprite
+      value: 
+      objectReference: {fileID: 4127730918264550913, guid: ed7896125f9fc714aa559b5cf272aa36, type: 3}
+    - target: {fileID: 7199093720356852937, guid: fc4a80575e44345459c72d39073f72fd, type: 3}
+      propertyPath: tableSprite
+      value: 
+      objectReference: {fileID: 7350218846611093127, guid: ed7896125f9fc714aa559b5cf272aa36, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

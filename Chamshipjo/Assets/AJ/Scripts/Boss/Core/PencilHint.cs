@@ -32,7 +32,7 @@ namespace Chamshipjo.Boss
         void Build(float radius)
         {
             view = gameObject.AddComponent<SpriteRenderer>();
-            view.sortingOrder = 25;        // 연필과 손 위
+            view.sortingOrder = 45;        // 연필과 손 위
             float pixels = radius * PixelsPerUnit;
             // 0: 보통, 1: 숨 쉬듯 살짝 크게, 2: 맞았을 때
             var sizes = new[] { pixels, pixels + 1f, pixels + 3.5f };

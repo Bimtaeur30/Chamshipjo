@@ -141,7 +141,7 @@ namespace Chamshipjo.Boss
                 yield return ctx.Wait(harassInterval);
                 if (!stuck) yield break;
                 harassing = true;
-                yield return Palm.Slam(ctx, this, ctx.ClampToArena(ctx.PlayerPosition), harassWarnTime, damage, 0.8f);
+                yield return Palm.Slam(ctx, this, ctx.ClampToPlayerArea(ctx.PlayerPosition), harassWarnTime, damage, 0.8f);
                 yield return ctx.Wait(0.15f);
                 yield return Palm.Hide(ctx);
                 harassing = false;
@@ -153,7 +153,7 @@ namespace Chamshipjo.Boss
         {
             var drop = new GameObject("Sweat").AddComponent<SpriteRenderer>();
             drop.sprite = sweat;
-            drop.sortingOrder = 23;     // 손 위
+            drop.sortingOrder = 43;     // 손 위
             ctx.Track(drop.gameObject);
             var velocity = new Vector2(Random.Range(-1.6f, 1.6f), Random.Range(2.5f, 4f));
             Vector2 at = ctx.RightHand.Position + new Vector2(Random.Range(0.6f, 2f), Random.Range(-0.6f, 0.6f));

@@ -8,7 +8,7 @@ namespace Chamshipjo.Boss
     /// <summary>
     /// 학생이 빨간 색연필을 꺼내 "이건 아니야" 하며 선택지에 X표를 친다. X가 maxMarks개가 되면 그 문제에서는 더 치지 않는다.
     /// X를 긋는 중이거나 원 근처에서 맞으면 학생은 그 선택지를 건너뛴다.
-    /// 정답에 X가 다 그어지면 요정이 다친다. X는 시험지에 자국으로 남고, 문제는 그대로 이어진다.
+    /// 정답에 X가 다 그어지면 요정이 다친다. X가 쳐진 선택지는 정답이라도 이번 문제에서 고를 수 없다.
     /// </summary>
     public class ColorChangePattern : PencilChoosePattern
     {
@@ -19,7 +19,7 @@ namespace Chamshipjo.Boss
         [Header("X표")]
         [SerializeField] float approachSpeed = 7f;
         [SerializeField, Tooltip("X를 다 긋는 데 걸리는 시간. 길수록 막기 쉽다")] float drawTime = 1.1f;
-        [SerializeField, Min(1), Tooltip("한 문제에서 칠 수 있는 X의 수. 막은 것은 세지 않는다")] int maxMarks = 4;
+        [SerializeField, Min(1), Tooltip("한 문제에서 칠 수 있는 X의 수. 막은 것은 세지 않는다. 선택지가 적어도 하나는 남긴다")] int maxMarks = 4;
         [SerializeField, Tooltip("원 반지름의 몇 배 안에서 맞으면 포기하는지")] float giveUpScale = 1.5f;
         [SerializeField, Min(0f), Tooltip("밀리는 거리 배율")] float pushScale = 2f;
         [SerializeField, Tooltip("정답에 X를 다 그어 요정이 다칠 때 하는 말. {0}은 그 번호")] string crossedLine = "{0}번은 절대 답이 아니야!";
@@ -30,10 +30,10 @@ namespace Chamshipjo.Boss
         public override bool CanRun(BossContext ctx) =>
             // X를 칠 오답이 두 개 이상 있을 때만 나온다.
             base.CanRun(ctx) && !Full(FindObjectsByType<AnswerChoice>()) &&
-            FindObjectsByType<AnswerChoice>().Count(c => c.OpenWrong && !c.Marked) >= 2 &&
-            FindObjectsByType<AnswerChoice>().Any(c => c.Correct && !c.Crossed && !c.Marked);
+            FindObjectsByType<AnswerChoice>().Count(c => c.OpenWrong) >= 2 &&
+            FindObjectsByType<AnswerChoice>().Any(c => c.Correct && !c.Crossed);
 
-        bool Full(AnswerChoice[] all) => all.Count(c => c.Marked) >= maxMarks;
+        bool Full(AnswerChoice[] all) => all.Count(c => c.Crossed) >= Mathf.Min(maxMarks, all.Length - 1);
 
         protected override IEnumerator Telegraph(BossContext ctx)
         {
@@ -51,7 +51,7 @@ namespace Chamshipjo.Boss
             tip.SetMovable(true);
 
             // 아직 X가 없는 선택지를 돌며 X를 친다. 맨 처음은 오답이라 규칙을 먼저 보게 된다.
-            var targets = Choices.Where(c => !c.Crossed && !c.Marked).OrderBy(_ => Random.value).ToList();
+            var targets = Choices.Where(c => !c.Crossed).OrderBy(_ => Random.value).ToList();
             int firstWrong = targets.FindIndex(c => !c.Correct);
             if (firstWrong > 0) (targets[0], targets[firstWrong]) = (targets[firstWrong], targets[0]);
 
@@ -110,14 +110,14 @@ namespace Chamshipjo.Boss
                 yield return null;
             }
 
-            // 다 그은 X는 남는다.
-            target.Marked = true;
+            // 다 그은 X는 남고, 이 선택지는 더 고를 수 없다.
+            target.Crossed = true;
             if (ctx.Vfx) ctx.Vfx.KeepCross(mark);
             ctx.Shake(0.3f);
             if (target.Correct)
             {
                 // 정답에 X가 쳐졌다.
-                ctx.HitPlayer(damage, this);
+                ctx.HitPlayer(damage, this, target.Position);
                 ctx.Say(string.Format(crossedLine, target.Number));
                 ctx.Shake(shake);
                 if (ctx.Vfx) ctx.Vfx.RedBurst(target.Position);

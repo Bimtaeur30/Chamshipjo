@@ -79,7 +79,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 40
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -171,7 +171,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 21
+  m_SortingOrder: 41
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -617,7 +617,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 19
+  m_SortingOrder: 39
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 17c49cce67994bf79c63d6cf0395b8de, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1049,7 +1049,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 40
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 438035bdd3d84454b10b84e0ed307dc2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2346,13 +2346,10 @@ MonoBehaviour:
   damage: 1
   shake: 0.3
   scribbles: 2
-  pointsPerScribble: 8
-  scribbleSize: {x: 2.6, y: 1.6}
-  drawSpeed: 13
-  warnTime: 0.6
-  tipRadius: 0.75
+  drawSpeed: 15
+  warnTime: 1
+  tipRadius: 0.6
   tipKnockback: 9
-  tearHitRadius: 0.28
   lingerTime: 1
   tearMaterial: {fileID: 2100000, guid: 20f6a7c8f3ae5e84086152d59d2582d5, type: 2}
   effectMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}

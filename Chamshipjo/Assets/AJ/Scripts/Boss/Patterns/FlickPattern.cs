@@ -58,7 +58,7 @@ namespace Chamshipjo.Boss
             {
                 float side = fromRight ? 1f : -1f;
                 float x = fromRight ? ctx.Arena.xMax - 0.8f : ctx.Arena.xMin + 0.8f;
-                float Y() => Mathf.Clamp(ctx.PlayerPosition.y, ctx.Arena.yMin, ctx.Arena.yMax);
+                float Y() => ctx.ClampToPlayerArea(ctx.PlayerPosition).y;
 
                 // 옆에서 손가락이 가운데를 향하게 들어온다. 왼쪽은 왼손, 오른쪽은 오른손 (엄지가 아래).
                 var outside = new Vector2(x + side * 7f, Y());
@@ -116,7 +116,7 @@ namespace Chamshipjo.Boss
             float side = fromRight ? 1f : -1f;
             float angle = fromRight ? 90f : -90f;
             // 손가락들이 피벗 위쪽에 있어서 살짝 올려야 OK 고리가 요정 높이에 온다.
-            Vector2 Beside() => ctx.ClampToArena(ctx.PlayerPosition) + new Vector2(side * chaseGap, 0.15f);
+            Vector2 Beside() => ctx.ClampToPlayerArea(ctx.PlayerPosition) + new Vector2(side * chaseGap, 0.15f);
 
             var outside = new Vector2((fromRight ? ctx.Arena.xMax : ctx.Arena.xMin) + side * 7f, Beside().y);
             hand.Place(outside, 0f);
@@ -195,7 +195,7 @@ namespace Chamshipjo.Boss
             if (!chip) chip = MakeChip();
             var view = new GameObject("EraserChip").AddComponent<SpriteRenderer>();
             view.sprite = chip;
-            view.sortingOrder = 24;
+            view.sortingOrder = 44;
             view.transform.position = from;
             ctx.Track(view.gameObject);
 

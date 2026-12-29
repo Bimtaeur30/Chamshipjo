@@ -17,6 +17,7 @@ namespace Chamshipjo.Boss
         public HandActor LeftHand => controller.LeftHand;
         public HandActor RightHand => controller.RightHand;
         public Rect Arena => controller.Arena;
+        public Rect PlayerArea => controller.PlayerArea;
         public Vector2 Offset => controller.Offset;
         public int Round { get; set; } = 1;
 
@@ -98,9 +99,13 @@ namespace Chamshipjo.Boss
             Mathf.Clamp(p.x, Arena.xMin, Arena.xMax),
             Mathf.Clamp(p.y, Arena.yMin, Arena.yMax));
 
+        /// <summary>요정이 갈 수 있는 곳 안으로 맞춘다. 요정을 노리는 공격은 이것을 써야 화면 끝까지 닿는다.</summary>
+        public Vector2 ClampToPlayerArea(Vector2 p) => Vector2.Max(PlayerArea.min, Vector2.Min(PlayerArea.max, p));
+
+        /// <summary>요정이 갈 수 있는 곳 중 아무 데나.</summary>
         public Vector2 RandomPoint() => new(
-            Random.Range(Arena.xMin, Arena.xMax),
-            Random.Range(Arena.yMin, Arena.yMax));
+            Random.Range(PlayerArea.xMin, PlayerArea.xMax),
+            Random.Range(PlayerArea.yMin, PlayerArea.yMax));
 
         public Telegraph ShowCircle(Vector2 center, float radius, float duration) =>
             Track(Telegraph.Circle(center, radius, Scaled(duration)));
@@ -150,14 +155,21 @@ namespace Chamshipjo.Boss
 
         public void HitBox(Vector2 center, Vector2 size, float damage, BossPattern source,
             HashSet<IBossHittable> alreadyHit = null, Vector2 knockback = default) =>
-            Apply(Physics2D.OverlapBoxAll(center, Vector2.Max(size - Vector2.one * (HitGrace * 2f), Vector2.one * 0.1f), 0f), center, damage, source, alreadyHit, knockback);
+            Apply(Physics2D.OverlapBoxAll(center, Vector2.Max(size - Vector2.one * (HitGrace * 2f), Vector2.one * 0.1f), 0f), Spine(center, size), damage, source, alreadyHit, knockback);
 
-        /// <summary>범위와 상관없이 요정에게 바로 벌을 준다.</summary>
-        public void HitPlayer(float damage, BossPattern source)
+        // 팔처럼 긴 범위는 한가운데가 아니라 요정 바로 옆에서 때린 것으로 본다.
+        Vector2 Spine(Vector2 center, Vector2 size)
+        {
+            var reach = Vector2.Max(size - Vector2.one * Mathf.Min(size.x, size.y), Vector2.zero) * 0.5f;
+            return Vector2.Max(center - reach, Vector2.Min(center + reach, PlayerPosition));
+        }
+
+        /// <summary>범위와 상관없이 요정에게 바로 벌을 준다. from 은 공격이 온 자리.</summary>
+        public void HitPlayer(float damage, BossPattern source, Vector2 from)
         {
             if (!controller.Player) return;
             var target = controller.Player.GetComponentInParent<IBossHittable>();
-            target?.OnBossHit(new BossHit(PlayerPosition, damage, source));
+            target?.OnBossHit(new BossHit(from, damage, source));
         }
 
         void Apply(Collider2D[] colliders, Vector2 origin, float damage, BossPattern source,

@@ -38,7 +38,7 @@ namespace Chamshipjo.Boss
             var right = ctx.RightHand;
             for (int i = 0; i < count; i++)
             {
-                var center = ctx.ClampToArena(ctx.PlayerPosition);
+                var center = ctx.ClampToPlayerArea(ctx.PlayerPosition);
                 center.x = Mathf.Clamp(center.x, ctx.Arena.xMin + 4f, ctx.Arena.xMax - 4f);
                 float outside = ctx.Arena.width * 0.5f + 8f;
 

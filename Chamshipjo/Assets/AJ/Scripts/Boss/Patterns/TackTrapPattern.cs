@@ -40,7 +40,7 @@ namespace Chamshipjo.Boss
                 var tack = Pushable(ctx, "Tack", start, 0.6f);
                 var view = tack.gameObject.AddComponent<SpriteRenderer>();
                 view.sprite = tackSprite;
-                view.sortingOrder = 24;
+                view.sortingOrder = 44;
                 var drop = WeaponDrop.Create('⊥', ctx.ClampToArena(target + new Vector2(-side * 2.8f, -0.5f)));
                 ctx.Track(drop.gameObject);
 

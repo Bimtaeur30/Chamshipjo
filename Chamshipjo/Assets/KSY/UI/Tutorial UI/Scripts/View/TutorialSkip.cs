@@ -1,11 +1,12 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace KSY.Tutorial
 {
     /// <summary>
-    /// Esc를 누르고 있는 동안에만 왼쪽 위에 뜨는 원형 게이지. 다 차면 건너뛰고, 그 전에 떼면 쏙 사라진다.
+    /// C키를 누르고 있는 동안에만 왼쪽 위에 뜨는 원형 게이지. 다 차면 건너뛰고, 그 전에 떼면 쏙 사라진다.
     /// </summary>
     public sealed class TutorialSkip : MonoBehaviour
     {
@@ -22,7 +23,18 @@ namespace KSY.Tutorial
         float held, closed;
         bool ready, holding;
 
+        /// <summary>게이지가 떠 있는지.</summary>
+        public bool Showing => root.activeSelf;
+
+        /// <summary>누르기 시작한 순간.</summary>
+        public event Action Started;
         public event Action Skipped;
+
+        // 건너뛰는 키. 바꿀 때는 여기와 씬의 Skip/Gauge/Label, Help/Panel/Skip Row의 글자를 함께 고친다.
+        static ButtonControl SkipKey => Keyboard.current?.cKey;
+
+        /// <summary>건너뛰는 데 쓰는 키인지. 이 키로는 대사를 넘기지 않는다.</summary>
+        public static bool Uses(ButtonControl key) => key == SkipKey;
 
         void Awake() => Hide();
 
@@ -43,7 +55,7 @@ namespace KSY.Tutorial
         public void Tick(float deltaTime)
         {
             if (!ready) return;
-            bool pressed = Keyboard.current != null && Keyboard.current.escapeKey.isPressed;
+            bool pressed = SkipKey != null && SkipKey.isPressed;
             if (pressed) Fill(deltaTime);
             else if (root.activeSelf) Close(deltaTime);
             holding = pressed;
@@ -56,6 +68,7 @@ namespace KSY.Tutorial
                 held = 0f;
                 root.SetActive(true);
                 pop.Play();
+                Started?.Invoke();
             }
             held += deltaTime;
             gauge.Show(Mathf.Clamp01(held / holdTime));

@@ -12,9 +12,9 @@ namespace KSY.Tutorial
         [SerializeField, Min(0f)] float returnDelay = 1.5f;
         [Tooltip("이만큼 헛치면 도움말을 바로 보여 준다.")]
         [SerializeField, Min(1)] int missesForHelp = 2;
-        [SerializeField, TextArea] string intro = "깜빡 잠들었네? 지금이야!\n[흰 고리]가 생기면 때리자.";
+        [SerializeField, TextArea] string intro = "깜빡 잠들었네? 지금이야!\n[흰 고리가 생기면 때리자].";
         [SerializeField, TextArea] string hit = "바짝 붙어서 마우스로 겨누고\n[왼쪽 버튼]!";
-        [SerializeField, TextArea] string again = "[때린 방향]으로 밀려나네!\n다른 쪽에서도 쳐 보자.";
+        [SerializeField, TextArea] string again = "[때린 방향으로 밀려나네]!\n다른 쪽에서도 쳐 보자.";
         [SerializeField, TextArea] string missed = "내 주먹은 짧으니까\n연필에 [더 붙어서] 치자.";
 
         [Tooltip("마지막으로 맞고 깼을 때 태준이의 혼잣말.")]
