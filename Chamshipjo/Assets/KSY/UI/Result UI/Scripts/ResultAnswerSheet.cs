@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>성적표의 답안지. 칸을 하나 고르면 체크를 긋고 그 칸의 동작을 실행한다.</summary>
+/// <summary>성적표의 답안지. 칸을 하나 고르면 체크를 긋고 그 칸의 동작을 실행한다. 한 번 고르면 바꿀 수 없다.</summary>
 public class ResultAnswerSheet
 {
     // 다 그은 체크를 보여 주는 시간.
@@ -11,8 +11,6 @@ public class ResultAnswerSheet
     readonly ResultAnswer[] answers;
     readonly ResultSound sound;
     readonly PixelUITimeline timeline;
-
-    Coroutine choosing;
 
     /// <param name="runner">체크를 긋는 코루틴을 돌리는 화면.</param>
     public ResultAnswerSheet(MonoBehaviour runner, ResultAnswer[] answers, ResultSound sound, PixelUITimeline timeline)
@@ -29,7 +27,7 @@ public class ResultAnswerSheet
         }
     }
 
-    /// <summary>체크를 지우고 고를 수 없게 한다.</summary>
+    /// <summary>체크를 지우고 고를 수 없게 한다. 다시 고르게 하려면 이다음에 Open을 부른다.</summary>
     public void Close()
     {
         foreach (ResultAnswer answer in answers)
@@ -47,10 +45,8 @@ public class ResultAnswerSheet
 
     void Choose(ResultAnswer chosen)
     {
-        // 체크하는 동안 다른 칸을 고르면 마지막에 고른 것만 실행한다.
-        if (choosing != null) runner.StopCoroutine(choosing);
-        foreach (ResultAnswer answer in answers) answer.ClearCheck();
-        choosing = runner.StartCoroutine(CheckAndRun(chosen));
+        foreach (ResultAnswer answer in answers) answer.Lock(answer == chosen);
+        runner.StartCoroutine(CheckAndRun(chosen));
     }
 
     IEnumerator CheckAndRun(ResultAnswer chosen)
