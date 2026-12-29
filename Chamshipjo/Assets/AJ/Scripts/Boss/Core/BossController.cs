@@ -44,6 +44,9 @@ namespace Chamshipjo.Boss
         public HandActor RightHand => rightHand;
         public Transform Player { get => player; set => player = value; }
         public Rect Arena => new(arena.position + Offset, arena.size);
+        /// <summary>요정이 다닐 수 있는 범위. 화면이 책상 영역보다 넓게 보이면 그만큼 넓다. 정해 주지 않으면 책상 영역과 같다.</summary>
+        public Rect PlayerArea { get => playerArea ?? Arena; set => playerArea = value; }
+        Rect? playerArea;
         /// <summary>책상 영역이 처음 자리에서 옮겨진 거리.</summary>
         public Vector2 Offset { get; private set; }
 
@@ -52,6 +55,7 @@ namespace Chamshipjo.Boss
         {
             StopPhase();
             Offset = offset;
+            playerArea = null;
             leftHand.Offset = offset;
             rightHand.Offset = offset;
             leftHand.ResetToHome();

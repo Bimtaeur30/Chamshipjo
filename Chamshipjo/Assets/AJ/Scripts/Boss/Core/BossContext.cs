@@ -17,6 +17,7 @@ namespace Chamshipjo.Boss
         public HandActor LeftHand => controller.LeftHand;
         public HandActor RightHand => controller.RightHand;
         public Rect Arena => controller.Arena;
+        public Rect PlayerArea => controller.PlayerArea;
         public Vector2 Offset => controller.Offset;
         public int Round { get; set; } = 1;
 
@@ -98,9 +99,13 @@ namespace Chamshipjo.Boss
             Mathf.Clamp(p.x, Arena.xMin, Arena.xMax),
             Mathf.Clamp(p.y, Arena.yMin, Arena.yMax));
 
+        /// <summary>요정이 갈 수 있는 곳 안으로 맞춘다. 요정을 노리는 공격은 이것을 써야 화면 끝까지 닿는다.</summary>
+        public Vector2 ClampToPlayerArea(Vector2 p) => Vector2.Max(PlayerArea.min, Vector2.Min(PlayerArea.max, p));
+
+        /// <summary>요정이 갈 수 있는 곳 중 아무 데나.</summary>
         public Vector2 RandomPoint() => new(
-            Random.Range(Arena.xMin, Arena.xMax),
-            Random.Range(Arena.yMin, Arena.yMax));
+            Random.Range(PlayerArea.xMin, PlayerArea.xMax),
+            Random.Range(PlayerArea.yMin, PlayerArea.yMax));
 
         public Telegraph ShowCircle(Vector2 center, float radius, float duration) =>
             Track(Telegraph.Circle(center, radius, Scaled(duration)));

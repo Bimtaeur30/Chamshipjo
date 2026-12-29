@@ -22,7 +22,7 @@ namespace Chamshipjo.Boss
 
         protected override IEnumerator Strike(BossContext ctx)
         {
-            var target = ctx.ClampToArena(ctx.PlayerPosition);
+            var target = ctx.ClampToPlayerArea(ctx.PlayerPosition);
             if (ctx.DirectPalm)
             {
                 // 원이 더 크고 손이 미리 보이지 않으니 피할 시간을 조금 더 준다.

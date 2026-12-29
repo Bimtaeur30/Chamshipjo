@@ -79,7 +79,7 @@ namespace KSY.Tutorial
         /// <summary>모든 X표를 없던 것으로 한다.</summary>
         public void OpenAll()
         {
-            foreach (BossChoice proxy in proxies) proxy.Crossed = proxy.Marked = false;
+            foreach (BossChoice proxy in proxies) proxy.Crossed = false;
         }
 
         public Spot SpotAt(Vector2 point)

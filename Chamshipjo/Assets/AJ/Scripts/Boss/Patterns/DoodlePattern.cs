@@ -38,7 +38,7 @@ namespace Chamshipjo.Boss
         protected override IEnumerator Telegraph(BossContext ctx)
         {
             paths.Clear();
-            tear = PaperTear.Create(ctx.Arena, tearMaterial);
+            tear = PaperTear.Create(ctx.PlayerArea, tearMaterial);
             fx = DoodleFx.Create(effectMaterial, ctx.Vfx ? ctx.Vfx.Particles : null);
             ctx.Track(tear.gameObject);
             ctx.Track(fx.gameObject);
@@ -56,7 +56,7 @@ namespace Chamshipjo.Boss
                 // 첫 번째는 요정 위, 다음은 그 옆
                 var through = ctx.PlayerPosition;
                 if (i > 0) through += Random.insideUnitCircle;
-                var path = DoodlePath.Create(NextShape(), through, ctx.Arena);
+                var path = DoodlePath.Create(NextShape(), through, ctx.PlayerArea);
                 paths.Add(path);
 
                 var warning = DoodleWarning.Create(path, WarnRadius, ctx.Scaled(warnTime));

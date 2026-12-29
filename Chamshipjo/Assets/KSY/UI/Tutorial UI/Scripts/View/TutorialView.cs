@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace KSY.Tutorial
 {
@@ -12,6 +13,7 @@ namespace KSY.Tutorial
         [SerializeField] TutorialHints hints;
         [SerializeField] TutorialThumbUp thumb;
         [SerializeField] TutorialSkip skip;
+        [SerializeField] TutorialHelp help;
         [SerializeField] TutorialEnding ending;
         [SerializeField] TutorialSound sound;
 
@@ -42,8 +44,11 @@ namespace KSY.Tutorial
 
         void Awake()
         {
-            ending.Setup(sound);
+            ending.Setup();
             bubble.Popped += sound.Bubble;
+            dialogue.Opened += sound.Talk;
+            dialogue.Stamped += sound.Stamp;
+            skip.Started += sound.Hold;
         }
 
         /// <param name="fairy">대화 상자가 가리지 말아야 할 요정.</param>
@@ -57,6 +62,7 @@ namespace KSY.Tutorial
             thumb.Hide();
             ending.Hide();
             skip.Restart();
+            help.Show();
             caption.Hide();
             curtain.Hide();
             dialogue.Hide();
@@ -71,8 +77,8 @@ namespace KSY.Tutorial
             quest.Tick(delta);
             hints.Tick(delta);
             thumb.Tick(delta);
-            ending.Tick(delta);
             skip.Tick(Time.unscaledDeltaTime);
+            help.Tick(delta, skip.Showing);
         }
 
         /// <summary>새 단계의 할 일을 띄운다.</summary>
@@ -82,10 +88,10 @@ namespace KSY.Tutorial
             quest.Open(title, tasks, goalCount);
         }
 
-        /// <summary>요정의 말을 대화 상자로 차례로 들려준다. 마우스를 눌러야 넘어간다.</summary>
+        /// <summary>요정의 말을 대화 상자로 차례로 들려준다. 클릭하거나 아무 키나 눌러야 넘어간다.</summary>
         public IEnumerator Tell(params string[] lines) => Explain(TutorialSpot.None, lines);
 
-        /// <summary>봐야 할 곳을 짚으며 요정이 차례로 설명한다. 마우스를 눌러야 넘어간다.</summary>
+        /// <summary>봐야 할 곳을 짚으며 요정이 차례로 설명한다. 클릭하거나 아무 키나 눌러야 넘어간다.</summary>
         public IEnumerator Explain(TutorialSpot spot, params string[] lines)
         {
             hints.Drop();
@@ -98,14 +104,14 @@ namespace KSY.Tutorial
             for (int i = 0; i < lines.Length; i++)
             {
                 dialogue.Ask(lines[i], spot);
-                yield return WaitClick(i == 0 ? FirstGuard : NextGuard, () => dialogue.Finished, dialogue.Finish);
+                yield return WaitPress(i == 0 ? FirstGuard : NextGuard, () => dialogue.Finished, dialogue.Finish);
             }
             spotlight.Hide();
             dialogue.Close();
             while (dialogue.Busy) yield return null;
         }
 
-        /// <summary>태준이의 말을 말풍선으로 들려준다. 마우스를 눌러야 넘어간다.</summary>
+        /// <summary>태준이의 말을 말풍선으로 들려준다. 클릭하거나 아무 키나 눌러야 넘어간다.</summary>
         public IEnumerator Listen(string text)
         {
             if (string.IsNullOrEmpty(text)) yield break;
@@ -113,22 +119,37 @@ namespace KSY.Tutorial
             dialogue.Close();
             while (bubble.Busy || dialogue.Busy) yield return null;
             bubble.Hold(text);
-            yield return WaitClick(FirstGuard, () => bubble.Finished, bubble.Finish);
+            yield return WaitPress(FirstGuard, () => bubble.Finished, bubble.Finish);
             bubble.Release();
             yield return WaitMurmur();
         }
 
         // 저절로 넘어가지 않는다. 글이 나오는 중에 누르면 먼저 글을 다 보여 주고, 다 나온 뒤에 누르면 넘어간다.
-        IEnumerator WaitClick(float guard, Func<bool> finished, Action finish)
+        IEnumerator WaitPress(float guard, Func<bool> finished, Action finish)
         {
             for (float time = 0f; ; time += Time.unscaledDeltaTime)
             {
+                help.Talk();
                 yield return null;
-                if (time < guard || Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) continue;
+                if (time < guard || !Pressed()) continue;
                 if (finished()) break;
                 finish();
             }
             sound.Press();
+        }
+
+        // 마우스 왼쪽 버튼이나 아무 키. 누르고 있던 키는 세지 않고, 건너뛰는 키는 뺀다.
+        static bool Pressed()
+        {
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
+            if (Keyboard.current == null) return false;
+            foreach (KeyControl key in Keyboard.current.allKeys)
+            {
+                // 진짜 키가 아닌 것(한글 입력 상태)도 이 목록에 들어 있다.
+                if (key.synthetic || TutorialSkip.Uses(key)) continue;
+                if (key.wasPressedThisFrame) return true;
+            }
+            return false;
         }
 
         /// <summary>게임 중에 띄운 혼잣말이 들어갈 때까지 기다린다.</summary>
@@ -205,6 +226,7 @@ namespace KSY.Tutorial
             hints.Drop();
             thumb.Hide();
             skip.Hide();
+            help.Hide();
             caption.Hide();
             curtain.Hide();
             dialogue.Hide();

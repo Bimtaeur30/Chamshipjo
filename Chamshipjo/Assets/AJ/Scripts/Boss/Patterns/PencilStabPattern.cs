@@ -82,7 +82,7 @@ namespace Chamshipjo.Boss
         IEnumerator Stab(BossContext ctx, float hitRadius, float warn, float height)
         {
             var hand = ctx.RightHand;
-            var target = aimAtPlayer ? ctx.ClampToArena(ctx.PlayerPosition) : ctx.RandomPoint();
+            var target = aimAtPlayer ? ctx.ClampToPlayerArea(ctx.PlayerPosition) : ctx.RandomPoint();
             ctx.ShowCircle(target, hitRadius, warn + stabTime);
             if (ctx.DirectPalm)
             {
@@ -147,7 +147,7 @@ namespace Chamshipjo.Boss
                 if (released && !Near(position, released)) released = null;
                 if (sliding > 0f && !caught)
                 {
-                    var near = choices.FirstOrDefault(c => !c.Ruled && c != released && Near(position, c));
+                    var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
                     if (near)
                     {
                         caught = near;

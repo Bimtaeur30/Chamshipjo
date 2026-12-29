@@ -10,10 +10,10 @@ namespace KSY.Tutorial
         protected const string ChooseAttack = "PencilChoose_Calm";
 
         [Header("연필이 있는 곳에 따라")]
-        [SerializeField, TextArea] string inWrong = "앗, [틀린 답]으로 간다!\n연필을 쳐내자.";
+        [SerializeField, TextArea] string inWrong = "앗, 틀린 답으로 간다!\n연필을 쳐내자.";
         [SerializeField, TextArea] string inCorrect = "좋아! [3초]만 지키자.";
         [SerializeField, TextArea] string leftCorrect = "다시 넣자!\n원 가까이 밀면 걸려서 멈춰.";
-        [SerializeField, TextArea] string wrongStopped = "휴, [틀린 답]이 될 뻔했어!\n다시 해 보자.";
+        [SerializeField, TextArea] string wrongStopped = "휴, 틀린 답이 될 뻔했어!\n다시 해 보자.";
         [Tooltip("연필이 스쳐 지나갈 때 글이 깜빡이지 않게, 이만큼 머문 뒤에 바꾼다.")]
         [SerializeField, Min(0f)] float settleTime = 0.2f;
         [Tooltip("정답 원에서 벗어났을 때 기다리는 시간. 바로 다시 들어오면 글을 바꾸지 않는다.")]

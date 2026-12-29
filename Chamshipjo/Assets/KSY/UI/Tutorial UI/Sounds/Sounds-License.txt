@@ -1,0 +1,23 @@
+튜토리얼 효과음의 출처
+
+모두 실제 녹음을 자르고 겹쳐서 만들었다. 두 곳 모두 CC0 1.0이라 상업 게임에도 무료로 쓸 수 있고, 이름을 밝히지 않아도 된다.
+
+1. Kenney (www.kenney.nl)                    RPG Audio, Casino Audio, Impact Sounds
+2. Ben Burnes (abstractionmusic.com)         Books, Paper, Writing / Organic Wooshes / Pill Bottles / Toolbox Rummaging
+
+쓰는 곳과 원래 녹음
+BoardIn      할 일 판이 뜰 때. Kenney Casino Audio의 cardSlide4
+TalkOpen1    요정의 대화 상자가 뜰 때. Kenney Casino Audio의 cardSlide6
+TalkOpen2    요정의 대화 상자가 뜰 때. Kenney Casino Audio의 cardPlace1
+PageFlick1   대화를 넘길 때. Kenney RPG Audio의 bookFlip3
+PageFlick2   대화를 넘길 때. Kenney RPG Audio의 bookFlip2
+Stamp1       강조한 글자가 찍힐 때. Ben Burnes의 Softcover Taps 1, Kenney Impact Sounds의 impactWood_light
+Count        할 일을 하나 해냈을 때. Kenney Impact Sounds의 impactWood_light, Ben Burnes의 Softcover Taps 3
+Shake        다시 해 보라며 상자가 고개를 저을 때. Kenney RPG Audio의 cloth4
+BubblePop    태준이의 말풍선이 뜰 때. Ben Burnes의 Bottle Pop 2
+LampSwitch   스탠드를 켜고 끌 때. Ben Burnes의 Flashlight Clicky 1
+CircleLine   봐야 할 곳에 동그라미를 그을 때. Ben Burnes의 Pen Cap Lines 1
+CheckDown    체크를 내려 그을 때. Ben Burnes의 Fine Felt Tip Lines
+CheckUp      체크를 올려 그을 때. Ben Burnes의 Fine Felt Tip Lines
+ThumbUp      따봉이 튀어나올 때. Ben Burnes의 Swish 1, Bottle Pop 1
+PencilClick  C를 누르기 시작할 때. Ben Burnes의 Mech Pencil Click 1

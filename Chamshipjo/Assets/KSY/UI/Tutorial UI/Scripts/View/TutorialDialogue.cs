@@ -1,10 +1,11 @@
+using System;
 using UnityEngine;
 
 namespace KSY.Tutorial
 {
     /// <summary>
     /// 요정이 말하는 대화 상자. 컷 씬의 것과 같은 모양으로, 왼쪽에 기울어진 사진이 있고 그 옆에 이름과 말이 있다.
-    /// 눌러서 넘기는 말이면 다 나온 뒤에 오른쪽 아래에 화살표가 뜬다. 그 뒤에는 화살표만 움직인다.
+    /// 눌러서 넘기는 말이면 다 나온 뒤에 오른쪽 아래에 화살표가 뜬다. 그 뒤에는 화살표와 강조한 말만 움직인다.
     /// 짚어 줄 곳이나 요정이 아래쪽에 있으면 위쪽에 뜬다.
     /// </summary>
     public sealed class TutorialDialogue : MonoBehaviour
@@ -48,6 +49,15 @@ namespace KSY.Tutorial
         /// <summary>말이 다 나왔는지.</summary>
         public bool Finished => message.Finished;
 
+        /// <summary>상자가 튀어나온 순간. 떠 있는 채로 말만 바뀔 때는 부르지 않는다.</summary>
+        public event Action Opened;
+        /// <summary>강조한 글자가 찍힌 순간.</summary>
+        public event Action Stamped
+        {
+            add => message.Stamped += value;
+            remove => message.Stamped -= value;
+        }
+
         void Awake()
         {
             body = (RectTransform)root.transform;
@@ -60,18 +70,20 @@ namespace KSY.Tutorial
 
         /// <summary>눌러서 넘기는 말. Close를 부를 때까지 사라지지 않는다.</summary>
         /// <param name="spot">같이 짚어 주는 곳. 이곳을 덜 가리는 높이에 뜬다.</param>
-        public void Ask(string text, TutorialSpot spot) => Show(text, spot, true);
+        public void Ask(string text, TutorialSpot spot) => Show(text, Free(spot, TutorialSpot.None), true);
 
         /// <summary>게임을 하는 동안 지나가듯 띄우는 말. 요정도 가리지 않는 높이에 뜬다.</summary>
-        public void Pass(string text, TutorialSpot spot) => Show(text, spot, false);
+        public void Pass(string text, TutorialSpot spot) => Show(text, Free(spot, Fairy), false);
+
+        /// <summary>옆에 고를 것을 함께 보여 주는 말. 눌러도 넘어가지 않으므로 화살표가 없다.</summary>
+        public void Offer(string text) => Show(text, home, false);
 
         /// <summary>고개를 젓듯 흔들린다.</summary>
         public void Shake() => box.Kick(tilt: 1.6f);
 
-        void Show(string text, TutorialSpot spot, bool ask)
+        void Show(string text, Vector2 place, bool ask)
         {
             asking = ask;
-            Vector2 place = Free(spot, ask ? TutorialSpot.None : Fairy);
             bool opening = !Busy || closing || body.anchoredPosition != place;
             root.SetActive(true);
             closing = false;
@@ -88,6 +100,7 @@ namespace KSY.Tutorial
             photo.Kick(hop: opening ? 0f : -0.9f);
             message.Play(text);
             arrow.Hide();
+            if (opening) Opened?.Invoke();
         }
 
         /// <summary>남은 글자를 한꺼번에 보여 준다.</summary>

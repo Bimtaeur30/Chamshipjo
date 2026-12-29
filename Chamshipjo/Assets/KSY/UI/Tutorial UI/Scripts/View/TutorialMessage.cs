@@ -12,7 +12,12 @@ namespace KSY.Tutorial
         [SerializeField] float singleLineDrop = 6f;
         [Tooltip("[ ] 로 감싼 말의 색.")]
         [SerializeField] Color32 accent = new Color32(200, 40, 60, 255);
+        [Tooltip("[ ] 로 감싼 말이 찍히거나 튀는 순간에 반짝이는 색.")]
+        [SerializeField] Color32 accentFlash = new Color32(255, 150, 40, 255);
         [SerializeField] float pixelSize = 4f;
+
+        /// <summary>강조한 글자가 찍힌 순간. 여러 글자가 한꺼번에 찍히면 한 번만 부른다.</summary>
+        public event Action Stamped;
 
         RectTransform body;
         Vector2 home;
@@ -21,6 +26,7 @@ namespace KSY.Tutorial
         {
             body = (RectTransform)transform;
             home = body.anchoredPosition;
+            foreach (TutorialTyping line in lines) line.AccentFlash = accentFlash;
         }
 
         public void Play(string text)
@@ -33,7 +39,7 @@ namespace KSY.Tutorial
             {
                 string part = i < parts.Length ? parts[i] : string.Empty;
                 lines[i].Play(Paint(part), delay);
-                delay += part.Length * lines[i].Delay;
+                delay += lines[i].Length;
             }
         }
 
@@ -48,7 +54,9 @@ namespace KSY.Tutorial
 
         public void Tick(float deltaTime)
         {
-            foreach (TutorialTyping line in lines) line.Tick(deltaTime);
+            bool stamped = false;
+            foreach (TutorialTyping line in lines) stamped |= line.Tick(deltaTime);
+            if (stamped) Stamped?.Invoke();
         }
 
         string Paint(string part) => part
