@@ -138,7 +138,7 @@ namespace Chamshipjo.Game
             if (!sheet.IsRunning) { countdown.Show(0, default); return; }
             var choices = sheet.CurrentBlock.Choices;
             for (int i = 0; i < proxies.Count && i < choices.Count; i++)
-                if (proxies[i].gameObject.activeSelf && proxies[i].Crossed) choices[i].ResetHold();
+                if (proxies[i].gameObject.activeSelf && proxies[i].Ruled) choices[i].ResetHold();
             if (boss.Killer && boss.Killer.Running) ShowKillerProgress(choices);
             else ShowCountdown(choices);
         }
@@ -167,7 +167,7 @@ namespace Chamshipjo.Game
             if (progress > 0f && !boss.Browsing)
                 for (int i = 0; i < proxies.Count && i < choices.Count; i++)
                 {
-                    if (proxies[i].Crossed || !choices[i].Contains(sheet.PencilTip.position)) continue;
+                    if (proxies[i].Ruled || !choices[i].Contains(sheet.PencilTip.position)) continue;
                     int number = Mathf.Clamp(Mathf.CeilToInt((1f - progress) * 3f), 1, 3);
                     countdown.Show(number, choices[i].Center + Vector2.up * (choiceRadius + 0.55f));
                     return;

@@ -28,10 +28,12 @@ namespace Chamshipjo.Boss
         public bool StudentPick { get; private set; }
         /// <summary>학생이 X표를 친 선택지. 다음 문제로 넘어갈 때까지 다시 체크할 수 없다.</summary>
         public bool Crossed { get; set; }
-        /// <summary>빨간 색연필로 X가 다 그어진 선택지. 자국만 남고 답으로는 계속 고를 수 있다.</summary>
+        /// <summary>빨간 색연필로 X가 다 그어진 선택지. 오답이면 더는 고를 수 없고, 정답이면 요정이 계속 밀어 넣을 수 있다.</summary>
         public bool Marked { get; set; }
+        /// <summary>X가 쳐져서 답으로 찍을 수 없는지. 정답은 색연필 X가 있어도 찍을 수 있다 (못 찍으면 문제를 풀 수 없다).</summary>
+        public bool Ruled => Crossed || (Marked && !correct);
         /// <summary>학생이 고를 수 있는 오답인지.</summary>
-        public bool OpenWrong => !correct && !Crossed;
+        public bool OpenWrong => !correct && !Ruled;
 
         /// <summary>실행 중에 외부 시험지의 선택지에 맞출 때 쓴다.</summary>
         public void Configure(int newNumber, float newRadius, bool isCorrect, bool isStudentPick)
@@ -60,7 +62,7 @@ namespace Chamshipjo.Boss
             ResetVisual();
         }
 
-        public bool Contains(Vector2 point) => !Crossed && Vector2.Distance(point, Position) <= radius;
+        public bool Contains(Vector2 point) => !Ruled && Vector2.Distance(point, Position) <= radius;
 
         /// <summary>학생이 "이게 정답이다!" 하는 중.</summary>
         public void SetConvinced(bool value)

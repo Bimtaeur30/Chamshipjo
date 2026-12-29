@@ -16,6 +16,10 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("손이 화면 밖으로 나가거나 들어오는 시간(초)")] float fetchTime = 0.35f;
         [SerializeField, Tooltip("화면 밖으로 치는 거리 (화면 가운데에서 아래로)")] float fetchDepth = 7f;
 
+        [SerializeField, Tooltip("색연필만 하얗게 칠한 그림. 꺼낸 순간 번쩍인다")] Sprite pencilFlash;
+        [SerializeField, Min(0f), Tooltip("바뀐 색연필을 번쩍 들어 보이는 시간(초)")] float showTime = 1f;
+        [SerializeField, Tooltip("색연필을 꺼내 들며 하는 말. 비우면 안 한다")] string fetchLine = "틀린 건 X 쳐야겠다!";
+
         [Header("X표")]
         [SerializeField] float approachSpeed = 7f;
         [SerializeField, Tooltip("X를 다 긋는 데 걸리는 시간. 길수록 막기 쉽다")] float drawTime = 1.1f;
@@ -30,7 +34,7 @@ namespace Chamshipjo.Boss
         public override bool CanRun(BossContext ctx) =>
             // X를 칠 오답이 두 개 이상 있을 때만 나온다.
             base.CanRun(ctx) && !Full(FindObjectsByType<AnswerChoice>()) &&
-            FindObjectsByType<AnswerChoice>().Count(c => c.OpenWrong && !c.Marked) >= 2 &&
+            FindObjectsByType<AnswerChoice>().Count(c => c.OpenWrong) >= 2 &&
             FindObjectsByType<AnswerChoice>().Any(c => c.Correct && !c.Crossed && !c.Marked);
 
         bool Full(AnswerChoice[] all) => all.Count(c => c.Marked) >= maxMarks;
@@ -40,9 +44,32 @@ namespace Chamshipjo.Boss
             PrepareChoices();
             // 노란 연필을 들고 나갔다가 빨간 색연필을 가져온다.
             yield return Fetch(ctx, HandPose.RedPencil, ctx.Arena.center);
-            if (ctx.Vfx) ctx.Vfx.RedBurst(ctx.RightHand.Position);
+            yield return ShowOff(ctx);
+        }
+
+        /// <summary>펜이 빨간색으로 바뀐 것을 알아채게 번쩍 들어 보인다.</summary>
+        IEnumerator ShowOff(BossContext ctx)
+        {
+            var hand = ctx.RightHand;
+            var at = hand.Position;
+            const float rise = 0.14f, down = 0.25f;
+            if (ctx.Vfx) ctx.Vfx.RedPowder(at + new Vector2(1.1f, 0.5f));    // 색연필 몸통 자리
             ctx.Shake(0.45f);
-            yield return ctx.Wait(0.3f);
+            ctx.Say(fetchLine);
+            float duration = ctx.Scaled(showTime);
+            for (float t = 0f; t < duration; t += Time.deltaTime)
+            {
+                float k = t / duration;
+                float height = k < rise ? Mathf.Sin(k / rise * Mathf.PI * 0.5f)
+                    : k > 1f - down ? Mathf.SmoothStep(1f, 0f, (k - 1f + down) / down) : 1f;
+                hand.Cover(k < 0.06f || (k > 0.12f && k < 0.18f) ? pencilFlash : null);
+                hand.Jitter = k < 0.6f ? Random.insideUnitCircle * 0.05f : Vector2.zero;
+                hand.Place(at, height);
+                yield return null;
+            }
+            hand.Cover(null);
+            hand.Jitter = Vector2.zero;
+            hand.Place(at, 0f);
         }
 
         protected override IEnumerator Strike(BossContext ctx)
@@ -58,6 +85,8 @@ namespace Chamshipjo.Boss
             foreach (var target in targets)
             {
                 if (Full(Choices)) break;
+                // 나중에 학생이 고를 오답 하나는 남겨 둔다.
+                if (!target.Correct && Choices.Count(c => c.OpenWrong) <= 1) continue;
                 yield return Cross(ctx, tip, target);
             }
 

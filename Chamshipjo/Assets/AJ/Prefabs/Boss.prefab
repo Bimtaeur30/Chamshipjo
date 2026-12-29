@@ -260,11 +260,14 @@ MonoBehaviour:
   annoyancePerHit: 15
   fetchTime: 0.35
   fetchDepth: 7
+  pencilFlash: {fileID: 21300000, guid: 260597bf3cb424e41abbba7c902e240c, type: 3}
+  showTime: 1
   approachSpeed: 7
   drawTime: 1.1
   maxMarks: 4
   giveUpScale: 1.5
   pushScale: 2
+  crossedLine: "{0}\uBC88\uC740 \uC808\uB300 \uB2F5\uC774 \uC544\uB2C8\uC57C!"
 --- !u!1 &850097777725163308
 GameObject:
   m_ObjectHideFlags: 0
@@ -460,6 +463,8 @@ MonoBehaviour:
   spitTime: 0.75
   spitRadius: 1
   gummedTime: 1.2
+  spitLine: "\uC774\uAC70\uB098 \uBA39\uC5B4\uB77C!"
+  spitLineLead: 0.6
   pushTime: 3
   tries: 3
   distance: {x: 3.2, y: 4.4}
@@ -2008,6 +2013,8 @@ MonoBehaviour:
   spitTime: 0.75
   spitRadius: 1
   gummedTime: 1.2
+  spitLine: "\uC774\uAC70\uB098 \uBA39\uC5B4\uB77C!"
+  spitLineLead: 0.6
   pushTime: 3
   tries: 3
   distance: {x: 3.2, y: 4.4}
@@ -2286,6 +2293,8 @@ MonoBehaviour:
   spitTime: 0.75
   spitRadius: 1
   gummedTime: 1.2
+  spitLine: "\uC774\uAC70\uB098 \uBA39\uC5B4\uB77C!"
+  spitLineLead: 0.6
   pushTime: 4.5
   tries: 3
   distance: {x: 3.2, y: 4.4}
@@ -2346,6 +2355,7 @@ MonoBehaviour:
   damage: 1
   shake: 0.3
   scribbles: 2
+  shapes: 000000000100000002000000030000000400000005000000i
   drawSpeed: 15
   warnTime: 1
   tipRadius: 0.6

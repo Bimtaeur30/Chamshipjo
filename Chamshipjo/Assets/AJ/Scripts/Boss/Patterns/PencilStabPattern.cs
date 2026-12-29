@@ -147,7 +147,7 @@ namespace Chamshipjo.Boss
                 if (released && !Near(position, released)) released = null;
                 if (sliding > 0f && !caught)
                 {
-                    var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
+                    var near = choices.FirstOrDefault(c => !c.Ruled && c != released && Near(position, c));
                     if (near)
                     {
                         caught = near;

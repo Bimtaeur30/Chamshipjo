@@ -38,6 +38,9 @@ namespace Chamshipjo.Boss
         [SerializeField, Min(1), Tooltip("정한 답에서 이만큼 밀려나면 다른 답을 고른다")] int doubtAfter = 2;
         [SerializeField, Min(0f), Tooltip("\"이게 아닌가?\" 하고 멈칫하는 시간(초)")] float doubtTime = 0.7f;
 
+        [Header("대사")]
+        [SerializeField, Tooltip("답을 정한 순간 이 중 하나를 말한다. 비우면 안 한다")] string[] decideLines = { "이거다!", "답은 이거야!", "오, 이거네!" };
+
         [Header("진행")]
         [SerializeField] float confirmTime = 3f;
         [SerializeField] float duration = 10f;
@@ -111,6 +114,7 @@ namespace Chamshipjo.Boss
             AnswerChoice holding = null;
             // "이거다" 하고 정한 선택지. 정하고 나면 확정될 때까지 그만두지 않는다.
             AnswerChoice decided = null;
+            AnswerChoice announced = null;    // "이거다!" 하고 이미 말한 답
             AnswerChoice leaving = null;      // 방금 쳐서 벗어나는 중인 정한 답
             int pushedAway = 0;
             float doubting = 0f;
@@ -164,7 +168,7 @@ namespace Chamshipjo.Boss
                 if (released && !Near(position, released)) released = null;
                 if (sliding > 0f && !caught)
                 {
-                    var near = choices.FirstOrDefault(c => !c.Crossed && c != released && Near(position, c));
+                    var near = choices.FirstOrDefault(c => !c.Ruled && c != released && Near(position, c));
                     if (near)
                     {
                         caught = near;
@@ -184,6 +188,12 @@ namespace Chamshipjo.Boss
                     if (!Near(position, caught)) caught = null;
                 }
                 hand.Place(position, 0f);
+                // 정한 답에 연필이 닿는 순간 한 번만 말한다. 마음을 바꾸면 새 답에서 다시 말한다.
+                if (CanConfirm && decided && announced != decided && Highlighted == decided && Arrived(position, decided))
+                {
+                    announced = decided;
+                    if (decideLines.Length > 0) ctx.Say(decideLines[Random.Range(0, decideLines.Length)]);
+                }
                 OnTick(ctx, position, Time.deltaTime);
                 // 연필이 다른 원에 올라가 있는 동안에는 "이거다" 표시를 숨긴다.
                 foreach (var c in choices) c.SetConvinced(c == Highlighted && (!holding || holding == c));
