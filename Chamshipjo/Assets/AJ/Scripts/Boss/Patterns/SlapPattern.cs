@@ -38,10 +38,12 @@ namespace Chamshipjo.Boss
                 }
                 ctx.ShowCircle(target, radius, warnTime + slamTime);
                 Palm.WarnArm(ctx, target, warnTime + slamTime);
+                ctx.PlayBefore(BossSound.HandRaise, ctx.Scaled(warnTime + slamTime));
                 yield return hand.MoveTo(target, 1f, ctx.Scaled(warnTime));
                 yield return hand.MoveTo(target, 0f, ctx.Scaled(slamTime));
                 ctx.HitCircle(target, radius, damage, this);
                 Palm.StrikeArm(ctx, this, target, damage);
+                ctx.Play(BossSound.HandSlam);
                 ctx.Shake(shake);
                 ctx.SlapEffect(target, 1f, true);
                 yield return ctx.Wait(holdTime);

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace KTJ
 {
-    // Three puffs can overlap at 0.18–0.19 s intervals with a 0.4 s lifetime.
+    // At double walk speed, footsteps are 0.09–0.095 s apart and last 0.4 s.
     internal sealed class StepDust
     {
         const int Frames = 12;
@@ -10,7 +10,7 @@ namespace KTJ
         const float ForwardOffset = .24f;
         readonly Sprite[] sheet;
         readonly System.Random random = new();
-        readonly Puff[] pool = new Puff[3];
+        readonly Puff[] pool = new Puff[5];
         int next, last = -1;
 
         sealed class Puff

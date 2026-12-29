@@ -63,6 +63,7 @@ namespace Chamshipjo.Boss
             float previousX = startX, nextScrap = 0f;
             var previousTear = new Vector2(startX, laneY);
             ctx.Shake(shake);
+            ctx.Play(BossSound.SweepRip);
             for (float t = 0f; previousX < endX; )
             {
                 t += Time.deltaTime;
@@ -162,6 +163,7 @@ namespace Chamshipjo.Boss
             Destroy(tear.gameObject);
             tear = null;
             ctx.Shake(0.7f);
+            ctx.Play(BossSound.PatchDrop);
             if (ctx.Vfx) ctx.Vfx.Thud(center, 1f);
             yield return ctx.Wait(0.15f);
             yield return hand.ReturnHome(ctx.Scaled(0.3f));
@@ -184,6 +186,7 @@ namespace Chamshipjo.Boss
             ctx.HitCircle(position, tapeRadius, damage, this);
             Palm.StrikeArm(ctx, this, position, damage);
             ctx.Shake(0.6f);
+            ctx.Play(BossSound.TapeStick);
             if (ctx.Vfx) ctx.Vfx.Thud(position, 0.6f);
             yield return ctx.Wait(0.12f);
         }

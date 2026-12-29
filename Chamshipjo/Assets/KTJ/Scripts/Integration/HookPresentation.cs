@@ -10,15 +10,18 @@ namespace KTJ
     {
         readonly List<Object> assets = new();
         readonly Transform root;
-        readonly SpriteRenderer ring, halo, prompt, bar, needle, dim;
+        readonly SpriteRenderer bubble, halo, prompt, bar, needle, dim;
         SpriteRenderer arrow, spotlight;
         readonly SpriteRenderer[] pips = new SpriteRenderer[3];
         readonly Transform slip;
         readonly SpriteRenderer keyFill, check;
         readonly SpriteRenderer[] flecks = new SpriteRenderer[8];
-        float nearSince, pressTime, pressCursor;
+        readonly Sprite[] bubbleFrames = new Sprite[13];
+        readonly TextMeshPro space;
+        float expansion, dodge, pressTime, pressCursor;
         bool missed;
         readonly SpriteRenderer wave;
+        readonly SpriteRenderer inkPool, inkThread;
         readonly SpriteRenderer[] sparks = new SpriteRenderer[20];
         readonly TextMeshPro key, hint, glyph, margin, title;
         readonly SpriteRenderer flash, seal;
@@ -31,6 +34,7 @@ namespace KTJ
         float displayAngle;
         readonly Color dark = new Color32(43, 31, 47, 255);
         static readonly Color Gold = new Color32(255, 195, 42, 255);
+        internal static readonly Color FairyWing = new Color32(139, 216, 172, 255);
         static readonly Color Coral = new Color32(255, 79, 48, 255);
         const float Unit = .04f;
         const float PaperPixel = .016f;
@@ -42,13 +46,14 @@ namespace KTJ
         {
             root = new GameObject("Symbol extraction").transform;
             root.SetParent(parent, false);
-            ring = Pixels("Extract marker", 34, 34, 39, (x,y) =>
-            {
-                float r = Sqrt(x*x+y*y);
-                float gap = Min(Abs(x), Abs(y));
-                if (gap < 2 || r < 11 || r > 16) return Color.clear;
-                return gap < 3 || r < 12 || r > 15 ? dark : Color.white;
-            });
+            bubble = new GameObject("Weapon bubble").AddComponent<SpriteRenderer>();
+            bubble.transform.SetParent(root,false);
+            bubble.sortingOrder = 79;
+            for (int i=0; i<bubbleFrames.Length; i++) bubbleFrames[i] = BubbleFrame(i*4);
+            space = PaperText("SPACE",font);
+            space.transform.SetParent(bubble.transform,false);
+            space.fontSize = 4.1f;
+            space.color = dark;
             dim = Pixels("Spotlight backdrop", 2, 2, 29, (x,y) => Color.white);
             dim.transform.localScale = Vector3.one * 600;
             halo = Pixels("Sunburst", 78, 78, 30, (x,y) =>
@@ -61,23 +66,31 @@ namespace KTJ
             });
             prompt = PaperStrip(PromptWidth);
             bar = PaperStrip(BarWidth);
-            needle = Pixels("Timing cursor", 16, 32, 82, (x,y) =>
+            needle = Pixels("Timing cursor", 16, 28, 82, (x,y) =>
                 Abs(x) < (y > 8 ? 2 + 2 * Floor((y-8)/2) : 2)
                     ? new Color32(255,16,16,255) : Color.clear, PaperPixel);
             for (int i=0; i<pips.Length; i++)
                 pips[i] = Pixels("Pull " + (i+1), 14, 14, 81, (x,y) =>
                     Abs(x)+Abs(y)>10 ? Color.clear : Color.black, PaperPixel);
 
+            inkPool = Pixels("Wet ink", 24, 6, 11, (x,y) =>
+                x*x/91 + y*y/6 < 1 || (x+10)*(x+10)+y*y < 1 || (x-10)*(x-10)+(y-1)*(y-1)<2
+                    ? Color.black : Color.clear);
+            inkThread = Pixels("Ink strand", 14, 24, 12, (x,y) =>
+            {
+                float width = 1.1f + (y < 0 ? 6 : 3)*Pow(Abs(y)/12,3);
+                return Abs(x) <= width ? Color.black : Color.clear;
+            });
             wave = Pixels("Shock ring", 64, 64, 31, (x,y) =>
             {
                 float r = Sqrt(x*x+y*y);
-                return r < 27 || r > 30 ? Color.clear : r > 29 ? Gold : Color.white;
+                return r < 27 || r > 30 ? Color.clear : r > 29 ? FairyWing : Color.white;
             });
             var star = Pixels("Glint", 11, 11, 63, (x,y) =>
             {
                 float d = Abs(x)+Abs(y);
                 if (d <= 2) return Color.white;
-                return x*y == 0 || d == 3 ? Gold : Color.clear;
+                return x*y == 0 || d == 3 ? FairyWing : Color.clear;
             });
             var streak = Pixels("Ink fleck", 4, 12, 62, (x,y) =>
                 Abs(y) > 4 && Abs(x) > 1 ? Color.clear : Color.white);
@@ -137,7 +150,8 @@ namespace KTJ
             hint = PaperText("무기 뽑기", font);
             slip = new GameObject("OMR slip").transform;
             slip.SetParent(root, false);
-            keyFill = Pixels("Pressed key", 96, 36, 81, (x,y) => Color.white, PaperPixel);
+            keyFill = Pixels("Pressed key", 93, 30, 81, (x,y) =>
+                x < -44 && Abs(y) > 13 ? Color.clear : Color.white, PaperPixel);
             check = Pixels("Graded", 64, 58, 85, (x,y) =>
             {
                 // A short downstroke and a longer, tapering red upstroke.
@@ -200,7 +214,11 @@ namespace KTJ
             return Pixels(width == BarWidth ? "Timing" : "Pull prompt", width, 42, 80, (x,y) =>
             {
                 int col = (int)(x + width / 2);
-                if (Abs(x) > width / 2 - 3 || Abs(y) > 18) return Color.black;
+                int dxEdge = Min(col, width-1-col);
+                int dyEdge = (int)(21-Abs(y));
+                int corner = dxEdge + dyEdge;
+                if (corner < 6) return Color.clear;
+                if (Min(dxEdge,dyEdge) < 6 || corner < 14) return Color.black;
                 bool timing = width == BarWidth;
                 if ((col == 99 || col == 100 || timing && (col == 297 || col == 298))
                     && (int)(y + 18) % 7 < 4) return Color.black;
@@ -216,12 +234,10 @@ namespace KTJ
                 float d = Abs(x + width / 2 - TrackCenter);
                 if (d <= TrackRadius + 1)
                 {
-                    int tick = RoundToInt(d / 7);
-                    if (Abs(y) < 1 || Abs(d - tick * 7) < 1 && y < 0 && y > (tick % 6 == 0 ? -11 : -4))
-                        return Color.black;
+                    if (Abs(y) < 1) return Color.black;
                     float edge = Round(TrackRadius * QuestionHookPickup.HitRadius);
                     if (Abs(d - edge) < 1 && Abs(y) < 13) return Color.black;
-                    if (d < edge && Abs(y) < 16) return new Color32(255,228,89,255);
+                    if (d < edge && Abs(y) < 16) return FairyWing;
                 }
                 return Color.white;
             }, PaperPixel);
@@ -306,28 +322,78 @@ namespace KTJ
             hint.text = "무기 뽑기";
         }
 
-        public void Mark(Vector3 pos, bool near, float age, Rect area)
+        // 검 아래 꼬리를 피벗으로 사용한다. 반대쪽으로 펼칠 때는 그림만 뒤집는다.
+        Sprite BubbleFrame(int extra)
         {
-            ring.enabled = true;
-            ring.transform.position = pos;
-            float beat = Repeat(age,1.15f);
-            float pulse = Sin(beat*18)*Exp(-beat*5);
-            float scale = (near ? 1.08f : 1f) + .27f*pulse;
-            ring.transform.localScale = Vector3.one * scale;
-            ring.transform.rotation = Quaternion.Euler(0,0,12*pulse);
-            ring.color = near ? Gold : Color.white;
-            if (near && !prompt.enabled) nearSince = age;
-            prompt.enabled = hint.enabled = key.enabled = near;
-            if (!near) return;
-            var left = PlaceStrip(pos, area, PromptWidth);
-            hint.transform.localPosition = left + Vector3.right * (172 * PaperPixel);
-            float t = age - nearSince;
-            float pop = Exp(-t*16)*Cos(t*32);
-            slip.localScale = new Vector3(1-.16f*pop, 1-.62f*pop, 1);
-            slip.localRotation = Quaternion.Euler(0,0,-5*pop);
-            slip.position += Vector3.up * (.04f*Sin(t*6)-.14f*pop);
+            int w = 30+extra;
+            var tex = new Texture2D(w,31,TextureFormat.RGBA32,false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            Color32 edge = new(41,41,41,255), red = new(231,51,17,255), shade = new(152,23,17,255);
+            Color32 shine = new(255,116,53,255), cream = new(255,244,197,255);
+            Color light = new Color32(215,247,192,255);
+            for (int y=0;y<31;y++)
+            for (int x=0;x<w;x++)
+            {
+                int dx = Abs(x-extra-15);
+                int border = Min(Min(x,w-1-x),Min(y-6,30-y));
+                int corner = Min(x,w-1-x)+Min(y-6,30-y);
+                Color col = Color.clear;
+                if (y<8 && dx<=y)
+                    col = dx>=y-2 ? edge : shade;
+                else if (border>=0 && corner>=3)
+                    col = border<2 || corner<6 ? edge : y<11 ? shade : y>=27 ? shine : red;
+
+                if (extra>4 && x>=4 && x<extra+2 && y>=11 && y<=25)
+                    col = x==4 || x==extra+1 || y==11 || y==25 ? edge : cream;
+
+                // 대각선 날, 금빛 가드, 손잡이. 모든 무기에 같은 실루엣을 쓴다.
+                int u=x-extra-15, v=y-18, along=u+v, across=Abs(u-v);
+                if (along>=-16 && along<=-7 && across<=3) col=across<=1 ? cream : edge;
+                if (along>=-7 && across<=5 && Max(u,v)<=8)
+                    col = across>=4 || Max(u,v)==8 ? edge : u>v ? FairyWing : light;
+                if (Abs(along+7)<=3 && across<=9)
+                    col = Abs(along+7)>=2 || across>=8 ? edge : Gold;
+                tex.SetPixel(x,y,col);
+            }
+            tex.Apply(false,true);
+            assets.Add(tex);
+            var sprite = Sprite.Create(tex,new Rect(0,0,w,31),new Vector2((extra+15f)/w,0),
+                1/Unit,0,SpriteMeshType.FullRect);
+            assets.Add(sprite);
+            return sprite;
         }
 
+        public void Mark(Vector3 pos, bool near, float age, Rect area, Vector2? pencil)
+        {
+            float dt = Time.unscaledDeltaTime;
+            expansion = MoveTowards(expansion, near ? 1 : 0, dt*7);
+            float open = 1-Pow(1-expansion,3);
+            int frame = RoundToInt(open*(bubbleFrames.Length-1));
+            bubble.sprite = bubbleFrames[frame];
+            bubble.enabled = true;
+            float stretch = frame*4*Unit;
+            // 화면 안에 넣으려고 피벗을 밀면 여백 기호와 실제 뽑기 위치가 어긋난다.
+            // 최대 폭으로 방향을 정해 펼쳐지는 도중에 좌우가 바뀌지 않게 한다.
+            float fullWidth = .7f + (bubbleFrames.Length-1)*4*Unit;
+            bool right = pos.x-area.xMin < fullWidth && pos.x < area.center.x;
+            bubble.flipX = right;
+            float leftEdge = pos.x-.6f-(right ? 0 : stretch);
+            float rightEdge = pos.x+.6f+(right ? stretch : 0);
+            float y = pos.y+.46f+.07f*Sin(age*5);
+            // 연필이 글자를 덮을 때는 타격 링 위로 비켜난다.
+            bool overlap = pencil is Vector2 tip && tip.x>leftEdge-.8f && tip.x<rightEdge+.8f
+                && tip.y>pos.y-.65f && tip.y<y+2;
+            dodge = MoveTowards(dodge,overlap ? 1 : 0,dt*8);
+            y += SmoothStep(0,1,dodge)*.88f;
+            y = Min(y,area.yMax-1.4f);
+            bubble.transform.position = new Vector3(pos.x,y,pos.z);
+            float pop = Sin(expansion*PI);
+            bubble.transform.localScale = new Vector3(1+.04f*pop,1-.09f*pop,1);
+            space.enabled = frame>=6;
+            // SpriteRenderer.flipX는 자식 텍스트를 반전시키지 않는다.
+            space.transform.localPosition = new Vector3((right ? 1 : -1)*(12+frame*2)*Unit,18*Unit);
+            space.transform.localScale = new Vector3(Clamp01((frame-1)/11f),1,1);
+        }
         Vector3 PlaceStrip(Vector3 mark, Rect area, int width)
         {
             float half = width * PaperPixel / 2;
@@ -349,7 +415,7 @@ namespace KTJ
 
         public void Timing(Vector3 mark, Rect area, float cursor, int hits, float age)
         {
-            ring.enabled = prompt.enabled = hint.enabled = false;
+            bubble.enabled = space.enabled = prompt.enabled = hint.enabled = false;
             key.enabled = bar.enabled = needle.enabled = true;
             var left = PlaceStrip(mark, area, BarWidth);
             float t = age - pressTime;
@@ -364,10 +430,10 @@ namespace KTJ
             slip.position += new Vector3(missed ? .13f*Sin(t*119)*Exp(-t*16) : 0,
                 -.115f*impact-.3f*close,0);
             keyFill.enabled = t < .085f || age < .065f;
-            keyFill.transform.localPosition = left + Vector3.right * (51*PaperPixel);
+            keyFill.transform.localPosition = left + Vector3.right * (52.5f*PaperPixel);
             keyFill.color = missed ? Scarlet : Color.black;
             key.color = keyFill.enabled ? Color.white : Color.black;
-            bar.color = Color.Lerp(Color.white, missed ? Rose : Gold, Exp(-t*18)*(missed ? 1 : .55f));
+            bar.color = Color.Lerp(Color.white, missed ? Rose : FairyWing, Exp(-t*18)*(missed ? 1 : .55f));
             // Hold the mark after a hit. The next pass still uses the original clock.
             if (!missed) cursor = Lerp(pressCursor,cursor,SmoothStep(0,1,(t-.045f)/.055f));
             needle.transform.localPosition = left + Vector3.right * ((TrackCenter + cursor * TrackRadius) * PaperPixel);
@@ -393,7 +459,7 @@ namespace KTJ
                 part.transform.localPosition = pips[hits-1].transform.localPosition + angle*Vector3.up*reach;
                 part.transform.localRotation = angle;
                 part.transform.localScale = new Vector3(1-u, 1.6f*(1-u), 1);
-                part.color = i%2 == 0 ? Color.black : final ? Scarlet : Gold;
+                part.color = i%2 == 0 ? Color.black : final ? Scarlet : FairyWing;
             }
         }
 
@@ -405,8 +471,26 @@ namespace KTJ
             else Timing(mark, area, pressCursor, pips.Length, pressTime + elapsed);
         }
 
+        public void StretchInk(Vector3 anchor, Vector3 lift)
+        {
+            float length = lift.magnitude;
+            float tension = Clamp01(length/.55f);
+            inkPool.enabled = true;
+            inkPool.transform.position = anchor;
+            inkPool.transform.localScale = new Vector3(.7f+.35f*tension, .65f, 1);
+            inkThread.enabled = length > .01f;
+            inkThread.transform.SetPositionAndRotation(anchor + lift*.5f,
+                Quaternion.Euler(0,0,Atan2(-lift.x,lift.y)*Rad2Deg));
+            inkThread.transform.localScale = new Vector3(1.1f-.58f*tension, length/(24*Unit), 1);
+        }
+
+        public void BreakInk()
+        {
+            inkPool.enabled = inkThread.enabled = false;
+        }
+
         // Sample the phase clock directly so the burst keeps moving during the freeze.
-        public void Burst(Vector3 center, float t, float radius)
+        public void Burst(Vector3 center, float t, float radius, bool inkDrops = false)
         {
             wave.enabled = t >= 0 && t < .6f;
             if (wave.enabled)
@@ -432,7 +516,8 @@ namespace KTJ
                 float size = Min(1,radius)*Sin(PI*Pow(u,.6f));
                 part.transform.localScale = star ? Vector3.one*size :
                     new Vector3(.55f*size, size*(2.1f-1.6f*u),1);
-                part.color = star || i%4==1 ? Color.white : i%2==0 ? Gold : Coral;
+                part.color = inkDrops && !star ? Color.black :
+                    star || i%4==1 ? Color.white : i%2==0 ? FairyWing : Coral;
             }
         }
 
@@ -557,6 +642,7 @@ namespace KTJ
 
         public void Clear()
         {
+            BreakInk();
             ClearFocus();
             pressTime = -1;
             missed = false;
@@ -566,7 +652,8 @@ namespace KTJ
             display.gameObject.SetActive(false);
             title.enabled = margin.enabled = flash.enabled = seal.enabled = false;
             prompt.enabled = key.enabled = hint.enabled = false;
-            glyph.enabled = ring.enabled = bar.enabled = needle.enabled = halo.enabled = dim.enabled = false;
+            expansion = dodge = 0;
+            glyph.enabled = bubble.enabled = space.enabled = bar.enabled = needle.enabled = halo.enabled = dim.enabled = false;
             foreach (var p in pips) p.enabled = false;
             wave.enabled = false;
             foreach (var spark in sparks) spark.enabled = false;

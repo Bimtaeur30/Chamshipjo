@@ -1232,6 +1232,50 @@ namespace Exam.Tests
             Assert.AreEqual(0f, pen.spatialBlend, "카메라 위치와 상관없이 같은 크기로 들려야 한다");
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void FillSound_FollowsTheGauge_ForRightAndWrongAlike(bool correct)
+        {
+            ExamEffects effects = Effects();
+            var fill = sheet.GetComponents<AudioSource>()[1];
+            void Fill(float seconds)
+            {
+                Run(seconds);
+                effects.Tick(Step);
+            }
+            Begin(new[] { Question(), Question() });
+            sheet.BeginAnswerPhase();
+            tip.position = correct ? sheet.CorrectPosition : sheet.StudentTargetPosition;
+            Fill(0.1f);
+            Assert.IsFalse(fill.isPlaying, "스치기만 했을 때는 나지 않아야 한다");
+            Fill(0.9f);
+            Assert.IsTrue(fill.isPlaying);
+            Assert.AreEqual("PencilFill", fill.clip.name);
+            Assert.AreEqual(Mathf.Lerp(0.9f, 1.6f, 1f / 3f), fill.pitch, 0.01f);
+            float quiet = fill.volume;
+            Fill(1f);
+            Assert.AreEqual(Mathf.Lerp(0.9f, 1.6f, 2f / 3f), fill.pitch, 0.01f);
+            Assert.Greater(fill.volume, quiet);
+
+            effects.Tick(0f);
+            Assert.IsFalse(fill.isPlaying, "게임이 멈추면 소리도 멈춰야 한다");
+            Fill(0.1f);
+            Assert.IsTrue(fill.isPlaying);
+
+            tip.position = Outside;
+            Fill(0.1f);
+            Assert.IsFalse(fill.isPlaying, "원을 벗어나면 멈춰야 한다");
+            tip.position = correct ? sheet.CorrectPosition : sheet.StudentTargetPosition;
+            Fill(0.1f);
+            Assert.Greater(fill.pitch, 1.3f, "다시 올리면 남은 게이지에서 이어져야 한다");
+            Fill(1.2f);
+            Assert.IsFalse(sheet.IsQuestionReady, "답이 확정되어야 한다");
+            Assert.IsFalse(fill.isPlaying, "확정되면 멈춰야 한다");
+            Assert.IsTrue(fill.loop);
+            Assert.IsFalse(fill.playOnAwake);
+            Assert.AreEqual(0f, fill.spatialBlend);
+        }
+
         [Test]
         public void Restart_WhileGrading_StartsClean()
         {
