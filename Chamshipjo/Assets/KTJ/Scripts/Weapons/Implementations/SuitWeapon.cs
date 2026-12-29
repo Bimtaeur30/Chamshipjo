@@ -130,6 +130,7 @@ namespace KTJ
             {
                 float t = Mathf.Clamp01((elapsed - i * interval) / flightTime);
                 var part = plates[i];
+                if (t > 0 && !part.gameObject.activeSelf && Sounds) Sounds.SuitPart(i == plates.Length - 1);
                 part.gameObject.SetActive(t > 0);
                 if (t <= 0) continue;
                 float side = i % 2 == 0 ? 1 : -1;
