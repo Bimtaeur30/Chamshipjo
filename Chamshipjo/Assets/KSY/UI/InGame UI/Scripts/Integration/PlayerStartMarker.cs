@@ -64,15 +64,15 @@ namespace KSY.InGame
             }
 
             Color32 ink = new Color32(32, 23, 26, 255);
-            Box(-23,-7,29,12,ink);
+            Box(-23,-7,31,12,ink);
             Box(-23,-7,15,40,ink);
-            Box(-1,-11,17,48,ink);
-            Box(13,6,12,17,ink);
-            // 픽셀 글자 '나'
+            Box(8,-11,16,48,ink);
+            Box(-1,7,13,15,ink);
+            // 픽셀 글자 '너'
             Box(-19,-3,7,32,Color.white);
             Box(-19,-3,20,7,Color.white);
-            Box(4,-7,8,40,Color.white);
-            Box(12,11,9,7,Color.white);
+            Box(12,-7,8,40,Color.white);
+            Box(3,11,9,7,Color.white);
             // 아래쪽 화살표
             for (int i = 0; i < 5; i++)
                 Box(-24+5*i,-22-5*i,48-10*i,5,Color.black);

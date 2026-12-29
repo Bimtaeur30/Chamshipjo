@@ -171,14 +171,14 @@ public class WrongAnswerRip : MonoBehaviour
         .SelectMany(r => r.GetComponentsInChildren<Renderer>()).Distinct()
         .Where(r => r.enabled && !r.forceRenderingOff);
 
-    /// <summary>책상, 손, 요정을 뺀 지금 보이는 모든 것. 보스가 시험지에 남긴 자국도 들어간다.</summary>
+    /// <summary>책상과 바닥, 손, 요정을 뺀 지금 보이는 모든 것. 보스가 시험지에 남긴 자국도 들어간다.</summary>
     void FindPaper()
     {
         onPaper.Clear();
         shadow = sheet.Page.transform.Find("Shadow").GetComponent<Renderer>();
         Transform desk = sheet.transform.Find("Desk");
         foreach (Renderer r in VisibleRenderers())
-            if (r.transform != desk && !r.transform.IsChildOf(player.transform) && !r.GetComponentInParent<HandActor>())
+            if (!(desk && r.transform.IsChildOf(desk)) && !r.transform.IsChildOf(player.transform) && !r.GetComponentInParent<HandActor>())
                 onPaper.Add(r);
     }
 
