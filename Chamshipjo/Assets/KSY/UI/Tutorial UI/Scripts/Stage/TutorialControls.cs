@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace KSY.Tutorial
@@ -77,13 +76,7 @@ namespace KSY.Tutorial
             return taken;
         }
 
-        /// <summary>쓰러진 요정을 일으킨다. 얻은 무기와 유물은 남는다.</summary>
-        public void Revive()
-        {
-            var relics = new List<KTJ.Relic>();
-            for (int i = 0; i < player.Relics.Count; i++) relics.Add(player.Relics[i]);
-            player.ResetPlayer();
-            foreach (KTJ.Relic relic in relics) player.Relics.Acquire(relic);
-        }
+        /// <summary>쓰러진 요정을 일으킨다. 얻은 무기는 남는다.</summary>
+        public void Revive() => player.ResetPlayer();
     }
 }
