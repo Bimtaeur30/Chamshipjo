@@ -11,7 +11,7 @@ namespace KIJ.Wish
         [Tooltip("이 컷이 진행되는 동안 이동할 거리입니다. 단위는 픽셀입니다.")]
         public Vector2 drift;
         [Range(1, 3)] public float zoom;
-        [Range(0, 1.2f)] public float speechDelay;
+        [Range(0, 2f)] public float speechDelay;
     }
 
     // Project the room and the two actor quads together. The text stays at
@@ -21,6 +21,7 @@ namespace KIJ.Wish
     {
         internal float Zoom { get; private set; } = 1;
         Vector2 pan;
+        internal Vector3 Projection => new Vector3(pan.x, pan.y, Zoom);
         static readonly Vector2 half = new Vector2(WishStage.W / 2, WishStage.H / 2);
 
         // Store a view as (horizontal displacement, vertical displacement, zoom).
@@ -45,7 +46,8 @@ namespace KIJ.Wish
             return t * t * (3 - 2 * t);
         }
 
-        internal void Frame(WishShot shot, Beat pose, float time, float duration, WishClip before, WishClip after)
+        internal void Frame(WishShot shot, Beat pose, float time, float duration, WishClip before, WishClip after,
+                            Vector3 fromView, float seekTime)
         {
             // Evaluate both sides of the edit at the same Timeline time. Do not
             // depend on the preceding rendered frame (pause, scrubbing, replay).
@@ -61,6 +63,11 @@ namespace KIJ.Wish
 
             if (after && duration - time < lead)
                 view = Vector3.Lerp(view, Sample(after.shot, 0), Ease(-lead, settle, time - duration));
+
+            // An early confirmation skips the reading interval. Ease out of the actual
+            // view so fast taps never jump directly to the last camera position.
+            if (fromView.z > 0)
+                view = Vector3.Lerp(fromView, view, Ease(seekTime, duration, time));
 
             Vector2 move = new Vector2(view.x, view.y);
             if (move == pan && view.z == Zoom) return;

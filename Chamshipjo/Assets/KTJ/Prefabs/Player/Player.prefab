@@ -699,6 +699,8 @@ MonoBehaviour:
   cloneAppear: {fileID: 8300000, guid: ff1a3149c087a8fa215141eb5432f06c, type: 3}
   plungerAttach: {fileID: 8300000, guid: b24cff12d33ac1239e15a244090ec639, type: 3}
   batSwing: {fileID: 8300000, guid: b453359cf3e7a8875478e28dda5fe91d, type: 3}
+  grappleFire: {fileID: 8300000, guid: 2890b918167ffb6bf7066cd3ce7aced6, type: 3}
+  suitPart: {fileID: 8300000, guid: 18ede042698d57d88bfbabe1267697ce, type: 3}
   hurt: {fileID: 8300000, guid: 5e8851dab31ea1eb8a98ebebaef6d1df, type: 3}
 --- !u!1 &4146918384589502273
 GameObject:

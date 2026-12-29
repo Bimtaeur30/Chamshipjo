@@ -5,7 +5,8 @@ namespace KIJ.Wish {
 public enum Beat { Paper, Explain, Scold, Sorry, Leave, Enter, Call, Pray, Magic, Reply, Promise, End, Compare }
 public class WishClip : PlayableAsset {
     // Poses are serialized by number. New living-room cues can follow the ending.
-    internal static bool InBedroom(Beat beat) => beat >= Beat.Enter && beat <= Beat.End;
+    internal static bool InBedroom(Beat beat) => beat == Beat.Enter || beat == Beat.Call || beat == Beat.Pray || beat == Beat.End;
+    internal static bool InSky(Beat beat) => beat == Beat.Magic || beat == Beat.Reply || beat == Beat.Promise;
     public Beat pose;
     public string speaker;
     [TextArea] public string line;
@@ -26,7 +27,7 @@ public class WishClip : PlayableAsset {
                 {
                     if (previous != null && System.Math.Abs(next.start - previous.end) < .0001 &&
                         previous.asset is WishClip a && next.asset is WishClip b &&
-                        InBedroom(a.pose) == InBedroom(b.pose))
+                        InBedroom(a.pose) == InBedroom(b.pose) && InSky(a.pose) == InSky(b.pose))
                     {
                         if (a == this) action.after = b;
                         if (b == this) action.before = a;

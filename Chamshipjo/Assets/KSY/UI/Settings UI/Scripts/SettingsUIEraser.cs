@@ -5,14 +5,14 @@ using UnityEngine.UI;
 /// <summary>받침대의 지우개. 칠판을 문질러 지우고 제자리로 돌아온다. 거리는 칠판의 왼쪽 위에서 잰 도트 단위고 아래로 갈수록 커진다.</summary>
 public class SettingsUIEraser
 {
-    static readonly Vector2 Home = new Vector2(98f, 134f);
-    const float Width = 58f;
-    const float FirstStroke = 31f;
+    static readonly Vector2 Home = new Vector2(96f, 150f);
+    const float Width = 38f;
+    const float FirstStroke = 43f;
     const float RubDustPerSecond = 42f;
 
     readonly SettingsUIBoard board;
     readonly RectTransform rect;
-    readonly Graphic shadow;
+    readonly Graphic shadow; // 받침대에 닿아 있을 때만 보인다
     readonly SettingsUISmear smear;
     readonly PixelUITimeline timeline;
 
@@ -42,12 +42,12 @@ public class SettingsUIEraser
     public void Place()
     {
         rect.anchoredPosition = new Vector2(Mathf.Round(position.x), Mathf.Round(lift) - Mathf.Round(position.y)) * board.PixelSize;
-        shadow.enabled = lift > 0f || position.y < Home.y;
+        shadow.enabled = position == Home && lift <= 0f;
     }
 
     /// <summary>
-    /// 지우개를 집어 올려 위에서부터 네 번 쓱싹 문지른다.
-    /// everything이면 막대와 자까지 지우고 버튼과 자석도 치고 지나간다.
+    /// 지우개를 집어 올려 위에서부터 한 줄씩 쓱싹 문지른다.
+    /// everything이면 막대까지 지우고 화살표도 치고 지나간다.
     /// </summary>
     public IEnumerator Wipe(SettingsUIRow[] rows, float left, float right, float strokeTime, bool everything)
     {
@@ -83,7 +83,7 @@ public class SettingsUIEraser
                         row.Knock(position.x, position.x + Width, direction);
                 }
                 if (Random.Range(0f, 1f) < RubDustPerSecond * timeline.Delta)
-                    board.Puff(new Vector2(position.x + (rightward ? Width - 2f : 2f), -y - Random.Range(4f, 20f)), 1, rightward ? 20f : 160f, 50f, 70f, 0.35f);
+                    board.Puff(new Vector2(position.x + (rightward ? Width - 2f : 2f), -y - Random.Range(2f, 12f)), 1, rightward ? 20f : 160f, 50f, 70f, 0.35f);
             });
             board.Shake(new Vector2(0.65f * direction, 0f));
         }
@@ -103,7 +103,7 @@ public class SettingsUIEraser
         position = Home;
         lift = 0f;
         board.Shake(new Vector2(0f, -1.4f));
-        board.Puff(new Vector2(Home.x + Width * 0.5f, -152f), 8, 90f, 75f, 60f, 0.28f);
+        board.Puff(new Vector2(Home.x + Width * 0.5f, -163f), 8, 90f, 75f, 60f, 0.28f);
         board.Sound.EraserDown();
     }
 

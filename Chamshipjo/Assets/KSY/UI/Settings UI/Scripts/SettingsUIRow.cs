@@ -10,7 +10,7 @@ public abstract class SettingsUIRow : PixelUIHoverable
 
     // 줄의 왼쪽 위에서 가운데 줄까지, 그리고 글씨가 써지는 폭 (도트)
     const float CenterFromTop = 8f;
-    const float WriteWidth = 278f;
+    const float WriteWidth = 266f;
     const float NudgeDistance = 3f;
 
     SettingsUIWipe[] wipes;
