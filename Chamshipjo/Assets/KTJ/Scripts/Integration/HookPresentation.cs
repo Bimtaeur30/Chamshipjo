@@ -11,6 +11,7 @@ namespace KTJ
         readonly List<Object> assets = new();
         readonly Transform root;
         readonly SpriteRenderer ring, halo, prompt, bar, needle, dim;
+        SpriteRenderer arrow, spotlight;
         readonly SpriteRenderer[] pips = new SpriteRenderer[3];
         readonly Transform slip;
         readonly SpriteRenderer keyFill, check;
@@ -232,6 +233,12 @@ namespace KTJ
             for (int y=0;y<h;y++)
                 for (int x=0;x<w;x++) tex.SetPixel(x,y,paint(x-(w-1)*.5f,y-(h-1)*.5f));
             tex.Apply(false,true);
+            return PixelSprite(name,tex,order,pixelSize);
+        }
+
+        SpriteRenderer PixelSprite(string name, Texture2D tex, int order, float pixelSize)
+        {
+            int w = tex.width, h = tex.height;
             var sprite = Sprite.Create(tex,new Rect(0,0,w,h),Vector2.one*.5f,1/pixelSize,0,SpriteMeshType.FullRect);
             assets.Add(sprite);
             assets.Add(tex);
@@ -240,6 +247,63 @@ namespace KTJ
             renderer.sprite = sprite;
             renderer.sortingOrder = order;
             return renderer;
+        }
+
+        SpriteRenderer CreateSpotlight()
+        {
+            // 요정과 같은 월드 픽셀(0.64 / 16). 경계에만 4x4 Bayer 패턴을 적용한다.
+            const int size = 896, center = size / 2;
+            const float inner = 2.18f / Unit, outer = 3.14f / Unit;
+            int[] bayer = { 0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5 };
+            Color32 lit = new Color(1,.78f,.25f,.08f);
+            Color32 shade = new Color(.09f,.055f,.16f,.6f);
+            var tex = new Texture2D(size,size,TextureFormat.RGBA32,false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            var pixels = tex.GetPixelData<Color32>(0);
+            int radius = CeilToInt(outer);
+            for (int i=0; i<pixels.Length; i++) pixels[i] = shade;
+            for (int y=-radius; y<radius; y++)
+            for (int x=-radius; x<radius; x++)
+            {
+                float d = Sqrt((x+.5f)*(x+.5f)+(y+.5f)*(y+.5f));
+                float threshold = (bayer[(y&3)*4+(x&3)]+.5f)/16f;
+                if (SmoothStep(0,1,(d-inner)/(outer-inner)) < threshold)
+                    pixels[(center+y)*size+center+x] = lit;
+            }
+            tex.Apply(false,true);
+            return PixelSprite("Relic spotlight",tex,17,Unit);
+        }
+
+        public void FocusRelic(Vector3 player, Vector3 point, float age)
+        {
+            if (!arrow)
+            {
+                arrow = Pixels("Pull arrow", 15, 13, 84, (x,y) =>
+                {
+                    float edge = y > 1 ? 3 : y+6;
+                    if (Abs(x)>edge) return Color.clear;
+                    return Abs(x)>=edge-1 || y==6 || (y==1 && Abs(x)>2) ? dark : Gold;
+                });
+                spotlight = CreateSpotlight();
+            }
+            spotlight.enabled = arrow.enabled = prompt.enabled = hint.enabled = key.enabled = true;
+            spotlight.transform.position = point + Vector3.down*.82f;
+            spotlight.color = new Color(1,1,1,SmoothStep(0,1,age/.12f));
+            hint.text = "유물 뽑기";
+            key.transform.localPosition = Vector3.left * ((PromptWidth/2-50)*PaperPixel);
+            hint.transform.localPosition = Vector3.right * ((172-PromptWidth/2)*PaperPixel);
+            float bob = .065f*Sin(6*age);
+            slip.position = new Vector3(player.x,Max(player.y+1.52f,point.y+1.64f)+bob,0);
+            slip.localRotation = Quaternion.identity;
+            slip.localScale = Vector3.one*(1-.18f*Exp(-age*15)*Cos(age*24));
+            arrow.transform.position = player + Vector3.up*(.82f+bob);
+        }
+
+        public void ClearFocus()
+        {
+            if (!arrow || !arrow.enabled) return;
+            arrow.enabled = spotlight.enabled = prompt.enabled = hint.enabled = key.enabled = false;
+            hint.text = "무기 뽑기";
         }
 
         public void Mark(Vector3 pos, bool near, float age, Rect area)
@@ -493,6 +557,7 @@ namespace KTJ
 
         public void Clear()
         {
+            ClearFocus();
             pressTime = -1;
             missed = false;
             key.color = Color.black;

@@ -69,6 +69,7 @@ namespace Chamshipjo.DebugTools
 
         void OnGUI()
         {
+            if (!boss) return;
             float scale = Mathf.Max(1f, Screen.height / 720f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
             if (!open)
@@ -76,7 +77,6 @@ namespace Chamshipjo.DebugTools
                 GUI.Label(new Rect(8, 4, 200, 20), "F1: 보스 디버그");
                 return;
             }
-            if (!boss) return;
 
             GUILayout.BeginArea(new Rect(8, 8, 260, Screen.height / scale - 16), GUI.skin.box);
             GUILayout.Label(pinned ? $"고정: {pinned.DisplayName}" : "원래 진행 중");

@@ -62,6 +62,21 @@ namespace Exam
         public event Action<int> QuestionShown;
         /// <summary>답이 확정됨. 정답 여부(IsCorrect)는 채점 전까지 플레이어에게 보여주지 않는다.</summary>
         public event Action<AnswerResult> AnswerConfirmed;
+        public event Action TransitionReady;
+        public bool TransitionPaused { get; private set; }
+        public ExamPage Page => page;
+
+        public void PauseTransition()
+        {
+            if (step == Step.Answered) TransitionPaused = true;
+        }
+
+        public void ResumeTransition()
+        {
+            if (!TransitionPaused) return;
+            TransitionPaused = false;
+            TransitionReady?.Invoke();
+        }
         /// <summary>다 푼 뒤 확대해서 보여주는 문제를 채점함. 1번부터 차례로 온다.</summary>
         public event Action<AnswerResult> QuestionGraded;
         /// <summary>마지막 문제까지 채점을 다 보여줌 (총점)</summary>
@@ -102,6 +117,7 @@ namespace Exam
         /// <summary>정해진 문제를 순서대로 낸다.</summary>
         public void StartExam(IEnumerable<QuestionData> examQuestions)
         {
+            TransitionPaused = false;
             step = Step.Idle;
             IsAnswerPhase = false;
 
@@ -178,6 +194,7 @@ namespace Exam
                     break;
 
                 case Step.Answered:
+                    if (TransitionPaused) break;
                     waitTimer -= deltaTime;
                     if (waitTimer > 0f) break;
                     if (QuestionIndex + 1 < activeQuestions.Count)
@@ -258,6 +275,7 @@ namespace Exam
             var result = new AnswerResult(QuestionIndex, chosenIndex, CurrentQuestion.CorrectIndex);
             Score.Add(result);
             AnswerConfirmed?.Invoke(result);
+            if (!TransitionPaused) TransitionReady?.Invoke();
         }
     }
 }

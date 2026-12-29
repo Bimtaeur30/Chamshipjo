@@ -15,6 +15,7 @@ namespace Chamshipjo.Game
         [SerializeField] Exam.ExamSheet sheet;
         [SerializeField] BossController boss;
         [SerializeField] KTJ.Player player;
+        [SerializeField] Sprite[] relicIcons;
 
         [Header("선택지")]
         [Tooltip("시험지 선택지 원의 반지름 (월드 단위)")]
@@ -64,6 +65,7 @@ namespace Chamshipjo.Game
             sheet.AdjustHoldDuration = (correct, seconds) => player.Relics.Duration(correct, seconds);
             if (pencil) pencil.Bind(player);
             sheet.QuestionShown += OnQuestionShown;
+            sheet.ExamStarted += ClearReward;
             sheet.AnswerConfirmed += OnAnswerConfirmed;
             boss.PhaseFinished += OnBossPhaseFinished;
             boss.QuestionGivenUp += OnQuestionGivenUp;
@@ -77,6 +79,7 @@ namespace Chamshipjo.Game
             if (pencil) pencil.Bind(null);
             if (relicPickup) relicPickup.Hide();
             sheet.QuestionShown -= OnQuestionShown;
+            sheet.ExamStarted -= ClearReward;
             sheet.AnswerConfirmed -= OnAnswerConfirmed;
             boss.PhaseFinished -= OnBossPhaseFinished;
             boss.QuestionGivenUp -= OnQuestionGivenUp;
@@ -175,7 +178,6 @@ namespace Chamshipjo.Game
             if (gameOver) return;
             MoveToQuestion();
             PlaceProxies();
-            relicPickup.Place(player, boss.Arena, sheet.CurrentBlock.Passage.font, index);
             if (opening != null) StopCoroutine(opening);
             opening = StartCoroutine(StartBoss(index + 1));
         }
@@ -305,6 +307,7 @@ namespace Chamshipjo.Game
             boss.StopPhase();
             foreach (var proxy in proxies) proxy.gameObject.SetActive(false);
             if (ripAfterQuestion > 0 && index == ripAfterQuestion - 1) rip.Play();
+            else if (!gameOver && (index + 1) % 2 == 0) relicPickup.Begin(sheet, boss, player, relicIcons);   // 두 문제마다 유물
         }
 
         void OnAnsweringChanged(bool answering)
@@ -312,6 +315,8 @@ namespace Chamshipjo.Game
             if (answering && !gameOver) sheet.BeginAnswerPhase();
             else sheet.EndAnswerPhase();
         }
+
+        void ClearReward() => relicPickup.Hide();
 
         void OnAnswerConfirmed(Exam.AnswerResult result)
         {

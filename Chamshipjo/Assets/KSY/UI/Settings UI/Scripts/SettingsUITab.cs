@@ -8,13 +8,16 @@ public class SettingsUITab : MonoBehaviour
     [SerializeField] Image face;
     [SerializeField] Sprite selectedFace;
     [SerializeField] Sprite normalFace;
-    [Tooltip("아이콘과 글자. 고르면 한 도트 내려간다.")]
+    [Tooltip("글자가 들어 있는 부분. 고르면 한 도트 내려간다.")]
     [SerializeField] RectTransform content;
+    [SerializeField] Graphic label;
+    [SerializeField] Color selectedLabel = new Color32(0xf2, 0xf5, 0xea, 0xff);
+    [SerializeField] Color normalLabel = new Color32(0xa9, 0xbd, 0xb2, 0xff);
 
     // 칠판 위에서 이름표 윗변까지의 거리 (도트)
-    const float SelectedY = 3f;
-    const float NormalY = 5f;
-    const float HiddenY = 24f;
+    const float SelectedY = 4f;
+    const float NormalY = 6f;
+    const float HiddenY = 25f;
     const float HopTime = 0.18f;
     const float HopHeight = 4f;
 
@@ -39,6 +42,7 @@ public class SettingsUITab : MonoBehaviour
     public void Select(bool selected, float pixelSize)
     {
         face.sprite = selected ? selectedFace : normalFace;
+        label.color = selected ? selectedLabel : normalLabel;
         content.anchoredPosition = contentHome + new Vector2(0f, selected ? -pixelSize : 0f);
     }
 

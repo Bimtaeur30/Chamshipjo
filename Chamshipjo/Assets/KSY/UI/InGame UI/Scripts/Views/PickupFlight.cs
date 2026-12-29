@@ -11,19 +11,24 @@ namespace KSY.InGame
         readonly Transform card;
         readonly Vector3 start, cardScale;
         readonly float growth, punch, lift;
+        float launchScale;
         Image copy;
         float elapsed;
 
         public bool FlyingTo(Image target) => copy && icon == target;
 
-        public static PickupFlight Launch(Image icon, Transform card, Vector3 origin, float growth, float punch)
+        public static PickupFlight Launch(Image icon, Transform card, Vector3 origin, float growth, float punch, bool toss = false)
         {
             var camera = Camera.main;
             if (!camera || !icon.sprite || !icon.canvas) return null;
             var point = camera.WorldToScreenPoint(origin);
             if (point.z <= 0) return null;
             point.z = icon.transform.position.z;
-            return new PickupFlight(icon, card, point, growth, punch);
+            var flight = new PickupFlight(icon, card, point, growth, punch);
+            if (toss)
+                flight.launchScale = (camera.WorldToScreenPoint(origin+Vector3.right*.87f).x-point.x)
+                    / Mathf.Max(1,icon.rectTransform.rect.width*icon.transform.lossyScale.x);
+            return flight;
         }
 
         PickupFlight(Image icon, Transform card, Vector3 start, float growth, float punch)
@@ -54,18 +59,23 @@ namespace KSY.InGame
             {
                 float t = elapsed / Travel;
                 float arc = 4 * t * (1 - t);
-                var pos = Vector3.Lerp(start, icon.transform.position, t * t);
+                bool toss = launchScale > 0;
+                float travel = toss ? t*(.68f+.32f*t) : t*t;
+                var pos = Vector3.Lerp(start, icon.transform.position, travel);
                 copy.transform.position = pos + Vector3.up * (arc * lift);
                 float scale = icon.transform.lossyScale.x / copy.transform.parent.lossyScale.x;
-                copy.transform.localScale = Vector3.one * (scale * (1 + growth * arc));
-                copy.transform.localRotation = Quaternion.Euler(0, 0, -18 * arc);
+                float size = (toss ? Mathf.Lerp(launchScale,1,travel) : 1) + growth*arc;
+                copy.transform.localScale = Vector3.one * (scale * size);
+                copy.transform.localRotation = Quaternion.Euler(0, 0, toss ? -25-335*travel : -18*arc);
                 return false;
             }
 
             Land();
             float u = Mathf.Clamp01((elapsed - Travel) / Settle);
             float bounce = Mathf.Cos(u * Mathf.PI * 2) * (1 - u) * (1 - u);
-            card.localScale = cardScale * (1 + punch * bounce);
+            card.localScale = launchScale > 0
+                ? Vector3.Scale(cardScale,new Vector3(1+punch*bounce,1-.65f*punch*bounce,1))
+                : cardScale * (1 + punch * bounce);
             return u >= 1;
         }
 

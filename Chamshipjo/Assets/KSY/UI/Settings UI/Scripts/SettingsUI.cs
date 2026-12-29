@@ -54,11 +54,11 @@ public class SettingsUI : PixelUIAnimatedScreen
     // 아래 거리는 칠판의 왼쪽 위에서 잰 도트 단위고, 아래로 갈수록 커진다.
     const float HiddenY = -190f;
     const float GoneY = -196f;
-    const float DimStrength = 0.45f;
+    const float DimStrength = 0.55f;
     const int DimSteps = 5;
 
-    const float BoardLeft = 18f, BoardRight = 302f;
-    const float ValuesLeft = 140f;
+    const float BoardLeft = 26f, BoardRight = 300f;
+    const float ValuesLeft = 146f;
     const float WrittenBeforeValues = 0.44f;
 
     static readonly Color32 WoodColor = new Color32(0xe2, 0xae, 0x72, 0xff);
@@ -232,7 +232,7 @@ public class SettingsUI : PixelUIAnimatedScreen
         chalkboard.Shake(new Vector2(0f, -5f));
         sound.BoardDrop();
         for (int x = 14; x < 310; x += 48)
-            chalkboard.Puff(new Vector2(x, -166f), 4, 90f, 80f, 95f, 0.4f, x % 96 == 14 ? WoodColor : SettingsUIBoard.ChalkColor);
+            chalkboard.Puff(new Vector2(x, -172f), 4, 90f, 80f, 95f, 0.4f, x % 96 == 14 ? WoodColor : SettingsUIBoard.ChalkColor);
 
         yield return Work();
     }
@@ -296,7 +296,7 @@ public class SettingsUI : PixelUIAnimatedScreen
 
     IEnumerator ErasePage()
     {
-        yield return blackboardEraser.Wipe(ShownRows, BoardLeft, BoardRight, 0.075f, true);
+        yield return blackboardEraser.Wipe(ShownRows, BoardLeft, BoardRight, 0.06f, true);
         pages[shownPage].SetActive(false);
         shownPage = wantedPage;
         pages[shownPage].SetActive(true);
@@ -311,7 +311,7 @@ public class SettingsUI : PixelUIAnimatedScreen
     IEnumerator EraseValues()
     {
         resetting = false;
-        if (ShownRowsComplete()) yield return blackboardEraser.Wipe(ShownRows, ValuesLeft, BoardRight, 0.06f, false);
+        if (ShownRowsComplete()) yield return blackboardEraser.Wipe(ShownRows, ValuesLeft, BoardRight, 0.048f, false);
         chalkboard.Erase.Begin(false);
         foreach (SettingsUIRow row in ShownRows)
         {

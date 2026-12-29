@@ -6,6 +6,8 @@ public class SettingsUIChoice : SettingsUIRow
 {
     [Tooltip("고를 수 있는 값. 글자는 바꿔도 되지만 순서와 개수는 SettingsUIData와 같아야 한다.")]
     [SerializeField] string[] options;
+    [Tooltip("끝에서 한 번 더 누르면 처음으로 돌아간다. 밝기와 음량처럼 크기를 고르는 항목은 끈다.")]
+    [SerializeField] bool loop = true;
     [SerializeField] Text value;
     [SerializeField] PixelUILetters valueLetters;
     [Tooltip("바뀔 때 밀려 나가는 이전 글자.")]
@@ -22,10 +24,10 @@ public class SettingsUIChoice : SettingsUIRow
     const float ArriveDistance = 42f;
     const float LetterDelay = 0.014f;
     const float SettleTime = 0.7f;
-    const float PreviousAttachAt = 0.55f;
+    const float PreviousAttachAt = 0.5f;
 
     // 버튼의 가운데 (도트)
-    const float PreviousX = 157f;
+    const float PreviousX = 154f;
     const float NextX = 290f;
 
     SettingsUIArrow previousArrow;
@@ -50,15 +52,19 @@ public class SettingsUIChoice : SettingsUIRow
     void Choose(int step)
     {
         if (!Board.AcceptsInput) return;
+        (step < 0 ? previousArrow : nextArrow).Press();
+        Board.Sound.Arrow();
+
+        int chosen = Value + step;
+        if (loop) chosen = (chosen + options.Length) % options.Length;
+        else if (chosen < 0 || chosen >= options.Length) return;
         leavingValue.text = options[Value];
-        SettingsUIData.Set(Key, (Value + step + options.Length) % options.Length);
+        SettingsUIData.Set(Key, chosen);
         value.text = options[Value];
         direction = step;
         changeTime = 0f;
         ShowValue();
-        (step < 0 ? previousArrow : nextArrow).Press();
-        Board.Sound.Arrow();
-        Board.Puff(new Vector2(step < 0 ? PreviousX - 6f : NextX + 7f, -CenterLine), 4, step < 0 ? 180f : 0f, 45f, 60f, 0.22f);
+        Board.Puff(new Vector2(step < 0 ? PreviousX - 7f : NextX + 6f, -CenterLine), 4, step < 0 ? 180f : 0f, 45f, 60f, 0.22f);
     }
 
     public override void Refresh()
