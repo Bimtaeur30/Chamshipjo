@@ -30,6 +30,8 @@ namespace Chamshipjo.Game
             // 대시 중이거나 무적이면 TakeDamage 가 false 라서 밀리지도 않는다.
             if (!player.TakeDamage(Mathf.Max(1, Mathf.RoundToInt(hit.Damage)))) return;
             HitCount++;
+            // 왜 맞았는지 알 수 있게 남긴다.
+            Debug.Log($"[피격] {(hit.Source ? hit.Source.DisplayName : "알 수 없음")} | 요정 {(Vector2)transform.position}, 공격 {hit.Origin}", hit.Source);
             knockback = hit.Knockback;
             if (TryGetComponent(out SpriteFlash flash)) flash.Flash();
         }

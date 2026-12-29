@@ -82,6 +82,17 @@ namespace Chamshipjo.Boss
         public event Action<HandActor> Countered;
         public void NotifyCounter(HandActor hand) => Countered?.Invoke(hand);
 
+        /// <summary>학생이 말할 때. 보여 주는 것은 받는 쪽(말풍선)이 한다.</summary>
+        public event Action<string> Spoke;
+
+        /// <summary>말을 받아 줄 말풍선이 없으면 false.</summary>
+        public bool Say(string line)
+        {
+            if (Spoke == null || string.IsNullOrEmpty(line)) return false;
+            Spoke(line);
+            return true;
+        }
+
         /// <summary>학생이 다칠 때마다. 값은 깎인 양.</summary>
         public event Action<float> Damaged;
         /// <summary>체력이 다 떨어졌을 때 한 번. 그 뒤에 무엇을 할지는 받는 쪽이 정한다.</summary>

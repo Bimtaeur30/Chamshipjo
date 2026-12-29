@@ -6,19 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/KIJ/WishTitle/WishTitle.unity
-    guid: 3dc6de9b8f1ed0f4fa1582f2e557a74b
+    path: Assets/KIJ/Scenen/StartScene.unity
+    guid: ab9d7ac620b640a4db8d1f6b66d404bb
   - enabled: 1
-    path: Assets/BuildScenes/SampleScene.unity
+    path: Assets/KSY/UI/Tutorial UI/Tutorial Scene.unity
+    guid: 65b0cedb2c3921efa41f79cbc8cfb2cb
+  - enabled: 1
+    path: Assets/BuildScenes/BuildInGameScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/KSY/UI/Result UI/Game Over UI Scene.unity
+    guid: 817291fe523cdce07738047a99c482ab
   - enabled: 1
     path: Assets/CHG/Scenes/ExamTest.unity
     guid: 021b9305733eb4140b65f740987c4a11
-  - enabled: 1
-    path: Assets/KIJ/Scenen/New Scene.unity
-    guid: ab9d7ac620b640a4db8d1f6b66d404bb
-  - enabled: 1
-    path: Assets/AJ/GameTest.unity
-    guid: 9c6a2a897e81d7a4ba06d5d47bbd0ff2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

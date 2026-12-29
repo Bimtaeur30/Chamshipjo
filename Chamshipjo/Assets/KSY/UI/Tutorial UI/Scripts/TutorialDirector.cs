@@ -16,7 +16,7 @@ namespace KSY.Tutorial
         [Tooltip("100점을 받고 시험 날 아침이 되는 마지막 장면.")]
         [SerializeField] TutorialFinale finale;
         [Tooltip("끝나거나 건너뛰면 여는 씬. Build Profiles의 씬 목록에 있어야 한다.")]
-        [SerializeField] string nextScene = "GameTest";
+        [SerializeField] string nextScene = "BuildInGameScene";
 
         void Start()
         {

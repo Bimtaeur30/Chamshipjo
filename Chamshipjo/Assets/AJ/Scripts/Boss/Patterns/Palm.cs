@@ -6,7 +6,7 @@ namespace Chamshipjo.Boss
 {
     /// <summary>
     /// 공중에서 기다리지 않는 손바닥. 예고가 차오르는 동안 손은 화면 밖에 있다가 한 번에 내려찍는다.
-    /// 예고(원 + 팔), 판정, 손 그림이 같은 자리를 덮는다. 부딪혀 보이면 맞은 것이다.
+    /// 예고(원 + 팔), 판정, 손 그림이 같은 자리를 덮는다. 내려친 순간에만 맞고, 빠지는 손은 안전하다.
     /// </summary>
     static class Palm
     {
@@ -78,16 +78,6 @@ namespace Chamshipjo.Boss
             StrikeArm(ctx, source, HandAt(spot), damage, hit);
         }
 
-        // 빠지는 손과 팔에 스쳐도 맞는다.
-        static void Touch(BossContext ctx, BossPattern source, float damage)
-        {
-            if (!source) return;
-            var hand = ctx.LeftHand.Position;
-            var hit = new HashSet<IBossHittable>();
-            if (hand.y > ctx.Arena.yMin - 3f) ctx.HitCircle(hand + Center, Radius * 0.8f, damage, source, hit);
-            StrikeArm(ctx, source, hand, damage, hit);
-        }
-
         /// <summary>손이 완전히 안 보이는 화면 아래 자리.</summary>
         public static Vector2 Hidden(BossContext ctx, float x) => new(x, ctx.Arena.yMin - 6.5f);
 
@@ -101,7 +91,6 @@ namespace Chamshipjo.Boss
             for (float t = 0f; t < wait; t += Time.deltaTime)
             {
                 hand.Place(Vector2.Lerp(from, hidden, t / HideTime), 0f);
-                if (t < HideTime) Touch(ctx, source, damage);
                 yield return null;
             }
             yield return Dive(ctx, spot);
@@ -129,15 +118,14 @@ namespace Chamshipjo.Boss
             ctx.SlapEffect(HandAt(spot), 1f, true);
         }
 
-        /// <param name="source">넘기면 빠지는 동안 스친 요정도 맞는다.</param>
-        public static IEnumerator Hide(BossContext ctx, BossPattern source = null, float damage = 0f)
+        /// <summary>손을 거둔다. 예고가 이미 사라진 뒤라서 스쳐도 맞지 않는다.</summary>
+        public static IEnumerator Hide(BossContext ctx)
         {
             var hand = ctx.LeftHand;
             Vector2 from = hand.Position, to = Hidden(ctx, hand.Position.x);
             for (float t = 0f; t < HideTime; t += Time.deltaTime)
             {
                 hand.Place(Vector2.Lerp(from, to, t / HideTime), 0f);
-                Touch(ctx, source, damage);
                 yield return null;
             }
             hand.Place(to, 0f);

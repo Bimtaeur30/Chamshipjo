@@ -92,7 +92,7 @@ namespace Chamshipjo.Boss
                 hand.SetSprite(release, !fromRight, fromRight ? 90f : -90f);
                 var strike = origin + Vector2.left * (side * 1.1f);
                 hand.Place(strike, 0f);
-                ctx.HitCircle(strike, lineHeight * 0.7f, damage, this);
+                ctx.HitCircle(strike, lineHeight * 0.5f, damage, this);
                 ctx.HitBox(strike + Vector2.right * (side * 1.8f), new Vector2(3.6f, lineHeight), damage, this);   // 손과 팔
                 ctx.Shake(shake);
                 if (ctx.Vfx) ctx.Vfx.Thud(strike, 0.8f);

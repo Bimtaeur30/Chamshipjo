@@ -21,6 +21,8 @@ namespace Chamshipjo.Boss
         [SerializeField, Tooltip("뱉은 껌이 날아오는 시간")] float spitTime = 0.75f;
         [SerializeField] float spitRadius = 1f;
         [SerializeField, Min(0f), Tooltip("껌에 붙어 이동, 대시, 공격이 막히는 시간(초)")] float gummedTime = 1.2f;
+        [SerializeField, Tooltip("껌을 뱉기 전에 하는 말. 비우면 안 한다")] string spitLine = "이거나 먹어라!";
+        [SerializeField, Min(0f), Tooltip("말하고 나서 껌을 뱉기까지(초)")] float spitLineLead = 0.6f;
         [SerializeField, Tooltip("껌을 옮길 시간")] float pushTime = 3f;
         [SerializeField, Min(1), Tooltip("손이 붙을 때까지 내려치는 횟수. 끝까지 못 붙이면 왼손이 연필을 옮길 때 방해한다")] int tries = 3;
         [SerializeField, Tooltip("껌과 손바닥 자리의 거리 (최소, 최대)")] Vector2 distance = new(3.2f, 4.4f);
@@ -68,6 +70,7 @@ namespace Chamshipjo.Boss
 
         protected override IEnumerator Strike(BossContext ctx)
         {
+            if (ctx.Say(spitLine)) yield return ctx.Wait(spitLineLead);
             // 뱉을 때마다 그 순간 요정이 있는 곳을 노린다. 날아가는 동안 다음 껌을 뱉는다.
             for (int i = 0; i < count; i++)
             {
@@ -163,7 +166,7 @@ namespace Chamshipjo.Boss
             {
                 Palm.Hit(ctx, this, spot, damage, shake);
                 yield return ctx.Wait(0.25f);
-                yield return Palm.Hide(ctx, this, damage);
+                yield return Palm.Hide(ctx);
                 yield break;
             }
 
@@ -275,7 +278,7 @@ namespace Chamshipjo.Boss
                 if (!more()) yield break;
                 jabbing = true;
                 yield return Palm.Slam(ctx, this, ctx.ClampToArena(ctx.PlayerPosition), jabWarnTime, damage, shake);
-                yield return Palm.Hide(ctx, this, damage);
+                yield return Palm.Hide(ctx);
                 jabbing = false;
             }
         }
