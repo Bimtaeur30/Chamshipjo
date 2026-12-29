@@ -371,6 +371,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 71a1567f2a74c884294582a983266435, type: 2}
   - {fileID: 11400000, guid: ec48a1a31c5d51442917c0827cafba33, type: 2}
   - {fileID: 11400000, guid: 656869596f5e0c14098b14e91539c0f2, type: 2}
+  - {fileID: 11400000, guid: d25a694521454638a39345a264eee113, type: 2}
+  - {fileID: 11400000, guid: 20d72fe2c8304d21accebd402814829d, type: 2}
+  - {fileID: 11400000, guid: 54e21482b58441cb8e92d0f9724812a2, type: 2}
+  - {fileID: 11400000, guid: 7d26989def7f4df988ab3aa97dee4b1c, type: 2}
+  - {fileID: 11400000, guid: 92fef2fa78b848bb9aa6019bd01ab69d, type: 2}
+  - {fileID: 11400000, guid: c422792df4594e8ea606d1eda508705a, type: 2}
   questionsPerExam: 10
   pencilTip: {fileID: 0}
   holdDuration: 3

@@ -85,8 +85,11 @@ namespace KTJ
         void Place(int index)
         {
             Restore();
-            reward = null;
-            for (int i = 0; i < Symbols.Length; i++)
+            // 기호 문제는 지문 속 무기를 먼저 제시한다. 이미 얻었다면 원래 순서로 돌아간다.
+            string preferred = sheet.CurrentQuestion.pickupSymbol;
+            reward = string.IsNullOrEmpty(preferred) ? null : weapons.FindWeapon(preferred[0]);
+            if (reward && Available(reward)) reward = null;
+            for (int i = 0; !reward && i < Symbols.Length; i++)
             {
                 var candidate = weapons.FindWeapon(Symbols[(index+i)%Symbols.Length]);
                 if (!candidate || Available(candidate)) continue;
@@ -100,12 +103,13 @@ namespace KTJ
             char symbol = reward.Symbol;
             if (symbol == '⊥' && !passage.font.HasCharacter(symbol, false, true)) symbol = 'T';
             fx.Prepare(symbol, reward);
-            // Never erase an operator needed to solve an equation.
+            // Only use a non-punctuation glyph when the question explicitly designates it.
             glyphIndex = -1;
             for (int i = passage.textInfo.characterCount - 1; i >= 0; i--)
             {
                 var glyph = passage.textInfo.characterInfo[i];
-                if (!glyph.isVisible || glyph.character != symbol || symbol is not ('?' or '!')) continue;
+                if (!glyph.isVisible || glyph.character != symbol) continue;
+                if (symbol is not ('?' or '!') && preferred != symbol.ToString()) continue;
                 printed = glyph;
                 glyphIndex = glyph.index;
                 break;
@@ -275,10 +279,13 @@ namespace KTJ
         void Release(Vector3 pose)
         {
             fx.BreakInk();
-            // Only remove the ink on success. Preserve line breaks and the original glyph advance.
+            // 기호 문제는 획득 뒤에도 식, 별의 개수, 모양 규칙을 그대로 읽을 수 있게 한다.
             if (!relic && glyphIndex >= 0)
-                passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
-                    $"<color=#00000000>{printed.character}</color>");
+            {
+                if (!string.IsNullOrEmpty(sheet.CurrentQuestion.pickupSymbol)) passage.ForceMeshUpdate();
+                else passage.text = passage.text.Remove(glyphIndex,1).Insert(glyphIndex,
+                        $"<color=#00000000>{printed.character}</color>");
+            }
             releaseDelay = age - lastPull;
             revealed = false;
             stance = pose;

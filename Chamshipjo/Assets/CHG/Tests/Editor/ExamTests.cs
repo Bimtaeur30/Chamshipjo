@@ -247,7 +247,8 @@ namespace Exam.Tests
 
         // 받은 문제표의 정답. 01번부터 순서대로.
         const string AnswerKey = "나,2글자,차,작다,밤,멍멍,라,마셔요,느리다,토끼,3,3,9,2,8,8,7,3개,4개,5개,8,9,4개,20개,동그라미," +
-            "우산,칫솔,연필,지우개,초록색,양말,시계,안전모,숟가락,베개,물속,2개,참새,눈,여름,닭,기린,개굴개굴,당근,물";
+            "우산,칫솔,연필,지우개,초록색,양말,시계,안전모,숟가락,베개,물속,2개,참새,눈,여름,닭,기린,개굴개굴,당근,물," +
+            "오리,3,4개,^,ㅣ,8";
 
         List<QuestionData> Pool()
         {
@@ -271,6 +272,20 @@ namespace Exam.Tests
         }
 
         [Test]
+        public void SymbolQuestions_HaveFiveChoicesAndCoverEveryPickup()
+        {
+            var symbols = new HashSet<string>();
+            foreach (QuestionData q in Pool())
+            {
+                if (string.IsNullOrEmpty(q.pickupSymbol)) continue;
+                Assert.AreEqual(5, q.choices.Length, q.name);
+                StringAssert.Contains(q.pickupSymbol, q.passage, q.name);
+                symbols.Add(q.pickupSymbol);
+            }
+            CollectionAssert.AreEquivalent(new[] { "!", "=", "*", "^", "⊥", "?" }, symbols);
+        }
+
+        [Test]
         public void StartExam_DrawsTenDifferentQuestions_NewOnesEachTime()
         {
             var seen = new HashSet<string>();
@@ -287,7 +302,7 @@ namespace Exam.Tests
                 exams.Add(string.Join("|", passages));
             }
             Assert.AreEqual(60, exams.Count, "같은 시험이 또 나왔다");
-            Assert.AreEqual(45, seen.Count, "한 번도 나오지 않는 문제가 있다");
+            Assert.AreEqual(Pool().Count, seen.Count, "한 번도 나오지 않는 문제가 있다");
         }
 
         [Test]
