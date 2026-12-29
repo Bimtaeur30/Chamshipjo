@@ -1,11 +1,11 @@
 using System.Collections;
+using KSY.Tutorial;
 using KTJ;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static UnityEngine.Mathf;
 
@@ -19,7 +19,10 @@ namespace KIJ.ExamTitle
         [SerializeField] SettingsUI settingsPrefab;
         [SerializeField] TMP_FontAsset cartoon;
         [SerializeField] Shader glyphShader;
-        [SerializeField] string startScene = "BuildInGameScene";
+        [Tooltip("처음 시작하면 여는 컷신. 끝나면 튜토리얼로 이어진다.")]
+        [SerializeField] string cutsceneScene = "StartScene";
+        [Tooltip("튜토리얼을 이미 끝냈거나 건너뛰었으면 바로 여는 씬.")]
+        [SerializeField] string gameScene = "BuildInGameScene";
         [SerializeField, Range(0, 25)] float tilt = 10;
         [SerializeField, Range(30, 65)] float fieldOfView = 40;
 
@@ -282,9 +285,10 @@ namespace KIJ.ExamTitle
             yield return new WaitForSecondsRealtime(.2f);
             if (index == 0)
             {
+                string startScene = TutorialRecord.Done ? gameScene : cutsceneScene;
                 if (Application.CanStreamedLevelBeLoaded(startScene))
                 {
-                    SceneManager.LoadSceneAsync(startScene);
+                    SceneLoader.Load(startScene);
                     yield break;
                 }
                 Debug.LogError("Missing title destination: " + startScene, this);

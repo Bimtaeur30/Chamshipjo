@@ -211,6 +211,140 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &56323438
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 56323441}
+  - component: {fileID: 56323440}
+  - component: {fileID: 56323439}
+  m_Layer: 0
+  m_Name: BGM
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &56323439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56323438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee44435f03c8d35dab918f4eaecf6bbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneMusic
+  fadeTime: 1.2
+--- !u!82 &56323440
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56323438}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 817c5cf65a7e4fe22a30aaf658a74018, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.8
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 0
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &56323441
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56323438}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &103180121
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,6 +483,30 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &103180127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 103180121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5db48dc9805e4a5a81b4293f462211af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KIJ.ExamTitle.ExamTitleMenu
+  choices:
+  - {fileID: 1892209085}
+  - {fileID: 1971850331}
+  - {fileID: 1572262269}
+  actorPrefab: {fileID: 8919478432356167305, guid: d28ed0ffcb1d4081819070bff3ae8b1d, type: 3}
+  settingsPrefab: {fileID: 929929464586991924, guid: 037f3019ac178ddda0b19ed98acc75c6, type: 3}
+  cartoon: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
+  glyphShader: {fileID: 4800000, guid: 93abef99da8a4016801182b2b398ff93, type: 3}
+  cutsceneScene: StartScene
+  gameScene: BuildInGameScene
+  tilt: 10
+  fieldOfView: 40
 --- !u!1 &1549215247
 GameObject:
   m_ObjectHideFlags: 0
@@ -2259,29 +2417,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -0.95}
   m_SizeDelta: {x: 24, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &103180127
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103180121}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5db48dc9805e4a5a81b4293f462211af, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::KIJ.ExamTitle.ExamTitleMenu
-  choices:
-  - {fileID: 1892209085}
-  - {fileID: 1971850331}
-  - {fileID: 1572262269}
-  actorPrefab: {fileID: 8919478432356167305, guid: d28ed0ffcb1d4081819070bff3ae8b1d, type: 3}
-  settingsPrefab: {fileID: 929929464586991924, guid: 037f3019ac178ddda0b19ed98acc75c6, type: 3}
-  cartoon: {fileID: 11400000, guid: a9297324cb02136489331685c05a9fd8, type: 2}
-  glyphShader: {fileID: 4800000, guid: 93abef99da8a4016801182b2b398ff93, type: 3}
-  startScene: BuildInGameScene
-  tilt: 10
-  fieldOfView: 40
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2290,3 +2425,4 @@ SceneRoots:
   - {fileID: 1549215249}
   - {fileID: 90002}
   - {fileID: 8248352944232373570}
+  - {fileID: 56323441}

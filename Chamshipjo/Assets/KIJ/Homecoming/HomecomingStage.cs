@@ -18,7 +18,7 @@ namespace KIJ.Homecoming
         public WishDialoguePanel panel;
         public AudioSource sound;
         [Tooltip("보상 화면에서 아무 키나 누르면 여는 씬. Build Profiles의 씬 목록에 있어야 한다.")]
-        public string titleScene="Start_OHY";
+        public string titleScene="ExamTitle";
         [Tooltip("보상 글자 아래에 작게 나오는 안내")]
         public string titleHint="아무키나 눌러 타이틀로";
 

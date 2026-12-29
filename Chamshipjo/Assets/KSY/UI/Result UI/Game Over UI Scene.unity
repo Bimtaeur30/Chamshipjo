@@ -473,7 +473,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameOverResult
   report: {fileID: 1134389679}
   gameScene: BuildInGameScene
-  titleScene: Start_OHY
+  titleScene: ExamTitle
 --- !u!4 &2071416317
 Transform:
   m_ObjectHideFlags: 0
