@@ -10,7 +10,7 @@ namespace KSY.Tutorial
     {
         [SerializeField] RectTransform body;
         [SerializeField] TutorialPop tip;
-        [Tooltip("화살표 옆의 글.")]
+        [Tooltip("화살표 옆의 글. 없으면 비워 둔다.")]
         [SerializeField] TutorialPop label;
         [Tooltip("한 번 올라갔다 내려오는 시간.")]
         [SerializeField, Min(0.1f)] float period = 1.2f;
@@ -26,7 +26,7 @@ namespace KSY.Tutorial
         {
             shown = false;
             tip.gameObject.SetActive(false);
-            label.gameObject.SetActive(false);
+            if (label != null) label.gameObject.SetActive(false);
         }
 
         /// <summary>떠 있어야 하는 동안 매 프레임 부른다. 처음 부를 때 나타난다.</summary>
@@ -37,9 +37,12 @@ namespace KSY.Tutorial
                 shown = true;
                 waited = 0f;
                 tip.gameObject.SetActive(true);
-                label.gameObject.SetActive(true);
                 tip.Play();
-                label.Play();
+                if (label != null)
+                {
+                    label.gameObject.SetActive(true);
+                    label.Play();
+                }
             }
             waited += deltaTime;
             // 위와 아래에서 잠깐 머물고 가운데는 짧게 지나간다.

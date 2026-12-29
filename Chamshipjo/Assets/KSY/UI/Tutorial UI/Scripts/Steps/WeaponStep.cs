@@ -14,14 +14,16 @@ namespace KSY.Tutorial
 
         [Header("글자 뽑기")]
         [SerializeField, TextArea] string pull = "[반짝이는 글자]는 무기가 돼!\n가까이 가서 [Space]!";
-        [SerializeField, TextArea] string timing = "막대가 가운데 올 때 [Space]!\n3번 맞히면 뽑혀.";
-        [SerializeField, TextArea] string pullFailed = "괜찮아.\n막대를 보고 다시 해 보자.";
+        [SerializeField, TextArea] string timing = "막대가 가운데 올 때 [Space]!\n[놓치지 않고 3번]이면 뽑혀.";
+        [SerializeField, TextArea] string pullFailed = "연습이니까 글자가 또 나와!\n막대를 보고 다시 해 보자.";
         [SerializeField, TextArea] string got = "[입체기동장치]를 얻었다!";
+        [Tooltip("놓쳐서 부서진 글자를 다시 찍기까지의 시간.")]
+        [SerializeField, Min(0f)] float restoreDelay = 1f;
         [Tooltip("이만큼 놓치면 요정이 대신 뽑아 준다. 뽑지 못해도 다음으로 넘어갈 수 있다.")]
-        [SerializeField, Min(1)] int failuresForGift = 2;
+        [SerializeField, Min(1)] int failuresForGift = 3;
         [Tooltip("뽑지 않고 이만큼 지나도 대신 뽑아 준다.")]
         [SerializeField, Min(1f)] float waitForGift = 40f;
-        [SerializeField, TextArea] string gift = "어려우면 괜찮아!\n이번엔 [내가 뽑아 줄게].";
+        [SerializeField, TextArea] string giftLine = "어려우면 괜찮아!\n이번엔 [내가 뽑아 줄게].";
 
         [Header("무기 바꾸기")]
         [SerializeField, TextArea] string change = "[Tab]을 눌러서\n맨손으로 바꿔 보자.";
@@ -61,18 +63,11 @@ namespace KSY.Tutorial
             bool pulling = false, celebrated = false;
             int failures = 0;
             float waited = 0f;
+            Stage.Weapons.RememberLetter();
             while (!Stage.Weapons.Has(TutorialWeapons.Grapple))
             {
-                bool now = Stage.Weapons.Pulling;
-                if (now && !pulling)
-                {
-                    Say(timing);
-                }
-                else if (!now && pulling)
-                {
-                    failures++;
-                    if (failures < failuresForGift) SayRetry(pullFailed);
-                }
+                bool now = Stage.Weapons.Pulling, failed = pulling && !now;
+                if (now && !pulling) Say(timing);
                 // 다 뽑으면 무기를 드는 연출이 끝날 때까지 게임 시간이 멈춘다.
                 if (now && !celebrated && Time.timeScale == 0f)
                 {
@@ -80,14 +75,21 @@ namespace KSY.Tutorial
                     Say(got);
                 }
                 pulling = now;
-                if (!now)
+                if (failed) failures++;
+                if (!now) waited += Time.deltaTime;
+                bool gift = !now && (failures >= failuresForGift || waited >= waitForGift);
+                if (failed && !gift)
                 {
-                    waited += Time.deltaTime;
-                    if (failures >= failuresForGift || waited >= waitForGift)
-                    {
-                        yield return Gift();
-                        yield break;
-                    }
+                    // 한 번 놓치면 글자가 부서지므로, 부서지는 모습을 보여 준 뒤 다시 찍는다.
+                    View.Hush();
+                    SayRetry(pullFailed);
+                    yield return Wait(restoreDelay);
+                    gift = !Stage.Weapons.RestoreLetter();
+                }
+                if (gift)
+                {
+                    yield return Gift();
+                    yield break;
                 }
                 yield return null;
             }
@@ -96,7 +98,7 @@ namespace KSY.Tutorial
         IEnumerator Gift()
         {
             // 앞의 글을 기다리는 사이에 다시 뽑기 시작하지 않게 바로 멈춘다.
-            yield return ExplainNow(() => TutorialSpot.None, gift);
+            yield return ExplainNow(() => TutorialSpot.None, giftLine);
             while (Stage.Weapons.Attacking) yield return null;
             View.Twinkle(Stage.Weapons.LetterPosition(TutorialWeapons.Grapple));
             Stage.Weapons.Give(TutorialWeapons.Grapple);

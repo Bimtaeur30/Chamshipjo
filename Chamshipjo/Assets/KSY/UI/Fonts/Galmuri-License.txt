@@ -4,6 +4,7 @@ Report8: Galmuri9 made one dot smaller.
 ReportTitle: Galmuri14 with two-dot strokes.
 ExamTitle: heavy display face drawn from Galmuri14.
 AnswerNumber: small answer sheet figures.
+Dialogue: Galmuri11 with slightly thicker dots, for size 45.
 
 Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)
 
