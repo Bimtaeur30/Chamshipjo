@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GiantHand
   m_EditorClassIdentifier: Assembly-CSharp::KTJ.WeaponDataSO
   label: "\uC644\uB2E4\uC758 \uD314  /  \uB04C\uACE0 \uB2E4\uB2C8\uAE30"
-  maxDurability: 4
+  maxDurability: 3
   impulse: 1
   reach: 5
   attackSpeed: 12
