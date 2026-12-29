@@ -7,8 +7,6 @@ namespace KSY.Tutorial
     {
         // 폭이 좁은 부분도 길쭉해지지 않고 동그랗게 보이도록 지키는 가로세로 비율.
         const float Roundest = 0.8f;
-        // 가로로 긴 부분도 납작해지지 않게 지키는 비율. 아래쪽 유물 칸이 화면 밖으로 나가지 않을 만큼만 둔다.
-        const float Flattest = 0.36f;
 
         readonly Vector2 center, size;
         readonly RectTransform panel;
@@ -41,7 +39,7 @@ namespace KSY.Tutorial
                 middle = (corners[0] + corners[2]) * 0.5f;
                 radii = Vector2.Scale(corners[2] - corners[0], size * 0.5f);
                 radii.x = Mathf.Max(radii.x, radii.y * Roundest);
-                radii.y = Mathf.Max(radii.y, radii.x * Flattest);
+                radii.y = Mathf.Max(radii.y, radii.x * 0.5f);
                 return;
             }
             middle = view.WorldToScreenPoint(center);

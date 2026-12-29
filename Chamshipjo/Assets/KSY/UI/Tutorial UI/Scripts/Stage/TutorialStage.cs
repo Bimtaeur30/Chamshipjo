@@ -11,7 +11,7 @@ namespace KSY.Tutorial
     /// 실제 게임에서 BossExamFlow가 하는 연결을 튜토리얼에 맞게 대신한다. 두 개를 한 씬에 같이 두지 않는다.
     /// </summary>
     [RequireComponent(typeof(TutorialChoices), typeof(TutorialAttacks), typeof(TutorialControls))]
-    [RequireComponent(typeof(TutorialWeapons), typeof(TutorialRelics), typeof(FreePencil))]
+    [RequireComponent(typeof(TutorialWeapons), typeof(FreePencil))]
     public sealed class TutorialStage : MonoBehaviour
     {
         [Header("씬에 있는 것")]
@@ -35,7 +35,6 @@ namespace KSY.Tutorial
         public TutorialAttacks Attacks { get; private set; }
         public TutorialControls Controls { get; private set; }
         public TutorialWeapons Weapons { get; private set; }
-        public TutorialRelics Relics { get; private set; }
         public FreePencil Pencil { get; private set; }
         public TutorialMarker Marker => marker;
         public TutorialArrow Arrow => arrow;
@@ -58,7 +57,6 @@ namespace KSY.Tutorial
             Attacks = GetComponent<TutorialAttacks>();
             Controls = GetComponent<TutorialControls>();
             Weapons = GetComponent<TutorialWeapons>();
-            Relics = GetComponent<TutorialRelics>();
             Pencil = GetComponent<FreePencil>();
 
             boss.Player = player.transform;
@@ -175,7 +173,6 @@ namespace KSY.Tutorial
             arrow.Hide();
             doze.Hide();
             Pencil.Stop();
-            Relics.Hide();
             Attacks.ClearMarks();
             Controls.Protected = true;
         }
@@ -194,7 +191,6 @@ namespace KSY.Tutorial
         /// <summary>요정을 처음 자리에 처음 모습으로 돌려놓는다.</summary>
         public void ResetPlayer()
         {
-            Relics.TurnOff();
             player.ResetPlayer();
             boss.MoveArea(Vector2.zero);
             player.GetComponent<KTJ.PlayerMovement>().SetBounds(boss.Arena);
@@ -226,7 +222,6 @@ namespace KSY.Tutorial
 
         void OnAnswerConfirmed(AnswerResult result)
         {
-            player.Relics.Answer(result.IsCorrect);
             boss.NotifyImpact(confirmShake);
             Pencil.Stop();
             Attacks.Stop();

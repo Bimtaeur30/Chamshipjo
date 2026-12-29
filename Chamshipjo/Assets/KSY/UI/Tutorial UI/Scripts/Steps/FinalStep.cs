@@ -4,10 +4,10 @@ using UnityEngine.InputSystem;
 
 namespace KSY.Tutorial
 {
-    /// <summary>8단계. 도움 없이 진짜 공격을 피하며 답을 찍는다. 쓰러지면 이 단계만 처음부터 다시 한다.</summary>
+    /// <summary>7단계. 도움 없이 진짜 공격을 피하며 답을 찍는다. 쓰러지면 이 단계만 처음부터 다시 한다.</summary>
     public sealed class FinalStep : TutorialStep
     {
-        [SerializeField] int question = 3;
+        [SerializeField] int question = 2;
         [Tooltip("차례로 나오는 공격. 끝나면 답이 정해질 때까지 고르기가 이어진다.")]
         [SerializeField] string[] attacks = { "Slap_Annoyed", "PencilPoke_Annoyed", "Sweep_Annoyed" };
         [SerializeField, Min(0f)] float rest = 1f;
