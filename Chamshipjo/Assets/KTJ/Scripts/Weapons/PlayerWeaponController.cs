@@ -14,6 +14,7 @@ namespace KTJ
         internal FairyEcho Echo { get; private set; }
         public WeaponFeedback Feedback { get; private set; }
         public ArcadeWeaponFx Arcade { get; private set; }
+        public WeaponSounds Sounds { get; private set; }
         int index;
         public WeaponBase Current => weapons[index];
         internal QuestionHookPickup HookPickup { get; set; }
@@ -27,6 +28,7 @@ namespace KTJ
             visual = GetComponent<PlayerVisual>();
             Echo = new FairyEcho(this, visual);
             Arcade = GetComponent<ArcadeWeaponFx>();
+            Sounds = GetComponent<WeaponSounds>();
             Feedback = gameObject.AddComponent<WeaponFeedback>();
             foreach (var weapon in weapons) weapon.Contact += ForwardContact;
             ResetWeapons();

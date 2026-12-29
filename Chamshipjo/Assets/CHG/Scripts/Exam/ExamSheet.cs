@@ -8,18 +8,19 @@ namespace Exam
 {
     /// <summary>
     /// 시험 진행. 전체 시험지를 보여준 뒤 한 문제씩 확대해 연필 끝으로 답을 확정하고,
-    /// 다 풀면 1번부터 다시 한 문제씩 확대해 채점하고 맨 위로 올라가 점수를 보여준다.
+    /// 다 풀면 1번부터 다시 한 문제씩 확대해 채점한다.
     ///
     /// 연결 방법
     ///  - 연필: PencilTip에 연필 끝 Transform을 넣는다. 학생이 노리는 위치는 StudentTargetPosition.
     ///  - 페이즈: StartExam()으로 시작한다. QuestionShown(문제가 화면에 도착함)이 올 때마다
     ///           보스 패턴을 진행하고, 끝나면 BeginAnswerPhase()를 부른다.
     ///           답이 확정되면 AnswerConfirmed가 오고 답안 페이즈는 자동으로 끝난다.
-    ///  - 채점: 마지막 문제까지 풀면 QuestionGraded가 한 문제씩 오고, 끝나면 시험지 맨 위로 올라간 뒤 ExamFinished가 온다.
+    ///  - 채점: 마지막 문제까지 풀면 QuestionGraded가 한 문제씩 오고, 끝나면 바로 ExamFinished가 총점과 함께 온다.
+    ///           시험지에는 점수를 쓰지 않는다. 점수는 결과 화면에서 보여준다.
     /// </summary>
     public class ExamSheet : MonoBehaviour
     {
-        enum Step { Idle, Intro, MovingToQuestion, Question, Answered, MovingToGrade, Grading, MovingToResult }
+        enum Step { Idle, Intro, MovingToQuestion, Question, Answered, MovingToGrade, Grading }
 
         [Header("문제")]
         [Tooltip("낼 수 있는 모든 문제. 시험마다 여기서 겹치지 않게 뽑는다.")]
@@ -55,13 +56,15 @@ namespace Exam
 
         /// <summary>시험이 시작됨. 아직 전체 시험지가 보이는 상태.</summary>
         public event Action ExamStarted;
+        /// <summary>카메라가 문제로 움직이기 시작함 (문제 인덱스, 도착할 때까지 걸리는 시간(초))</summary>
+        public event Action<int, float> QuestionMoveStarted;
         /// <summary>카메라가 문제에 도착해 풀 준비가 됨 (문제 인덱스, 0부터)</summary>
         public event Action<int> QuestionShown;
         /// <summary>답이 확정됨. 정답 여부(IsCorrect)는 채점 전까지 플레이어에게 보여주지 않는다.</summary>
         public event Action<AnswerResult> AnswerConfirmed;
         /// <summary>다 푼 뒤 확대해서 보여주는 문제를 채점함. 1번부터 차례로 온다.</summary>
         public event Action<AnswerResult> QuestionGraded;
-        /// <summary>마지막 문제까지 채점하고 시험지 맨 위에 도착함 (총점)</summary>
+        /// <summary>마지막 문제까지 채점을 다 보여줌 (총점)</summary>
         public event Action<int> ExamFinished;
 
         public Transform PencilTip { get => pencilTip; set => pencilTip = value; }
@@ -203,16 +206,10 @@ namespace Exam
                     }
                     else
                     {
-                        view.MoveToHeader(page.Header);
-                        step = Step.MovingToResult;
+                        step = Step.Idle;
+                        IsAnswerPhase = false;
+                        ExamFinished?.Invoke(Score.Score);
                     }
-                    break;
-
-                case Step.MovingToResult:
-                    if (!view.Tick(deltaTime)) break;
-                    step = Step.Idle;
-                    IsAnswerPhase = false;
-                    ExamFinished?.Invoke(Score.Score);
                     break;
             }
         }
@@ -222,6 +219,7 @@ namespace Exam
             QuestionIndex = index;
             view.MoveToQuestion(Blocks[index].transform.position);
             step = Step.MovingToQuestion;
+            QuestionMoveStarted?.Invoke(index, view.MoveDuration);
         }
 
         void GoToGrade(int index)

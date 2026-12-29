@@ -83,6 +83,7 @@ namespace KTJ
         {
             if (weapons.HookPickup && weapons.HookPickup.Active) return false;
             if (!canDamage || !fsm.CanAct || !Health.TryDamage(amount)) return false;
+            if (weapons.Sounds) weapons.Sounds.Hurt();
             fsm.Hit(Health.Current == 0);
             Grip.Cancel();
             weapons.Cancel();
